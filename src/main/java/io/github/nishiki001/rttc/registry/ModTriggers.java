@@ -16,9 +16,6 @@ public final class ModTriggers {
     /** Two players have emptied their cups together. */
     public static final DeferredHolder<CriterionTrigger<?>, PlayerTrigger> CHEERS = ModRegistries.TRIGGER_TYPES.register("cheers", PlayerTrigger::new);
 
-    /** Somebody was near when a raid was held off, and when it was one of the highest level. */
-    public static final DeferredHolder<CriterionTrigger<?>, PlayerTrigger> RAID = ModRegistries.TRIGGER_TYPES.register("raid", PlayerTrigger::new), LAST_RAID = ModRegistries.TRIGGER_TYPES.register("last_raid", PlayerTrigger::new);
-
     private ModTriggers() {}
 
     static void init() {}

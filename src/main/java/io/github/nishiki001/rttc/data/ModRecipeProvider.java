@@ -151,11 +151,6 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('P', ItemTags.PLANKS).define('S', woodenShaft)
                 .unlockedBy("has_shaft", has(woodenShaft))
                 .save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.TREADWHEEL.get())
-                .pattern("PLP").pattern("LSL").pattern("PLP")
-                .define('L', ItemTags.LOGS).define('P', ItemTags.PLANKS).define('S', woodenShaft)
-                .unlockedBy("has_shaft", has(woodenShaft))
-                .save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.HORSE_MILL.get())
                 .pattern("LSL").pattern(" S ").pattern("PPP")
                 .define('L', ItemTags.LOGS).define('P', ItemTags.PLANKS).define('S', woodenShaft)
@@ -267,8 +262,6 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern(" B ").pattern("B B").pattern("BCB").define('B', ModTags.BRONZE_PLATES).define('C', ModBlocks.BRONZE_CASING).unlockedBy("has_plate", has(ModTags.BRONZE_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.DREDGE).pattern("TST").pattern("UCU").pattern("TPT").define('T', ModBlocks.TREATED_PLANKS).define('S', ModBlocks.SHAFTS.get(KineticMaterial.IRON))
                 .define('U', Items.BUCKET).define('C', ModBlocks.BRONZE_CASING).define('P', ModTags.BRONZE_PLATES).unlockedBy("has_casing", has(ModBlocks.BRONZE_CASING)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.MINERAL_TRAP)
-                .pattern("BIB").pattern("WCW").pattern("BIB").define('B', ModTags.BRONZE_PLATES).define('I', Items.IRON_BARS).define('W', ItemTags.WOOL).define('C', ModBlocks.BRONZE_CASING).unlockedBy("has_plate", has(ModTags.BRONZE_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModBlocks.SMOKESTACK, 4)
                 .pattern("B B").pattern("BPB").pattern("B B").define('B', Items.BRICK).define('P', ModTags.BRONZE_PLATES).unlockedBy("has_plate", has(ModTags.BRONZE_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.STEEL_BOILER)
@@ -604,8 +597,6 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.MAP_BOARD, 4).pattern("SPS").pattern("LML").pattern("SCS")
                 .define('S', ModTags.STEEL_PLATES).define('P', Tags.Items.GLASS_PANES).define('L', Tags.Items.DUSTS_GLOWSTONE).define('M', Items.MAP).define('C', ModItems.CIRCUIT)
                 .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.RAID_SIREN).pattern("CNC").pattern(" L ").pattern("III").define('C', ModTags.COPPER_PLATES).define('N', Items.NOTE_BLOCK).define('L', Items.LEVER).define('I', ModTags.IRON_PLATES)
-                .unlockedBy("has_iron_plate", has(ModTags.IRON_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.ALARM).pattern(" R ").pattern("SNS").pattern("SCS")
                 .define('S', ModTags.STEEL_PLATES).define('R', Tags.Items.DYES_RED).define('N', Items.NOTE_BLOCK).define('C', ModItems.CIRCUIT)
                 .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
@@ -633,12 +624,6 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_beam", has(ModBlocks.STEEL_BEAM)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.STEEL_ROPE, 2).pattern(" PP").pattern("PSP").pattern("PP ").define('P', ModTags.STEEL_PLATES).define('S', ModItems.ZIP_ROPE)
                 .unlockedBy("has_rope", has(ModItems.ZIP_ROPE)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.TELEGRAPH, 2).pattern(" I ").pattern("CRC").pattern("PPP").define('I', Tags.Items.INGOTS_IRON).define('C', ModItems.COPPER_CABLE)
-                .define('R', Tags.Items.DUSTS_REDSTONE).define('P', ItemTags.PLANKS).unlockedBy("has_cable", has(ModItems.COPPER_CABLE)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.TELEGRAPH_POLE, 4).pattern("GFG").pattern(" F ").define('G', Tags.Items.GLASS_PANES).define('F', ItemTags.WOODEN_FENCES)
-                .unlockedBy("has_cable", has(ModItems.COPPER_CABLE)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.TELEGRAPH_WIRE, 4).pattern(" C ").pattern("CSC").pattern(" C ").define('C', ModItems.COPPER_CABLE).define('S', Tags.Items.RODS_WOODEN)
-                .unlockedBy("has_cable", has(ModItems.COPPER_CABLE)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.ZIP_POST, 2).pattern("I").pattern("F").pattern("F").define('I', Tags.Items.INGOTS_IRON).define('F', ItemTags.WOODEN_FENCES)
                 .unlockedBy("has_iron", has(Tags.Items.INGOTS_IRON)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.ZIP_ROPE).pattern("SS").pattern("SS").pattern("SS").define('S', Tags.Items.STRINGS)
@@ -655,8 +640,6 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('P', ItemTags.PLANKS).unlockedBy("has_string", has(Tags.Items.STRINGS)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.DART, 3).pattern("N").pattern("S").pattern("F").define('N', Tags.Items.NUGGETS_IRON).define('S', Tags.Items.RODS_WOODEN).define('F', Tags.Items.FEATHERS)
                 .unlockedBy("has_board", has(ModItems.DART_BOARD)).save(output);
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, ModItems.DOMINO, 16).requires(ItemTags.PLANKS).requires(Items.BONE_MEAL)
-                .unlockedBy("has_bone_meal", has(Items.BONE_MEAL)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.BOWLING_PINS).pattern("PWP").pattern("PRP").pattern("PPP").define('P', ItemTags.PLANKS).define('W', Tags.Items.DYES_WHITE).define('R', Tags.Items.DYES_RED)
                 .unlockedBy("has_ball", has(ModItems.BOWLING_BALL)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.BOWLING_BALL).pattern(" C ").pattern("CDC").pattern(" C ").define('C', ItemTags.COALS).define('D', Tags.Items.DYES_BLUE)
@@ -669,8 +652,6 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_club", has(ModItems.GOLF_CLUB)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.GOLF_HOLE).pattern("W").pattern("S").pattern("G").define('W', ItemTags.WOOL).define('S', Tags.Items.RODS_WOODEN).define('G', ModItems.GOLF_GREEN)
                 .unlockedBy("has_club", has(ModItems.GOLF_CLUB)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.CLAW_MACHINE).pattern("GHG").pattern("GRG").pattern("PCP").define('G', Tags.Items.GLASS_BLOCKS_COLORLESS).define('H', Items.CHAIN)
-                .define('R', Items.REDSTONE_LAMP).define('P', ModTags.IRON_PLATES).define('C', Tags.Items.CHESTS_WOODEN).unlockedBy("has_plate", has(ModTags.IRON_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.ARCADE_MACHINE).pattern("PLP").pattern("PGP").pattern("BCB").define('P', ModTags.IRON_PLATES).define('L', Items.REDSTONE_LAMP).define('G', Tags.Items.GLASS_BLOCKS)
                 .define('B', Items.STONE_BUTTON).define('C', ModItems.CIRCUIT).unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.FLARE, 4).pattern("PG").pattern("SG").define('P', Items.PAPER).define('G', Tags.Items.GUNPOWDERS).define('S', Tags.Items.RODS_WOODEN)
@@ -731,12 +712,6 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.WIND_TURBINE)
                 .pattern("SCS").pattern("RMR").pattern("SWS").define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT).define('R', ModBlocks.WINDMILL).define('M', ModItems.MACHINE_CASING)
                 .define('W', ModBlocks.SHAFTS.get(KineticMaterial.STEEL)).unlockedBy("has_winding", has(ModBlocks.WINDING)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.LAVA_WHEEL)
-                .pattern("SGS").pattern("FMF").pattern("SWS").define('S', ModTags.STEEL_PLATES).define('G', Items.MAGMA_BLOCK).define('F', ModBlocks.FIRE_BRICKS).define('M', ModItems.MACHINE_CASING)
-                .define('W', ModBlocks.SHAFTS.get(KineticMaterial.STEEL)).unlockedBy("has_fire_bricks", has(ModBlocks.FIRE_BRICKS)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.VOID_WHEEL)
-                .pattern("SHS").pattern("PMP").pattern("SWS").define('S', ModTags.STEEL_PLATES).define('H', Items.CHAIN).define('P', Items.POPPED_CHORUS_FRUIT).define('M', ModItems.MACHINE_CASING)
-                .define('W', ModBlocks.SHAFTS.get(KineticMaterial.STEEL)).unlockedBy("has_chorus", has(Items.POPPED_CHORUS_FRUIT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.WATER_TURBINE)
                 .pattern("SCS").pattern("RMR").pattern("SWS").define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT).define('R', ModBlocks.WATER_WHEEL).define('M', ModItems.MACHINE_CASING)
                 .define('W', ModBlocks.SHAFTS.get(KineticMaterial.STEEL)).unlockedBy("has_winding", has(ModBlocks.WINDING)).save(output);
@@ -844,18 +819,12 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.STASIS_CAPSULE)
                 .pattern("PGP").pattern("GEG").pattern("SCS").define('P', Items.POPPED_CHORUS_FRUIT).define('G', Tags.Items.GLASS_BLOCKS).define('E', Tags.Items.ENDER_PEARLS)
                 .define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT).unlockedBy("has_chorus", has(Items.POPPED_CHORUS_FRUIT)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.SAFETY_LAMP)
-                .pattern(" B ").pattern("GLG").pattern(" B ").define('B', ModTags.BRONZE_PLATES).define('G', Items.GLASS_PANE).define('L', Items.LANTERN)
-                .unlockedBy("has_bronze", has(ModTags.BRONZE_PLATES)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.SUPPLY_LINK)
-                .pattern(" E ").pattern("PCP").pattern("PBP").define('E', Items.ENDER_PEARL).define('P', ModItems.TITANIUM_PLATE).define('C', ModItems.CIRCUIT).define('B', ModItems.BATTERY)
-                .unlockedBy("has_storage", has(ModItems.QUANTUM_STORAGE)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.SORTING_CARD, 4)
                 .pattern(" P ").pattern("PRP").pattern(" P ").define('P', Items.PAPER).define('R', Tags.Items.DUSTS_REDSTONE)
                 .unlockedBy("has_pipe", has(ModItems.SORTING_CARD)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.STORAGE_TABLET)
-                .pattern(" S ").pattern("PLP").pattern(" D ").define('S', Items.SHULKER_SHELL).define('P', ModItems.TITANIUM_PLATE).define('L', ModItems.SUPPLY_LINK).define('D', ModBlocks.STORE_DESK)
-                .unlockedBy("has_link", has(ModItems.SUPPLY_LINK)).save(upgradeOutput(output));
+                .pattern(" S ").pattern("PCP").pattern("EDB").define('S', Items.SHULKER_SHELL).define('P', ModItems.TITANIUM_PLATE).define('C', ModItems.CIRCUIT).define('E', Tags.Items.ENDER_PEARLS)
+                .define('D', ModBlocks.STORE_DESK).define('B', ModItems.BATTERY).unlockedBy("has_storage", has(ModBlocks.QUANTUM_STORAGE)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.MAGNET)
                 .pattern("S S").pattern("K K").pattern("RBR").define('S', ModTags.STEEL_PLATES).define('K', ModItems.COPPER_COIL).define('R', Tags.Items.STORAGE_BLOCKS_REDSTONE).define('B', ModItems.BATTERY)
                 .unlockedBy("has_battery", has(ModItems.BATTERY)).save(output);
@@ -941,8 +910,6 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.ARC_FURNACE).pattern("SCS").pattern("EME").pattern("SCS").define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT)
                 .define('E', ModBlocks.ELECTRIC_FURNACE).define('M', ModItems.MACHINE_CASING).unlockedBy("has_electric_furnace", has(ModBlocks.ELECTRIC_FURNACE)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.ASTEROID_CATCHER).pattern("PTP").pattern("CMC").pattern("PSP").define('P', ModItems.TITANIUM_PLATE).define('T', ModItems.TRACTOR_BEAM)
-                .define('C', ModItems.CIRCUIT).define('M', ModBlocks.MACHINE_CASING).define('S', ModItems.STAR_CRYSTAL).unlockedBy("has_star_crystal", has(ModItems.STAR_CRYSTAL)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.SALT_CRUST).pattern("SS").pattern("SS").define('S', ModItems.SALT).unlockedBy("has_salt", has(ModItems.SALT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.CRYSTAL_VAT).pattern("SCS").pattern("AMA").pattern("SCS").define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT)
                 .define('A', ModItems.MOON_CRYSTAL).define('M', ModItems.MACHINE_CASING).unlockedBy("has_moon_crystal", has(ModItems.MOON_CRYSTAL)).save(output);
@@ -1138,8 +1105,6 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.PASSENGER_CARRIAGE)
                 .pattern("PPP").pattern("B B").pattern("SMS").define('P', ModTags.IRON_PLATES).define('B', Items.IRON_BARS).define('S', ItemTags.WOODEN_STAIRS).define('M', Items.MINECART)
                 .unlockedBy("has_minecart", has(Items.MINECART)).save(output);
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.TRANSPORTATION, ModItems.DINING_CAR).requires(ModItems.PASSENGER_CARRIAGE).requires(Items.SMOKER).requires(Tags.Items.CHESTS_WOODEN)
-                .unlockedBy("has_carriage", has(ModItems.PASSENGER_CARRIAGE)).save(output);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.TRANSPORTATION, ModItems.TANK_CART).requires(Items.MINECART).requires(ModBlocks.TANKS.get(TankCart.MATERIAL))
                 .unlockedBy("has_minecart", has(Items.MINECART)).save(output);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.TRANSPORTATION, ModItems.TRAIN_SCHEDULE).requires(Items.BOOK).requires(Tags.Items.DUSTS_REDSTONE).requires(ModTags.BRONZE_PLATES)
@@ -1184,10 +1149,6 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('W', Tags.Items.DYES_WHITE).define('R', Tags.Items.DYES_RED).define('P', ModTags.IRON_PLATES).unlockedBy("has_plate", has(ModTags.IRON_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.LAUNCH_PAD, 2).pattern("PPP").pattern("SIS").pattern("PPP").define('P', ModTags.STEEL_PLATES).define('S', Tags.Items.SLIMEBALLS).define('I', Items.PISTON)
                 .unlockedBy("has_steel", has(ModTags.STEEL_PLATES)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.SORTING_GATE, 4).pattern("BTB").pattern("BTB").define('B', Items.IRON_BARS).define('T', Items.REDSTONE_TORCH)
-                .unlockedBy("has_bars", has(Items.IRON_BARS)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.BAIT_POST).pattern("B").pattern("S").pattern("P").define('B', Items.BOWL).define('S', Tags.Items.RODS_WOODEN).define('P', ItemTags.PLANKS)
-                .unlockedBy("has_bowl", has(Items.BOWL)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.FEEDING_TROUGH).pattern("P P").pattern("PPP").pattern("S S").define('P', ItemTags.PLANKS).define('S', Tags.Items.RODS_WOODEN)
                 .unlockedBy("has_wheat", has(Items.WHEAT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.SHEARER).pattern("PSP").pattern("BCB").define('P', ModItems.TREATED_PLANKS).define('S', ModBlocks.SHAFTS.get(KineticMaterial.IRON)).define('B', ModTags.BRONZE_PLATES).define('C', Items.SHEARS)
@@ -1306,8 +1267,6 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_planks", has(ModBlocks.TREATED_PLANKS)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.FUEL_PUMP).pattern("SGS").pattern("PTP").pattern("SSS").define('S', ModTags.STEEL_PLATES).define('G', ModItems.GAUGE).define('P', ModBlocks.FLUID_PIPE).define('T', ModBlocks.TANKS.get(TankMaterial.COPPER))
                 .unlockedBy("has_diesel", has(ModFluids.DIESEL.bucket)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.BALSA_GLIDER).pattern("BSB").pattern(" P ").define('B', ItemTags.WOODEN_SLABS).define('S', Tags.Items.RODS_WOODEN).define('P', Items.PAPER)
-                .unlockedBy("has_paper", has(Items.PAPER)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.KITE).pattern(" P ").pattern("PTP").pattern(" S ").define('P', Items.PAPER).define('T', Tags.Items.RODS_WOODEN).define('S', Tags.Items.STRINGS)
                 .unlockedBy("has_paper", has(Items.PAPER)).save(output);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, ModItems.EMPTY_BALLOON, 4).requires(Tags.Items.SLIMEBALLS).requires(Tags.Items.STRINGS).unlockedBy("has_slime", has(Tags.Items.SLIMEBALLS)).save(output);
@@ -1327,36 +1286,10 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('C', ModItems.CIRCUIT).unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.STREET_LAMP, 8).pattern("II").pattern("GI").pattern(" I").define('I', ModTags.IRON_PLATES).define('G', Items.GLOWSTONE)
                 .unlockedBy("has_asphalt", has(ModItems.ASPHALT)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.BULLDOZER).pattern("PDM").pattern("PEP").pattern("III").define('P', ModTags.STEEL_PLATES).define('D', Tags.Items.DYES_YELLOW).define('M', ModItems.MACHINE_CASING)
-                .define('E', Items.PISTON).define('I', ModTags.IRON_PLATES).unlockedBy("has_diesel", has(ModFluids.DIESEL.bucket)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.TRAILER).pattern("P P").pattern("CIC").pattern("W W").define('P', ModTags.STEEL_PLATES).define('C', Items.CHEST).define('I', ModTags.IRON_PLATES)
                 .define('W', Items.COAL_BLOCK).unlockedBy("has_car", has(ModItems.ROAD_CAR)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.CARAVAN).pattern("PPP").pattern("GBG").pattern("PTP").define('P', ItemTags.PLANKS).define('G', Items.GLASS_PANE).define('B', ItemTags.BEDS)
-                .define('T', ModItems.TRAILER).unlockedBy("has_trailer", has(ModItems.TRAILER)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.HOVERCRAFT).pattern("PFP").pattern("SES").pattern("LLL").define('P', ModTags.STEEL_PLATES).define('F', ModBlocks.FAN).define('S', ModTags.IRON_PLATES)
-                .define('E', Items.PISTON).define('L', Items.LEATHER).unlockedBy("has_diesel", has(ModFluids.DIESEL.bucket)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.HELICOPTER).pattern(" F ").pattern("GDF").pattern("SCS").define('F', ModBlocks.FAN).define('G', Tags.Items.GLASS_BLOCKS_COLORLESS).define('D', ModBlocks.DIESEL_ENGINE)
-                .define('S', ModTags.STEEL_PLATES).define('C', Items.CHAIN).unlockedBy("has_engine", has(ModBlocks.DIESEL_ENGINE)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.MONSTER_TRUCK).pattern("SES").pattern("CRC").pattern("CSC").define('S', ModTags.STEEL_PLATES).define('E', ModBlocks.DIESEL_ENGINE).define('C', Items.COAL_BLOCK)
-                .define('R', ModItems.ROAD_CAR).unlockedBy("has_road_car", has(ModItems.ROAD_CAR)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.MOTORBIKE).pattern(" L ").pattern("SPS").pattern("CBC").define('L', Items.LEATHER).define('S', ModTags.STEEL_PLATES).define('P', Items.PISTON)
-                .define('C', Items.COAL_BLOCK).define('B', ModItems.BICYCLE).unlockedBy("has_bicycle", has(ModItems.BICYCLE)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.FIRE_ENGINE).pattern(" L ").pattern("PCT").pattern(" S ").define('L', Items.REDSTONE_LAMP).define('P', ModBlocks.PUMP).define('C', ModItems.ROAD_CAR)
-                .define('T', ModBlocks.TANKS.get(TankMaterial.IRON)).define('S', ModTags.STEEL_PLATES).unlockedBy("has_car", has(ModItems.ROAD_CAR)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.BIPLANE).pattern("WFW").pattern("SES").pattern("WLW").define('W', ItemTags.WOOL).define('F', ModBlocks.FAN).define('S', ModTags.STEEL_PLATES).define('E', Items.PISTON)
-                .define('L', Items.LEATHER).unlockedBy("has_diesel", has(ModFluids.DIESEL.bucket)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.BICYCLE).pattern("L I").pattern("III").pattern("C C").define('L', Items.LEATHER).define('I', Tags.Items.INGOTS_IRON).define('C', Items.CHAIN)
-                .unlockedBy("has_chain", has(Items.CHAIN)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.WALKER).pattern("PCP").pattern("AEA").pattern("P P").define('P', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT).define('A', ModBlocks.ROBOT_ARM)
-                .define('E', ModBlocks.DIESEL_ENGINE).unlockedBy("has_arm", has(ModBlocks.ROBOT_ARM)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.WRECKING_CRANE).pattern("BBC").pattern("PEC").pattern("PDI").define('B', ModBlocks.STEEL_BEAM).define('C', Items.CHAIN).define('P', ModTags.STEEL_PLATES)
-                .define('E', ModBlocks.DIESEL_ENGINE).define('D', ModItems.BULLDOZER).define('I', Items.IRON_BLOCK).unlockedBy("has_bulldozer", has(ModItems.BULLDOZER)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.EXCAVATOR).pattern("SDS").pattern("EBE").pattern("SCS").define('S', ModItems.STEEL_BLOCK).define('D', Tags.Items.STORAGE_BLOCKS_DIAMOND).define('E', ModBlocks.DIESEL_ENGINE)
-                .define('B', ModItems.BULLDOZER).define('C', ModItems.CIRCUIT).unlockedBy("has_bulldozer", has(ModItems.BULLDOZER)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.FORKLIFT).pattern("SLY").pattern("PEP").pattern("IIP").define('P', ModTags.STEEL_PLATES).define('Y', Tags.Items.DYES_YELLOW).define('L', Items.LEATHER)
                 .define('E', Items.PISTON).define('I', ModTags.IRON_PLATES).define('S', ModBlocks.STEEL_BEAM).unlockedBy("has_diesel", has(ModFluids.DIESEL.bucket)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.TRACTOR).pattern("RLP").pattern("PEP").pattern("CHC").define('P', ModTags.STEEL_PLATES).define('R', Tags.Items.DYES_RED).define('L', Items.LEATHER)
-                .define('E', Items.PISTON).define('C', Items.COAL_BLOCK).define('H', Items.IRON_HOE).unlockedBy("has_diesel", has(ModFluids.DIESEL.bucket)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.MOWER).pattern(" LD").pattern("PEP").pattern("ISI").define('P', ModTags.STEEL_PLATES).define('D', Tags.Items.DYES_GREEN).define('L', Items.LEATHER)
                 .define('E', Items.PISTON).define('I', ModTags.IRON_PLATES).define('S', Items.SHEARS).unlockedBy("has_diesel", has(ModFluids.DIESEL.bucket)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.ROAD_CAR).pattern("PLP").pattern("SES").pattern("CCC").define('P', ModTags.STEEL_PLATES).define('L', Tags.Items.DYES_RED).define('S', Items.LEATHER)
@@ -1372,12 +1305,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_plate", has(ModTags.IRON_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.LAVA_LAMP).pattern("I").pattern("G").pattern("T").define('I', ModTags.IRON_PLATES).define('G', Tags.Items.GLASS_BLOCKS).define('T', Items.TORCH)
                 .unlockedBy("has_plate", has(ModTags.IRON_PLATES)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.ROPE_BRIDGE, 6).pattern("S S").pattern("PPP").define('S', Tags.Items.STRINGS).define('P', ItemTags.PLANKS)
-                .unlockedBy("has_string", has(Tags.Items.STRINGS)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.SCARECROW).pattern(" P ").pattern("SWS").pattern(" H ").define('P', Ingredient.of(Items.PUMPKIN, Items.CARVED_PUMPKIN)).define('S', Tags.Items.RODS_WOODEN).define('W', ItemTags.WOOL).define('H', Items.HAY_BLOCK)
                 .unlockedBy("has_hay", has(Items.HAY_BLOCK)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.CHANDELIER).pattern(" H ").pattern("GGG").pattern("CCC").define('H', Items.CHAIN).define('G', Tags.Items.INGOTS_GOLD).define('C', ItemTags.CANDLES)
-                .unlockedBy("has_gold", has(Tags.Items.INGOTS_GOLD)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.TABLE_LAMP).pattern("W").pattern("T").pattern("P").define('W', ItemTags.WOOL).define('T', Items.TORCH).define('P', ItemTags.PLANKS)
                 .unlockedBy("has_wool", has(ItemTags.WOOL)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.CURTAIN, 6).pattern("SSS").pattern("W W").pattern("W W").define('W', ItemTags.WOOL).define('S', Tags.Items.RODS_WOODEN)
@@ -1477,14 +1406,10 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_iron_plate", has(ModTags.IRON_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.DISCO_FLOOR, 8).pattern("GRG").pattern("YLB").pattern("GPG").define('G', Tags.Items.GLASS_BLOCKS).define('R', Tags.Items.DYES_RED).define('Y', Tags.Items.DYES_YELLOW)
                 .define('B', Tags.Items.DYES_BLUE).define('P', Tags.Items.DYES_PINK).define('L', Items.REDSTONE_LAMP).unlockedBy("has_lamp", has(Items.REDSTONE_LAMP)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.THEREMIN).pattern("C C").pattern("PNP").pattern("PRP").define('P', ItemTags.PLANKS).define('C', Tags.Items.INGOTS_COPPER)
-                .define('N', Items.NOTE_BLOCK).define('R', Tags.Items.DUSTS_REDSTONE).unlockedBy("has_note_block", has(Items.NOTE_BLOCK)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.HOURGLASS).pattern("PGP").pattern(" S ").pattern("PGP").define('P', ItemTags.PLANKS).define('G', Items.GLASS)
                 .define('S', ItemTags.SAND).unlockedBy("has_glass", has(Items.GLASS)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.WIND_CHIMES).pattern(" S ").pattern("PPP").pattern("CSC").define('S', Tags.Items.STRINGS).define('P', ItemTags.PLANKS)
                 .define('C', Tags.Items.INGOTS_COPPER).unlockedBy("has_copper", has(Tags.Items.INGOTS_COPPER)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.POGO_STICK).pattern("SSS").pattern(" I ").pattern(" B ").define('S', Tags.Items.RODS_WOODEN).define('I', Tags.Items.INGOTS_IRON)
-                .define('B', Tags.Items.SLIMEBALLS).unlockedBy("has_slime", has(Tags.Items.SLIMEBALLS)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.HANG_GLIDER).pattern("LLL").pattern("LIL").pattern("S S").define('L', Tags.Items.LEATHERS).define('I', ModTags.IRON_PLATES).define('S', Tags.Items.RODS_WOODEN)
                 .unlockedBy("has_iron_plate", has(ModTags.IRON_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.LIGHTNING_TOWER).pattern("SOS").pattern("OAO").pattern("SCS").define('S', ModTags.STEEL_PLATES).define('O', ModItems.COPPER_COIL).define('A', ModItems.ACCUMULATOR).define('C', ModBlocks.MACHINE_CASING)
@@ -1507,11 +1432,7 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.SLEEPING_BAG).pattern("LWW").define('L', Tags.Items.LEATHERS).define('W', ItemTags.WOOL).unlockedBy("has_wool", has(ItemTags.WOOL)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.HAMMOCK).pattern("S S").pattern("WWW").pattern("I I").define('S', Tags.Items.STRINGS).define('W', ItemTags.WOOL).define('I', Tags.Items.RODS_WOODEN)
                 .unlockedBy("has_wool", has(ItemTags.WOOL)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.SWING).pattern("S S").pattern("S S").pattern("SPS").define('S', Tags.Items.STRINGS).define('P', ItemTags.WOODEN_SLABS)
-                .unlockedBy("has_string", has(Tags.Items.STRINGS)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.WATER_SLIDE, 8).pattern("P P").pattern("PBP").define('P', ModTags.IRON_PLATES).define('B', Items.WATER_BUCKET).unlockedBy("has_plate", has(ModTags.IRON_PLATES)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.CAROUSEL).pattern("WWW").pattern("GSG").pattern("PPP").define('W', ItemTags.WOOL).define('G', Tags.Items.INGOTS_GOLD).define('S', ModBlocks.SHAFTS.get(KineticMaterial.WOOD)).define('P', ItemTags.PLANKS)
-                .unlockedBy("has_shaft", has(ModBlocks.SHAFTS.get(KineticMaterial.WOOD))).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.TRAMPOLINE, 4).pattern("SWS").pattern("SWS").pattern("I I").define('S', Tags.Items.STRINGS).define('W', ItemTags.WOOL).define('I', Tags.Items.INGOTS_IRON)
                 .unlockedBy("has_wool", has(ItemTags.WOOL)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.SOFA, 2).pattern("W  ").pattern("WWW").pattern("P P").define('W', ItemTags.WOOL).define('P', ItemTags.PLANKS).unlockedBy("has_wool", has(ItemTags.WOOL)).save(output);
@@ -1656,8 +1577,6 @@ public class ModRecipeProvider extends RecipeProvider {
 
     private static void factory(RecipeOutput output) {
         Block checker = ModBlocks.SHEETS.get(0).block().get(), corrugated = ModBlocks.SHEETS.get(1).block().get(), rusty = ModBlocks.SHEETS.get(2).block().get();
-        building(ModItems.VAULT_DOOR, 1).pattern("BPB").pattern("PDP").pattern("BGB").define('P', ModTags.STEEL_PLATES).define('B', ModBlocks.STEEL_BLOCK).define('D', ModItems.STEEL_DOOR)
-                .define('G', ModBlocks.GEARBOXES.get(KineticMaterial.STEEL)).unlockedBy("has_steel", has(ModTags.STEEL_PLATES)).save(output);
         building(ModItems.STEEL_DOOR, 3).pattern("PP").pattern("PP").pattern("PP").define('P', ModTags.STEEL_PLATES).unlockedBy("has_steel", has(ModTags.STEEL_PLATES)).save(output);
         building(ModItems.STEEL_TRAPDOOR, 2).pattern("PPP").pattern("PPP").define('P', ModTags.STEEL_PLATES).unlockedBy("has_steel", has(ModTags.STEEL_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.KEYPAD).pattern("BBB").pattern("PCP").pattern(" R ")
@@ -1700,8 +1619,6 @@ public class ModRecipeProvider extends RecipeProvider {
         building(ModBlocks.COPPER_SCAFFOLDING, 16).pattern("P P").pattern(" P ").pattern("P P").define('P', ModTags.COPPER_PLATES).unlockedBy("has_plate", has(ModTags.COPPER_PLATES)).save(output);
         building(ModBlocks.STEEL_BEAM, 16).pattern("PPP").pattern(" P ").pattern("PPP").define('P', ModTags.STEEL_PLATES).unlockedBy("has_steel", has(ModTags.STEEL_PLATES)).save(output);
         building(ModItems.CATWALK, 12).pattern("BBB").pattern("PPP").define('B', Items.IRON_BARS).define('P', ModTags.IRON_PLATES).unlockedBy("has_plate", has(ModTags.IRON_PLATES)).save(output);
-        building(ModBlocks.DRAWBRIDGE, 6).pattern("PPP").pattern("III").pattern("CRC").define('P', ModBlocks.TREATED_PLANKS).define('I', ModTags.IRON_PLATES).define('C', Items.CHAIN).define('R', Tags.Items.DUSTS_REDSTONE)
-                .unlockedBy("has_plate", has(ModTags.IRON_PLATES)).save(output);
         building(ModBlocks.SHUTTER, 6).pattern("CCC").pattern("CCC").pattern(" R ").define('C', corrugated).define('R', Tags.Items.DUSTS_REDSTONE).unlockedBy("has_sheet", has(corrugated)).save(output);
         building(ModBlocks.CHAIN_LINK_FENCE, 8).pattern("N N").pattern(" N ").pattern("N N").define('N', Tags.Items.NUGGETS_IRON).unlockedBy("has_nugget", has(Tags.Items.NUGGETS_IRON)).save(output);
         building(ModBlocks.FACTORY_WINDOW, 8).pattern("PGP").pattern("GGG").pattern("PGP").define('P', ModTags.STEEL_PLATES).define('G', Items.GLASS).unlockedBy("has_steel", has(ModTags.STEEL_PLATES)).save(output);

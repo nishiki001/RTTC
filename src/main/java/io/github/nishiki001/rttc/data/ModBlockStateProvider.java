@@ -1,10 +1,6 @@
 package io.github.nishiki001.rttc.data;
 
-import io.github.nishiki001.rttc.content.telegraph.TelegraphPoleBlock;
-import io.github.nishiki001.rttc.content.telegraph.TelegraphBlock;
-import io.github.nishiki001.rttc.content.zipline.RopeBridgeBlock;
 import io.github.nishiki001.rttc.content.farming.ScarecrowBlock;
-import io.github.nishiki001.rttc.content.comfort.ChandelierBlock;
 import io.github.nishiki001.rttc.content.steam.SmokestackBlock;
 import io.github.nishiki001.rttc.content.gauge.CuckooClockBlock;
 import io.github.nishiki001.rttc.content.slide.WaterSlideBlock;
@@ -32,7 +28,6 @@ import io.github.nishiki001.rttc.content.electric.WindingBlock;
 import io.github.nishiki001.rttc.content.export.TrophyBlock;
 import io.github.nishiki001.rttc.content.factory.CatwalkBlock;
 import io.github.nishiki001.rttc.content.factory.DiscoFloorBlock;
-import io.github.nishiki001.rttc.content.factory.DrawbridgeBlock;
 import io.github.nishiki001.rttc.content.factory.NeonTubeBlock;
 import io.github.nishiki001.rttc.content.factory.ShutterBlock;
 import io.github.nishiki001.rttc.content.farming.RiceBlock;
@@ -48,19 +43,16 @@ import io.github.nishiki001.rttc.content.gauge.StationClockBlock;
 import io.github.nishiki001.rttc.content.gauge.TowerBellBlock;
 import io.github.nishiki001.rttc.content.hologram.HologramTableBlock;
 import io.github.nishiki001.rttc.content.hologram.StarProjectorBlock;
-import io.github.nishiki001.rttc.content.toy.DominoBlock;
 import io.github.nishiki001.rttc.content.launch.LaunchPadBlock;
 import io.github.nishiki001.rttc.content.leather.AgitatedVatBlock;
 import io.github.nishiki001.rttc.content.lighthouse.LighthouseBlock;
 import io.github.nishiki001.rttc.content.livestock.FeedingTroughBlock;
-import io.github.nishiki001.rttc.content.livestock.SortingGateBlock;
 import io.github.nishiki001.rttc.content.logic.LogicPlateBlock;
 import io.github.nishiki001.rttc.content.logic.StepControllerBlock;
 import io.github.nishiki001.rttc.content.logic.WatcherBlock;
 import io.github.nishiki001.rttc.content.moon.AuraBlock;
 import io.github.nishiki001.rttc.content.music.PhonographBlock;
 import io.github.nishiki001.rttc.content.music.SequencerBlock;
-import io.github.nishiki001.rttc.content.music.ThereminBlock;
 import io.github.nishiki001.rttc.content.nuclear.ReactorBlock;
 import io.github.nishiki001.rttc.content.orchard.Fruit;
 import io.github.nishiki001.rttc.content.orchard.FruitLeavesBlock;
@@ -75,7 +67,6 @@ import io.github.nishiki001.rttc.content.pipe.OneWayPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.SortingPipeBlock;
 import io.github.nishiki001.rttc.content.race.RacePostBlock;
 import io.github.nishiki001.rttc.content.radio.RadioBlock;
-import io.github.nishiki001.rttc.content.raid.RaidSirenBlock;
 import io.github.nishiki001.rttc.content.rail.LevelCrossingBlock;
 import io.github.nishiki001.rttc.content.rail.RoutingRailBlock;
 import io.github.nishiki001.rttc.content.rail.SignalRailBlock;
@@ -127,7 +118,6 @@ import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.PipeBlock;
-import net.minecraft.world.level.block.SculkSensorBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -137,7 +127,6 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.block.state.properties.RailShape;
-import net.minecraft.world.level.block.state.properties.SculkSensorPhase;
 import net.neoforged.neoforge.client.model.generators.BlockModelBuilder;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
 import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
@@ -167,9 +156,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
         crucibleLining();
         crop(ModBlocks.COFFEE_PLANT.get(), "coffee_plant", CoffeeBlock.AGE, 0, 0, 1, 1, 2, 2, 2, 3);
         simpleBlock(ModBlocks.GLOWCAP.get(), models().cross("glowcap", modLoc("block/glowcap")).renderType("cutout"));
-        ModelFile fern = models().cross("tremor_fern", modLoc("block/tremor_fern")).renderType("cutout"), folded = models().cross("tremor_fern_folded", modLoc("block/tremor_fern_folded")).renderType("cutout");
-        getVariantBuilder(ModBlocks.TREMOR_FERN.get()).forAllStatesExcept(state -> ConfiguredModel.builder().modelFile(SculkSensorBlock.getPhase(state) == SculkSensorPhase.ACTIVE ? folded : fern).build(),
-                SculkSensorBlock.POWER, SculkSensorBlock.WATERLOGGED);
         getVariantBuilder(ModBlocks.TEA_BUSH.get()).forAllStates(state -> {
             String stage = "tea_bush_stage" + state.getValue(TeaBushBlock.AGE);
             return ConfiguredModel.builder().modelFile(models().cross(stage, modLoc("block/" + stage)).renderType("cutout")).build();
@@ -207,7 +193,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
             clutch(material);
         }
         waterWheel();
-        treadwheel();
         horseMill();
         windmill();
         saw();
@@ -291,7 +276,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
         box(grave, "#stone", 3, 13, 9, 13, 14, 12);
         horizontalBlock(ModBlocks.GRAVE.get(), grave);
         arcadeMachine();
-        clawMachine();
         smokestack();
         discoFloor();
         horizontalBlock(ModBlocks.LIGHTNING_TOWER.get(), models().orientable("lightning_tower", modLoc("block/machine_casing"), modLoc("block/lightning_tower"), modLoc("block/lightning_tower_top")));
@@ -310,7 +294,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         }
         simpleBlock(ModBlocks.ASPHALT.get());
         slabBlock(ModBlocks.ASPHALT_SLAB.get(), modLoc("block/asphalt"), modLoc("block/asphalt"));
-        for (DeferredBlock<? extends FacingElectricBlock> machine : List.of(ModBlocks.FUSION_REACTOR, ModBlocks.CORE_LASER, ModBlocks.WARP_GATE, ModBlocks.ARC_FURNACE, ModBlocks.PARTICLE_COLLIDER, ModBlocks.RADIO_TELESCOPE, ModBlocks.ELECTROLYSIS_HALL, ModBlocks.ASTEROID_CATCHER, ModBlocks.INDUCTION_SPIRE, ModBlocks.ATMOSPHERE_SPIRE, ModBlocks.LEACHING_PLANT, ModBlocks.CRYSTAL_VAT, ModBlocks.MATTER_FABRICATOR, ModBlocks.QUANTUM_STORAGE, ModBlocks.SPACE_ELEVATOR, ModBlocks.ORBITAL_DOCK, ModBlocks.SUPPLY_CANNON, ModBlocks.SEED_PRESS, ModBlocks.FERMENTER, ModBlocks.BIO_REFINERY, ModBlocks.COMBUSTION_GENERATOR, ModBlocks.MIXING_TANK, ModBlocks.DISTILLATION_TOWER, ModBlocks.REFINERY, ModBlocks.LAVA_GENERATOR, ModBlocks.OXYGEN_VENT, ModBlocks.GREENHOUSE, ModBlocks.TERRAFORMER, ModBlocks.COOLING_TOWER, ModBlocks.EVAPORATOR, ModBlocks.SOLAR_TOWER, ModBlocks.GEOTHERMAL_WELL)) {
+        for (DeferredBlock<? extends FacingElectricBlock> machine : List.of(ModBlocks.FUSION_REACTOR, ModBlocks.CORE_LASER, ModBlocks.WARP_GATE, ModBlocks.ARC_FURNACE, ModBlocks.PARTICLE_COLLIDER, ModBlocks.RADIO_TELESCOPE, ModBlocks.ELECTROLYSIS_HALL, ModBlocks.INDUCTION_SPIRE, ModBlocks.ATMOSPHERE_SPIRE, ModBlocks.LEACHING_PLANT, ModBlocks.CRYSTAL_VAT, ModBlocks.MATTER_FABRICATOR, ModBlocks.QUANTUM_STORAGE, ModBlocks.SPACE_ELEVATOR, ModBlocks.ORBITAL_DOCK, ModBlocks.SUPPLY_CANNON, ModBlocks.SEED_PRESS, ModBlocks.FERMENTER, ModBlocks.BIO_REFINERY, ModBlocks.COMBUSTION_GENERATOR, ModBlocks.MIXING_TANK, ModBlocks.DISTILLATION_TOWER, ModBlocks.REFINERY, ModBlocks.LAVA_GENERATOR, ModBlocks.OXYGEN_VENT, ModBlocks.GREENHOUSE, ModBlocks.TERRAFORMER, ModBlocks.COOLING_TOWER, ModBlocks.EVAPORATOR, ModBlocks.SOLAR_TOWER, ModBlocks.GEOTHERMAL_WELL)) {
             String name = machine.getId().getPath();
             ModelFile off = electricMachine(name, name + "_front"), on = electricMachine(name + "_on", name + "_front_on");
             horizontalBlock(machine.get(), state -> state.getValue(BlockStateProperties.LIT) ? on : off);
@@ -376,9 +360,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         ModBlocks.PARQUET.forEach(this::parquet);
         furniture();
         tableLamp();
-        chandelier();
         scarecrow();
-        ropeBridge();
         lavaLamp();
         present();
         curtain();
@@ -434,14 +416,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
         laidTable();
         weatherStation();
         roadCar();
-        bulldozer();
         mower();
-        hovercraft();
-        biplane();
-        fireEngine();
-        helicopter();
         trailer();
-        balsaGlider();
         ModelFile lawn = models().withExistingParent("lawn", mcLoc("block/grass_block")).texture("top", modLoc("block/lawn_light"));
         ModelFile darkLawn = models().withExistingParent("lawn_dark", mcLoc("block/grass_block")).texture("top", modLoc("block/lawn_dark"));
         getVariantBuilder(ModBlocks.LAWN.get()).forAllStates(state -> ConfiguredModel.builder().modelFile(state.getValue(LawnBlock.DARK) ? darkLawn : lawn).build());
@@ -456,17 +432,13 @@ public class ModBlockStateProvider extends BlockStateProvider {
         popcornMachine();
         hologramTable();
         starProjector();
-        dominoes();
         robotArm();
-        carousel();
         cuckooClock();
         waterSlide();
-        swing();
         towerBell();
         fountainJet();
         ModelFile radar = electricMachine("radar", "radar_front");
         horizontalBlock(ModBlocks.RADAR.get(), state -> radar);
-        raidSiren();
         ModelFile freezer = electricMachine("freezer", "freezer_front"), monsters = electricMachine("monster_machine", "monster_machine_front");
         horizontalBlock(ModBlocks.FREEZER.get(), state -> freezer);
         ModelFile melter = electricMachine("melter", "melter_front");
@@ -521,15 +493,10 @@ public class ModBlockStateProvider extends BlockStateProvider {
         glowingTop(ModBlocks.PROJECTOR.get(), "force_field_projector");
         simpleBlock(ModBlocks.URANIUM_ORE.get());
         simpleBlock(ModBlocks.SULPHUR_ORE.get());
-        simpleBlock(ModBlocks.VOLCANIC_SOIL.get(), models().cubeTop("volcanic_soil", modLoc("block/volcanic_soil"), modLoc("block/volcanic_soil_top")));
-        simpleBlock(ModBlocks.VOLCANIC_VENT.get());
         simpleBlock(ModBlocks.SINTER.get());
-        simpleBlock(ModBlocks.SMOKER_STONE.get());
-        simpleBlock(ModBlocks.GAS_SEAM.get());
         simpleBlock(ModBlocks.THERMOPILE.get());
         ModelFile relay = cubeAll(ModBlocks.RELAY.get()), relayLinked = models().cubeAll("relay_linked", modLoc("block/relay_linked"));
         getVariantBuilder(ModBlocks.RELAY.get()).forAllStates(state -> ConfiguredModel.builder().modelFile(state.getValue(RelayBlock.LINKED) ? relayLinked : relay).build());
-        simpleBlock(ModBlocks.SMOKER_VENT.get(), models().cubeBottomTop("smoker_vent", modLoc("block/smoker_stone"), modLoc("block/smoker_stone"), modLoc("block/smoker_vent")));
         simpleBlock(ModBlocks.SALT_CRUST.get());
         simpleBlock(ModBlocks.PEAT.get());
         simpleBlock(ModBlocks.DRIED_PEAT.get());
@@ -572,7 +539,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
         trapdoorBlockWithRenderType(ModBlocks.STEEL_TRAPDOOR.get(), modLoc("block/steel_trapdoor"), true, "cutout");
         logicPlate();
         zipPost();
-        telegraph();
         cableCar();
         garlands();
         redstoneCables();
@@ -599,11 +565,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         horizontalBlock(ModBlocks.STEAM_TURBINE.get(), state -> turbine);
         ModelFile waterTurbine = electricMachine("water_turbine", "water_turbine_front");
         horizontalBlock(ModBlocks.WATER_TURBINE.get(), state -> waterTurbine);
-        ModelFile voidWheel = electricMachine("void_wheel", "void_wheel_front");
-        horizontalBlock(ModBlocks.VOID_WHEEL.get(), state -> voidWheel);
-        ModelFile lavaWheel = electricMachine("lava_wheel", "lava_wheel_front");
-        horizontalBlock(ModBlocks.LAVA_WHEEL.get(), state -> lavaWheel);
-        voidWheelParts();
+        bucketChain();
         BlockModelBuilder crystal = part("crystal_vat_crystal", "crystal"); // eight sides and a point, in the colour of what grows
         for (int turn = 0; turn <= 45; turn += 45) {
             for (float[] box : new float[][] {{5, 0, 11}, {6, 12, 14}, {7, 14, 16}}) { // half of it, from, to
@@ -621,7 +583,10 @@ public class ModBlockStateProvider extends BlockStateProvider {
         box(ladder, "#metal", 6, 7, 6.5F, 10, 9, 9.5F);
         box(roller, "#metal", 3, 3, 5.5F, 13, 13, 10.5F);
         box(roller, "#metal", 6.5F, 6.5F, 0, 9.5F, 9.5F, 16);
-        models().withExistingParent("dredge_load", modLoc("block/void_wheel_load")).texture("stone", mcLoc("block/clay"));
+        BlockModelBuilder load = models().withExistingParent("dredge_load", mcLoc("block/block")).texture("particle", "#stone").texture("stone", mcLoc("block/clay"));
+        largeBox(load, "#stone", 2, 3, -6, 13, 14, 22);
+        largeBox(load, "#stone", 4, -1, -3, 11, 3, 6);
+        largeBox(load, "#stone", 3, 0, 9, 10, 3, 18);
         BlockModelBuilder bucket = part("water_turbine_bucket", "steel_block").texture("blade", mcLoc("block/iron_block")); // one of 16, with its piece of the wheel
         for (int z : new int[] {-14, 28}) {
             largeBox(bucket, "#metal", -3, -2, z, 19, 9, z + 2);
@@ -823,27 +788,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 spin(rotor, angle, side, "#paddle", 1, 21, 7.5F, 15, 31, 8.5F);
                 spin(rotor, angle, side, "#frame", 2.5F, 23, 1, 4.5F, 25, 15); // rim, on both sides
                 spin(rotor, angle, side, "#frame", 11.5F, 23, 1, 13.5F, 25, 15);
-            }
-        }
-        rotorItem(rotor);
-    }
-
-    /** A drum of 16 boards between two rims, open at the sides. As big as a model may be; the renderer makes it larger. */
-    private void treadwheel() {
-        rotorAxle(ModBlocks.TREADWHEEL.get());
-        BlockModelBuilder rotor = models().withExistingParent("treadwheel_rotor", mcLoc("block/block")).renderType("cutout")
-                .texture("particle", mcLoc("block/oak_planks")).texture("frame", mcLoc("block/oak_planks")).texture("board", mcLoc("block/spruce_planks"));
-        box(rotor, 0, "#frame", 1.5F, 6, 6, 14.5F, 10, 10);
-        for (int side = 0; side < 4; side++) {
-            for (float angle : new float[] {-22.5F, 0, 22.5F, 45}) {
-                spin(rotor, angle, side, "#board", 1, 29.5F, 3.8F, 15, 30.5F, 12.2F);
-                spin(rotor, angle, side, "#frame", 0, 28.5F, 3.6F, 1, 31.5F, 12.4F);
-                spin(rotor, angle, side, "#frame", 15, 28.5F, 3.6F, 16, 31.5F, 12.4F);
-            }
-            for (int x : new int[] {0, 15}) {
-                for (int y : new int[] {8, 18}) { // in two pieces: no box may be longer than its texture
-                    spin(rotor, 0, side, "#frame", x + 0.1F, y, 7.4F, x + 0.9F, y + 10.5F, 8.6F);
-                }
             }
         }
         rotorItem(rotor);
@@ -1344,31 +1288,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
         getVariantBuilder(ModBlocks.TABLE_LAMP.get()).forAllStatesExcept(state -> ConfiguredModel.builder().modelFile(lamps[state.getValue(TableLampBlock.LIT) ? 1 : 0]).build(), DyedBlock.COLOUR, TableLampBlock.POWERED);
     }
 
-    /** Along x: three boards with gaps, and for each side a rope with a post. */
-    private void ropeBridge() {
-        MultiPartBlockStateBuilder bridge = getMultipartBuilder(ModBlocks.ROPE_BRIDGE.get());
-        for (int height = 0; height < RopeBridgeBlock.STEPS; height++) {
-            int top = 2 * (height + 1), rope = top + RopeBridgeBlock.ROPE;
-            BlockModelBuilder boards = part("rope_bridge_" + height, "treated_planks").texture("metal", mcLoc("block/oak_planks")).texture("rope", mcLoc("block/hay_block_side"));
-            for (int board = 0; board < 3; board++) {
-                box(boards, "#metal", 0.5F + 5.5F * board, top - 1.5F, 0.5F, 4.5F + 5.5F * board, top, 15.5F);
-            }
-            box(boards, "#rope", 0, top - 2, 2, 16, top - 1.5F, 3);
-            box(boards, "#rope", 0, top - 2, 13, 16, top - 1.5F, 14);
-            BlockModelBuilder near = part("rope_bridge_rope_" + height, "treated_planks").texture("metal", mcLoc("block/hay_block_side")).texture("wood", mcLoc("block/oak_log"));
-            largeBox(near, "#metal", 0, rope - 1, 0, 16, rope, 1);
-            largeBox(near, "#metal", 0, top + 5, 0.25F, 16, top + 5.5F, 0.75F);
-            largeBox(near, "#wood", 7.5F, top - 2, 0, 8.5F, rope + 1, 1);
-            for (Direction.Axis axis : List.of(Direction.Axis.X, Direction.Axis.Z)) {
-                int turn = axis == Direction.Axis.X ? 0 : 90;
-                bridge.part().modelFile(boards).rotationY(turn).addModel().condition(RopeBridgeBlock.AXIS, axis).condition(RopeBridgeBlock.HEIGHT, height);
-                // turned once, north becomes east
-                bridge.part().modelFile(near).rotationY(turn).addModel().condition(RopeBridgeBlock.AXIS, axis).condition(RopeBridgeBlock.HEIGHT, height).condition(turn == 0 ? RopeBridgeBlock.NEAR : RopeBridgeBlock.FAR, true);
-                bridge.part().modelFile(near).rotationY(turn + 180).addModel().condition(RopeBridgeBlock.AXIS, axis).condition(RopeBridgeBlock.HEIGHT, height).condition(turn == 0 ? RopeBridgeBlock.FAR : RopeBridgeBlock.NEAR, true);
-            }
-        }
-    }
-
     /** All of it in the lower half. */
     private void scarecrow() {
         BlockModelBuilder model = cloth("scarecrow", "minecraft:block/white_wool");
@@ -1392,50 +1311,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
         BlockModelBuilder upper = models().getBuilder("scarecrow_upper").texture("particle", mcLoc("block/hay_block_side"));
         getVariantBuilder(ModBlocks.SCARECROW.get()).forAllStatesExcept(state -> ConfiguredModel.builder().modelFile(TwoHigh.isUpper(state) ? upper : model)
                 .rotationY((int) state.getValue(ScarecrowBlock.FACING).getOpposite().toYRot()).build(), DyedBlock.COLOUR);
-    }
-
-    /** A ring with eight corners, a small one above it, and drops of crystal. */
-    private void chandelier() {
-        ModelFile[] models = new ModelFile[2];
-        for (int lit = 0; lit < 2; lit++) {
-            BlockModelBuilder model = cloth(lit == 0 ? "chandelier" : "chandelier_on", "minecraft:block/white_wool");
-            for (int[] candle : ChandelierBlock.CANDLES) {
-                float x = 8 + candle[0], y = candle[1], z = 8 + candle[2];
-                largeBox(model, "#cloth", x - 1, y, z - 1, x + 1, y + 4, z + 1);
-            }
-            tint(model);
-            model.texture("gold", mcLoc("block/gold_block")).texture("flame", mcLoc("block/yellow_wool")).texture("crystal", mcLoc("block/diamond_block"));
-            for (int[] candle : ChandelierBlock.CANDLES) {
-                float x = 8 + candle[0], y = candle[1], z = 8 + candle[2];
-                if (lit == 1) {
-                    largeBox(model, "#flame", x - 0.5F, y + 4, z - 0.5F, x + 0.5F, y + 6, z + 0.5F);
-                    model.element(model.getElementCount() - 1).emissivity(15, 15).shade(false);
-                }
-                largeBox(model, "#gold", x - 1.5F, y - 1, z - 1.5F, x + 1.5F, y, z + 1.5F);
-                largeBox(model, "#crystal", x - 0.5F, y - 6, z - 0.5F, x + 0.5F, y - 3, z + 0.5F);
-            }
-            for (int side = -1; side <= 1; side += 2) {
-                float middle = 8 + side * 17;
-                largeBox(model, "#gold", 0, 0, middle - 1, 16, 2, middle + 1);
-                largeBox(model, "#gold", middle - 1, 0, 0, middle + 1, 2, 16);
-                largeBox(model, "#gold", 2, 8, 8 + side * 5 - 1, 14, 10, 8 + side * 5 + 1);
-                largeBox(model, "#gold", 8 + side * 5 - 1, 8, 4, 8 + side * 5 + 1, 10, 12);
-                for (int front = -1; front <= 1; front += 2) {
-                    float x = 8 + side * 12.5F, z = 8 + front * 12.5F;
-                    model.element().from(x - 6.4F, 0, z - 1).to(x + 6.4F, 2, z + 1).rotation().angle(side * front < 0 ? -45 : 45).axis(Direction.Axis.Y).origin(x, 1, z).end()
-                            .allFaces((face, builder) -> builder.uvs(0, 0, face.getAxis() == Direction.Axis.X ? 2 : 13, 2).texture("#gold")).end();
-                }
-            }
-            largeBox(model, "#gold", -8, 0.5F, 7.5F, 24, 1.5F, 8.5F); // the spokes
-            largeBox(model, "#gold", 7.5F, 0.5F, -8, 8.5F, 1.5F, 24);
-            box(model, "#gold", 2, 8.5F, 7.5F, 14, 9.5F, 8.5F);
-            box(model, "#gold", 7.5F, 8.5F, 2, 8.5F, 9.5F, 14);
-            largeBox(model, "#gold", 7, -2, 7, 9, 16, 9);
-            largeBox(model, "#gold", 6, -1, 6, 10, 3, 10);
-            largeBox(model, "#crystal", 6.5F, -5, 6.5F, 9.5F, -2, 9.5F);
-            models[lit] = model;
-        }
-        getVariantBuilder(ModBlocks.CHANDELIER.get()).forAllStatesExcept(state -> ConfiguredModel.builder().modelFile(models[state.getValue(TableLampBlock.LIT) ? 1 : 0]).build(), DyedBlock.COLOUR, TableLampBlock.POWERED);
     }
 
     /** Folds of cloth at a rod. North is into the room, so the end on the left is in the east. */
@@ -1820,14 +1695,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
             }
             troughs[filled] = trough;
         }
-        BlockModelBuilder bait = models().withExistingParent("bait_post", mcLoc("block/block")).texture("particle", mcLoc("block/oak_planks")).texture("wood", mcLoc("block/oak_planks")).texture("log", mcLoc("block/oak_log"));
-        bait.element().from(4, 0, 4).to(12, 2, 12).allFaces((face, builder) -> builder.texture("#wood"));
-        bait.element().from(6, 2, 6).to(10, 10, 10).allFaces((face, builder) -> builder.texture("#log"));
-        bait.element().from(3, 10, 3).to(13, 11, 13).allFaces((face, builder) -> builder.texture("#wood"));
-        for (int[] rim : new int[][] {{3, 3, 13, 4}, {3, 12, 13, 13}, {3, 4, 4, 12}, {12, 4, 13, 12}}) {
-            bait.element().from(rim[0], 11, rim[1]).to(rim[2], 12, rim[3]).allFaces((face, builder) -> builder.texture("#wood"));
-        }
-        simpleBlock(ModBlocks.BAIT_POST.get(), bait);
         getVariantBuilder(ModBlocks.FEEDING_TROUGH.get()).forAllStates(state -> ConfiguredModel.builder().modelFile(troughs[state.getValue(FeedingTroughBlock.FILLED) ? 1 : 0]).build());
         BlockModelBuilder shearer = shearerFrame("shearer");
         shearerRoller(part("shearer_roller", "treated_planks")); // the renderer turns it
@@ -2197,46 +2064,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
         largeBox(car, "#light", 12, 5, -3.5F, 15, 7.5F, -3);
     }
 
-    /** The wheels in its tracks are the car's. The blade is drawn 16 further ahead, where a model may not reach. */
-    private void bulldozer() {
-        BlockModelBuilder body = part("bulldozer_body", "rocket_hull").texture("paint", modLoc("block/car_paint")).texture("iron", mcLoc("block/iron_block")).texture("dark", mcLoc("block/coal_block")).texture("seat", mcLoc("block/brown_wool"))
-                .texture("light", mcLoc("block/yellow_wool"));
-        largeBox(body, "#paint", 0, 6, -12, 16, 16, 8); // the engine
-        largeBox(body, "#paint", 0, 5, 8, 16, 7, 26);
-        largeBox(body, "#paint", 0, 7, 22, 16, 15, 26);
-        largeBox(body, "#paint", -3, 30, 6, 19, 31.5F, 26); // the roof
-        for (int i = body.getElementCount() - 1; i >= 0; i--) {
-            body.element(i).faces((side, face) -> face.tintindex(0));
-        }
-        for (int x : new int[] {-9, 17}) { // tracks: above and below the wheels, and around the ends
-            largeBox(body, "#dark", x, 0, -13, x + 8, 1, 29);
-            largeBox(body, "#dark", x, 11, -13, x + 8, 12, 29);
-            largeBox(body, "#dark", x, 1, -15, x + 8, 11, -13);
-            largeBox(body, "#dark", x, 1, 29, x + 8, 11, 31);
-            largeBox(body, "#iron", x == -9 ? -3 : 17, 4, -12, x == -9 ? -1 : 19, 8, 28);
-        }
-        for (int x : new int[] {-2, 17}) { // the posts of the roof
-            largeBox(body, "#iron", x, 12, 7, x + 1, 30, 8);
-            largeBox(body, "#iron", x, 12, 24, x + 1, 30, 25);
-        }
-        box(body, "#seat", 4, 7, 11, 12, 8, 19);
-        largeBox(body, "#seat", 4, 8, 18, 12, 19, 20);
-        box(body, "#dark", 5, 16, 5, 11, 20, 6); // the wheel
-        largeBox(body, "#iron", 3, 7.5F, -12.5F, 13, 14, -12); // the grille
-        largeBox(body, "#dark", 11, 16, -6, 13, 25, -4); // the exhaust
-        largeBox(body, "#light", 0, 27, 5.5F, 3, 30, 6);
-        largeBox(body, "#light", 13, 27, 5.5F, 16, 30, 6);
-        BlockModelBuilder blade = part("bulldozer_blade", "rocket_hull").texture("paint", modLoc("block/car_paint")).texture("iron", mcLoc("block/iron_block"));
-        largeBox(blade, "#paint", -13, 2, -5, 29, 13, -3);
-        largeBox(blade, "#paint", -13, 11, -6.5F, 29, 14, -4.5F);
-        for (int i = blade.getElementCount() - 1; i >= 0; i--) {
-            blade.element(i).faces((side, face) -> face.tintindex(0));
-        }
-        largeBox(blade, "#iron", -13, 0, -6, 29, 2, -4); // its edge
-        largeBox(blade, "#iron", -12, 5, -3, -10, 7, 22); // arms
-        largeBox(blade, "#iron", 26, 5, -3, 28, 7, 22);
-    }
-
     /** The wheels are the car's, and the deck goes up and down. */
     /** The bar ends on the hook, and each load goes on top of the one before. */
     private void trailer() {
@@ -2256,182 +2083,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
         box(first, "#metal", 1, 6, -3, 12, 15, 8);
         largeBox(second, "#metal", 3, 6, 9, 15, 17, 21);
         box(third, "#metal", 2, 15, -2, 11, 23, 7);
-    }
-
-    /** The renderer draws the propeller in its ring. */
-    private void hovercraft() {
-        BlockModelBuilder body = part("hovercraft_body", "rocket_hull").texture("paint", modLoc("block/car_paint")).texture("iron", mcLoc("block/iron_block")).texture("dark", mcLoc("block/coal_block"))
-                .texture("seat", mcLoc("block/brown_wool")).texture("light", mcLoc("block/yellow_wool"));
-        largeBox(body, "#paint", -6, 5, -13, 22, 8, 29);
-        largeBox(body, "#paint", -4, 8, -11, 20, 11, -3); // the nose
-        largeBox(body, "#paint", -6, 8, -3, -4, 11, 16);
-        largeBox(body, "#paint", 20, 8, -3, 22, 11, 16);
-        largeBox(body, "#paint", 1, 11, 27, 2, 28, 31); // two rudders
-        largeBox(body, "#paint", 14, 11, 27, 15, 28, 31);
-        for (int i = body.getElementCount() - 1; i >= 0; i--) {
-            body.element(i).faces((side, face) -> face.tintindex(0));
-        }
-        largeBox(body, "#dark", -7, 0, -14, 23, 5, 30); // the skirt
-        box(body, "#light", -3, 8.5F, -11.5F, 0, 10.5F, -11);
-        box(body, "#light", 16, 8.5F, -11.5F, 19, 10.5F, -11);
-        box(body, "#iron", -4, 11, -4, -3, 17, -3); // the windscreen's frame
-        box(body, "#iron", 19, 11, -4, 20, 17, -3);
-        largeBox(body, "#iron", -4, 17, -4, 20, 18, -3);
-        for (int x : new int[] {-1, 9}) {
-            box(body, "#seat", x, 8, 5, x + 8, 10, 13);
-            box(body, "#seat", x, 10, 12, x + 8, 17, 14);
-        }
-        largeBox(body, "#iron", -4, 8, 22, -2, 30, 27); // the ring around the propeller
-        largeBox(body, "#iron", 18, 8, 22, 20, 30, 27);
-        largeBox(body, "#iron", -2, 28, 22, 18, 30, 27);
-        largeBox(body, "#dark", 3, 8, 17, 13, 14, 23); // the engine
-        largeBox(body, "#dark", 7, 14, 21, 9, 19, 23);
-    }
-
-    private BlockModelBuilder planeModel(String name) {
-        return part(name, "rocket_hull").texture("paint", modLoc("block/car_paint")).texture("iron", mcLoc("block/iron_block")).texture("dark", mcLoc("block/coal_block")).texture("seat", mcLoc("block/brown_wool"))
-                .texture("wood", modLoc("block/treated_planks")).texture("white", mcLoc("block/white_wool"));
-    }
-
-    /** An old one, open to the wind. The renderer adds the wheels, the lights and the cannon on its post. */
-    private void fireEngine() {
-        BlockModelBuilder body = planeModel("fire_engine_body").texture("gold", mcLoc("block/gold_block")).texture("light", mcLoc("block/yellow_wool")).texture("red", mcLoc("block/red_wool"));
-        largeBox(body, "#paint", 1, 6, -14, 15, 14, -3); // the bonnet
-        largeBox(body, "#paint", -1, 5, -3, 17, 7, 10);
-        largeBox(body, "#paint", -1, 7, -3, 0, 12, 1);
-        largeBox(body, "#paint", 16, 7, -3, 17, 12, 1);
-        largeBox(body, "#paint", -1, 6, 10, 17, 20, 32); // the tank
-        for (int x : new int[] {-3, 15}) {
-            largeBox(body, "#paint", x, 10.5F, -13, x + 4, 12, -2); // mudguards
-        }
-        for (int i = body.getElementCount() - 1; i >= 0; i--) {
-            body.element(i).faces((side, face) -> face.tintindex(0));
-        }
-        largeBox(body, "#dark", 0, 3, -14, 16, 6, 31);
-        largeBox(body, "#gold", 3, 6.5F, -14.5F, 13, 13, -14); // the grille
-        for (int x : new int[] {-2, 14}) {
-            largeBox(body, "#light", x, 7, -14.8F, x + 4, 10, -13);
-            largeBox(body, "#red", x, 7, 32, x + 4, 9, 32); // flat: there is no room behind it
-        }
-        largeBox(body, "#iron", -2, 3.5F, -16, 18, 5.5F, -14);
-        largeBox(body, "#gold", 6.5F, 14, -11, 9.5F, 17, -8); // the bell
-        largeBox(body, "#iron", -1, 12, -3, 0, 22, -2);
-        largeBox(body, "#iron", 16, 12, -3, 17, 22, -2);
-        largeBox(body, "#iron", -1, 22, -3, 17, 23, -2);
-        for (int x : new int[] {1, 9}) {
-            box(body, "#seat", x, 7, 1, x + 6, 9, 8);
-            box(body, "#seat", x, 9, 7, x + 6, 18, 9);
-        }
-        box(body, "#dark", 2, 12, 1, 6, 16, 1.5F); // the steering wheel
-        for (float x : new float[] {-1.5F, 17}) {
-            largeBox(body, "#gold", x, 12, 10, x + 0.5F, 13, 32);
-            for (int y : new int[] {15, 18}) { // a ladder on each side
-                largeBox(body, "#white", x < 0 ? -2.5F : 17.5F, y, 10, x < 0 ? -1.5F : 18.5F, y + 1, 32);
-            }
-            for (int z = 12; z < 32; z += 4) {
-                largeBox(body, "#white", x < 0 ? -2.3F : 17.7F, 16, z, x < 0 ? -1.7F : 18.3F, 18, z + 1);
-            }
-        }
-        box(body, "#iron", 5, 20, 10.5F, 11, 22, 16); // what the cannon stands on
-        largeBox(body, "#dark", 7, 22, 12.5F, 9, 28, 14.5F);
-        largeBox(body, "#white", 3, 20, 20, 13, 24, 28); // the hose
-        largeBox(body, "#dark", 2, 20, 23, 3, 25, 25);
-        largeBox(body, "#dark", 13, 20, 23, 14, 25, 25);
-        BlockModelBuilder cannon = planeModel("fire_engine_cannon").texture("gold", mcLoc("block/gold_block"));
-        box(cannon, "#iron", 6.5F, 6.5F, 1, 9.5F, 9.5F, 11);
-        box(cannon, "#gold", 6, 6, 0, 10, 10, 2);
-        box(cannon, "#gold", 6, 6, 9, 10, 10, 11);
-        BlockModelBuilder lamp = planeModel("fire_engine_lamp").texture("paint", mcLoc("block/white_wool"));
-        box(lamp, "#paint", 7, 8, 7, 9, 10.5F, 9);
-        for (int i = lamp.getElementCount() - 1; i >= 0; i--) {
-            lamp.element(i).faces((side, face) -> face.tintindex(0));
-        }
-    }
-
-    /** The renderer turns the rotor, a big one on top and a small one at the tail. */
-    private void helicopter() {
-        BlockModelBuilder body = planeModel("helicopter_body").texture("glass", mcLoc("block/glass"));
-        largeBox(body, "#paint", 0, 3, -12, 16, 5, 13);
-        largeBox(body, "#paint", 1, 5, -14, 15, 8, -10);
-        largeBox(body, "#paint", 1, 5, 6, 15, 22, 14);
-        largeBox(body, "#paint", 0, 22, -7, 16, 24, 13);
-        largeBox(body, "#paint", 6, 13, 14, 10, 17, 32);
-        largeBox(body, "#paint", 1, 14, 24, 15, 15, 28);
-        for (int i = body.getElementCount() - 1; i >= 0; i--) {
-            body.element(i).faces((side, face) -> face.tintindex(0));
-        }
-        largeBox(body, "#white", 7.5F, 17, 27, 8.5F, 24, 32); // the fin
-        largeBox(body, "#white", 6.5F, 4, -14.2F, 9.5F, 7, -14); // the light
-        largeBox(body, "#glass", 1, 8, -11.5F, 15, 22, -11);
-        for (int x : new int[] {0, 15}) {
-            largeBox(body, "#iron", x, 5, -12, x + 1, 24, -11);
-            largeBox(body, "#iron", x, 5, 5, x + 1, 22, 6);
-        }
-        largeBox(body, "#iron", 1, 22, -12, 15, 24, -11);
-        largeBox(body, "#glass", 1, 23, -11, 15, 23.5F, -7);
-        largeBox(body, "#dark", 3, 8, -10, 13, 11, -8); // the instruments
-        for (int x : new int[] {1, 9}) {
-            box(body, "#seat", x, 5, 0, x + 6, 7, 5);
-            box(body, "#seat", x, 7, 4, x + 6, 15, 6);
-        }
-        for (int x : new int[] {-2, 16}) {
-            largeBox(body, "#iron", x, 0, -13, x + 2, 1.5F, 13); // the skids
-            for (int z : new int[] {-7, 7}) {
-                largeBox(body, "#iron", x < 0 ? -1.5F : 15, 1, z, x < 0 ? 1 : 17.5F, 4, z + 1);
-            }
-        }
-        largeBox(body, "#dark", 4, 24, 0, 12, 26, 10); // the engine
-        largeBox(body, "#iron", 7, 26, 2, 9, 28, 4);
-        BlockModelBuilder rotor = planeModel("helicopter_rotor").texture("tip", mcLoc("block/yellow_wool"));
-        box(rotor, "#iron", 6.5F, 7, 6.5F, 9.5F, 9.5F, 9.5F);
-        largeBox(rotor, "#dark", -14, 8, 7, 30, 8.6F, 9);
-        largeBox(rotor, "#dark", 7, 8.1F, -14, 9, 8.7F, 30);
-        for (int end : new int[] {-16, 30}) {
-            largeBox(rotor, "#tip", end, 8, 7, end + 2, 8.6F, 9);
-            largeBox(rotor, "#tip", 7, 8.1F, end, 9, 8.7F, end + 2);
-        }
-    }
-
-    /** The renderer draws the wings on both sides and the propeller. */
-    private void biplane() {
-        BlockModelBuilder body = planeModel("biplane_body");
-        largeBox(body, "#paint", 2, 6, -12, 14, 9, 14);
-        largeBox(body, "#paint", 2, 9, -12, 14, 16, -5); // before the seats
-        largeBox(body, "#paint", 2, 9, -5, 3, 15, 14);
-        largeBox(body, "#paint", 13, 9, -5, 14, 15, 14);
-        largeBox(body, "#paint", 3, 9, 12, 13, 15, 14);
-        largeBox(body, "#paint", 4, 7, 14, 12, 14, 23);
-        largeBox(body, "#paint", 6, 9, 23, 10, 13, 32);
-        largeBox(body, "#paint", -4, 12, 25, 20, 13, 32);
-        for (int i = body.getElementCount() - 1; i >= 0; i--) {
-            body.element(i).faces((side, face) -> face.tintindex(0));
-        }
-        largeBox(body, "#white", 7.5F, 13, 25, 8.5F, 23, 32); // the fin
-        largeBox(body, "#dark", 3, 7, -15, 13, 16, -12); // the engine
-        largeBox(body, "#iron", 6, 9.5F, -16, 10, 13.5F, -15);
-        largeBox(body, "#iron", 4, 16, -6, 12, 19, -5.5F); // the windscreen
-        for (int z : new int[] {0, 9}) {
-            largeBox(body, "#seat", 4, 9, z - 4, 12, 10, z + 2);
-            largeBox(body, "#seat", 4, 10, z + 1, 12, 16, z + 2);
-        }
-        for (int x : new int[] {0, 14}) {
-            largeBox(body, "#dark", x, 0, -10, x + 2, 6, -4);
-            largeBox(body, "#iron", x == 0 ? 2 : 13, 2.5F, -7.5F, x == 0 ? 3 : 14, 6, -6.5F);
-        }
-        largeBox(body, "#iron", 2, 2.5F, -7.5F, 14, 3.5F, -6.5F);
-        largeBox(body, "#iron", 7.5F, 4, 29, 8.5F, 9, 30);
-        BlockModelBuilder wings = planeModel("biplane_wings"); // from the middle of the plane at -10 to the tip
-        largeBox(wings, "#paint", -10, 26, 2, 26, 27.5F, 14);
-        largeBox(wings, "#paint", -4, 7, 2, 26, 8.5F, 14);
-        for (int i = wings.getElementCount() - 1; i >= 0; i--) {
-            wings.element(i).faces((side, face) -> face.tintindex(0));
-        }
-        largeBox(wings, "#white", 26, 26, 2, 32, 27.5F, 14);
-        largeBox(wings, "#white", 26, 7, 2, 32, 8.5F, 14);
-        for (int z : new int[] {3, 12}) {
-            largeBox(wings, "#wood", 21, 8.5F, z, 22, 26, z + 1);
-        }
-        largeBox(wings, "#wood", -5, 15, 7.5F, -4, 26, 8.5F);
     }
 
     private void mower() {
@@ -2524,15 +2175,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
             chimesPipe(whole, pipe[0], pipe[2], pipe[1]);
         }
         chimesPipe(part("wind_chimes_pipe", "steel_block").texture("metal", mcLoc("block/copper_block")).texture("string", mcLoc("block/white_wool")), 7.5F, 2, 7.5F);
-        BlockModelBuilder pogo = part("pogo_stick", "steel_block").texture("metal", mcLoc("block/iron_block")).texture("red", mcLoc("block/red_wool"));
-        box(pogo, "#metal", 7, 5, 7, 9, 16, 9);
-        box(pogo, "#red", 3, 14, 7, 7, 16, 9);
-        box(pogo, "#red", 9, 14, 7, 13, 16, 9);
-        box(pogo, "#red", 4, 5, 7, 7, 6, 11);
-        box(pogo, "#red", 9, 5, 7, 12, 6, 11);
-        BlockModelBuilder pogoFoot = part("pogo_stick_foot", "steel_block").texture("metal", mcLoc("block/iron_block")).texture("dark", mcLoc("block/coal_block"));
-        box(pogoFoot, "#metal", 7.5F, 2, 7.5F, 8.5F, 10, 8.5F);
-        box(pogoFoot, "#dark", 7, 0, 7, 9, 2, 9);
         BlockModelBuilder glider = part("hang_glider", "hang_glider").texture("cloth", modLoc("block/hang_glider")).texture("wood", mcLoc("block/oak_planks"));
         for (int side = -1; side <= 1; side += 2) {
             int from = side < 0 ? -14 : 8;
@@ -2544,45 +2186,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
             glider.element().from(x, -4, 7.5F).to(x + 1, 7, 8.5F).allFaces((face, builder) -> builder.uvs(0, 0, 1, 11).texture("#wood")).end();
         }
         glider.element().from(3, -5, 7.5F).to(13, -4, 8.5F).allFaces((face, builder) -> builder.uvs(0, 0, 10, 1).texture("#wood")).end();
-    }
-
-    /** Facing north. The screen is in between two side walls and shines. */
-    /** A box of glass on a chest with a flap; the renderer draws the claw and the prizes. */
-    private void clawMachine() {
-        BlockModelBuilder[] halves = new BlockModelBuilder[2];
-        for (int i = 0; i < halves.length; i++) {
-            halves[i] = part(i == 0 ? "claw_machine" : "claw_machine_upper", "machine_casing").renderType("cutout").texture("metal", mcLoc("block/purple_wool")).texture("gold", mcLoc("block/gold_block"))
-                    .texture("glass", mcLoc("block/glass")).texture("white", mcLoc("block/white_wool")).texture("dark", mcLoc("block/coal_block")).texture("red", mcLoc("block/redstone_block")).texture("lamp", mcLoc("block/glowstone"));
-            for (int corner = 0; corner < 4; corner++) {
-                int x = corner % 2 * 15, z = corner / 2 * 15;
-                box(halves[i], "#gold", x, i == 0 ? 14 : 0, z, x + 1, i == 0 ? 16 : 13, z + 1);
-            }
-        }
-        BlockModelBuilder lower = halves[0], upper = halves[1];
-        box(lower, "#metal", 0, 0, 1, 16, 13, 16);
-        box(lower, "#gold", 0, 13, 0, 16, 14, 16);
-        box(lower, "#white", 1, 14, 1, 15, 14.2F, 15);
-        box(lower, "#gold", 1, 2, 0.5F, 7, 9, 1);
-        box(lower, "#dark", 2, 3, 0.3F, 6, 8, 0.5F); // the flap that prizes come out of
-        largeBox(lower, "#gold", 8, 9, -1.5F, 15, 10.5F, 1);
-        largeBox(lower, "#red", 9, 10.5F, -1, 11, 11.5F, 0.8F);
-        largeBox(lower, "#dark", 12.7F, 10.5F, -0.5F, 13.3F, 12.5F, 0);
-        largeBox(lower, "#red", 12.3F, 12.5F, -0.9F, 13.7F, 13.9F, 0.4F);
-        glass(lower, 14, 16);
-        glass(upper, 0, 13);
-        box(upper, "#metal", 0, 13, 0, 16, 16, 16);
-        box(upper, "#lamp", 2, 12.7F, 2, 14, 13, 14);
-        for (int bulb = 0; bulb < 4; bulb++) {
-            largeBox(upper, "#lamp", 1.5F + 4 * bulb, 14, -0.4F, 2.5F + 4 * bulb, 15, 0);
-        }
-        horizontalBlock(ModBlocks.CLAW_MACHINE.get(), state -> TwoHigh.isUpper(state) ? upper : lower);
-        BlockModelBuilder claw = part("claw_machine_claw", "machine_casing").texture("metal", mcLoc("block/iron_block"));
-        box(claw, "#metal", 6.8F, 7.5F, 6.8F, 9.2F, 9.5F, 9.2F);
-        BlockModelBuilder finger = part("claw_machine_finger", "machine_casing").texture("metal", mcLoc("block/iron_block"));
-        box(finger, "#metal", 7.6F, 3.5F, 7.8F, 8.4F, 8, 8.4F);
-        box(finger, "#metal", 7.6F, 3, 6.6F, 8.4F, 3.6F, 8.4F);
-        box(part("claw_machine_rope", "machine_casing").texture("metal", mcLoc("block/coal_block")), "#metal", 7.8F, 0, 7.8F, 8.2F, 16, 8.2F);
-        box(part("claw_machine_rail", "machine_casing").texture("metal", mcLoc("block/iron_block")), "#metal", 1, 7.5F, 7.5F, 15, 8.5F, 8.5F);
     }
 
     /** Four thin panes between the corners. */
@@ -3018,19 +2621,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
 
     private void passengerCarriage() {
         carriage("passenger_carriage");
-        BlockModelBuilder dining = carriage("dining_car").texture("cloth", mcLoc("block/white_wool")).texture("stripe", mcLoc("block/red_wool")).texture("food", mcLoc("block/hay_block_side"));
-        largeBox(dining, "#cloth", 1.5F, 8.5F, -2.5F, 14.5F, 9, 2.5F); // a laid table in front
-        largeBox(dining, "#wood", 7, 4, -1, 9, 8.5F, 1);
-        for (int x : new int[] {3, 10}) {
-            largeBox(dining, "#iron", x, 9, -1.5F, x + 3, 9.3F, 1.5F);
-            largeBox(dining, "#food", x + 0.5F, 9.3F, -1, x + 2.5F, 10.3F, 1);
-        }
-        for (int stripe = 0; stripe < 8; stripe++) { // an awning at each side
-            for (float x : new float[] {-1.3F, 16.3F}) {
-                largeBox(dining, stripe % 2 == 0 ? "#stripe" : "#cloth", x, 27, -5 + 3.25F * stripe, x + 1, 30, -1.75F + 3.25F * stripe);
-            }
-        }
-        largeBox(dining, "#dark", 11, 31, 14, 13, 32, 16); // the chimney of the galley
     }
 
     /** An open one: two benches that look to the front, and a roof on four posts. */
@@ -3201,11 +2791,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
         box(model, "#metal", 5, 9, 5, 11, 14, 11);
         box(model, "#metal", 4, 14, 4, 12, 16, 12);
         simpleBlock(ModBlocks.STEAM_HOOD.get(), model);
-        BlockModelBuilder trap = part("mineral_trap", "bronze_casing").texture("filter", modLoc("block/mineral_filter"));
-        box(trap, "#metal", 0, 0, 0, 16, 3, 16);
-        box(trap, "#filter", 1, 3, 1, 15, 13, 15);
-        box(trap, "#metal", 0, 13, 0, 16, 16, 16);
-        simpleBlock(ModBlocks.MINERAL_TRAP.get(), trap);
     }
 
     private void whistle() {
@@ -3401,20 +2986,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
         model.element().from(x1, y1, z1).to(x2, y2, z2).allFaces((face, builder) -> builder.texture(texture)).end();
     }
 
-    /** One that reaches out of the block, where a texture has nothing: it starts at the texture's corner. */
-    /** They lie on the right of the axle, where the wheel's edge goes up. */
-    private void voidWheelParts() {
-        BlockModelBuilder hotRim = part("lava_wheel_rim", "steel_block").texture("brick", mcLoc("block/nether_bricks")); // with a paddle
-        for (int z : new int[] {-14, 27}) {
-            largeBox(hotRim, "#metal", 4, -7.5F, z, 12, 23.5F, z + 3);
-        }
-        largeBox(hotRim, "#brick", 2, 6, -11, 23, 10, 27);
-        BlockModelBuilder rim = part("void_wheel_rim", "steel_block"), spoke = part("void_wheel_spoke", "steel_block"), link = part("bucket_chain_link", "steel_block").texture("chain", mcLoc("block/iron_block"));
-        for (int z : new int[] {-14, 27}) { // on both sides
-            largeBox(rim, "#metal", 4, -7.5F, z, 12, 23.5F, z + 3);
-            largeBox(spoke, "#metal", -16, 5, z + 0.5F, 32, 11, z + 2.5F);
-        }
-        models().withExistingParent("lava_wheel_spoke", modLoc("block/void_wheel_spoke")).texture("metal", mcLoc("block/nether_bricks"));
+    private void bucketChain() {
+        BlockModelBuilder link = part("bucket_chain_link", "steel_block").texture("chain", mcLoc("block/iron_block"));
         for (int z : new int[] {-10, 24}) {
             largeBox(link, "#chain", 6.5F, -4, z, 9.5F, 7, z + 2);
             largeBox(link, "#chain", 7, 7, z + 0.5F, 9, 28, z + 1.5F);
@@ -3425,12 +2998,9 @@ public class ModBlockStateProvider extends BlockStateProvider {
         largeBox(bucket, "#metal", 13, 1, -8, 15, 14, 24);
         largeBox(bucket, "#metal", 2, 1, -8, 13, 14, -6);
         largeBox(bucket, "#metal", 2, 1, 22, 13, 14, 24);
-        BlockModelBuilder load = models().withExistingParent("void_wheel_load", mcLoc("block/block")).texture("particle", "#stone").texture("stone", mcLoc("block/end_stone"));
-        largeBox(load, "#stone", 2, 3, -6, 13, 14, 22);
-        largeBox(load, "#stone", 4, -1, -3, 11, 3, 6);
-        largeBox(load, "#stone", 3, 0, 9, 10, 3, 18);
     }
 
+    /** One that reaches out of the block, where a texture has nothing: it starts at the texture's corner. */
     private static void largeBox(BlockModelBuilder model, String texture, float x1, float y1, float z1, float x2, float y2, float z2) {
         float dx = Math.min(16, x2 - x1), dy = Math.min(16, y2 - y1), dz = Math.min(16, z2 - z1);
         model.element().from(x1, y1, z1).to(x2, y2, z2).allFaces((face, builder) -> {
@@ -3599,47 +3169,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
         return part(name, "steel_block").texture("metal", mcLoc("block/iron_block")).texture("frame", modLoc("block/steel_block")).texture("dark", mcLoc("block/gray_concrete")).texture("wheel", mcLoc("block/red_concrete"));
     }
 
-    private void vaultDoor() {
-        BlockModelBuilder frame = vaultPart("vault_door"), leaf = vaultPart("vault_door_leaf"), wheel = vaultPart("vault_door_wheel"), item = vaultPart("vault_door_item");
-        vaultFrame(frame);
-        vaultLeaf(leaf);
-        vaultWheel(wheel, 0);
-        vaultFrame(item);
-        vaultLeaf(item);
-        vaultWheel(item, -7.5F);
-        item.transforms().transform(ItemDisplayContext.GUI).rotation(15, 205, 0).scale(0.31F).end()
-                .transform(ItemDisplayContext.GROUND).translation(0, 3, 0).scale(0.2F).end()
-                .transform(ItemDisplayContext.FIXED).rotation(0, 0, 0).scale(0.33F).end()
-                .transform(ItemDisplayContext.THIRD_PERSON_RIGHT_HAND).rotation(75, 45, 0).translation(0, 2.5F, 0).scale(0.2F).end()
-                .transform(ItemDisplayContext.FIRST_PERSON_RIGHT_HAND).rotation(0, 200, 0).scale(0.22F).end()
-                .transform(ItemDisplayContext.FIRST_PERSON_LEFT_HAND).rotation(0, 160, 0).scale(0.22F).end();
-        horizontalBlock(ModBlocks.VAULT_DOOR.get(), frame);
-        simpleBlockItem(ModBlocks.VAULT_DOOR.get(), item);
-    }
-
-    /** A radio-like box with a rod for the notes and a loop for the loudness. */
-    private void theremin() {
-        BlockModelBuilder[] models = new BlockModelBuilder[2];
-        for (int on = 0; on < 2; on++) {
-            BlockModelBuilder box = models[on] = part(on == 1 ? "theremin_on" : "theremin", "steel_block").texture("metal", mcLoc("block/copper_block")).texture("wood", mcLoc("block/dark_oak_planks"))
-                    .texture("lamp", mcLoc(on == 1 ? "block/redstone_block" : "block/black_concrete")).texture("front", mcLoc("block/black_wool")).texture("particle", "#wood");
-            box(box, "#wood", 2, 1, 5, 14, 9, 11);
-            for (int x : new int[] {2, 12}) {
-                box(box, "#front", x, 0, 5, x + 2, 1, 7);
-                box(box, "#front", x, 0, 9, x + 2, 1, 11);
-            }
-            box(box, "#front", 5, 3, 4.6F, 13, 7, 5);
-            box(box, "#lamp", 3, 5, 4.4F, 4, 6, 5);
-            box(box, "#metal", 3, 3, 4.4F, 4, 4, 5);
-            box(box, "#metal", 3, 9, 7.5F, 4, 16, 8.5F); // north is the front, so this is at the player's right
-            box(box, "#metal", 14, 4, 7.5F, 16, 5, 8.5F);
-            box(box, "#metal", 14, 7, 7.5F, 16, 8, 8.5F);
-            box(box, "#metal", 15, 5, 7.5F, 16, 7, 8.5F);
-        }
-        horizontalBlock(ModBlocks.THEREMIN.get(), state -> models[state.getValue(ThereminBlock.ON) ? 1 : 0]);
-        simpleBlockItem(ModBlocks.THEREMIN.get(), models[0]);
-    }
-
     private void saunaStove() {
         BlockModelBuilder stove = part("sauna_stove", "sauna_stove").texture("stone", mcLoc("block/cobblestone"));
         box(stove, "#metal", 0, 0, 0, 16, 10, 16);
@@ -3657,8 +3186,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
     /** A small one, and nine parts of a big one. */
     private void hotTub() {
         saunaStove();
-        theremin();
-        vaultDoor();
         BlockModelBuilder floor = part("hot_tub_floor", "hot_tub"), wall = part("hot_tub_wall", "hot_tub"), all = part("hot_tub", "hot_tub");
         BlockModelBuilder water = models().getBuilder("hot_tub_water").ao(false).renderType("translucent").texture("water", mcLoc("block/water_still")).texture("particle", "#water");
         water.element().from(0, 12, 0).to(16, 12, 16).face(Direction.UP).uvs(0, 0, 16, 16).texture("#water").tintindex(0).end().end();
@@ -3937,40 +3464,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
         largeBox(cabin, "#iron", 6.5F, 30, 3, 9.5F, 32, 13);
     }
 
-    /** Wires end 14.4 above the ground: in the middle of a telegraph, and at both ends of the arm of a pole. */
-    private void telegraph() {
-        box(part("telegraph_wire", "copper_cable"), "#metal", 7.5F, 0, 7.5F, 8.5F, 16, 8.5F);
-        BlockModelBuilder pole = part("telegraph_pole", "treated_planks").texture("wood", mcLoc("block/oak_log")).texture("white", mcLoc("block/quartz_block_side"));
-        box(pole, "#wood", 6.5F, 0, 6.5F, 9.5F, 16, 9.5F);
-        box(pole, "#metal", 0.5F, 10, 7, 15.5F, 12, 9);
-        for (int x : new int[] {2, 14}) {
-            box(pole, "#white", x - 1, 12, 7, x + 1, 14, 9);
-            box(pole, "#white", x - 0.5F, 14, 7.5F, x + 0.5F, 15, 8.5F);
-        }
-        getVariantBuilder(ModBlocks.TELEGRAPH_POLE.get()).forAllStates(state -> ConfiguredModel.builder().modelFile(pole).rotationY(state.getValue(TelegraphPoleBlock.AXIS) == Direction.Axis.X ? 0 : 90).build());
-        ModelFile[] models = new ModelFile[4];
-        for (int i = 0; i < models.length; i++) {
-            boolean sends = (i & 1) != 0, hears = (i & 2) != 0;
-            BlockModelBuilder model = part("telegraph" + (sends ? "_sends" : "") + (hears ? "_hears" : ""), "treated_planks").texture("brass", mcLoc("block/gold_block")).texture("iron", mcLoc("block/iron_block"))
-                    .texture("white", mcLoc("block/quartz_block_side")).texture("black", mcLoc("block/black_wool")).texture("coil", mcLoc("block/red_wool")).texture("lamp", mcLoc(hears ? "block/redstone_block" : "block/red_nether_bricks"));
-            box(model, "#metal", 1, 0, 1, 15, 2, 15);
-            box(model, "#brass", 10.5F, 2, 4, 12.5F, 4, 6); // the key
-            float down = sends ? 1 : 0;
-            box(model, "#brass", 11, 4 - down, 2, 12, 4.5F - down, 9);
-            box(model, "#black", 10.5F, 4.5F - down, 1.5F, 12.5F, 5.5F - down, 3.5F);
-            box(model, "#coil", 3, 2, 3, 5, 5, 5); // the sounder
-            box(model, "#coil", 3, 2, 6, 5, 5, 8);
-            box(model, "#iron", 3.5F, hears ? 5 : 5.5F, 2.5F, 4.5F, hears ? 5.5F : 6, 9.5F);
-            box(model, "#brass", 3.5F, 2, 9, 4.5F, 6.5F, 10);
-            box(model, "#lamp", 7, 2, 2.5F, 9, 3.5F, 4.5F);
-            box(model, "#metal", 7, 2, 7, 9, 12, 9); // the mast
-            box(model, "#white", 7, 12, 7, 9, 14, 9);
-            box(model, "#white", 7.5F, 14, 7.5F, 8.5F, 15, 8.5F);
-            models[i] = model;
-        }
-        horizontalBlock(ModBlocks.TELEGRAPH.get(), state -> models[(state.getValue(TelegraphBlock.SENDS) ? 1 : 0) + (state.getValue(TelegraphBlock.POWERED) ? 2 : 0)]);
-    }
-
     private void zipPost() {
         BlockModelBuilder model = part("zip_post", "treated_planks").texture("iron", mcLoc("block/iron_block")).texture("rope", modLoc("block/rope"));
         box(model, "#metal", 6, 0, 6, 10, 16, 10);
@@ -4010,28 +3503,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
             model.texture("core", mcLoc("block/white_concrete"));
             model.element().from(upright ? 7.5F : 0, upright ? 0 : 7.5F, 12.9F).to(upright ? 8.5F : 16, upright ? 16 : 8.5F, 13).face(Direction.NORTH).texture("#core").end().end();
         }
-        return model;
-    }
-
-    /** The renderer draws the gun, with its middle on the foot. The item shows both. */
-    /** Two horns on a post, with a lamp that is on during a raid. */
-    private void raidSiren() {
-        ModelFile off = raidSiren("raid_siren", "redstone_lamp"), on = raidSiren("raid_siren_on", "redstone_lamp_on");
-        horizontalBlock(ModBlocks.RAID_SIREN.get(), state -> state.getValue(RaidSirenBlock.LIT) ? on : off);
-    }
-
-    private ModelFile raidSiren(String name, String lamp) {
-        BlockModelBuilder model = part(name, "raid_siren").texture("mouth", modLoc("block/raid_siren_mouth")).texture("post", mcLoc("block/anvil")).texture("lamp", mcLoc("block/" + lamp));
-        box(model, "#post", 2, 0, 2, 14, 2, 14);
-        box(model, "#metal", 4, 2, 4, 12, 3, 12);
-        box(model, "#post", 6.5F, 3, 6.5F, 9.5F, 10, 9.5F);
-        box(model, "#metal", 5, 9, 5, 11, 14, 11);
-        box(model, "#metal", 3, 9.5F, 5.5F, 13, 13.5F, 10.5F);
-        for (float x : new float[] {0, 13}) {
-            model.element().from(x, 7.5F, 3.5F).to(x + 3, 15.5F, 12.5F).allFaces((face, builder) -> builder.uvs(0, 0, face.getAxis() == Direction.Axis.X ? 16 : 5, 16)
-                    .texture(face == (x == 0 ? Direction.WEST : Direction.EAST) ? "#mouth" : "#metal")).end();
-        }
-        box(model, "#lamp", 6.5F, 14, 6.5F, 9.5F, 16, 9.5F);
         return model;
     }
 
@@ -4402,15 +3873,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
         box(pendulum, "#gold", 7, 0.3F, 12.8F, 9, 2.3F, 13.5F);
     }
 
-    /** The post; the renderer draws the rest. */
-    private void carousel() {
-        BlockModelBuilder post = models().withExistingParent("carousel", mcLoc("block/block")).texture("particle", mcLoc("block/oak_planks")).texture("gold", mcLoc("block/gold_block")).texture("white", mcLoc("block/white_wool"));
-        box(post, "#gold", 3, 1, 3, 13, 3, 13);
-        box(post, "#white", 4.8F, 3, 4.8F, 11.2F, 14, 11.2F);
-        box(post, "#gold", 4, 14, 4, 12, 16, 12);
-        simpleBlock(ModBlocks.CAROUSEL.get(), post);
-    }
-
     /** The foot; the renderer draws the arm. */
     private void robotArm() {
         BlockModelBuilder foot = armModel("robot_arm");
@@ -4439,69 +3901,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
         box(model, "#dark", 5, up + 7, back + 7, 11, up + 9, back + 9);
         box(model, "#dark", 5, up + 3, back + 7, 6, up + 7, back + 9);
         box(model, "#dark", 10, up + 3, back + 7, 11, up + 7, back + 9);
-    }
-
-    /** The renderer draws all of it. */
-    private void swing() {
-        BlockModelBuilder seat = swingSeat("swing", 7), item = swingSeat("swing_item", 1);
-        for (int x : new int[] {1, 14}) {
-            item.element().from(x, 3, 7.5F).to(x + 1, 16, 8.5F).allFaces((face, builder) -> builder.uvs(0, 0, 1, face.getAxis().isVertical() ? 1 : 13).texture("#rope")).end();
-        }
-        horizontalBlock(ModBlocks.SWING.get(), state -> seat);
-    }
-
-    private BlockModelBuilder swingSeat(String name, float bottom) {
-        BlockModelBuilder seat = models().withExistingParent(name, mcLoc("block/block")).texture("particle", mcLoc("block/oak_planks")).texture("wood", mcLoc("block/oak_planks"))
-                .texture("rope", modLoc("block/rope"));
-        box(seat, "#wood", 0.5F, bottom, 5, 15.5F, bottom + 2, 11);
-        return seat;
-    }
-
-    /** Two for each step of their fall, leaning about their front edge. */
-    private void dominoes() {
-        float[][] angles = {{0, 0}, {22.5F, 0}, {45, 22.5F}, {45, 45}, {45, FLAT}, {45, 22.5F}};
-        ModelFile[] models = new ModelFile[angles.length];
-        for (int i = 0; i < models.length; i++) {
-            BlockModelBuilder model = dominoModel("domino_" + i);
-            domino(model, 11, angles[i][0]);
-            domino(model, 3, angles[i][1]);
-            models[i] = model;
-        }
-        horizontalBlock(ModBlocks.DOMINO.get(), state -> models[state.getValue(DominoBlock.FALLEN)]);
-        domino(dominoModel("domino_item"), 7, 0);
-    }
-
-    private static final float FLAT = 90;
-
-    private BlockModelBuilder dominoModel(String name) {
-        return models().withExistingParent(name, mcLoc("block/block")).texture("particle", modLoc("block/domino")).texture("domino", modLoc("block/domino"));
-    }
-
-    private static void domino(BlockModelBuilder model, float front, float angle) {
-        boolean flat = angle == FLAT;
-        var element = flat ? model.element().from(4, 0, front - 12).to(12, 2, front) : model.element().from(4, 0, front).to(12, 12, front + 2);
-        if (!flat && angle != 0) {
-            element.rotation().origin(8, 0, front).axis(Direction.Axis.X).angle(-angle).end();
-        }
-        element.allFaces((face, builder) -> {
-            builder.texture("#domino").tintindex(0);
-            Direction side = !flat || face.getAxis() == Direction.Axis.X ? face : switch (face) { // what is above when it lies was behind
-                case UP -> Direction.SOUTH;
-                case DOWN -> Direction.NORTH;
-                case NORTH -> Direction.UP;
-                default -> Direction.DOWN;
-            };
-            if (side.getAxis() == Direction.Axis.Z) {
-                builder.uvs(0, 0, 8, 12);
-            } else if (side.getAxis() == Direction.Axis.Y) {
-                builder.uvs(0, 12, 8, 14);
-            } else {
-                builder.uvs(8, 0, 10, 12);
-                if (flat) {
-                    builder.rotation(ModelBuilder.FaceRotation.CLOCKWISE_90);
-                }
-            }
-        }).end();
     }
 
     private static void shining(BlockModelBuilder model, String texture, float x1, float y1, float z1, float x2, float y2, float z2) {
@@ -4635,23 +4034,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
             bow.element().from(4, 4, 7.9F).to(12, 12, 8.1F).face(side).texture("#cloth").uvs(0, 0, 16, 16).tintindex(0).end().end();
         }
         kite.element().from(0, 0, 7.7F).to(16, 16, 7.7F).face(Direction.NORTH).texture("#frame").end().end(); // on its back
-    }
-
-    /** Thin planks: a body, a wing with coloured tips, and a tail. */
-    private void balsaGlider() {
-        BlockModelBuilder glider = models().withExistingParent("balsa_glider", mcLoc("block/block")).texture("wood", mcLoc("block/birch_planks")).texture("paint", mcLoc("block/white_concrete")).texture("nose", mcLoc("block/iron_block"))
-                .texture("particle", "#wood");
-        box(glider, "#wood", 7.6F, 7, 1, 8.4F, 8, 15);
-        box(glider, "#nose", 7.4F, 6.8F, 0, 8.6F, 8.2F, 1.5F);
-        box(glider, "#wood", 2, 8, 4, 14, 8.4F, 7.5F);
-        box(glider, "#wood", 5.5F, 8, 13, 10.5F, 8.4F, 15);
-        int plain = glider.getElementCount();
-        box(glider, "#paint", 0, 8, 4, 2, 8.4F, 7.5F);
-        box(glider, "#paint", 14, 8, 4, 16, 8.4F, 7.5F);
-        box(glider, "#paint", 7.7F, 8.4F, 12.5F, 8.3F, 11.5F, 15);
-        for (int i = plain; i < glider.getElementCount(); i++) {
-            glider.element(i).faces((side, face) -> face.tintindex(0));
-        }
     }
 
     private void balloon() {
@@ -4825,29 +4207,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         directionalBlock(ModBlocks.FLUID_VALVE.get(), state -> models.get((state.getValue(FluidValveBlock.OVERFLOW) ? "_overflow" : "") + FluidValveBlock.flows(state)));
     }
 
-    /** Panes as in the game, once for each kind of creature. */
-    private void sortingGate() {
-        MultiPartBlockStateBuilder builder = getMultipartBuilder(ModBlocks.SORTING_GATE.get());
-        ResourceLocation edge = modLoc("block/corrugated_iron");
-        for (SortingGateBlock.Who who : SortingGateBlock.Who.values()) {
-            String name = "sorting_gate_" + who.getSerializedName();
-            ResourceLocation pane = modLoc("block/" + name);
-            ModelFile post = models().panePost(name + "_post", pane, edge).renderType("cutout_mipped");
-            ModelFile side = models().paneSide(name + "_side", pane, edge).renderType("cutout_mipped"), sideAlt = models().paneSideAlt(name + "_side_alt", pane, edge).renderType("cutout_mipped");
-            ModelFile noSide = models().paneNoSide(name + "_noside", pane).renderType("cutout_mipped"), noSideAlt = models().paneNoSideAlt(name + "_noside_alt", pane).renderType("cutout_mipped");
-            builder.part().modelFile(post).addModel().condition(SortingGateBlock.WHO, who).end();
-            for (Direction dir : Direction.Plane.HORIZONTAL) {
-                BooleanProperty joined = PipeBlock.PROPERTY_BY_DIRECTION.get(dir);
-                builder.part().modelFile(dir == Direction.SOUTH || dir == Direction.WEST ? sideAlt : side).rotationY(dir.getAxis() == Direction.Axis.X ? 90 : 0).addModel()
-                        .condition(joined, true).condition(SortingGateBlock.WHO, who).end();
-                builder.part().modelFile(dir == Direction.SOUTH || dir == Direction.EAST ? noSideAlt : noSide).rotationY(dir == Direction.WEST ? 270 : dir == Direction.SOUTH ? 90 : 0).addModel()
-                        .condition(joined, false).condition(SortingGateBlock.WHO, who).end();
-            }
-        }
-    }
-
     private void factory() {
-        sortingGate();
         brazier();
         fluidValve();
         fluidSpout();
@@ -4882,18 +4242,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
         box(both, "#rail", 0, 2, 15, 16, 16, 16);
         var catwalk = getMultipartBuilder(ModBlocks.CATWALK.get()).part().modelFile(floor).addModel().end();
         CatwalkBlock.SIDES.forEach((side, property) -> catwalk.part().modelFile(rail).rotationY((int) side.getOpposite().toYRot()).addModel().condition(property, CatwalkBlock.Side.RAILING).end());
-
-        BlockModelBuilder deck = part("drawbridge", "drawbridge"), axle = part("drawbridge_axle", "drawbridge"), hinge = part("drawbridge_hinge", "drawbridge");
-        for (BlockModelBuilder model : List.of(deck, hinge)) {
-            box(model, "#metal", 0, 12, 0, 16, 16, 16);
-        }
-        for (BlockModelBuilder model : List.of(axle, hinge)) {
-            box(model.texture("iron", mcLoc("block/iron_block")), "#iron", 0, 9, 12, 16, 12, 16);
-        }
-        ModelFile up = models().getBuilder("drawbridge_up").texture("particle", modLoc("block/drawbridge"));
-        getVariantBuilder(ModBlocks.DRAWBRIDGE.get()).forAllStatesExcept(state -> ConfiguredModel.builder()
-                .modelFile(state.getValue(DrawbridgeBlock.TOP) ? DrawbridgeBlock.isUp(state) ? axle : hinge : DrawbridgeBlock.isUp(state) ? up : deck)
-                .rotationY(((int) state.getValue(DrawbridgeBlock.FACING).toYRot() + 180) % 360).build(), DrawbridgeBlock.POWERED);
 
         BlockModelBuilder plate = part("roller_shutter", "roller_shutter"), top = part("roller_shutter_top", "roller_shutter"), roll = part("roller_shutter_roll", "roller_shutter");
         ModelFile open = models().getBuilder("roller_shutter_open").texture("particle", modLoc("block/roller_shutter"));

@@ -1,16 +1,10 @@
 package io.github.nishiki001.rttc.registry;
 
 import com.google.common.collect.Maps;
-import io.github.nishiki001.rttc.content.zipline.RopeBridgeItem;
 import io.github.nishiki001.rttc.content.gear.FlamethrowerItem;
 import io.github.nishiki001.rttc.content.road.Forklift;
-import io.github.nishiki001.rttc.content.games.PogoStickItem;
 import io.github.nishiki001.rttc.content.collider.BlackHoleItem;
 import io.github.nishiki001.rttc.content.news.NewspaperItem;
-import io.github.nishiki001.rttc.content.road.Bicycle;
-import io.github.nishiki001.rttc.content.road.Walker;
-import io.github.nishiki001.rttc.content.road.Excavator;
-import io.github.nishiki001.rttc.content.road.Biplane;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.balloon.Airship;
 import io.github.nishiki001.rttc.content.balloon.BalloonItem;
@@ -28,7 +22,6 @@ import io.github.nishiki001.rttc.content.builder.BlueprintItem;
 import io.github.nishiki001.rttc.content.builder.BuildersWandItem;
 import io.github.nishiki001.rttc.content.builder.ExchangerItem;
 import io.github.nishiki001.rttc.content.cannon.SupplyFlareItem;
-import io.github.nishiki001.rttc.content.cavegas.SafetyLampItem;
 import io.github.nishiki001.rttc.content.coffee.CoffeeItem;
 import io.github.nishiki001.rttc.content.coffee.TeaItem;
 import io.github.nishiki001.rttc.content.drinks.Brew;
@@ -38,7 +31,6 @@ import io.github.nishiki001.rttc.content.factory.CatwalkItem;
 import io.github.nishiki001.rttc.content.farming.CanningRecipe;
 import io.github.nishiki001.rttc.content.flare.FlareItem;
 import io.github.nishiki001.rttc.content.fluid.TankItem;
-import io.github.nishiki001.rttc.content.games.BalsaGliderItem;
 import io.github.nishiki001.rttc.content.games.BowlingBallItem;
 import io.github.nishiki001.rttc.content.games.DartItem;
 import io.github.nishiki001.rttc.content.games.GolfBallItem;
@@ -79,23 +71,13 @@ import io.github.nishiki001.rttc.content.party.PresentItem;
 import io.github.nishiki001.rttc.content.party.WrappingPaperItem;
 import io.github.nishiki001.rttc.content.pipe.SortingCardItem;
 import io.github.nishiki001.rttc.content.qsd.StorageTabletItem;
-import io.github.nishiki001.rttc.content.qsd.SupplyLinkItem;
 import io.github.nishiki001.rttc.content.radio.PagerItem;
 import io.github.nishiki001.rttc.content.radio.RemoteItem;
 import io.github.nishiki001.rttc.content.rail.CartItem;
 import io.github.nishiki001.rttc.content.rail.ScheduleItem;
-import io.github.nishiki001.rttc.content.road.Bulldozer;
-import io.github.nishiki001.rttc.content.road.Caravan;
-import io.github.nishiki001.rttc.content.road.FireEngine;
-import io.github.nishiki001.rttc.content.road.Helicopter;
-import io.github.nishiki001.rttc.content.road.Hovercraft;
-import io.github.nishiki001.rttc.content.road.MonsterTruck;
-import io.github.nishiki001.rttc.content.road.Motorbike;
 import io.github.nishiki001.rttc.content.road.Mower;
 import io.github.nishiki001.rttc.content.road.RoadCar;
-import io.github.nishiki001.rttc.content.road.Tractor;
 import io.github.nishiki001.rttc.content.road.Trailer;
-import io.github.nishiki001.rttc.content.road.WreckingCrane;
 import io.github.nishiki001.rttc.content.satellite.SatelliteItem;
 import io.github.nishiki001.rttc.content.satellite.TargetMarkerItem;
 import io.github.nishiki001.rttc.content.scrap.ScrapBoxItem;
@@ -247,8 +229,6 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> LEVEL_CROSSING = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.LEVEL_CROSSING);
     public static final DeferredItem<BlockItem> LAUNCH_PAD = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.LAUNCH_PAD);
     public static final DeferredItem<BlockItem> FEEDING_TROUGH = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.FEEDING_TROUGH);
-    public static final DeferredItem<BlockItem> BAIT_POST = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BAIT_POST);
-    public static final DeferredItem<BlockItem> SORTING_GATE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SORTING_GATE);
     public static final DeferredItem<BlockItem> BEEHOUSE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BEEHOUSE);
     public static final DeferredItem<BlockItem> APIARY = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.APIARY);
     public static final DeferredItem<BlockItem> GRAND_APIARY = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.GRAND_APIARY);
@@ -295,8 +275,6 @@ public final class ModItems {
     public static final DeferredItem<Item> ROASTED_COFFEE_BEANS = ModRegistries.ITEMS.registerSimpleItem("roasted_coffee_beans");
     public static final DeferredItem<Item> CUP = ModRegistries.ITEMS.registerSimpleItem("cup");
     public static final DeferredItem<CoffeeItem> COFFEE = ModRegistries.ITEMS.registerItem("coffee", p -> new CoffeeItem(p.stacksTo(16).food(new FoodProperties.Builder().nutrition(1).saturationModifier(0.1F).alwaysEdible().usingConvertsTo(CUP).build())));
-    /** They are what the bush is planted from, too. */
-    public static final DeferredItem<BlockItem> TREMOR_FERN = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.TREMOR_FERN);
     public static final DeferredItem<BlockItem> GLOWCAP = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.GLOWCAP);
     public static final DeferredItem<ItemNameBlockItem> TEA_LEAVES = ModRegistries.ITEMS.register("tea_leaves", () -> new ItemNameBlockItem(ModBlocks.TEA_BUSH.get(), new Item.Properties()));
     public static final DeferredItem<Item> DRIED_TEA = ModRegistries.ITEMS.registerSimpleItem("dried_tea");
@@ -373,7 +351,6 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> BANDED_MARS_STONE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BANDED_MARS_STONE);
     public static final DeferredItem<BlockItem> VOLCANIC_STONE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.VOLCANIC_STONE);
     public static final DeferredItem<BlockItem> SULPHUR_CRUST = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SULPHUR_CRUST);
-    public static final DeferredItem<BlockItem> VOLCANIC_SOIL = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.VOLCANIC_SOIL);
     public static final DeferredItem<BlockItem> MARS_BRICKS = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MARS_BRICKS);
     public static final DeferredItem<BlockItem> NIOBIUM_ORE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.NIOBIUM_ORE);
     public static final DeferredItem<BlockItem> NIOBIUM_BLOCK = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.NIOBIUM_BLOCK);
@@ -413,15 +390,11 @@ public final class ModItems {
     public static final DeferredItem<Item> CHEESE = ModRegistries.ITEMS.registerSimpleItem("cheese", new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.6F).build()));
     public static final DeferredItem<Item> RAW_PIZZA = ModRegistries.ITEMS.registerSimpleItem("raw_pizza");
     public static final DeferredItem<HangGliderItem> HANG_GLIDER = ModRegistries.ITEMS.registerItem("hang_glider", HangGliderItem::new, new Item.Properties().stacksTo(1));
-    public static final DeferredItem<PogoStickItem> POGO_STICK = ModRegistries.ITEMS.registerItem("pogo_stick", PogoStickItem::new, new Item.Properties().stacksTo(1));
     public static final DeferredItem<BlockItem> TRAMPOLINE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.TRAMPOLINE, DyedBlock.item());
-    public static final DeferredItem<BlockItem> CAROUSEL = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.CAROUSEL);
     public static final DeferredItem<BlockItem> WATER_SLIDE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.WATER_SLIDE, DyedBlock.item());
-    public static final DeferredItem<BlockItem> SWING = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SWING);
     public static final DeferredItem<BedItem> SLEEPING_BAG = ModRegistries.ITEMS.register("sleeping_bag", () -> new BedItem(ModBlocks.SLEEPING_BAG.get(), new Item.Properties().stacksTo(16)));
     public static final DeferredItem<BedItem> HAMMOCK = ModRegistries.ITEMS.register("hammock", () -> new BedItem(ModBlocks.HAMMOCK.get(), new Item.Properties().stacksTo(16)));
     public static final DeferredItem<BlockItem> SOFA = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SOFA, DyedBlock.item());
-    public static final DeferredItem<BlockItem> DOMINO = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.DOMINO, DyedBlock.item());
     public static final DeferredItem<BlockItem> HOT_TUB = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.HOT_TUB);
     public static final DeferredItem<BlockItem> SAUNA_STOVE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SAUNA_STOVE);
     public static final DeferredItem<BlockItem> SMOKE_MACHINE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SMOKE_MACHINE, DyedBlock.item());
@@ -440,7 +413,6 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> MAGLEV_RAIL = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MAGLEV_RAIL);
     public static final DeferredItem<BlockItem> MAGLEV_FEEDER = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MAGLEV_FEEDER);
     public static final DeferredItem<CartItem> PASSENGER_CARRIAGE = ModRegistries.ITEMS.registerItem("passenger_carriage", p -> new CartItem(ModEntities.PASSENGER_CARRIAGE, p));
-    public static final DeferredItem<CartItem> DINING_CAR = ModRegistries.ITEMS.registerItem("dining_car", p -> new CartItem(ModEntities.DINING_CAR, p));
     public static final DeferredItem<CartItem> SNOW_PLOUGH = ModRegistries.ITEMS.registerItem("snow_plough", p -> new CartItem(ModEntities.SNOW_PLOUGH, p));
     public static final DeferredItem<CartItem> HANDCAR = ModRegistries.ITEMS.registerItem("handcar", p -> new CartItem(ModEntities.HANDCAR, p));
     public static final DeferredItem<CartItem> TANK_CART = ModRegistries.ITEMS.registerItem("tank_cart", p -> new CartItem(ModEntities.TANK_CART, p));
@@ -448,11 +420,9 @@ public final class ModItems {
     public static final DeferredItem<ElectricToolItem> ELECTRIC_DRILL = ModRegistries.ITEMS.registerItem("electric_drill", ElectricToolItem::drill);
     public static final DeferredItem<BlueprintItem> BLUEPRINT = ModRegistries.ITEMS.registerItem("blueprint", BlueprintItem::new);
     public static final DeferredItem<MagnetItem> MAGNET = ModRegistries.ITEMS.registerItem("magnet", MagnetItem::new);
-    public static final DeferredItem<SupplyLinkItem> SUPPLY_LINK = ModRegistries.ITEMS.registerItem("supply_link", SupplyLinkItem::new);
     public static final DeferredItem<StorageTabletItem> STORAGE_TABLET = ModRegistries.ITEMS.registerItem("storage_tablet", StorageTabletItem::new);
     public static final DeferredItem<SortingCardItem> SORTING_CARD = ModRegistries.ITEMS.registerItem("sorting_card", SortingCardItem::new);
     public static final DeferredItem<StasisCapsuleItem> STASIS_CAPSULE = ModRegistries.ITEMS.registerItem("stasis_capsule", StasisCapsuleItem::new, new Item.Properties().stacksTo(1));
-    public static final DeferredItem<SafetyLampItem> SAFETY_LAMP = ModRegistries.ITEMS.registerItem("safety_lamp", SafetyLampItem::new, new Item.Properties().stacksTo(1));
     public static final DeferredItem<EnderPouchItem> ENDER_POUCH = ModRegistries.ITEMS.registerItem("ender_pouch", EnderPouchItem::new);
     public static final DeferredItem<OreScannerItem> ORE_SCANNER = ModRegistries.ITEMS.registerItem("ore_scanner", OreScannerItem::new);
     public static final DeferredItem<TractorBeamItem> TRACTOR_BEAM = ModRegistries.ITEMS.registerItem("tractor_beam", TractorBeamItem::new);
@@ -492,7 +462,6 @@ public final class ModItems {
     public static final DeferredItem<Item> SCRAP = ModRegistries.ITEMS.registerSimpleItem("scrap");
     public static final DeferredItem<ScrapBoxItem> SCRAP_BOX = ModRegistries.ITEMS.registerItem("scrap_box", ScrapBoxItem::new);
     public static final DeferredItem<Item> COPPER_COIL = ModRegistries.ITEMS.registerSimpleItem("copper_coil");
-    public static final DeferredItem<BlockItem> RAID_SIREN = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.RAID_SIREN);
     public static final DeferredItem<Item> BULLET = ModRegistries.ITEMS.registerSimpleItem("bullet");
     public static final DeferredItem<Item> CIRCUIT = ModRegistries.ITEMS.registerSimpleItem("circuit");
     public static final DeferredItem<BlockItem> MACHINE_CASING = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MACHINE_CASING);
@@ -501,7 +470,7 @@ public final class ModItems {
     public static final List<DeferredItem<BlockItem>> ELECTRIC = Stream.of(ModBlocks.DYNAMO, ModBlocks.COBALT_DYNAMO, ModBlocks.NEODYMIUM_DYNAMO, ModBlocks.SOLAR_PANEL, ModBlocks.INVERTER, ModBlocks.LAMP, ModBlocks.MACERATOR, ModBlocks.ELECTRIC_FURNACE, ModBlocks.PLATE_PRESS, ModBlocks.ELECTROLYZER, ModBlocks.AIR_COMPRESSOR, ModBlocks.CRYOSTAT, ModBlocks.BATTERY_BANK, ModBlocks.BANK_TERMINAL, ModBlocks.SODIUM_CELL, ModBlocks.LITHIUM_CELL, ModBlocks.NIOBIUM_CELL, ModBlocks.RECYCLER, ModBlocks.MATTER_FABRICATOR,
                     ModBlocks.CHARGING_PAD,
                     ModBlocks.SWITCH, ModBlocks.ELECTRICITY_METER, ModBlocks.TRANSFORMER, ModBlocks.LINE_TRANSFORMER, ModBlocks.WINDING, ModBlocks.GOLD_WINDING, ModBlocks.SUPERCONDUCTING_WINDING, ModBlocks.POWER_TERMINAL, ModBlocks.ALTERNATOR, ModBlocks.TESLA_COIL, ModBlocks.SENTRY_GUN, ModBlocks.SEARCHLIGHT, ModBlocks.MOTOR,
-                    ModBlocks.QUARRY, ModBlocks.FILLER, ModBlocks.BUILDER, ModBlocks.LANDMARK, ModBlocks.TELEPORTER, ModBlocks.PROJECTOR, ModBlocks.DISTILLATION_TOWER, ModBlocks.MIXING_TANK, ModBlocks.REFINERY, ModBlocks.DIESEL_ENGINE, ModBlocks.STEAM_TURBINE, ModBlocks.WIND_TURBINE, ModBlocks.VOID_WHEEL, ModBlocks.LAVA_WHEEL, ModBlocks.COOLING_TOWER, ModBlocks.WATER_TURBINE, ModBlocks.REACTOR_CASING, ModBlocks.REACTOR, ModBlocks.URANIUM_ORE, ModBlocks.DEEPSLATE_URANIUM_ORE)
+                    ModBlocks.QUARRY, ModBlocks.FILLER, ModBlocks.BUILDER, ModBlocks.LANDMARK, ModBlocks.TELEPORTER, ModBlocks.PROJECTOR, ModBlocks.DISTILLATION_TOWER, ModBlocks.MIXING_TANK, ModBlocks.REFINERY, ModBlocks.DIESEL_ENGINE, ModBlocks.STEAM_TURBINE, ModBlocks.WIND_TURBINE, ModBlocks.COOLING_TOWER, ModBlocks.WATER_TURBINE, ModBlocks.REACTOR_CASING, ModBlocks.REACTOR, ModBlocks.URANIUM_ORE, ModBlocks.DEEPSLATE_URANIUM_ORE)
             .map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
     public static final DeferredItem<BlockItem> CULTIVATOR = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.CULTIVATOR);
     /** What its tower is made of. */
@@ -564,7 +533,6 @@ public final class ModItems {
     public static final DeferredItem<GolfClubItem> GOLF_CLUB = ModRegistries.ITEMS.registerItem("golf_club", p -> new GolfClubItem(p.stacksTo(1)));
     public static final DeferredItem<BowlingBallItem> BOWLING_BALL = ModRegistries.ITEMS.registerItem("bowling_ball", p -> new BowlingBallItem(p.stacksTo(1)));
     public static final DeferredItem<BlockItem> ARCADE_MACHINE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ARCADE_MACHINE);
-    public static final DeferredItem<BlockItem> CLAW_MACHINE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.CLAW_MACHINE);
     public static final DeferredItem<ConfettiItem> CONFETTI = ModRegistries.ITEMS.registerItem("confetti", ConfettiItem::new);
     public static final DeferredItem<FlareItem> FLARE = ModRegistries.ITEMS.registerItem("flare", p -> new FlareItem(p.stacksTo(16)));
     public static final DeferredItem<GarlandItem> STRING_LIGHTS = ModRegistries.ITEMS.registerItem("string_lights", p -> new GarlandItem(true, p));
@@ -573,32 +541,15 @@ public final class ModItems {
     public static final DeferredItem<RopeItem> STEEL_ROPE = ModRegistries.ITEMS.registerItem("steel_rope", p -> new RopeItem("cable_car", p));
     public static final DeferredItem<BlockItem> ZIP_POST = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ZIP_POST);
     public static final DeferredItem<RopeItem> ZIP_ROPE = ModRegistries.ITEMS.registerItem("zip_rope", p -> new RopeItem("zip_line", p));
-    public static final DeferredItem<BlockItem> TELEGRAPH = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.TELEGRAPH);
-    public static final DeferredItem<BlockItem> TELEGRAPH_POLE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.TELEGRAPH_POLE);
-    public static final DeferredItem<RopeItem> TELEGRAPH_WIRE = ModRegistries.ITEMS.registerItem("telegraph_wire", p -> new RopeItem("telegraph", p));
-    public static final DeferredItem<RopeBridgeItem> ROPE_BRIDGE = ModRegistries.ITEMS.registerItem("rope_bridge", RopeBridgeItem::new);
     public static final DeferredItem<BlockItem> POWER_POLE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.POWER_POLE);
     public static final DeferredItem<RopeItem> POWER_LINE = ModRegistries.ITEMS.registerItem("power_line", p -> new RopeItem("power_line", p));
     /** Light enough to hang over much longer spans. */
     public static final DeferredItem<RopeItem> ALUMINIUM_LINE = ModRegistries.ITEMS.registerItem("aluminium_line", p -> new RopeItem("power_line", p));
     public static final DeferredItem<VehicleItem<Steamboat>> STEAMBOAT = ModRegistries.ITEMS.registerItem("steamboat", p -> new VehicleItem<>(ModEntities.STEAMBOAT, ClipContext.Fluid.ANY, p));
-    public static final DeferredItem<VehicleItem<Bicycle>> BICYCLE = ModRegistries.ITEMS.registerItem("bicycle", p -> new VehicleItem<>(ModEntities.BICYCLE, ClipContext.Fluid.NONE, p));
     public static final DeferredItem<VehicleItem<RoadCar>> ROAD_CAR = ModRegistries.ITEMS.registerItem("road_car", p -> new VehicleItem<>(ModEntities.ROAD_CAR, ClipContext.Fluid.NONE, p));
-    public static final DeferredItem<VehicleItem<Bulldozer>> BULLDOZER = ModRegistries.ITEMS.registerItem("bulldozer", p -> new VehicleItem<>(ModEntities.BULLDOZER, ClipContext.Fluid.NONE, p));
-    public static final DeferredItem<VehicleItem<Excavator>> EXCAVATOR = ModRegistries.ITEMS.registerItem("excavator", p -> new VehicleItem<>(ModEntities.EXCAVATOR, ClipContext.Fluid.NONE, p));
-    public static final DeferredItem<VehicleItem<Hovercraft>> HOVERCRAFT = ModRegistries.ITEMS.registerItem("hovercraft", p -> new VehicleItem<>(ModEntities.HOVERCRAFT, ClipContext.Fluid.ANY, p));
-    public static final DeferredItem<VehicleItem<Walker>> WALKER = ModRegistries.ITEMS.registerItem("walker", p -> new VehicleItem<>(ModEntities.WALKER, ClipContext.Fluid.NONE, p));
-    public static final DeferredItem<VehicleItem<Biplane>> BIPLANE = ModRegistries.ITEMS.registerItem("biplane", p -> new VehicleItem<>(ModEntities.BIPLANE, ClipContext.Fluid.NONE, p));
-    public static final DeferredItem<VehicleItem<Helicopter>> HELICOPTER = ModRegistries.ITEMS.registerItem("helicopter", p -> new VehicleItem<>(ModEntities.HELICOPTER, ClipContext.Fluid.NONE, p));
     public static final DeferredItem<VehicleItem<Mower>> MOWER = ModRegistries.ITEMS.registerItem("mower", p -> new VehicleItem<>(ModEntities.MOWER, ClipContext.Fluid.NONE, p));
-    public static final DeferredItem<VehicleItem<WreckingCrane>> WRECKING_CRANE = ModRegistries.ITEMS.registerItem("wrecking_crane", p -> new VehicleItem<>(ModEntities.WRECKING_CRANE, ClipContext.Fluid.NONE, p));
-    public static final DeferredItem<VehicleItem<Tractor>> TRACTOR = ModRegistries.ITEMS.registerItem("tractor", p -> new VehicleItem<>(ModEntities.TRACTOR, ClipContext.Fluid.NONE, p));
-    public static final DeferredItem<VehicleItem<Motorbike>> MOTORBIKE = ModRegistries.ITEMS.registerItem("motorbike", p -> new VehicleItem<>(ModEntities.MOTORBIKE, ClipContext.Fluid.NONE, p));
-    public static final DeferredItem<VehicleItem<MonsterTruck>> MONSTER_TRUCK = ModRegistries.ITEMS.registerItem("monster_truck", p -> new VehicleItem<>(ModEntities.MONSTER_TRUCK, ClipContext.Fluid.NONE, p));
-    public static final DeferredItem<VehicleItem<FireEngine>> FIRE_ENGINE = ModRegistries.ITEMS.registerItem("fire_engine", p -> new VehicleItem<>(ModEntities.FIRE_ENGINE, ClipContext.Fluid.NONE, p));
     public static final DeferredItem<VehicleItem<Forklift>> FORKLIFT = ModRegistries.ITEMS.registerItem("forklift", p -> new VehicleItem<>(ModEntities.FORKLIFT, ClipContext.Fluid.NONE, p));
     public static final DeferredItem<VehicleItem<Trailer>> TRAILER = ModRegistries.ITEMS.registerItem("trailer", p -> new VehicleItem<>(ModEntities.TRAILER, ClipContext.Fluid.NONE, p));
-    public static final DeferredItem<VehicleItem<Caravan>> CARAVAN = ModRegistries.ITEMS.registerItem("caravan", p -> new VehicleItem<>(ModEntities.CARAVAN, ClipContext.Fluid.NONE, p));
     public static final DeferredItem<BlockItem> LAWN = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.LAWN);
     public static final DeferredItem<VehicleItem<Sledge>> SLEDGE = ModRegistries.ITEMS.registerItem("sledge", p -> new VehicleItem<>(ModEntities.SLEDGE, ClipContext.Fluid.NONE, p));
     public static final DeferredItem<VehicleItem<BumperCar>> BUMPER_CAR = ModRegistries.ITEMS.registerItem("bumper_car", p -> new VehicleItem<>(ModEntities.BUMPER_CAR, ClipContext.Fluid.NONE, p));
@@ -608,7 +559,6 @@ public final class ModItems {
     public static final DeferredItem<EmptyBalloonItem> EMPTY_BALLOON = ModRegistries.ITEMS.registerItem("empty_balloon", EmptyBalloonItem::new);
     public static final DeferredItem<GasBalloonItem> BALLOON = ModRegistries.ITEMS.registerItem("balloon", GasBalloonItem::new);
     public static final DeferredItem<KiteItem> KITE = ModRegistries.ITEMS.registerItem("kite", p -> new KiteItem(p.stacksTo(1)));
-    public static final DeferredItem<BalsaGliderItem> BALSA_GLIDER = ModRegistries.ITEMS.registerItem("balsa_glider", p -> new BalsaGliderItem(p.stacksTo(1)));
     public static final DeferredItem<BalloonItem> HOT_AIR_BALLOON = ModRegistries.ITEMS.registerItem("hot_air_balloon", BalloonItem::new);
     public static final DeferredItem<BlockItem> GAUGE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.GAUGE);
     public static final List<DeferredItem<BlockItem>> NEON_TUBES = ModBlocks.NEON_TUBES.values().stream().map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
@@ -628,7 +578,6 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> CUCKOO_CLOCK = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.CUCKOO_CLOCK);
     public static final DeferredItem<BlockItem> KEYPAD = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.KEYPAD);
     public static final DeferredItem<DoubleHighBlockItem> STEEL_DOOR = ModRegistries.ITEMS.registerItem("steel_door", p -> new DoubleHighBlockItem(ModBlocks.STEEL_DOOR.get(), p));
-    public static final DeferredItem<BlockItem> VAULT_DOOR = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.VAULT_DOOR);
     public static final DeferredItem<BlockItem> STEEL_TRAPDOOR = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STEEL_TRAPDOOR);
     public static final DeferredItem<BlockItem> RADIO = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.RADIO);
     public static final DeferredItem<PagerItem> PAGER = ModRegistries.ITEMS.registerItem("pager", PagerItem::new);
@@ -638,7 +587,7 @@ public final class ModItems {
     public static final List<DeferredItem<BlockItem>> MASONRY = ModBlocks.MASONRY.stream().flatMap(stone -> Stream.of(stone.stairs(), stone.slab(), stone.wall())).map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
     /** The other factory blocks. */
     public static final List<DeferredItem<BlockItem>> FACTORY = Stream.concat(
-            Stream.of(ModBlocks.STEEL_BEAM, ModBlocks.COPPER_SCAFFOLDING, ModBlocks.SHUTTER, ModBlocks.DRAWBRIDGE, ModBlocks.HAZARD_BLOCK, ModBlocks.FACTORY_WINDOW, ModBlocks.CHAIN_LINK_FENCE),
+            Stream.of(ModBlocks.STEEL_BEAM, ModBlocks.COPPER_SCAFFOLDING, ModBlocks.SHUTTER, ModBlocks.HAZARD_BLOCK, ModBlocks.FACTORY_WINDOW, ModBlocks.CHAIN_LINK_FENCE),
             ModBlocks.SHEETS.stream().flatMap(sheet -> Stream.of(sheet.block(), sheet.stairs(), sheet.slab()))).map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
 
     public static final DeferredItem<Item> BRONZE_ROTOR = ModRegistries.ITEMS.registerSimpleItem("bronze_rotor", new Item.Properties().stacksTo(1));
@@ -659,11 +608,9 @@ public final class ModItems {
             EXPORT_PORT = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.EXPORT_PORT);
     public static final DeferredItem<BlockItem> STORE_DESK = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STORE_DESK);
     public static final DeferredItem<BlockItem> TABLE_LAMP = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.TABLE_LAMP, DyedBlock.item());
-    public static final DeferredItem<BlockItem> CHANDELIER = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.CHANDELIER, DyedBlock.item());
     public static final DeferredItem<BlockItem> SCARECROW = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SCARECROW, DyedBlock.item());
     public static final DeferredItem<BlockItem> LAVA_LAMP = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.LAVA_LAMP, DyedBlock.item());
     public static final DeferredItem<BlockItem> WIND_CHIMES = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.WIND_CHIMES);
-    public static final DeferredItem<BlockItem> THEREMIN = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.THEREMIN);
     public static final DeferredItem<PresentItem> PRESENT = ModRegistries.ITEMS.register("present", () -> new PresentItem(ModBlocks.PRESENT.get(), DyedBlock.item().stacksTo(1)));
     public static final DeferredItem<WrappingPaperItem> WRAPPING_PAPER = ModRegistries.ITEMS.registerItem("wrapping_paper", WrappingPaperItem::new);
     public static final DeferredItem<BlockItem> CURTAIN = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.CURTAIN, DyedBlock.item());
@@ -674,7 +621,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> LOADING_STATION = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.LOADING_STATION);
     public static final DeferredItem<BlockItem> WATER_TOWER = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.WATER_TOWER);
     /** The controller first. */
-    public static final List<DeferredItem<BlockItem>> FUSION = Stream.of(ModBlocks.FUSION_REACTOR, ModBlocks.TITANIUM_SHELL, ModBlocks.FUSION_COIL, ModBlocks.ARC_FURNACE, ModBlocks.PARTICLE_COLLIDER, ModBlocks.RADIO_TELESCOPE, ModBlocks.ELECTROLYSIS_HALL, ModBlocks.ASTEROID_CATCHER, ModBlocks.INDUCTION_SPIRE, ModBlocks.ATMOSPHERE_SPIRE, ModBlocks.LEACHING_PLANT, ModBlocks.CRYSTAL_VAT, ModBlocks.CORE_LASER, ModBlocks.LASER_LENS, ModBlocks.SPACE_ELEVATOR, ModBlocks.ORBITAL_DOCK, ModBlocks.WARP_GATE, ModBlocks.SUPPLY_CANNON).map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
+    public static final List<DeferredItem<BlockItem>> FUSION = Stream.of(ModBlocks.FUSION_REACTOR, ModBlocks.TITANIUM_SHELL, ModBlocks.FUSION_COIL, ModBlocks.ARC_FURNACE, ModBlocks.PARTICLE_COLLIDER, ModBlocks.RADIO_TELESCOPE, ModBlocks.ELECTROLYSIS_HALL, ModBlocks.INDUCTION_SPIRE, ModBlocks.ATMOSPHERE_SPIRE, ModBlocks.LEACHING_PLANT, ModBlocks.CRYSTAL_VAT, ModBlocks.CORE_LASER, ModBlocks.LASER_LENS, ModBlocks.SPACE_ELEVATOR, ModBlocks.ORBITAL_DOCK, ModBlocks.WARP_GATE, ModBlocks.SUPPLY_CANNON).map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
     public static final DeferredItem<SupplyFlareItem> SUPPLY_FLARE = ModRegistries.ITEMS.register("supply_flare", () -> new SupplyFlareItem(ModBlocks.SUPPLY_POD.get(), new Item.Properties().stacksTo(16)));
     /** Seed press, fermenter, bio refinery and the generator that burns what they make. */
     public static final List<DeferredItem<BlockItem>> BIOFUEL = Stream.of(ModBlocks.SEED_PRESS, ModBlocks.FERMENTER, ModBlocks.BIO_REFINERY, ModBlocks.COMBUSTION_GENERATOR)
@@ -723,7 +670,6 @@ public final class ModItems {
         }
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.WATER_WHEEL));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.HORSE_MILL));
-        items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.TREADWHEEL));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.WINDMILL));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SAW));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BELLOWS));
@@ -744,9 +690,7 @@ public final class ModItems {
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SMOKESTACK));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STEAM_HOOD));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SINTER));
-        items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MINERAL_TRAP));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.DREDGE));
-        items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SMOKER_STONE));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SALT_CRUST));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.PEAT));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.DRIED_PEAT));

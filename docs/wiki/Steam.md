@@ -37,7 +37,6 @@ Put it on the vent. It gives **200 mB of steam a second, as much as a Boiler, wi
 
 - What uses the steam **touches the hood**, or gets it through [fluid pipes](Pipes.md#fluid-pipes). Pipes may start at the top or at any side.
 - Machines that touch it come first. Pipes and [tanks](Tanks.md) get what is above half pressure, as with a boiler.
-- The hood also catches [gas in caves](Oil.md#gas-in-caves).
 - Nobody can carry a vent home. So either you build your workshop at the spring, or you lead the steam to it. For more steam in one place you need boilers, or much later a [Geothermal Well](Nuclear.md#geothermal-well).
 
 ## Large Boilers
@@ -85,13 +84,10 @@ A tall kettle on a firebox, in two sizes of power. Both are **3 wide, 3 deep and
 | Brick | Bronze Plate | Brick |
 | Brick | | Brick |
 
-**A chimney for anything with a fire**, and one that saves coal.
+**A chimney for looks.** It smokes by itself, and one sees that from far away.
 
-- Put the first one **on or beside** a furnace, a boiler, a bloomery, a crucible, a coke oven, a blast furnace, a combustion generator or an arc furnace. With a big machine any of its walls will do, on the outside.
-- **Right-click it with more of them**, and they go on top, up to 32 blocks high.
-- A **boiler burns 2% less coal for each block**, and gas as well, up to 20% with ten blocks. A second one at the same boiler adds nothing.
-- It smokes while the fire burns. Leave the top open.
-- Right-click it with an empty hand to see how much it saves.
+- Put it where you like. **Right-click it with more of them**, and they go on top, up to 32 blocks high.
+- Right-click it with an **empty hand** to switch the smoke off and on.
 
 ## Steam Engine
 

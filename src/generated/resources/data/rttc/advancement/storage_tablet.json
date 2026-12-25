@@ -1,5 +1,5 @@
 {
-  "parent": "rttc:supply_link",
+  "parent": "rttc:quantum_storage",
   "criteria": {
     "done": {
       "conditions": {

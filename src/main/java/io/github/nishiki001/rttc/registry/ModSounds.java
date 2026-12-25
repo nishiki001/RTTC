@@ -18,9 +18,6 @@ public final class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> CALLIOPE =
             ModRegistries.SOUND_EVENTS.register("calliope", () -> SoundEvent.createFixedRangeEvent(RTTC.id("calliope"), CALLIOPE_RANGE));
 
-    /** An A of 440 Hz that is repeated without a gap. */
-    public static final DeferredHolder<SoundEvent, SoundEvent> THEREMIN = ModRegistries.SOUND_EVENTS.register("theremin", id -> SoundEvent.createVariableRangeEvent(id));
-
     /** Of a split-flap board. */
     public static final DeferredHolder<SoundEvent, SoundEvent> FLAPS = ModRegistries.SOUND_EVENTS.register("flaps", id -> SoundEvent.createVariableRangeEvent(id));
 

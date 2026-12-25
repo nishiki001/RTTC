@@ -2,7 +2,6 @@ package io.github.nishiki001.rttc.content.factory;
 
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.registry.ModBlocks;
-import io.github.nishiki001.rttc.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
@@ -10,15 +9,12 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.GameType;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.PipeBlock;
 import net.minecraft.world.level.block.Rotation;
@@ -231,62 +227,7 @@ public final class FactoryTests {
         h.succeed();
     }
 
-    /** Two leaves from both banks: up together, nobody can stand on them until they are down again, and then whoever was in the way stands on top. */
-    @GameTest(template = "empty", timeoutTicks = 200)
-    public static void drawbridgeGoesUpAndDown(GameTestHelper h) {
-        BlockState east = ModBlocks.DRAWBRIDGE.get().defaultBlockState().setValue(DrawbridgeBlock.FACING, Direction.EAST), west = east.setValue(DrawbridgeBlock.FACING, Direction.WEST);
-        for (int z = 2; z <= 3; z++) {
-            for (int i = 1; i <= 3; i++) { // from the tips to the banks, so that each one hears of the next
-                h.setBlock(new BlockPos(4 - i, 2, z), east);
-                h.setBlock(new BlockPos(3 + i, 2, z), west);
-            }
-        }
-        BlockPos axle = new BlockPos(1, 2, 2), middle = new BlockPos(3, 2, 3), other = new BlockPos(6, 2, 3);
-        h.assertTrue(isAxle(h, axle) && isAxle(h, other) && !isAxle(h, middle) && !isAxle(h, middle.east()), "an axle at each bank only");
-        h.assertTrue(!shape(h, middle).isEmpty() && shape(h, middle).max(Direction.Axis.Y) == 1, "one can walk on it");
-        h.setBlock(axle.west(), Blocks.REDSTONE_BLOCK);
-        h.assertTrue(h.getBlockState(other).getValue(DrawbridgeBlock.OPEN) && shape(h, middle).isEmpty() && !shape(h, axle).isEmpty(), "both leaves should go up, and the axle stay");
-        Pig pig = h.spawnWithNoFreeWill(EntityType.PIG, Vec3.atBottomCenterOf(middle));
-        pig.setNoGravity(true);
-        h.runAfterDelay(DrawbridgeBlock.TIME + 5, () -> {
-            h.assertTrue(!h.getBlockState(middle).getValue(DrawbridgeBlock.MOVING) && shape(h, middle).isEmpty(), "should be up");
-            h.setBlock(axle.west(), Blocks.AIR);
-            h.assertTrue(!h.getBlockState(middle).getValue(DrawbridgeBlock.OPEN) && shape(h, middle).isEmpty(), "still on its way down");
-        });
-        h.runAfterDelay(2 * DrawbridgeBlock.TIME + 10, () -> {
-            h.assertTrue(!shape(h, middle).isEmpty() && !shape(h, other).isEmpty() && !h.getBlockState(axle).getValue(DrawbridgeBlock.MOVING), "should be down");
-            h.assertTrue(pig.getY() >= h.absolutePos(middle).getY() + 0.99, "the pig should stand on it, is at " + (pig.getY() - h.absolutePos(middle).getY()));
-            h.succeed();
-        });
-    }
-
-    private static boolean isAxle(GameTestHelper h, BlockPos pos) {
-        return h.getBlockState(pos).getValue(DrawbridgeBlock.TOP) && h.getLevel().getBlockEntity(h.absolutePos(pos)) instanceof DrawbridgeBlockEntity;
-    }
-
     private static VoxelShape shape(GameTestHelper h, BlockPos pos) {
         return h.getBlockState(pos).getCollisionShape(h.getLevel(), h.absolutePos(pos));
-    }
-
-    /** Out from the bank whatever way the player looks, and not longer than it may be. */
-    @GameTest(template = "empty")
-    public static void drawbridgeGrowsFromTheBank(GameTestHelper h) {
-        BlockPos bank = h.absolutePos(new BlockPos(3, 60, 3)); // above the walls of the arena
-        h.getLevel().setBlockAndUpdate(bank, Blocks.STONE.defaultBlockState());
-        Player player = h.makeMockPlayer(GameType.CREATIVE);
-        player.setYRot(Direction.WEST.toYRot());
-        ItemStack stack = new ItemStack(ModBlocks.DRAWBRIDGE, 64);
-        Block bridge = ModBlocks.DRAWBRIDGE.get();
-        for (int i = 0; i <= DrawbridgeBlock.LONGEST; i++) {
-            BlockPos last = bank.east(i);
-            boolean placed = stack.useOn(new UseOnContext(h.getLevel(), player, InteractionHand.MAIN_HAND, stack, new BlockHitResult(Vec3.atCenterOf(last), Direction.EAST, last, false))).consumesAction();
-            h.assertTrue(placed == i < DrawbridgeBlock.LONGEST, "number " + (i + 1) + (placed ? " should not fit" : " should fit"));
-        }
-        BlockState tip = h.getLevel().getBlockState(bank.east(DrawbridgeBlock.LONGEST));
-        h.assertTrue(tip.is(bridge) && tip.getValue(DrawbridgeBlock.FACING) == Direction.EAST && !tip.getValue(DrawbridgeBlock.TOP), "should point away from the bank");
-        for (int i = 0; i <= DrawbridgeBlock.LONGEST; i++) {
-            h.getLevel().removeBlock(bank.east(i), false);
-        }
-        h.succeed();
     }
 }

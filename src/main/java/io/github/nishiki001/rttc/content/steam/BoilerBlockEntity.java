@@ -53,9 +53,6 @@ public class BoilerBlockEntity extends BlockEntity implements Panelled, SteamSou
     private int steam, burning, boiled;
     /** From 0 to warmUp. A full boiler stays hot without a fire. */
     private int heat;
-    /** What a chimney does for it, until when, and percents of a tick that have been saved. */
-    private int draught, saved;
-    private long drawnUntil;
     private boolean heating = true;
     private boolean pressure; // from READY until it is empty, for all users alike
 
@@ -138,12 +135,7 @@ public class BoilerBlockEntity extends BlockEntity implements Panelled, SteamSou
         boolean lit = this.heating && this.tank.getFluidAmount() >= WATER && (this.burning > 0 || hasFuel())
                 && isWhole() && (this.burning > 0 || refuel());
         if (lit) {
-            this.saved += this.level.getGameTime() < this.drawnUntil ? this.draught : 0;
-            if (this.saved < 100) {
-                this.burning -= this.coal;
-            } else {
-                this.saved -= 100;
-            }
+            this.burning -= this.coal;
             this.heat = Math.min(this.warmUp, this.heat + 1);
             int made = STEAM_PER_TICK * this.size;
             if (this.heat < this.warmUp) {
@@ -188,15 +180,6 @@ public class BoilerBlockEntity extends BlockEntity implements Panelled, SteamSou
             this.steam -= Mth.positiveCeilDiv(used, MB);
             this.pressure = this.steam > 0;
             level.blockEntityChanged(this.worldPosition);
-        }
-    }
-
-    /** From a chimney, for so many ticks: it saves this many percent of its coal. With several only the best counts. */
-    void draw(int percent, int ticks) {
-        long now = this.level.getGameTime();
-        if (now >= this.drawnUntil || percent >= this.draught) {
-            this.draught = percent;
-            this.drawnUntil = now + ticks;
         }
     }
 

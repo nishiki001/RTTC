@@ -1,7 +1,0 @@
-{
-  "type": "rttc:volcano",
-  "biomes": "#rttc:has_structure/volcano",
-  "step": "surface_structures",
-  "terrain_adaptation": "none",
-  "spawn_overrides": {}
-}

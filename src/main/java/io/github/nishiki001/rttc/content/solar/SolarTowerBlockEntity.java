@@ -1,6 +1,5 @@
 package io.github.nishiki001.rttc.content.solar;
 
-import io.github.nishiki001.rttc.content.comfort.HotTubBlock;
 import io.github.nishiki001.rttc.content.electric.SolarPanelBlock;
 import io.github.nishiki001.rttc.content.fluid.SavedTank;
 import io.github.nishiki001.rttc.content.fluid.TankAccess;

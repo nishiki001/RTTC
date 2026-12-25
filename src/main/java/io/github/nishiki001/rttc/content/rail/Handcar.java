@@ -20,7 +20,7 @@ public class Handcar extends PaintedCart {
     static final double ALONE = 0.25, TOGETHER = 0.4;
     /** What one of them adds in a tick. */
     private static final double PUSH = 0.016;
-    /** For each block and rider, as on a bicycle. */
+    /** For each block and rider. */
     private static final float TIRING = 0.03F;
     private static final double SEAT = 0.68, HEIGHT = 0.32;
     /** Blocks for one time up and down. */

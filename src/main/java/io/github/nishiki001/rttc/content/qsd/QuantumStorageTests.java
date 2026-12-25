@@ -36,8 +36,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
-import net.minecraft.world.item.crafting.CraftingInput;
-import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -390,8 +388,8 @@ public final class QuantumStorageTests {
     }
 
     /** A supply link fills up the hand from it: only what is used by hand, only from a whole device in the same world, and also when that isn't loaded. */
-    @GameTest(template = "empty", batch = "supply_link")
-    public static void supplyLinkFillsTheHand(GameTestHelper h) {
+    @GameTest(template = "empty", batch = "storage_tablet")
+    public static void tabletFillsTheHand(GameTestHelper h) {
         ServerLevel level = h.getLevel();
         QuantumStorageBlockEntity storage = build(h);
         Stock stock = storage.stock(level);
@@ -399,37 +397,37 @@ public final class QuantumStorageTests {
         stock.put(new ItemStack(Items.TORCH, 20));
         stock.put(new ItemStack(Items.DIAMOND, 9));
         Player player = h.makeMockPlayer(GameType.SURVIVAL);
-        ItemStack link = ModItems.SUPPLY_LINK.toStack(), torches = new ItemStack(Items.TORCH, 31), diamond = new ItemStack(Items.DIAMOND);
-        link.set(ModDataComponents.ENERGY, 3 * SupplyLinkItem.JOULES);
-        h.assertTrue(SupplyLinkItem.problem(level, link) != null, "not linked yet");
+        ItemStack link = ModItems.STORAGE_TABLET.toStack(), torches = new ItemStack(Items.TORCH, 31), diamond = new ItemStack(Items.DIAMOND);
+        link.set(ModDataComponents.ENERGY, 3 * StorageTabletItem.JOULES);
+        h.assertTrue(StorageTabletItem.problem(level, link) != null, "not linked yet");
         player.setItemInHand(InteractionHand.MAIN_HAND, link);
         link.onItemUseFirst(new UseOnContext(player, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(h.absolutePos(AT)), Direction.NORTH, h.absolutePos(AT), false)));
-        SupplyLinkItem.fill(level, link, torches);
-        h.assertTrue(torches.getCount() == 64 && stock.counts().getInt(torches) == 51 && EnergyItem.energy(link) == 2 * SupplyLinkItem.JOULES, "33 torches came");
-        SupplyLinkItem.fill(level, link, torches);
-        SupplyLinkItem.fill(level, link, diamond);
-        h.assertTrue(diamond.getCount() == 1 && EnergyItem.energy(link) == 2 * SupplyLinkItem.JOULES, "nothing to do for a full stack, nor for a diamond");
+        StorageTabletItem.fill(level, link, torches);
+        h.assertTrue(torches.getCount() == 64 && stock.counts().getInt(torches) == 51 && EnergyItem.energy(link) == 2 * StorageTabletItem.JOULES, "33 torches came");
+        StorageTabletItem.fill(level, link, torches);
+        StorageTabletItem.fill(level, link, diamond);
+        h.assertTrue(diamond.getCount() == 1 && EnergyItem.energy(link) == 2 * StorageTabletItem.JOULES, "nothing to do for a full stack, nor for a diamond");
         torches.setCount(5);
         h.setBlock(AT.above(3), Blocks.AIR); // an edge
         h.runAfterDelay(100, () -> {
-            SupplyLinkItem.fill(level, link, torches);
+            StorageTabletItem.fill(level, link, torches);
             h.assertTrue(torches.getCount() == 5, "not whole");
             QuantumStore store = QuantumStore.of(level.getServer(), storage.id(level));
             BlockPos far = h.absolutePos(AT).north(18_000);
             store.setOwner(GlobalPos.of(level.dimension(), far));
-            SupplyLinkItem.fill(level, link, torches);
+            StorageTabletItem.fill(level, link, torches);
             h.assertTrue(torches.getCount() == 56 && store.count(torches) == 0 && !level.isLoaded(far), "the last 51, and nothing loads");
             store.setOwner(GlobalPos.of(Level.NETHER, far));
-            h.assertTrue(SupplyLinkItem.problem(level, link) != null, "not between worlds");
+            h.assertTrue(StorageTabletItem.problem(level, link) != null, "not between worlds");
             store.setOwner(null);
-            h.assertTrue(SupplyLinkItem.problem(level, link) != null, "nor when it is packed up");
+            h.assertTrue(StorageTabletItem.problem(level, link) != null, "nor when it is packed up");
             store.setOwner(GlobalPos.of(level.dimension(), h.absolutePos(AT)));
             h.succeed();
         });
     }
 
     /** The same screen in the hand: also while nobody is at the storage, but only as long as one holds it, in the same world. */
-    @GameTest(template = "empty", batch = "supply_link")
+    @GameTest(template = "empty", batch = "storage_tablet")
     public static void tabletOpensTheStorage(GameTestHelper h) {
         ServerLevel level = h.getLevel();
         QuantumStorageBlockEntity storage = build(h);
@@ -469,16 +467,4 @@ public final class QuantumStorageTests {
         h.succeed();
     }
 
-    /** It is made out of a link, and stays linked and charged. */
-    @GameTest(template = "empty")
-    public static void tabletKeepsTheLink(GameTestHelper h) {
-        ItemStack link = ModItems.SUPPLY_LINK.toStack(), shell = new ItemStack(Items.SHULKER_SHELL), plate = ModItems.TITANIUM_PLATE.toStack(), none = ItemStack.EMPTY;
-        UUID id = UUID.randomUUID();
-        link.set(ModDataComponents.STORE, id);
-        link.set(ModDataComponents.ENERGY, 1234);
-        CraftingInput input = CraftingInput.of(3, 3, List.of(none, shell, none, plate, link, plate, none, new ItemStack(ModBlocks.STORE_DESK), none));
-        ItemStack made = h.getLevel().getRecipeManager().getRecipeFor(RecipeType.CRAFTING, input, h.getLevel()).map(r -> r.value().assemble(input, h.getLevel().registryAccess())).orElse(none);
-        h.assertTrue(made.is(ModItems.STORAGE_TABLET) && id.equals(made.get(ModDataComponents.STORE)) && EnergyItem.energy(made) == 1234, "a linked tablet");
-        h.succeed();
-    }
 }

@@ -79,22 +79,6 @@ Gusts come and go. The alternator doesn't mind and makes less for a while, but o
 - **Dye** it in the crafting grid.
 - In a **thunderstorm** lightning finds it about once a minute. That hurts a lot, but it puts 50 kJ into the [batteries and tools](Gear.md#battery) you carry.
 
-## Balsa Glider
-
-![A glider on its way](images/balsa_glider.png)
-
-| | | |
-|---|---|---|
-| Oak Slab | Stick | Oak Slab |
-| | Paper | |
-
-A toy that really flies, out of any wooden slabs. **Hold right-click and let go** to throw it: the longer you hold, the harder.
-
-- A soft throw, straight ahead, glides evenly: 8 blocks forward for each block down. So a tower or a hill makes long flights.
-- A harder one bobs up and down, and with all your strength it turns a **loop**.
-- When it is down, it tells you how far it came, and it **remembers its best flight**. Walk over it to pick it up, or right-click it if it hangs in a tree.
-- **Dye** it in the crafting grid. On the Moon it falls like a stone, because there is no air.
-
 ## Storms
 
 One windmill at its best makes up to 780 Nm in rain, and wooden shafts take 800. In a **thunderstorm** it makes up to 1200, and

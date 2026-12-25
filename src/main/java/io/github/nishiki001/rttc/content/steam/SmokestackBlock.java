@@ -5,6 +5,8 @@ import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
@@ -30,18 +32,18 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** One part of a chimney. The lowest one looks for a fire, the highest one smokes. */
+/** One part of a chimney, for looks. The highest one smokes, until somebody switches it off with an empty hand. */
 public class SmokestackBlock extends BaseEntityBlock {
     public static final MapCodec<SmokestackBlock> CODEC = simpleCodec(SmokestackBlock::new);
     public static final BooleanProperty FOOT = BooleanProperty.create("foot"), TOP = BooleanProperty.create("top");
-    /** Of the foot: whether there is a fire. */
+    /** The same in all parts. */
     public static final BooleanProperty SMOKING = BooleanProperty.create("smoking");
     public static final int HIGHEST = 32;
     private static final VoxelShape SHAFT = box(2, 0, 2, 14, 16, 14), PLINTH = box(0, 0, 0, 16, 6, 16), RIM = box(1, 11, 1, 15, 16, 15);
 
     public SmokestackBlock(Properties properties) {
         super(properties);
-        registerDefaultState(defaultBlockState().setValue(FOOT, true).setValue(TOP, true).setValue(SMOKING, false));
+        registerDefaultState(defaultBlockState().setValue(FOOT, true).setValue(TOP, true).setValue(SMOKING, true));
     }
 
     @Override
@@ -55,13 +57,13 @@ public class SmokestackBlock extends BaseEntityBlock {
     }
 
     private BlockState joined(BlockGetter level, BlockPos pos, BlockState state) {
-        boolean foot = !level.getBlockState(pos.below()).is(this);
-        return state.setValue(FOOT, foot).setValue(TOP, !level.getBlockState(pos.above()).is(this)).setValue(SMOKING, foot && state.getValue(SMOKING));
+        return state.setValue(FOOT, !level.getBlockState(pos.below()).is(this)).setValue(TOP, !level.getBlockState(pos.above()).is(this));
     }
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return joined(context.getLevel(), context.getClickedPos(), defaultBlockState());
+        BlockState below = context.getLevel().getBlockState(context.getClickedPos().below());
+        return joined(context.getLevel(), context.getClickedPos(), below.is(this) ? below : defaultBlockState());
     }
 
     @Override
@@ -101,8 +103,13 @@ public class SmokestackBlock extends BaseEntityBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!level.isClientSide && level.getBlockEntity(foot(level, pos)) instanceof SmokestackBlockEntity stack) {
-            player.displayClientMessage(stack.describe(), true);
+        if (!level.isClientSide) {
+            boolean smoking = !state.getValue(SMOKING);
+            BlockPos foot = foot(level, pos), opening = opening(level, pos);
+            for (BlockPos part : BlockPos.betweenClosed(foot, opening.below())) {
+                level.setBlock(part, level.getBlockState(part).setValue(SMOKING, smoking), Block.UPDATE_CLIENTS);
+            }
+            level.playSound(null, pos, SoundEvents.IRON_TRAPDOOR_CLOSE, SoundSource.BLOCKS, 0.5F, smoking ? 1.2F : 0.8F);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
@@ -131,9 +138,6 @@ public class SmokestackBlock extends BaseEntityBlock {
     @Nullable
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        if (!state.getValue(FOOT) || level.isClientSide && !state.getValue(SMOKING)) {
-            return null;
-        }
-        return createTickerHelper(type, ModBlockEntities.SMOKESTACK.get(), level.isClientSide ? SmokestackBlockEntity::clientTick : SmokestackBlockEntity::serverTick);
+        return level.isClientSide && state.getValue(TOP) && state.getValue(SMOKING) ? createTickerHelper(type, ModBlockEntities.SMOKESTACK.get(), SmokestackBlockEntity::clientTick) : null;
     }
 }

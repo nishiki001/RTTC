@@ -3,7 +3,6 @@ package io.github.nishiki001.rttc.client;
 import io.github.nishiki001.rttc.content.balloon.GasBalloonItem;
 import io.github.nishiki001.rttc.content.balloon.KiteItem;
 import io.github.nishiki001.rttc.content.flare.FlareItem;
-import io.github.nishiki001.rttc.content.games.BalsaGliderItem;
 import io.github.nishiki001.rttc.content.games.GolfBallItem;
 import io.github.nishiki001.rttc.content.paint.DyedBlock;
 import io.github.nishiki001.rttc.content.party.GarlandItem;
@@ -16,7 +15,6 @@ import java.util.stream.Stream;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.client.dev.DevShots;
 import io.github.nishiki001.rttc.content.carrier.SlidePayload;
-import io.github.nishiki001.rttc.content.cavegas.SafetyLampItem;
 import io.github.nishiki001.rttc.content.electric.FlashPayload;
 import io.github.nishiki001.rttc.content.gear.BackpackItem;
 import io.github.nishiki001.rttc.content.manual.ManualItem;
@@ -66,7 +64,6 @@ public final class RTTCClient {
 
     public RTTCClient(IEventBus modBus, ModContainer container) {
         modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(() -> {
-            ItemProperties.register(ModItems.SAFETY_LAMP.get(), RTTC.id("gas"), (lamp, level, holder, seed) -> SafetyLampItem.isBlue(lamp) ? 1 : 0);
             ItemProperties.register(ModItems.STASIS_CAPSULE.get(), RTTC.id("full"), (capsule, level, holder, seed) -> StasisCapsuleItem.isFull(capsule) ? 1 : 0);
             ItemProperties.register(ModItems.SORTING_CARD.get(), RTTC.id("kind"), (card, level, holder, seed) -> SortingCardItem.kind(card).ordinal());
         }));
@@ -99,15 +96,12 @@ public final class RTTCClient {
         });
         modBus.addListener(EntityRenderersEvent.RegisterRenderers.class, e -> {
             e.registerBlockEntityRenderer(ModBlockEntities.HORSE_MILL.get(), HorseMillRenderer::new);
-            e.registerBlockEntityRenderer(ModBlockEntities.CAROUSEL.get(), CarouselRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.WATER_WHEEL.get(), RotorRenderer.WaterWheel::new);
-            e.registerBlockEntityRenderer(ModBlockEntities.TREADWHEEL.get(), RotorRenderer.Treadwheel::new);
             e.registerBlockEntityRenderer(ModBlockEntities.WINDMILL.get(), RotorRenderer.Windmill::new);
             e.registerBlockEntityRenderer(ModBlockEntities.BELLOWS.get(), BellowsRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.AGITATED_VAT.get(), AgitatedVatRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.STEAM_ENGINE.get(), SteamRenderers.Engine::new);
             e.registerEntityRenderer(ModEntities.DYNAMITE.get(), ThrownItemRenderer::new);
-            e.registerEntityRenderer(ModEntities.LAVA_BOMB.get(), context -> new ThrownItemRenderer<>(context, 3, true));
             e.registerEntityRenderer(ModEntities.BLACK_HOLE.get(), BlackHoleRenderer::new);
             e.registerEntityRenderer(ModEntities.WEATHER_ROCKET.get(), context -> new ThrownItemRenderer<>(context, 2, true));
             e.registerEntityRenderer(ModEntities.SAUCER.get(), SaucerRenderer::new);
@@ -123,7 +117,6 @@ public final class RTTCClient {
             e.registerEntityRenderer(ModEntities.DART.get(), DartRenderer::new);
             e.registerEntityRenderer(ModEntities.GOLF_BALL.get(), GolfBallRenderer::new);
             e.registerEntityRenderer(ModEntities.KITE.get(), KiteRenderer::new);
-            e.registerEntityRenderer(ModEntities.BALSA_GLIDER.get(), BalsaGliderRenderer::new);
             e.registerEntityRenderer(ModEntities.FLARE.get(), FlareRenderer::new);
             e.registerEntityRenderer(ModEntities.BOWLING_BALL.get(), BowlingBallRenderer::new);
             e.registerEntityRenderer(ModEntities.TUBE_RIDE.get(), NoopRenderer::new);
@@ -131,20 +124,14 @@ public final class RTTCClient {
             e.registerEntityRenderer(ModEntities.GRAPPLE_HOOK.get(), GrappleHookRenderer::new);
             e.registerEntityRenderer(ModEntities.ZIP_SEAT.get(), NoopRenderer::new);
             e.registerEntityRenderer(ModEntities.SOFA_SEAT.get(), NoopRenderer::new);
-            e.registerEntityRenderer(ModEntities.SWING_SEAT.get(), NoopRenderer::new);
-            e.registerEntityRenderer(ModEntities.CAROUSEL_SEAT.get(), NoopRenderer::new);
             e.registerEntityRenderer(ModEntities.SLIDE_RIDE.get(), NoopRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.DISPLAY_BOARD.get(), DisplayBoardRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.MAP_BOARD.get(), MapBoardRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.NOTICE_BOARD.get(), NoticeBoardRenderer::new);
-            e.registerBlockEntityRenderer(ModBlockEntities.DRAWBRIDGE.get(), DrawbridgeRenderer::new);
-            e.registerBlockEntityRenderer(ModBlockEntities.VAULT_DOOR.get(), VaultDoorRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.LEVEL_CROSSING.get(), LevelCrossingRenderer::new);
-            e.registerBlockEntityRenderer(ModBlockEntities.CLAW_MACHINE.get(), ClawMachineRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.HOLOGRAM_TABLE.get(), context -> new HologramTableRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.STAR_PROJECTOR.get(), context -> new StarProjectorRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.ROBOT_ARM.get(), RobotArmRenderer::new);
-            e.registerBlockEntityRenderer(ModBlockEntities.SWING.get(), context -> new SwingRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.RADAR.get(), RadarRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.NEON_SIGN.get(), NeonSignRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.PARCEL_OFFICE.get(), ParcelOfficeRenderer::new);
@@ -153,7 +140,6 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.TOY_TRAIN.get(), ToyTrainRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.DRAUGHTS_TABLE.get(), DraughtsRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.SHOWCASE.get(), context -> new ShowcaseRenderer(context, 0.5));
-            e.registerBlockEntityRenderer(ModBlockEntities.BAIT_POST.get(), context -> new ShowcaseRenderer(context, 0.8));
             e.registerBlockEntityRenderer(ModBlockEntities.AQUARIUM.get(), AquariumRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.WEATHER_STATION.get(), WeatherStationRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.STATION_CLOCK.get(), StationClockRenderer::new);
@@ -161,7 +147,6 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.BOWLING_PINS.get(), context -> new BowlingPinsRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.CABLE_POST.get(), context -> new CablePostRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.ZIP_POST.get(), context -> new RopeRenderer<>(LiftCageRenderer.ROPE));
-            e.registerBlockEntityRenderer(ModBlockEntities.TELEGRAPH.get(), context -> new RopeRenderer<>(RopeRenderer.TELEGRAPH_WIRE));
             e.registerBlockEntityRenderer(ModBlockEntities.LASER_PROJECTOR.get(), context -> new LaserProjectorRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.FOUNTAIN_JET.get(), context -> new FountainJetRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.TOWER_BELL.get(), context -> new TowerBellRenderer());
@@ -171,29 +156,15 @@ public final class RTTCClient {
             e.registerEntityRenderer(ModEntities.HOT_AIR_BALLOON.get(), HotAirBalloonRenderer::new);
             e.registerEntityRenderer(ModEntities.STEAMBOAT.get(), SteamboatRenderer::new);
             e.registerEntityRenderer(ModEntities.ROAD_CAR.get(), RoadCarRenderer::new);
-            e.registerEntityRenderer(ModEntities.BULLDOZER.get(), BulldozerRenderer::new);
-            e.registerEntityRenderer(ModEntities.EXCAVATOR.get(), ExcavatorRenderer::new);
-            e.registerEntityRenderer(ModEntities.HOVERCRAFT.get(), HovercraftRenderer::new);
-            e.registerEntityRenderer(ModEntities.BICYCLE.get(), BicycleRenderer::new);
-            e.registerEntityRenderer(ModEntities.MOTORBIKE.get(), MotorbikeRenderer::new);
-            e.registerEntityRenderer(ModEntities.MONSTER_TRUCK.get(), MonsterTruckRenderer::new);
-            e.registerEntityRenderer(ModEntities.WALKER.get(), WalkerRenderer::new);
-            e.registerEntityRenderer(ModEntities.BIPLANE.get(), BiplaneRenderer::new);
-            e.registerEntityRenderer(ModEntities.FIRE_ENGINE.get(), FireEngineRenderer::new);
-            e.registerEntityRenderer(ModEntities.HELICOPTER.get(), HelicopterRenderer::new);
             e.registerEntityRenderer(ModEntities.FORKLIFT.get(), ForkliftRenderer::new);
             e.registerEntityRenderer(ModEntities.MOWER.get(), MowerRenderer::new);
-            e.registerEntityRenderer(ModEntities.WRECKING_CRANE.get(), WreckingCraneRenderer::new);
-            e.registerEntityRenderer(ModEntities.TRACTOR.get(), TractorRenderer::new);
             e.registerEntityRenderer(ModEntities.TRAILER.get(), TrailerRenderer::new);
-            e.registerEntityRenderer(ModEntities.CARAVAN.get(), CaravanRenderer::new);
             e.registerEntityRenderer(ModEntities.SLEDGE.get(), SledgeRenderer::new);
             e.registerEntityRenderer(ModEntities.BUMPER_CAR.get(), BumperCarRenderer::new);
             e.registerEntityRenderer(ModEntities.TANK_CART.get(), TankCartRenderer::new);
             e.registerEntityRenderer(ModEntities.LOCOMOTIVE.get(), context -> new PaintedCartRenderer<>(context, PaintedCartRenderer.STEAM));
             e.registerEntityRenderer(ModEntities.DIESEL_LOCOMOTIVE.get(), context -> new PaintedCartRenderer<>(context, PaintedCartRenderer.DIESEL));
             e.registerEntityRenderer(ModEntities.PASSENGER_CARRIAGE.get(), context -> new PaintedCartRenderer<>(context, PaintedCartRenderer.CARRIAGE));
-            e.registerEntityRenderer(ModEntities.DINING_CAR.get(), context -> new PaintedCartRenderer<>(context, PaintedCartRenderer.DINING_CAR));
             e.registerEntityRenderer(ModEntities.SNOW_PLOUGH.get(), context -> new PaintedCartRenderer<>(context, PaintedCartRenderer.SNOW_PLOUGH));
             e.registerEntityRenderer(ModEntities.HANDCAR.get(), HandcarRenderer::new);
             e.registerEntityRenderer(ModEntities.TUNNEL_BORE.get(), TunnelBoreRenderer::new);
@@ -221,7 +192,6 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.LEACHING_PLANT.get(), LeachingPlantRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.ATMOSPHERE_SPIRE.get(), AtmosphereSpireRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.INDUCTION_SPIRE.get(), InductionSpireRenderer::new);
-            e.registerBlockEntityRenderer(ModBlockEntities.ASTEROID_CATCHER.get(), AsteroidCatcherRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.WEIGHT_DRUM.get(), WeightDrumRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.RADIO_TELESCOPE.get(), RadioTelescopeRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.MATTER_FABRICATOR.get(), MatterFabricatorRenderer::new);
@@ -239,8 +209,6 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.DIESEL_ENGINE.get(), OilRenderers.Engine::new);
             e.registerBlockEntityRenderer(ModBlockEntities.STEAM_TURBINE.get(), NuclearRenderers.Turbine::new);
             e.registerBlockEntityRenderer(ModBlockEntities.WATER_TURBINE.get(), context -> new WaterTurbineRenderer());
-            e.registerBlockEntityRenderer(ModBlockEntities.VOID_WHEEL.get(), context -> new VoidWheelRenderer());
-            e.registerBlockEntityRenderer(ModBlockEntities.LAVA_WHEEL.get(), context -> new LavaWheelRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.CRYSTAL_VAT.get(), context -> new CrystalVatRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.DREDGE.get(), context -> new DredgeRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.WIND_TURBINE.get(), context -> new WindTurbineRenderer());
@@ -289,8 +257,7 @@ public final class RTTCClient {
         modBus.addListener(RegisterClientExtensionsEvent.class,
                 e -> ModItems.METAL_CHESTS.forEach(chest -> e.registerItem(MetalChestRenderer.ITEM, chest.get())));
         modBus.addListener(RegisterParticleProvidersEvent.class, e -> {
-            e.registerSpriteSet(ModParticles.PLUME.get(), PlumeProvider::steam);
-            e.registerSpriteSet(ModParticles.VOLCANO_SMOKE.get(), PlumeProvider::volcano);
+            e.registerSpriteSet(ModParticles.PLUME.get(), PlumeProvider::new);
             e.registerSpriteSet(ModParticles.BLAST_SMOKE.get(), BlastSmokeParticle.Provider::new);
             e.registerSpriteSet(ModParticles.BEE.get(), BeeParticle.Provider::new);
             e.registerSpriteSet(ModParticles.CONFETTI.get(), ConfettiParticle.Provider::new);
@@ -303,14 +270,10 @@ public final class RTTCClient {
         modBus.addListener(EntityRenderersEvent.AddLayers.class, e -> e.getSkins().forEach(skin -> {
             if (e.getSkin(skin) instanceof PlayerRenderer renderer) {
                 renderer.addLayer(new HangGliderLayer(renderer));
-                renderer.addLayer(new PogoStickLayer(renderer));
             }
         }));
         modBus.addListener(ModelEvent.RegisterAdditional.class, e -> {
             e.register(HangGliderLayer.WING);
-            e.register(PogoStickLayer.STICK);
-            e.register(PogoStickLayer.FOOT);
-            e.register(SwingRenderer.SEAT);
             e.register(SearchlightRenderer.LAMP);
             e.register(SearchlightRenderer.LIT);
             e.register(SolarRenderers.Heliostat.MIRROR);
@@ -323,7 +286,6 @@ public final class RTTCClient {
             e.register(RotorRenderer.Windmill.SAIL);
             e.register(WindTurbineRenderer.HUB);
             WaterTurbineRenderer.WHEEL.forEach(e::register);
-            Stream.of(VoidWheelRenderer.RIM, VoidWheelRenderer.SPOKE, VoidWheelRenderer.LOAD, BucketChain.LINK, BucketChain.BUCKET, DredgeRenderer.LADDER, DredgeRenderer.ROLLER, DredgeRenderer.LOAD, CrystalVatRenderer.CRYSTAL, LavaWheelRenderer.RIM, LavaWheelRenderer.SPOKE).forEach(e::register);
             e.register(SkySignRenderer.ROPE);
             OrreryRenderer.PARTS.forEach(e::register);
             WindTurbineRenderer.BLADE.forEach(e::register);
@@ -350,7 +312,6 @@ public final class RTTCClient {
             PaintedCartRenderer.DIESEL.register(e);
             PaintedCartRenderer.BORE.register(e);
             PaintedCartRenderer.CARRIAGE.register(e);
-            PaintedCartRenderer.DINING_CAR.register(e);
             PaintedCartRenderer.HANDCAR.register(e);
             PaintedCartRenderer.SNOW_PLOUGH.register(e);
             e.register(HandcarRenderer.LEVER);
@@ -359,21 +320,7 @@ public final class RTTCClient {
             e.register(SteamboatRenderer.WHEEL);
             e.register(RoadCarRenderer.BODY);
             e.register(RoadCarRenderer.WHEEL);
-            e.register(BulldozerRenderer.BODY);
-            e.register(BulldozerRenderer.BLADE);
-            e.register(DrawbridgeRenderer.DECK);
-            e.register(VaultDoorRenderer.LEAF);
-            e.register(VaultDoorRenderer.WHEEL);
             e.register(TowerBellRenderer.BELL);
-            e.register(HovercraftRenderer.BODY);
-            e.register(BiplaneRenderer.BODY);
-            e.register(BiplaneRenderer.WINGS);
-            e.register(RotorRenderer.Treadwheel.WHEEL);
-            e.register(FireEngineRenderer.BODY);
-            e.register(FireEngineRenderer.CANNON);
-            e.register(FireEngineRenderer.LAMP);
-            e.register(HelicopterRenderer.BODY);
-            e.register(HelicopterRenderer.ROTOR);
             e.register(ForkliftRenderer.BODY);
             e.register(ForkliftRenderer.FORK);
             e.register(MowerRenderer.BODY);
@@ -393,7 +340,6 @@ public final class RTTCClient {
             e.register(LiftCageRenderer.CAGE);
             e.register(GolfBallRenderer.BALL);
             e.register(KiteRenderer.KITE);
-            e.register(BalsaGliderRenderer.GLIDER);
             e.register(KiteRenderer.BOW);
             e.register(BowlingBallRenderer.BALL);
             e.register(BowlingPinsRenderer.PIN);
@@ -409,17 +355,13 @@ public final class RTTCClient {
             e.register(CablePostRenderer.ARM);
             e.register(CablePostRenderer.WHEEL);
             e.register(LiftCageRenderer.ROPE);
+            Stream.of(BucketChain.LINK, BucketChain.BUCKET, DredgeRenderer.LADDER, DredgeRenderer.ROLLER, DredgeRenderer.LOAD, CrystalVatRenderer.CRYSTAL).forEach(e::register);
             e.register(RopeRenderer.WIRE);
             e.register(PowerLineRenderer.ALUMINIUM);
-            e.register(RopeRenderer.TELEGRAPH_WIRE);
             e.register(GarlandRenderer.STRING);
             e.register(GarlandRenderer.BULB);
             e.register(GarlandRenderer.FLAG);
             e.register(LevelCrossingRenderer.ARM);
-            e.register(ClawMachineRenderer.CLAW);
-            e.register(ClawMachineRenderer.FINGER);
-            e.register(ClawMachineRenderer.ROPE);
-            e.register(ClawMachineRenderer.RAIL);
             e.register(LevelCrossingRenderer.LAMP);
             e.register(StampMillRenderer.STAMP);
             e.register(PumpRenderer.HOSE);
@@ -450,7 +392,6 @@ public final class RTTCClient {
         });
         modBus.addListener(RegisterGuiLayersEvent.class, e -> e.registerAbove(VanillaGuiLayers.HOTBAR, RTTC.id("worn_gear"), WornGear::render));
         NeoForge.EVENT_BUS.addListener(WornGear::onInput);
-        NeoForge.EVENT_BUS.addListener(PogoBounce::onPlayerTick);
         FlashPayload.clientHandler = FlashRenderer::add;
         SlidePayload.clientHandler = CarrierSlide::add;
         NeoForge.EVENT_BUS.addListener(FlashRenderer::render);
@@ -473,14 +414,13 @@ public final class RTTCClient {
         modBus.addListener(RegisterColorHandlersEvent.Block.class, e -> e.register((state, level, pos, layer) -> layer == 0 ? state.getValue(DyedBlock.COLOUR).getTextureDiffuseColor()
                 : level != null && pos != null ? BiomeColors.getAverageWaterColor(level, pos) : WATER, ModBlocks.WATER_SLIDE.get()));
         modBus.addListener(RegisterColorHandlersEvent.Item.class, e -> e.register((stack, layer) -> layer == 0 ? DyedBlock.colour(stack).getTextureDiffuseColor() : WATER, ModBlocks.WATER_SLIDE));
-        modBus.addListener(RegisterColorHandlersEvent.Block.class, e -> e.register((state, level, pos, layer) -> state.getValue(DyedBlock.COLOUR).getTextureDiffuseColor(), ModBlocks.ENDER_CRATE.get(), ModBlocks.ENDER_TANK.get(), ModBlocks.SMOKE_MACHINE.get(), ModBlocks.LASER_PROJECTOR.get(), ModBlocks.LIGHTHOUSE.get(), ModBlocks.TRAMPOLINE.get(), ModBlocks.SOFA.get(), ModBlocks.DOMINO.get(), ModBlocks.TABLE_LAMP.get(), ModBlocks.CHANDELIER.get(), ModBlocks.SCARECROW.get(), ModBlocks.LAVA_LAMP.get(), ModBlocks.PRESENT.get(), ModBlocks.CURTAIN.get(), ModBlocks.GOLF_HOLE.get()));
-        modBus.addListener(RegisterColorHandlersEvent.Item.class, e -> e.register((stack, layer) -> DyedBlock.colour(stack).getTextureDiffuseColor(), ModBlocks.ENDER_CRATE, ModBlocks.ENDER_TANK, ModBlocks.SMOKE_MACHINE, ModBlocks.LASER_PROJECTOR, ModBlocks.LIGHTHOUSE, ModBlocks.TRAMPOLINE, ModBlocks.SOFA, ModBlocks.DOMINO, ModBlocks.TABLE_LAMP, ModBlocks.CHANDELIER, ModBlocks.SCARECROW, ModBlocks.LAVA_LAMP, ModBlocks.PRESENT, ModBlocks.CURTAIN, ModBlocks.GOLF_HOLE));
+        modBus.addListener(RegisterColorHandlersEvent.Block.class, e -> e.register((state, level, pos, layer) -> state.getValue(DyedBlock.COLOUR).getTextureDiffuseColor(), ModBlocks.ENDER_CRATE.get(), ModBlocks.ENDER_TANK.get(), ModBlocks.SMOKE_MACHINE.get(), ModBlocks.LASER_PROJECTOR.get(), ModBlocks.LIGHTHOUSE.get(), ModBlocks.TRAMPOLINE.get(), ModBlocks.SOFA.get(), ModBlocks.TABLE_LAMP.get(), ModBlocks.SCARECROW.get(), ModBlocks.LAVA_LAMP.get(), ModBlocks.PRESENT.get(), ModBlocks.CURTAIN.get(), ModBlocks.GOLF_HOLE.get()));
+        modBus.addListener(RegisterColorHandlersEvent.Item.class, e -> e.register((stack, layer) -> DyedBlock.colour(stack).getTextureDiffuseColor(), ModBlocks.ENDER_CRATE, ModBlocks.ENDER_TANK, ModBlocks.SMOKE_MACHINE, ModBlocks.LASER_PROJECTOR, ModBlocks.LIGHTHOUSE, ModBlocks.TRAMPOLINE, ModBlocks.SOFA, ModBlocks.TABLE_LAMP, ModBlocks.SCARECROW, ModBlocks.LAVA_LAMP, ModBlocks.PRESENT, ModBlocks.CURTAIN, ModBlocks.GOLF_HOLE));
         modBus.addListener(RegisterColorHandlersEvent.Block.class, e -> e.register((state, level, pos, knob) ->
                 level != null && pos != null && level.getBlockEntity(pos) instanceof RadioBlockEntity radio ? radio.colour(knob).getTextureDiffuseColor() : -1, ModBlocks.RADIO.get()));
         modBus.addListener(RegisterColorHandlersEvent.Block.class, e -> Stream.of(ModBlocks.REDSTONE_CABLES, ModBlocks.NEON_TUBES).forEach(blocks -> blocks.forEach((color, cable) -> e.register((state, level, pos, layer) -> color.getTextureDiffuseColor(), cable.get()))));
         modBus.addListener(RegisterColorHandlersEvent.Item.class, e -> e.register((stack, layer) -> layer == 0 ? GasBalloonItem.colour(stack) : -1, ModItems.BALLOON));
         modBus.addListener(RegisterColorHandlersEvent.Item.class, e -> e.register((stack, layer) -> layer == 0 ? KiteItem.colour(stack) : -1, ModItems.KITE));
-        modBus.addListener(RegisterColorHandlersEvent.Item.class, e -> e.register((stack, layer) -> layer == 1 ? BalsaGliderItem.colour(stack) : -1, ModItems.BALSA_GLIDER));
         modBus.addListener(RegisterColorHandlersEvent.Item.class, e -> e.register((stack, layer) -> layer == 1 ? FlareItem.colour(stack) : -1, ModItems.FLARE));
         modBus.addListener(RegisterColorHandlersEvent.Item.class, e -> Stream.of(ModBlocks.REDSTONE_CABLES, ModBlocks.NEON_TUBES).forEach(blocks -> blocks.forEach((color, cable) -> e.register((stack, layer) -> layer == 0 ? color.getTextureDiffuseColor() : -1, cable))));
         modBus.addListener(RegisterColorHandlersEvent.Item.class,
@@ -507,7 +447,6 @@ public final class RTTCClient {
         NeoForge.EVENT_BUS.addListener(ManualScreen::onTick);
         NeoForge.EVENT_BUS.addListener(TelescopeScreen::onUse);
         NeoForge.EVENT_BUS.addListener(PeriscopeScreen::onUse);
-        NeoForge.EVENT_BUS.addListener(ThereminSound::onTick);
         NeoForge.EVENT_BUS.addListener(PeriscopeScreen::onHand);
         NeoForge.EVENT_BUS.addListener(PeriscopeScreen::onFov);
         NeoForge.EVENT_BUS.addListener(Aurora::onTick);

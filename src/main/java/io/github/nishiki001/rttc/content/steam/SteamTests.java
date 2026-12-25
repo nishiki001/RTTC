@@ -796,58 +796,23 @@ public final class SteamTests {
         h.succeed();
     }
 
-    private static void stack(GameTestHelper h, BlockPos foot, int height) {
-        for (int i = 0; i < height; i++) {
-            h.setBlock(foot.above(i), ModBlocks.SMOKESTACK.get().defaultBlockState().setValue(SmokestackBlock.FOOT, i == 0).setValue(SmokestackBlock.TOP, i == height - 1));
-        }
-    }
-
-    private static boolean smokes(GameTestHelper h, BlockPos foot) {
-        ((SmokestackBlockEntity) h.getBlockEntity(foot)).look(h.getLevel(), h.absolutePos(foot), h.getBlockState(foot));
-        return h.getBlockState(foot).getValue(SmokestackBlock.SMOKING);
-    }
-
-    /** On a fire, beside one, and at the wall of a big machine that has one; not with a lid on top. */
+    /** It grows from any part, smokes as a whole, and stays switched off when it grows. */
     @GameTest(template = EMPTY)
-    public static void smokestackFindsItsFire(GameTestHelper h) {
-        BlockPos furnace = new BlockPos(1, 2, 1), foot = furnace.above();
-        h.setBlock(furnace, Blocks.FURNACE);
-        stack(h, foot, 3);
-        h.assertFalse(smokes(h, foot), "a cold furnace");
-        h.setBlock(furnace, Blocks.FURNACE.defaultBlockState().setValue(BlockStateProperties.LIT, true));
-        h.assertTrue(smokes(h, foot), "a hot one");
-        h.setBlock(foot.above(3), Blocks.STONE);
-        h.assertFalse(smokes(h, foot), "nothing gets out");
-        h.setBlock(foot.above(3), Blocks.AIR);
-        h.assertTrue(smokes(h, foot), "open again");
-        stack(h, furnace.east(2), 1);
-        h.assertFalse(smokes(h, furnace.east(2)), "too far away");
-        BlockPos oven = new BlockPos(5, 2, 3);
-        build(h, oven, Direction.NORTH, ModBlocks.COKE_OVEN.get());
-        h.setBlock(oven, h.getBlockState(oven).setValue(BlockStateProperties.LIT, true));
-        BlockPos beside = oven.offset(0, 0, 3); // behind its back wall
-        stack(h, beside, 1);
-        h.assertTrue(smokes(h, beside), "the wall of a coke oven");
+    public static void smokestackGrowsAndSmokes(GameTestHelper h) {
+        BlockPos foot = new BlockPos(3, 1, 3);
+        h.setBlock(foot, ModBlocks.SMOKESTACK.get());
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        player.setItemInHand(InteractionHand.MAIN_HAND, ModBlocks.SMOKESTACK.toStack(2));
+        h.useBlock(foot, player);
+        h.assertBlockState(foot.above(), s -> s.is(ModBlocks.SMOKESTACK) && s.getValue(SmokestackBlock.TOP) && s.getValue(SmokestackBlock.SMOKING) && !s.getValue(SmokestackBlock.FOOT), () -> "one more on top");
+        player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        h.useBlock(foot, player);
+        player.setItemInHand(InteractionHand.MAIN_HAND, ModBlocks.SMOKESTACK.toStack());
+        h.useBlock(foot, player);
+        for (int i = 0; i < 3; i++) {
+            boolean top = i == 2;
+            h.assertBlockState(foot.above(i), s -> s.is(ModBlocks.SMOKESTACK) && !s.getValue(SmokestackBlock.SMOKING) && s.getValue(SmokestackBlock.TOP) == top, () -> "three parts, switched off");
+        }
         h.succeed();
-    }
-
-    /** Ten blocks save a fifth of the coal, and one that is gone saves nothing. */
-    @GameTest(template = EMPTY, timeoutTicks = 200)
-    public static void smokestackSavesCoal(GameTestHelper h) {
-        BoilerBlockEntity with = boiler(h, 0, 1000, 1);
-        BlockPos other = BOILER.south(4);
-        h.setBlock(other, ModBlocks.BOILER.get());
-        BoilerBlockEntity without = h.getBlockEntity(other);
-        without.tank.fill(new FluidStack(Fluids.WATER, 1000), IFluidHandler.FluidAction.EXECUTE);
-        without.fuel.insertItem(0, new ItemStack(Items.COAL), false);
-        int[] at = new int[2];
-        h.startSequence().thenIdle(2).thenExecute(() -> {
-            with.draw(SmokestackBlockEntity.draught(15), 101); // this tick counts as well
-            at[0] = get(h, with, "burning");
-            at[1] = get(h, without, "burning");
-        }).thenIdle(100).thenExecute(() -> {
-            int saved = at[0] - get(h, with, "burning"), all = at[1] - get(h, without, "burning");
-            h.assertTrue(all == 100 && saved == 80, "should burn 80 instead of 100, not " + saved + " and " + all);
-        }).thenIdle(50).thenExecute(() -> h.assertTrue(at[0] - get(h, with, "burning") == 130, "without a chimney it burns as before")).thenSucceed();
     }
 }

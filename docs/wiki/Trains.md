@@ -238,20 +238,6 @@ Stairs of any wood will do.
 - Only players get in. Animals and villagers ride in vanilla's minecarts, which you can chain to the same train.
 - On a train with a [schedule](#schedules) everybody on board hears the chime and reads which station is next.
 
-## Dining Car
-
-![A dining car in a train](images/dining_car.png)
-
-| | | |
-|---|---|---|
-| Passenger Carriage | Smoker | Chest |
-
-**Nobody goes hungry on a long journey.** It is a [Passenger Carriage](#passenger-carriage) with a larder. **Sneak and right-click** it to put food in: 9 stacks of anything one can eat.
-
-- Whoever gets hungry **anywhere on the same train**, also in the locomotive, is served a meal every 2 seconds. It picks the first one that isn't wasted on them.
-- Empty bowls stay in the larder.
-- A Hopper fills it, and so does a [Loading Station](#loading-station).
-
 ## Snow Plough
 
 ![A snow plough at work](images/snow_plough.png)

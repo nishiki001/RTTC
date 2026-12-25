@@ -61,7 +61,7 @@ public class ModItemModelProvider extends ItemModelProvider {
             basicItem(liquid.bucket.get());
         }
         ModBlocks.WOODWORK.forEach(work -> withExistingParent(work.getId().getPath(), mcLoc("block/block")).texture("particle", mcLoc("block/oak_planks"))); // TwoWoodsItemModel shows the rest
-        for (var part : List.of(ModBlocks.WOODWORKING_BENCH, ModBlocks.WATER_TOWER, ModBlocks.STORE_DESK, ModBlocks.STORAGE_INTERFACE, ModBlocks.QUANTUM_STORAGE, ModBlocks.STORAGE_UNIT, ModBlocks.EXPORT_PORT, ModBlocks.CRAFTING_PORT, ModBlocks.EXPORT_DEPOT, ModBlocks.CORE_LASER, ModBlocks.WARP_GATE, ModBlocks.ARC_FURNACE, ModBlocks.PARTICLE_COLLIDER, ModBlocks.RADIO_TELESCOPE, ModBlocks.ELECTROLYSIS_HALL, ModBlocks.ASTEROID_CATCHER, ModBlocks.INDUCTION_SPIRE, ModBlocks.ATMOSPHERE_SPIRE, ModBlocks.LEACHING_PLANT, ModBlocks.CRYSTAL_VAT, ModBlocks.SPACE_ELEVATOR, ModBlocks.ORBITAL_DOCK, ModBlocks.SUPPLY_CANNON, ModBlocks.LASER_LENS, ModBlocks.GRAND_APIARY, ModBlocks.LOADING_STATION, ModBlocks.FUSION_REACTOR, ModBlocks.TITANIUM_SHELL, ModBlocks.FUSION_COIL)) {
+        for (var part : List.of(ModBlocks.WOODWORKING_BENCH, ModBlocks.WATER_TOWER, ModBlocks.STORE_DESK, ModBlocks.STORAGE_INTERFACE, ModBlocks.QUANTUM_STORAGE, ModBlocks.STORAGE_UNIT, ModBlocks.EXPORT_PORT, ModBlocks.CRAFTING_PORT, ModBlocks.EXPORT_DEPOT, ModBlocks.CORE_LASER, ModBlocks.WARP_GATE, ModBlocks.ARC_FURNACE, ModBlocks.PARTICLE_COLLIDER, ModBlocks.RADIO_TELESCOPE, ModBlocks.ELECTROLYSIS_HALL, ModBlocks.INDUCTION_SPIRE, ModBlocks.ATMOSPHERE_SPIRE, ModBlocks.LEACHING_PLANT, ModBlocks.CRYSTAL_VAT, ModBlocks.SPACE_ELEVATOR, ModBlocks.ORBITAL_DOCK, ModBlocks.SUPPLY_CANNON, ModBlocks.LASER_LENS, ModBlocks.GRAND_APIARY, ModBlocks.LOADING_STATION, ModBlocks.FUSION_REACTOR, ModBlocks.TITANIUM_SHELL, ModBlocks.FUSION_COIL)) {
             simpleBlockItem(part.get());
         }
         for (var machine : List.of(ModBlocks.SEED_PRESS, ModBlocks.FERMENTER, ModBlocks.BIO_REFINERY, ModBlocks.COMBUSTION_GENERATOR)) {
@@ -117,7 +117,6 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.DIESEL_LOCOMOTIVE.get());
         basicItem(ModItems.TANK_CART.get());
         basicItem(ModItems.PASSENGER_CARRIAGE.get());
-        basicItem(ModItems.DINING_CAR.get());
         basicItem(ModItems.SNOW_PLOUGH.get());
         basicItem(ModItems.HANDCAR.get());
         basicItem(ModItems.COPPER_CABLE.get());
@@ -144,7 +143,6 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.REMOTE.get());
         basicItem(ModItems.LINE_TESTER.get());
         basicItem(ModItems.MAGNET.get());
-        basicItem(ModItems.SUPPLY_LINK.get());
         basicItem(ModItems.STORAGE_TABLET.get());
         ItemModelBuilder card = withExistingParent("sorting_card", mcLoc("item/generated")).texture("layer0", modLoc("item/sorting_card_enchanted"));
         for (Kind kind : Kind.values()) {
@@ -153,8 +151,6 @@ public class ModItemModelProvider extends ItemModelProvider {
         }
         ModelFile full = withExistingParent("stasis_capsule_full", mcLoc("item/generated")).texture("layer0", modLoc("item/stasis_capsule_full"));
         basicItem(ModItems.STASIS_CAPSULE.get()).override().predicate(RTTC.id("full"), 1).model(full).end();
-        ModelFile blue = withExistingParent("safety_lamp_blue", mcLoc("item/generated")).texture("layer0", modLoc("item/safety_lamp_blue"));
-        basicItem(ModItems.SAFETY_LAMP.get()).override().predicate(RTTC.id("gas"), 1).model(blue).end();
         basicItem(ModItems.BLUEPRINT.get());
         basicItem(ModItems.ENDER_POUCH.get());
         basicItem(ModItems.BULLET.get());
@@ -186,7 +182,6 @@ public class ModItemModelProvider extends ItemModelProvider {
         simpleBlockItem(ModBlocks.KEYPAD.get());
         basicItem(ModItems.STEEL_DOOR.get());
         withExistingParent("steel_trapdoor", modLoc("block/steel_trapdoor_bottom"));
-        withExistingParent("tremor_fern", "item/generated").texture("layer0", modLoc("block/tremor_fern"));
         withExistingParent("glowcap", "item/generated").texture("layer0", modLoc("block/glowcap"));
         withExistingParent("road_parking", "item/generated").texture("layer0", modLoc("block/road_parking"));
         withExistingParent("road_crossing", "item/generated").texture("layer0", modLoc("block/road_crossing"));
@@ -202,13 +197,9 @@ public class ModItemModelProvider extends ItemModelProvider {
         withExistingParent("hot_tub", modLoc("block/hot_tub"));
         ModBlocks.TROPHIES.forEach(trophy -> simpleBlockItem(trophy.get()));
         withExistingParent("table_lamp", modLoc("block/table_lamp_on"));
-        basicItem(ModItems.ROPE_BRIDGE.get());
         withExistingParent("scarecrow", modLoc("block/scarecrow")).transforms().transform(ItemDisplayContext.GUI).rotation(20, 200, 0).translation(0, -3.5F, 0).scale(0.48F).end()
                 .transform(ItemDisplayContext.GROUND).scale(0.3F).end().transform(ItemDisplayContext.FIXED).rotation(0, 180, 0).translation(0, -4, 0).scale(0.5F).end()
                 .transform(ItemDisplayContext.FIRST_PERSON_RIGHT_HAND).rotation(0, 200, 0).translation(0, -1, 0).scale(0.22F).end().transform(ItemDisplayContext.THIRD_PERSON_RIGHT_HAND).rotation(75, 180, 0).scale(0.35F).end();
-        withExistingParent("chandelier", modLoc("block/chandelier_on")).transforms().transform(ItemDisplayContext.GUI).rotation(30, 225, 0).translation(0, 1, 0).scale(0.32F).end()
-                .transform(ItemDisplayContext.GROUND).scale(0.2F).end().transform(ItemDisplayContext.FIXED).scale(0.35F).end()
-                .transform(ItemDisplayContext.FIRST_PERSON_RIGHT_HAND).rotation(0, 45, 0).scale(0.25F).end().transform(ItemDisplayContext.THIRD_PERSON_RIGHT_HAND).rotation(75, 45, 0).translation(0, 2.5F, 0).scale(0.22F).end();
         withExistingParent("lava_lamp", modLoc("block/lava_lamp_on"));
         withExistingParent("telescope", modLoc("block/telescope"));
         withExistingParent("periscope", modLoc("block/periscope"));
@@ -226,7 +217,6 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.CONFETTI.get());
         basicItem(ModItems.FLARE.get()).texture("layer1", modLoc("item/flare_head"));
         basicItem(ModItems.ARCADE_MACHINE.get());
-        basicItem(ModItems.CLAW_MACHINE.get());
         basicItem(ModItems.DART.get());
         simpleBlockItem(ModBlocks.DART_BOARD.get());
         simpleBlockItem(ModBlocks.GALLERY.get());
@@ -234,15 +224,12 @@ public class ModItemModelProvider extends ItemModelProvider {
         withExistingParent("pop_up_target", "item/generated").texture("layer0", modLoc("block/pop_up_target"));
         withExistingParent("bowling_pins", modLoc("block/bowling_pins_item"));
         withExistingParent("robot_arm", modLoc("block/robot_arm_item"));
-        withExistingParent("swing", modLoc("block/swing_item"));
-        withExistingParent("domino", modLoc("block/domino_item"));
         basicItem(ModItems.GOLF_BALL.get());
         handheldItem(ModItems.GOLF_CLUB.get());
         withExistingParent("golf_hole", modLoc("block/golf_hole_item"));
         withExistingParent("bowling_ball", modLoc("block/bowling_ball"));
         basicItem(ModItems.PIZZA.get());
         basicItem(ModItems.HANG_GLIDER.get());
-        basicItem(ModItems.POGO_STICK.get()).transforms().transform(ItemDisplayContext.THIRD_PERSON_RIGHT_HAND).scale(0).end().transform(ItemDisplayContext.THIRD_PERSON_LEFT_HAND).scale(0).end().end(); // a layer draws it
         basicItem(ModItems.RAW_PIZZA.get());
         basicItem(ModItems.CHEESE.get());
         simpleBlockItem(ModBlocks.LAVA_GENERATOR.get());
@@ -280,7 +267,6 @@ public class ModItemModelProvider extends ItemModelProvider {
         simpleBlockItem(ModBlocks.SHOWCASE.get());
         withExistingParent("aquarium", modLoc("block/aquarium_item"));
         simpleBlockItem(ModBlocks.KEG.get());
-        simpleBlockItem(ModBlocks.RAID_SIREN.get());
         ModItems.BREWS.values().forEach(brew -> basicItem(brew.get()));
         simpleBlockItem(ModBlocks.FUEL_PUMP.get());
         simpleBlockItem(ModBlocks.WEATHER_STATION.get());
@@ -346,8 +332,6 @@ public class ModItemModelProvider extends ItemModelProvider {
         simpleBlockItem(ModBlocks.STEP_CONTROLLER.get());
         withExistingParent("shearer", modLoc("block/shearer_item"));
         simpleBlockItem(ModBlocks.FEEDING_TROUGH.get());
-        simpleBlockItem(ModBlocks.BAIT_POST.get());
-        withExistingParent("sorting_gate", mcLoc("item/generated")).texture("layer0", modLoc("block/sorting_gate_adults"));
         simpleBlockItem(ModBlocks.APIARY.get());
         withExistingParent("centrifuge", modLoc("block/centrifuge_with_frames"));
         withExistingParent("wind_chimes", modLoc("block/wind_chimes_whole"));
@@ -363,7 +347,6 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.SULPHUR.get());
         basicItem(ModItems.SALT.get());
         withExistingParent("sulphur_ore", modLoc("block/sulphur_ore"));
-        withExistingParent("volcanic_soil", modLoc("block/volcanic_soil"));
         basicItem(ModItems.POLLEN.get());
         simpleBlockItem(ModBlocks.BEEHOUSE.get());
         basicItem(ModItems.BEE_SMOKER.get());
@@ -384,27 +367,12 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.AIRSHIP.get());
         basicItem(ModItems.EMPTY_BALLOON.get());
         basicItem(ModItems.KITE.get()).texture("layer1", modLoc("item/kite_frame"));
-        basicItem(ModItems.BALSA_GLIDER.get()).texture("layer1", modLoc("item/balsa_glider_paint"));
         basicItem(ModItems.BALLOON.get()).texture("layer1", modLoc("item/balloon_string"));
         basicItem(ModItems.STEAMBOAT.get());
         basicItem(ModItems.ROAD_CAR.get());
-        basicItem(ModItems.BULLDOZER.get());
-        basicItem(ModItems.EXCAVATOR.get());
-        basicItem(ModItems.HOVERCRAFT.get());
-        basicItem(ModItems.BICYCLE.get());
-        basicItem(ModItems.MOTORBIKE.get());
-        basicItem(ModItems.MONSTER_TRUCK.get());
-        basicItem(ModItems.WALKER.get());
-        basicItem(ModItems.BIPLANE.get());
-        basicItem(ModItems.HELICOPTER.get());
         basicItem(ModItems.MOWER.get());
-        basicItem(ModItems.WRECKING_CRANE.get());
-        basicItem(ModItems.TRACTOR.get());
-        basicItem(ModItems.FIRE_ENGINE.get());
         basicItem(ModItems.FORKLIFT.get());
-        basicItem(ModItems.CAROUSEL.get());
         basicItem(ModItems.TRAILER.get());
-        basicItem(ModItems.CARAVAN.get());
         basicItem(ModItems.SLEDGE.get());
         basicItem(ModItems.BUMPER_CAR.get());
         basicItem(ModItems.TOY_TRAIN.get());
@@ -413,7 +381,6 @@ public class ModItemModelProvider extends ItemModelProvider {
         handheldItem(ModItems.SNOWBALL_GUN.get());
         handheldItem(ModItems.FLAMETHROWER.get());
         basicItem(ModItems.ZIP_ROPE.get());
-        basicItem(ModItems.TELEGRAPH_WIRE.get());
         basicItem(ModItems.STEEL_ROPE.get());
         withExistingParent("garland_hook", modLoc("block/garland_hook"));
         for (String garland : List.of("string_lights", "bunting")) {
@@ -434,8 +401,6 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.GOLDEN_RECORD.get());
         handheldItem(ModItems.TARGET_MARKER.get());
         simpleBlockItem(ModBlocks.ZIP_POST.get());
-        simpleBlockItem(ModBlocks.TELEGRAPH.get());
-        simpleBlockItem(ModBlocks.TELEGRAPH_POLE.get());
         simpleBlockItem(ModBlocks.CABLE_CAR_STATION.get());
         simpleBlockItem(ModBlocks.CABLE_PYLON.get());
         withExistingParent("steam_cannon", modLoc("block/steam_cannon_2"));
@@ -485,7 +450,6 @@ public class ModItemModelProvider extends ItemModelProvider {
             withExistingParent(name, modLoc("block/" + switch (name) {
                 case "water_wheel" -> "water_wheel_rotor";
                 case "horse_mill" -> "horse_mill_item"; // with a shorter beam
-                case "treadwheel" -> "treadwheel_rotor";
                 case "windmill" -> "windmill_item"; // smaller sails
                 case "bellows" -> "bellows_item"; // with its moving parts
                 case "agitated_vat" -> "agitated_vat_item";

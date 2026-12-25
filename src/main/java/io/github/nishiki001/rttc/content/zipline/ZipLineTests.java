@@ -3,25 +3,20 @@ package io.github.nishiki001.rttc.content.zipline;
 import io.github.nishiki001.rttc.machine.Carrier;
 import io.github.nishiki001.rttc.rope.RopeItem;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
-import net.minecraft.world.phys.Vec3;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.registry.ModBlocks;
-import io.github.nishiki001.rttc.registry.ModDataComponents;
 import io.github.nishiki001.rttc.registry.ModEntities;
 import io.github.nishiki001.rttc.registry.ModItems;
-import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.IronBarsBlock;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -173,57 +168,5 @@ public final class ZipLineTests {
             h.assertTrue(player.blockPosition().equals(h.absolutePos((wall ? HIGH : LOW).above())), "wall " + wall + ", is at " + h.relativePos(player.blockPosition()));
         }
         h.succeed();
-    }
-
-    /** One can walk over every bridge that can be built, from end to end, without a jump. */
-    @GameTest(template = "empty")
-    public static void ropeBridgesCanBeWalked(GameTestHelper h) {
-        for (int length = 2; length <= RopeBridgeItem.LONGEST; length++) {
-            for (int up = -length / 4; up <= length / 4; up++) {
-                BlockPos start = new BlockPos(-20, 70, 5), end = start.offset(0, up, length);
-                List<RopeBridgeItem.Plank> planks = RopeBridgeItem.plan(start, end);
-                h.assertTrue(planks.size() == length - 1, "a plank for each block");
-                double last = start.getY() + 1;
-                for (int i = 0; i <= planks.size(); i++) {
-                    double next = i == planks.size() ? end.getY() + 1 : planks.get(i).pos().getY() + (planks.get(i).state().getValue(RopeBridgeBlock.HEIGHT) + 1.0) / RopeBridgeBlock.STEPS;
-                    h.assertTrue(Math.abs(next - last) <= 0.6, "a step of " + (next - last) + " in one of " + length + " blocks, " + up + " up");
-                    last = next;
-                }
-            }
-        }
-        h.succeed();
-    }
-
-    /** Two beside each other share their ropes. What is crooked, blocked or too long for the stack costs nothing. */
-    @GameTest(template = "empty")
-    public static void ropeBridgeHangs(GameTestHelper h) {
-        ServerPlayer player = h.makeMockServerPlayerInLevel();
-        player.setGameMode(GameType.SURVIVAL);
-        BlockPos west = new BlockPos(1, 3, 3), east = new BlockPos(6, 4, 3);
-        for (BlockPos end : List.of(west, east, west.south(), east.south())) {
-            h.setBlock(end, Blocks.STONE);
-        }
-        ItemStack stack = new ItemStack(ModItems.ROPE_BRIDGE.get(), 3);
-        h.assertTrue(bridge(h, player, stack, west, east).equals("too_few") && stack.getCount() == 3, "needs four");
-        stack.setCount(10);
-        h.assertTrue(bridge(h, player, stack, west, east.south()).equals("crooked"), "not in a line");
-        BlockPos thing = RopeBridgeItem.plan(h.absolutePos(west), h.absolutePos(east)).get(1).pos();
-        h.getLevel().setBlockAndUpdate(thing, Blocks.GLASS.defaultBlockState());
-        h.assertTrue(bridge(h, player, stack, west, east).equals("blocked") && stack.getCount() == 10, "something in the way");
-        h.getLevel().setBlockAndUpdate(thing, Blocks.AIR.defaultBlockState());
-        h.assertTrue(bridge(h, player, stack, west, east).equals("done") && stack.getCount() == 6, "four planks");
-        BlockState alone = h.getLevel().getBlockState(thing);
-        h.assertTrue(alone.is(ModBlocks.ROPE_BRIDGE) && alone.getValue(RopeBridgeBlock.NEAR) && alone.getValue(RopeBridgeBlock.FAR), "a rope on both sides");
-        h.assertTrue(bridge(h, player, stack, west.south(), east.south()).equals("done"), "another one beside it");
-        BlockState both = h.getLevel().getBlockState(thing);
-        h.assertTrue(both.getValue(RopeBridgeBlock.NEAR) != both.getValue(RopeBridgeBlock.FAR), "no rope in between");
-        h.getLevel().getServer().getPlayerList().remove(player);
-        h.succeed();
-    }
-
-    private static String bridge(GameTestHelper h, ServerPlayer player, ItemStack stack, BlockPos from, BlockPos to) {
-        stack.remove(ModDataComponents.LINK);
-        h.assertTrue(RopeBridgeItem.use(h.getLevel(), player, stack, h.absolutePos(from)).key().equals("first"), "the first end");
-        return RopeBridgeItem.use(h.getLevel(), player, stack, h.absolutePos(to)).key();
     }
 }

@@ -609,6 +609,27 @@ Ideas talked over with Gemini. Dropped: Moon Stone as insulation, which only mak
 - [x] B. **Mechanical Hand:** uses what it holds on the animal or block in front of it
 - [x] C. **Sorting Card:** a picture for a whole kind, in every filter there is
 
+### R39 Anton's review of all 192 new things (2026-12-25)
+Numbers are those of the PDF. What isn't named here stays as it is.
+- [x] A. **Remove, vehicles:** bicycle (103), motorbike (104), hovercraft (105), monster truck (106), walker (107), tractor (109), bulldozer (110), bucket-wheel excavator (111), wrecking crane (112), fire engine (114), caravan (116), biplane (117), helicopter (118), dining car (98)
+- [x] B. **Remove, power and machines:** treadwheel (2), lava wheel (6), void wheel (7), power from the northern lights (15; the lights themselves stay), asteroid catcher (28)
+- [x] C. **Remove, world and animals:** volcano (71), gas in caves with the safety lamp (73), black smokers with the mineral trap (74), tremor fern (75), bait post (63), sorting gate (64)
+- [x] D. **Remove, house and toys:** rope bridge (135), pogo stick (137), chandelier (140), vault door (142), drawbridge (143), claw machine (158), dominoes (163), carousel (166), swing (168), theremin (171), balsa glider (176)
+- [ ] E. **Remove, other:** raid siren and raids (130, 188), telegraph (134), embers (184), the saucer of the radio telescope (89) (all gone but the saucer: what else the telescope does has to be asked)
+- [x] F. **Smokestack** (5): decoration only, saves no coal
+- [ ] G. **Forklift** (113) becomes an item that carries a chest and slows you down
+- [ ] H. **Carrier Frames** (49) slide along a fixed bar only
+- [ ] I. **Maglev** (93) needs a superconducting locomotive
+- [ ] J. **QSD** (36): new block textures, and a screen that isn't wooden
+- [ ] K. **Inclined belt** (45): meets the flat belt at its foot without a gap
+- [ ] L. **Looks:** leaching plant less yellow (18), peat like dark dirt (72), no red on the cable car's wheel (120)
+- [ ] M. **Wind turbine** (10): less power
+- [x] N. **Supply Link** (38) goes, its job stays in the Storage Tablet
+- [ ] O. **Supply Cannon** (55): a place can be chosen
+- [ ] P. Drills mine 3x3 (asked for instead of the bulldozer)
+- Open: weight drum (3), solar tower (11), salt flats (20), micro black hole (30), small teleporter next to the warp gate (88), airship (119)
+- Later, together and in detail: dam and water turbine (9), biofuel (14); maybe dredge (24)
+
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs
 - [x] M0.5 Gemini wired up and smoke-tested (`agy`, lang-key smoke test passed and reverted)

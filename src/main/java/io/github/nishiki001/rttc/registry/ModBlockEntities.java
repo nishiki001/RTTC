@@ -1,6 +1,5 @@
 package io.github.nishiki001.rttc.registry;
 
-import io.github.nishiki001.rttc.content.telegraph.TelegraphBlockEntity;
 import io.github.nishiki001.rttc.content.rail.WaterTowerBlockEntity;
 import io.github.nishiki001.rttc.content.gear.FlamethrowerItem;
 import io.github.nishiki001.rttc.content.comfort.WindChimesBlockEntity;
@@ -9,12 +8,9 @@ import io.github.nishiki001.rttc.content.news.PrintingPressBlockEntity;
 import io.github.nishiki001.rttc.content.teleport.WarpGateBlockEntity;
 import io.github.nishiki001.rttc.content.steam.SmokestackBlockEntity;
 import io.github.nishiki001.rttc.content.gauge.CuckooClockBlockEntity;
-import io.github.nishiki001.rttc.content.carousel.CarouselBlockEntity;
 import io.github.nishiki001.rttc.content.defence.SearchlightBlockEntity;
 import io.github.nishiki001.rttc.content.arm.RobotArmBlockEntity;
 import io.github.nishiki001.rttc.content.anchor.WorldAnchorBlockEntity;
-import io.github.nishiki001.rttc.content.arcade.ClawMachineBlockEntity;
-import io.github.nishiki001.rttc.content.asteroid.AsteroidCatcherBlockEntity;
 import io.github.nishiki001.rttc.content.bank.BankTerminalBlockEntity;
 import io.github.nishiki001.rttc.content.bank.BatteryBankBlockEntity;
 import io.github.nishiki001.rttc.content.bees.CentrifugeBlockEntity;
@@ -40,7 +36,6 @@ import io.github.nishiki001.rttc.content.dam.WaterTurbineBlockEntity;
 import io.github.nishiki001.rttc.content.defence.RadarBlockEntity;
 import io.github.nishiki001.rttc.content.defence.SentryGunBlockEntity;
 import io.github.nishiki001.rttc.content.door.KeypadBlockEntity;
-import io.github.nishiki001.rttc.content.door.VaultDoorBlockEntity;
 import io.github.nishiki001.rttc.content.dredge.DredgeBlockEntity;
 import io.github.nishiki001.rttc.content.drinks.KegBlockEntity;
 import io.github.nishiki001.rttc.content.drinks.LaidTableBlockEntity;
@@ -74,12 +69,10 @@ import io.github.nishiki001.rttc.content.experience.EngraverBlockEntity;
 import io.github.nishiki001.rttc.content.experience.ExperienceDrainBlockEntity;
 import io.github.nishiki001.rttc.content.export.ExportDepotBlockEntity;
 import io.github.nishiki001.rttc.content.fabricator.MatterFabricatorBlockEntity;
-import io.github.nishiki001.rttc.content.factory.DrawbridgeBlockEntity;
 import io.github.nishiki001.rttc.content.factory.NeonSignBlockEntity;
 import io.github.nishiki001.rttc.content.factory.ShowcaseBlockEntity;
 import io.github.nishiki001.rttc.content.factory.SkySignBlockEntity;
 import io.github.nishiki001.rttc.content.farming.SprinklerBlockEntity;
-import io.github.nishiki001.rttc.content.fern.TremorFernBlockEntity;
 import io.github.nishiki001.rttc.content.field.ProjectorBlockEntity;
 import io.github.nishiki001.rttc.content.fluid.FloodGateBlockEntity;
 import io.github.nishiki001.rttc.content.fluid.TankBlockEntity;
@@ -106,7 +99,6 @@ import io.github.nishiki001.rttc.content.hologram.HologramTableBlockEntity;
 import io.github.nishiki001.rttc.content.hologram.StarProjectorBlockEntity;
 import io.github.nishiki001.rttc.content.ion.InductionSpireBlockEntity;
 import io.github.nishiki001.rttc.content.jammer.TeleportJammerBlockEntity;
-import io.github.nishiki001.rttc.content.swing.SwingBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.BellowsBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.BlockBreakerBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.BlockPlacerBlockEntity;
@@ -115,16 +107,13 @@ import io.github.nishiki001.rttc.content.kinetic.HorseMillBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.MechanicalHandBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.MillstoneBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.SawBlockEntity;
-import io.github.nishiki001.rttc.content.kinetic.TreadwheelBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.WaterWheelBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.WindmillBlockEntity;
 import io.github.nishiki001.rttc.content.laser.CoreLaserBlockEntity;
-import io.github.nishiki001.rttc.content.lavawheel.LavaWheelBlockEntity;
 import io.github.nishiki001.rttc.content.leaching.LeachingPlantBlockEntity;
 import io.github.nishiki001.rttc.content.leather.AgitatedVatBlockEntity;
 import io.github.nishiki001.rttc.content.lift.WinchBlockEntity;
 import io.github.nishiki001.rttc.content.lighthouse.LighthouseBlockEntity;
-import io.github.nishiki001.rttc.content.livestock.BaitPostBlockEntity;
 import io.github.nishiki001.rttc.content.livestock.FeedingTroughBlockEntity;
 import io.github.nishiki001.rttc.content.livestock.ShearerBlockEntity;
 import io.github.nishiki001.rttc.content.logic.HourglassBlockEntity;
@@ -177,7 +166,6 @@ import io.github.nishiki001.rttc.content.qsd.ExportPortBlockEntity;
 import io.github.nishiki001.rttc.content.qsd.QuantumStorageBlockEntity;
 import io.github.nishiki001.rttc.content.race.RacePostBlockEntity;
 import io.github.nishiki001.rttc.content.radio.RadioBlockEntity;
-import io.github.nishiki001.rttc.content.raid.RaidSirenBlockEntity;
 import io.github.nishiki001.rttc.content.rail.LevelCrossingBlockEntity;
 import io.github.nishiki001.rttc.content.rail.LoadingStationBlockEntity;
 import io.github.nishiki001.rttc.content.rail.MaglevFeederBlockEntity;
@@ -189,7 +177,6 @@ import io.github.nishiki001.rttc.content.road.WorkVehicle;
 import io.github.nishiki001.rttc.content.salt.EvaporatorBlockEntity;
 import io.github.nishiki001.rttc.content.saucer.RadioTelescopeBlockEntity;
 import io.github.nishiki001.rttc.content.scrap.RecyclerBlockEntity;
-import io.github.nishiki001.rttc.content.seafloor.MineralTrapBlockEntity;
 import io.github.nishiki001.rttc.content.solar.HeliostatBlockEntity;
 import io.github.nishiki001.rttc.content.solar.SolarTowerBlockEntity;
 import io.github.nishiki001.rttc.content.steam.BeamEngineBlockEntity;
@@ -216,8 +203,6 @@ import io.github.nishiki001.rttc.content.telescope.OrreryBlockEntity;
 import io.github.nishiki001.rttc.content.thermal.ThermopileBlockEntity;
 import io.github.nishiki001.rttc.content.toy.ToyTrainBlockEntity;
 import io.github.nishiki001.rttc.content.trade.TradingPostBlockEntity;
-import io.github.nishiki001.rttc.content.voidwheel.VoidWheelBlockEntity;
-import io.github.nishiki001.rttc.content.volcano.VolcanicVentBlockEntity;
 import io.github.nishiki001.rttc.content.ward.BrazierBlockEntity;
 import io.github.nishiki001.rttc.content.weather.WeatherStationBlockEntity;
 import io.github.nishiki001.rttc.content.weight.EscapementBlockEntity;
@@ -249,9 +234,6 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 
 /** Block entity types. */
 public final class ModBlockEntities {
-    @SuppressWarnings("DataFlowIssue") // the data-fixer type may be null for mod block entities
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<VolcanicVentBlockEntity>> VOLCANIC_VENT =
-            ModRegistries.BLOCK_ENTITY_TYPES.register("volcanic_vent", () -> BlockEntityType.Builder.of(VolcanicVentBlockEntity::new, ModBlocks.VOLCANIC_VENT.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BloomeryBlockEntity>> BLOOMERY =
             ModRegistries.BLOCK_ENTITY_TYPES.register("bloomery",
                     () -> BlockEntityType.Builder.of(BloomeryBlockEntity::new, ModBlocks.BLOOMERY.get()).build(null));
@@ -265,11 +247,6 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WaterWheelBlockEntity>> WATER_WHEEL =
             ModRegistries.BLOCK_ENTITY_TYPES.register("water_wheel",
                     () -> BlockEntityType.Builder.of(WaterWheelBlockEntity::new, ModBlocks.WATER_WHEEL.get()).build(null));
-    @SuppressWarnings("DataFlowIssue")
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CarouselBlockEntity>> CAROUSEL = ModRegistries.BLOCK_ENTITY_TYPES.register("carousel",
-            () -> BlockEntityType.Builder.of(CarouselBlockEntity::new, ModBlocks.CAROUSEL.get()).build(null));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TreadwheelBlockEntity>> TREADWHEEL = ModRegistries.BLOCK_ENTITY_TYPES.register("treadwheel",
-            () -> BlockEntityType.Builder.of(TreadwheelBlockEntity::new, ModBlocks.TREADWHEEL.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<HorseMillBlockEntity>> HORSE_MILL =
             ModRegistries.BLOCK_ENTITY_TYPES.register("horse_mill",
                     () -> BlockEntityType.Builder.of(HorseMillBlockEntity::new, ModBlocks.HORSE_MILL.get()).build(null));
@@ -301,8 +278,6 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(SteamHoodBlockEntity::new, ModBlocks.STEAM_HOOD.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DredgeBlockEntity>> DREDGE = ModRegistries.BLOCK_ENTITY_TYPES.register("dredge",
             () -> BlockEntityType.Builder.of(DredgeBlockEntity::new, ModBlocks.DREDGE.get()).build(null));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MineralTrapBlockEntity>> MINERAL_TRAP = ModRegistries.BLOCK_ENTITY_TYPES.register("mineral_trap",
-            () -> BlockEntityType.Builder.of(MineralTrapBlockEntity::new, ModBlocks.MINERAL_TRAP.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BoilerBlockEntity>> BOILER =
             ModRegistries.BLOCK_ENTITY_TYPES.register("boiler",
                     () -> BlockEntityType.Builder.of(BoilerBlockEntity::new, ModBlocks.BOILER.get()).build(null));
@@ -336,16 +311,10 @@ public final class ModBlockEntities {
             ModRegistries.BLOCK_ENTITY_TYPES.register("whistle", () -> BlockEntityType.Builder.of(WhistleBlockEntity::new, ModBlocks.WHISTLE.get(), ModBlocks.CALLIOPE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FloodGateBlockEntity>> FLOOD_GATE = ModRegistries.BLOCK_ENTITY_TYPES.register("flood_gate",
             () -> BlockEntityType.Builder.of(FloodGateBlockEntity::new, ModBlocks.FLOOD_GATE.get()).build(null));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<VaultDoorBlockEntity>> VAULT_DOOR = ModRegistries.BLOCK_ENTITY_TYPES.register("vault_door",
-            () -> BlockEntityType.Builder.of(VaultDoorBlockEntity::new, ModBlocks.VAULT_DOOR.get()).build(null));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DrawbridgeBlockEntity>> DRAWBRIDGE = ModRegistries.BLOCK_ENTITY_TYPES.register("drawbridge",
-            () -> BlockEntityType.Builder.of(DrawbridgeBlockEntity::new, ModBlocks.DRAWBRIDGE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LevelCrossingBlockEntity>> LEVEL_CROSSING = ModRegistries.BLOCK_ENTITY_TYPES.register("level_crossing",
             () -> BlockEntityType.Builder.of(LevelCrossingBlockEntity::new, ModBlocks.LEVEL_CROSSING.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FeedingTroughBlockEntity>> FEEDING_TROUGH = ModRegistries.BLOCK_ENTITY_TYPES.register("feeding_trough",
             () -> BlockEntityType.Builder.of(FeedingTroughBlockEntity::new, ModBlocks.FEEDING_TROUGH.get()).build(null));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BaitPostBlockEntity>> BAIT_POST = ModRegistries.BLOCK_ENTITY_TYPES.register("bait_post",
-            () -> BlockEntityType.Builder.of(BaitPostBlockEntity::new, ModBlocks.BAIT_POST.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GrandApiaryBlockEntity>> GRAND_APIARY = ModRegistries.BLOCK_ENTITY_TYPES.register("grand_apiary",
             () -> BlockEntityType.Builder.of(GrandApiaryBlockEntity::new, ModBlocks.GRAND_APIARY.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
@@ -377,8 +346,6 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(HologramTableBlockEntity::new, ModBlocks.HOLOGRAM_TABLE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StarProjectorBlockEntity>> STAR_PROJECTOR = ModRegistries.BLOCK_ENTITY_TYPES.register("star_projector",
             () -> BlockEntityType.Builder.of(StarProjectorBlockEntity::new, ModBlocks.STAR_PROJECTOR.get()).build(null));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SwingBlockEntity>> SWING = ModRegistries.BLOCK_ENTITY_TYPES.register("swing",
-            () -> BlockEntityType.Builder.of(SwingBlockEntity::new, ModBlocks.SWING.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RadarBlockEntity>> RADAR = ModRegistries.BLOCK_ENTITY_TYPES.register("radar",
             () -> BlockEntityType.Builder.of(RadarBlockEntity::new, ModBlocks.RADAR.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PopcornMachineBlockEntity>> POPCORN_MACHINE = ModRegistries.BLOCK_ENTITY_TYPES.register("popcorn_machine",
@@ -417,8 +384,6 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(ParticleColliderBlockEntity::new, ModBlocks.PARTICLE_COLLIDER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RadioTelescopeBlockEntity>> RADIO_TELESCOPE = ModRegistries.BLOCK_ENTITY_TYPES.register("radio_telescope",
             () -> BlockEntityType.Builder.of(RadioTelescopeBlockEntity::new, ModBlocks.RADIO_TELESCOPE.get()).build(null));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TremorFernBlockEntity>> TREMOR_FERN = ModRegistries.BLOCK_ENTITY_TYPES.register("tremor_fern",
-            () -> BlockEntityType.Builder.of(TremorFernBlockEntity::new, ModBlocks.TREMOR_FERN.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CrystalVatBlockEntity>> CRYSTAL_VAT = ModRegistries.BLOCK_ENTITY_TYPES.register("crystal_vat",
             () -> BlockEntityType.Builder.of(CrystalVatBlockEntity::new, ModBlocks.CRYSTAL_VAT.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LeachingPlantBlockEntity>> LEACHING_PLANT = ModRegistries.BLOCK_ENTITY_TYPES.register("leaching_plant",
@@ -427,8 +392,6 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(AtmosphereSpireBlockEntity::new, ModBlocks.ATMOSPHERE_SPIRE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<InductionSpireBlockEntity>> INDUCTION_SPIRE = ModRegistries.BLOCK_ENTITY_TYPES.register("induction_spire",
             () -> BlockEntityType.Builder.of(InductionSpireBlockEntity::new, ModBlocks.INDUCTION_SPIRE.get()).build(null));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AsteroidCatcherBlockEntity>> ASTEROID_CATCHER = ModRegistries.BLOCK_ENTITY_TYPES.register("asteroid_catcher",
-            () -> BlockEntityType.Builder.of(AsteroidCatcherBlockEntity::new, ModBlocks.ASTEROID_CATCHER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ElectrolysisHallBlockEntity>> ELECTROLYSIS_HALL = ModRegistries.BLOCK_ENTITY_TYPES.register("electrolysis_hall",
             () -> BlockEntityType.Builder.of(ElectrolysisHallBlockEntity::new, ModBlocks.ELECTROLYSIS_HALL.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WarpGateBlockEntity>> WARP_GATE = ModRegistries.BLOCK_ENTITY_TYPES.register("warp_gate",
@@ -669,9 +632,6 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(ElectricityMeterBlockEntity::new, ModBlocks.ELECTRICITY_METER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LineTransformerBlockEntity>> LINE_TRANSFORMER = ModRegistries.BLOCK_ENTITY_TYPES.register("line_transformer",
             () -> BlockEntityType.Builder.of(LineTransformerBlockEntity::new, ModBlocks.LINE_TRANSFORMER.get()).build(null));
-    @SuppressWarnings("DataFlowIssue")
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RaidSirenBlockEntity>> RAID_SIREN = ModRegistries.BLOCK_ENTITY_TYPES.register("raid_siren",
-            () -> BlockEntityType.Builder.of(RaidSirenBlockEntity::new, ModBlocks.RAID_SIREN.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SentryGunBlockEntity>> SENTRY_GUN = ModRegistries.BLOCK_ENTITY_TYPES.register("sentry_gun",
             () -> BlockEntityType.Builder.of(SentryGunBlockEntity::new, ModBlocks.SENTRY_GUN.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SearchlightBlockEntity>> SEARCHLIGHT = ModRegistries.BLOCK_ENTITY_TYPES.register("searchlight",
@@ -716,10 +676,6 @@ public final class ModBlockEntities {
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CablePostBlockEntity>> CABLE_POST = ModRegistries.BLOCK_ENTITY_TYPES.register("cable_post",
             () -> BlockEntityType.Builder.of(CablePostBlockEntity::create, ModBlocks.CABLE_CAR_STATION.get(), ModBlocks.CABLE_PYLON.get()).build(null));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TelegraphBlockEntity>> TELEGRAPH = ModRegistries.BLOCK_ENTITY_TYPES.register("telegraph",
-            () -> BlockEntityType.Builder.of(TelegraphBlockEntity::new, ModBlocks.TELEGRAPH.get(), ModBlocks.TELEGRAPH_POLE.get()).build(null));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ClawMachineBlockEntity>> CLAW_MACHINE = ModRegistries.BLOCK_ENTITY_TYPES.register("claw_machine",
-            () -> BlockEntityType.Builder.of(ClawMachineBlockEntity::new, ModBlocks.CLAW_MACHINE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ZipPostBlockEntity>> ZIP_POST = ModRegistries.BLOCK_ENTITY_TYPES.register("zip_post",
             () -> BlockEntityType.Builder.of(ZipPostBlockEntity::new, ModBlocks.ZIP_POST.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TowerBellBlockEntity>> TOWER_BELL = ModRegistries.BLOCK_ENTITY_TYPES.register("tower_bell",
@@ -763,10 +719,6 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(HeliostatBlockEntity::new, ModBlocks.HELIOSTAT.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WaterTurbineBlockEntity>> WATER_TURBINE = ModRegistries.BLOCK_ENTITY_TYPES.register("water_turbine",
             () -> BlockEntityType.Builder.of(WaterTurbineBlockEntity::new, ModBlocks.WATER_TURBINE.get()).build(null));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LavaWheelBlockEntity>> LAVA_WHEEL = ModRegistries.BLOCK_ENTITY_TYPES.register("lava_wheel",
-            () -> BlockEntityType.Builder.of(LavaWheelBlockEntity::new, ModBlocks.LAVA_WHEEL.get()).build(null));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<VoidWheelBlockEntity>> VOID_WHEEL = ModRegistries.BLOCK_ENTITY_TYPES.register("void_wheel",
-            () -> BlockEntityType.Builder.of(VoidWheelBlockEntity::new, ModBlocks.VOID_WHEEL.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WindTurbineBlockEntity>> WIND_TURBINE = ModRegistries.BLOCK_ENTITY_TYPES.register("wind_turbine",
             () -> BlockEntityType.Builder.of(WindTurbineBlockEntity::new, ModBlocks.WIND_TURBINE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<OrreryBlockEntity>> ORRERY = ModRegistries.BLOCK_ENTITY_TYPES.register("orrery",
@@ -875,21 +827,8 @@ public final class ModBlockEntities {
         event.registerEntity(Capabilities.ItemHandler.ENTITY, ModEntities.AIRSHIP.get(), (ship, context) -> new InvWrapper(ship.cargo));
         event.registerEntity(Capabilities.ItemHandler.ENTITY_AUTOMATION, ModEntities.AIRSHIP.get(), (ship, side) -> new InvWrapper(ship.cargo));
         event.registerEntity(Capabilities.FluidHandler.ENTITY, ModEntities.ROAD_CAR.get(), (car, side) -> car.diesel);
-        event.registerEntity(Capabilities.FluidHandler.ENTITY, ModEntities.MOTORBIKE.get(), (bike, side) -> bike.diesel);
-        event.registerEntity(Capabilities.FluidHandler.ENTITY, ModEntities.MONSTER_TRUCK.get(), (truck, side) -> truck.diesel);
-        event.registerEntity(Capabilities.FluidHandler.ENTITY, ModEntities.WRECKING_CRANE.get(), (crane, side) -> crane.diesel);
-        workVehicle(event, ModEntities.BULLDOZER.get());
-        workVehicle(event, ModEntities.EXCAVATOR.get());
-        event.registerEntity(Capabilities.FluidHandler.ENTITY, ModEntities.HOVERCRAFT.get(), (craft, side) -> craft.diesel);
-        event.registerEntity(Capabilities.FluidHandler.ENTITY, ModEntities.WALKER.get(), (walker, side) -> walker.diesel);
-        event.registerEntity(Capabilities.FluidHandler.ENTITY, ModEntities.BIPLANE.get(), (plane, side) -> plane.diesel);
-        event.registerEntity(Capabilities.FluidHandler.ENTITY, ModEntities.HELICOPTER.get(), (craft, side) -> craft.diesel);
-        event.registerEntity(Capabilities.FluidHandler.ENTITY, ModEntities.FIRE_ENGINE.get(), (engine, side) -> engine.inlet());
         workVehicle(event, ModEntities.MOWER.get());
-        workVehicle(event, ModEntities.TRACTOR.get());
         event.registerEntity(Capabilities.ItemHandler.ENTITY, ModEntities.TRAILER.get(), (trailer, context) -> new InvWrapper(trailer.cargo));
-        event.registerEntity(Capabilities.ItemHandler.ENTITY, ModEntities.CARAVAN.get(), (caravan, context) -> new InvWrapper(caravan.cargo));
-        event.registerEntity(Capabilities.ItemHandler.ENTITY_AUTOMATION, ModEntities.CARAVAN.get(), (caravan, side) -> new InvWrapper(caravan.cargo));
         event.registerEntity(Capabilities.ItemHandler.ENTITY_AUTOMATION, ModEntities.TRAILER.get(), (trailer, side) -> new InvWrapper(trailer.cargo));
         event.registerBlockEntity(ElectricPort.CAPABILITY, LIFE_SUPPORT.get(), (support, side) -> support.port);
         event.registerBlockEntity(ElectricPort.CAPABILITY, LIGHTHOUSE.get(), (lamp, side) -> lamp.port);
@@ -943,7 +882,6 @@ public final class ModBlockEntities {
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, BOILER.get(), (boiler, side) -> boiler.water);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, STEAM_ENGINE.get(), (engine, side) -> engine.steamInlet(side));
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, STEAM_HOOD.get(), (hood, side) -> side == Direction.DOWN ? null : hood.outlet);
-        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, MINERAL_TRAP.get(), (trap, side) -> trap.items);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, PUMP.get(), // holds nothing, but pipes connect to it
                 (pump, side) -> side == Direction.DOWN ? null : EmptyFluidHandler.INSTANCE);
         event.registerBlock(Capabilities.FluidHandler.BLOCK,
@@ -966,7 +904,6 @@ public final class ModBlockEntities {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, PHONOGRAPH.get(), (phonograph, side) -> new InvWrapper(phonograph));
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, COFFEE_MACHINE.get(), (machine, side) -> machine.inlet);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, COFFEE_MACHINE.get(), (machine, side) -> machine.items);
-        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, CLAW_MACHINE.get(), (machine, side) -> machine.prizes);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, POPCORN_MACHINE.get(), (machine, side) -> machine.inlet);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, POPCORN_MACHINE.get(), (machine, side) -> machine.items);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, SPRINKLER.get(), (sprinkler, side) -> side == null || side.getAxis().isVertical() ? sprinkler.inlet : null);
@@ -979,8 +916,6 @@ public final class ModBlockEntities {
         }
         event.registerEntity(Capabilities.FluidHandler.ENTITY, ModEntities.DIESEL_LOCOMOTIVE.get(), (engine, side) -> engine.diesel);
         event.registerEntity(Capabilities.FluidHandler.ENTITY, ModEntities.TANK_CART.get(), (cart, side) -> cart.tank);
-        event.registerEntity(Capabilities.ItemHandler.ENTITY, ModEntities.DINING_CAR.get(), (car, context) -> car.items);
-        event.registerEntity(Capabilities.ItemHandler.ENTITY_AUTOMATION, ModEntities.DINING_CAR.get(), (car, side) -> car.items);
         event.registerItem(Capabilities.FluidHandler.ITEM, (stack, context) -> RockDrillItem.tank(stack), ModItems.ROCK_DRILL);
         event.registerItem(Capabilities.FluidHandler.ITEM, (stack, context) -> FlamethrowerItem.tank(stack), ModItems.FLAMETHROWER);
         event.registerItem(Capabilities.FluidHandler.ITEM, (stack, context) -> PoweredSuit.oxygenTank(stack), ModItems.ECLIPSE_CHESTPLATE, ModItems.NOVA_CHESTPLATE, ModItems.ZERO_G_CHESTPLATE);

@@ -46,10 +46,6 @@ public final class ModDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Unit>> NIGHT_VISION_OFF = ModRegistries.DATA_COMPONENTS
             .registerComponentType("night_vision_off", b -> b.persistent(Unit.CODEC).networkSynchronized(StreamCodec.unit(Unit.INSTANCE)));
 
-    /** On a safety lamp whose flame is blue. */
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Unit>> GAS_NEAR = ModRegistries.DATA_COMPONENTS
-            .registerComponentType("gas_near", b -> b.persistent(Unit.CODEC).networkSynchronized(StreamCodec.unit(Unit.INSTANCE)));
-
     /** Which mode a tool is in, counted from 0. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> MODE = ModRegistries.DATA_COMPONENTS
             .registerComponentType("mode", b -> b.persistent(ExtraCodecs.NON_NEGATIVE_INT).networkSynchronized(ByteBufCodecs.VAR_INT));
@@ -93,10 +89,6 @@ public final class ModDataComponents {
     /** What a golf ball has been through. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<GolfRound>> GOLF_ROUND = ModRegistries.DATA_COMPONENTS
             .registerComponentType("golf_round", b -> b.persistent(GolfRound.CODEC).networkSynchronized(GolfRound.STREAM_CODEC));
-
-    /** In blocks: the longest flight of a balsa glider. */
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> BEST_FLIGHT = ModRegistries.DATA_COMPONENTS
-            .registerComponentType("best_flight", b -> b.persistent(ExtraCodecs.NON_NEGATIVE_INT).networkSynchronized(ByteBufCodecs.VAR_INT));
 
     /** What a sequencer plays. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Tune>> TUNE = ModRegistries.DATA_COMPONENTS

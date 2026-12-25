@@ -23,12 +23,12 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
-/** Catches the steam of a vent: as much as a small boiler makes, for ever. Machines that touch it come first; pipes and tanks get what is above half. On a gas seam it catches gas, and gives all of it away. */
+/** Catches the steam of a vent: as much as a small boiler makes, for ever. Machines that touch it come first; pipes and tanks get what is above half. */
 public class SteamHoodBlockEntity extends BlockEntity implements SteamSource {
-    static final int INTERVAL = 10, STEAM = 100, GAS = 10;
+    static final int INTERVAL = 10, STEAM = 100;
     private static final int CAPACITY = 4 * FluidType.BUCKET_VOLUME, READY = CAPACITY / 2;
 
-    final SavedTank steam = new SavedTank(this, CAPACITY, f -> f.is(ModFluids.STEAM) || f.is(ModFluids.PETROLEUM_GAS));
+    final SavedTank steam = new SavedTank(this, CAPACITY, f -> f.is(ModFluids.STEAM));
     public final IFluidHandler outlet = TankAccess.drainOnly(this.steam);
     private final Neighbours<IFluidHandler> outside = new Neighbours<>(this, Capabilities.FluidHandler.BLOCK);
 
@@ -47,11 +47,10 @@ public class SteamHoodBlockEntity extends BlockEntity implements SteamSource {
         if (!comes.isEmpty() && this.steam.getSpace() > 0) {
             this.steam.fill(comes, IFluidHandler.FluidAction.EXECUTE);
         }
-        this.pressure |= this.steam.getFluidAmount() >= READY && this.steam.getFluid().is(ModFluids.STEAM);
-        int keeps = this.steam.getFluid().is(ModFluids.STEAM) ? READY : 0;
+        this.pressure |= this.steam.getFluidAmount() >= READY;
         for (Direction side : Direction.values()) {
-            if (this.steam.getFluidAmount() > keeps) {
-                TankAccess.move(this.steam, this.outside.at(level, side), this.steam.getFluidAmount() - keeps, false);
+            if (this.steam.getFluidAmount() > READY) {
+                TankAccess.move(this.steam, this.outside.at(level, side), this.steam.getFluidAmount() - READY, false);
             }
         }
     }
@@ -74,8 +73,7 @@ public class SteamHoodBlockEntity extends BlockEntity implements SteamSource {
 
     /** What it catches each time, or nothing. */
     private FluidStack comes() {
-        BlockState below = this.level.getBlockState(this.worldPosition.below());
-        return below.is(ModBlocks.STEAM_VENT) ? new FluidStack(ModFluids.STEAM, STEAM) : below.is(ModBlocks.GAS_SEAM) ? new FluidStack(ModFluids.PETROLEUM_GAS, GAS) : FluidStack.EMPTY;
+        return this.level.getBlockState(this.worldPosition.below()).is(ModBlocks.STEAM_VENT) ? new FluidStack(ModFluids.STEAM, STEAM) : FluidStack.EMPTY;
     }
 
     @Override

@@ -23,8 +23,8 @@ import net.minecraft.world.phys.Vec3;
 /** For one, with a hold, and with a tool that the driver lowers by jumping. While that is down and it drives forward, it works. */
 public abstract class WorkVehicle extends RoadCar implements HasCustomInventoryScreen {
     private static final EntityDataAccessor<Boolean> DOWN = SynchedEntityData.defineId(WorkVehicle.class, EntityDataSerializers.BOOLEAN);
-    /** Of the hold. */
-    protected static final int SMALL = 27, LARGE = 54;
+    /** Slots of the hold. */
+    private static final int SLOTS = 27;
     /** Ticks from one look at the ground to the next. */
     private static final int WORK_INTERVAL = 4;
 
@@ -32,9 +32,9 @@ public abstract class WorkVehicle extends RoadCar implements HasCustomInventoryS
     /** On the client: 0 is up and 1 is down. */
     private float tool, oldTool;
 
-    protected WorkVehicle(EntityType<? extends WorkVehicle> type, Level level, DyeColor colour, int slots) {
+    protected WorkVehicle(EntityType<? extends WorkVehicle> type, Level level, DyeColor colour) {
         super(type, level);
-        this.cargo = new CargoHold(this, slots);
+        this.cargo = new CargoHold(this, SLOTS);
         setColour(colour);
     }
 
@@ -71,9 +71,6 @@ public abstract class WorkVehicle extends RoadCar implements HasCustomInventoryS
         }
     }
 
-    /** Every tick on the server, for one with a tool that moves while it works. */
-    protected void setWorking(boolean works) {}
-
     protected final boolean isDown() {
         return this.entityData.get(DOWN);
     }
@@ -89,16 +86,11 @@ public abstract class WorkVehicle extends RoadCar implements HasCustomInventoryS
             this.oldTool = this.tool;
             this.tool = Mth.approach(this.tool, isDown() ? 1 : 0, 0.15F);
         } else if (getControllingPassenger() instanceof ServerPlayer driver) {
-            boolean works = isDown() && isFuelled() && !isInWater() && driver.mayBuild() && driver.zza > 0;
-            setWorking(works);
-            if (works && this.tickCount % WORK_INTERVAL == 0) {
+            if (this.tickCount % WORK_INTERVAL == 0 && isDown() && isFuelled() && !isInWater() && driver.mayBuild() && driver.zza > 0) {
                 work((ServerLevel) level(), driver);
             }
-        } else {
-            setWorking(false);
-            if (isDown()) {
-                setDown(false);
-            }
+        } else if (isDown()) {
+            setDown(false);
         }
     }
 
@@ -120,7 +112,7 @@ public abstract class WorkVehicle extends RoadCar implements HasCustomInventoryS
 
     @Override
     public void openCustomInventoryScreen(Player player) {
-        player.openMenu(new SimpleMenuProvider((id, inventory, p) -> this.cargo.getContainerSize() == LARGE ? ChestMenu.sixRows(id, inventory, this.cargo) : ChestMenu.threeRows(id, inventory, this.cargo), getDisplayName()));
+        player.openMenu(new SimpleMenuProvider((id, inventory, p) -> ChestMenu.threeRows(id, inventory, this.cargo), getDisplayName()));
         player.displayClientMessage(status(), true);
     }
 

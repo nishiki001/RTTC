@@ -2,7 +2,6 @@ package io.github.nishiki001.rttc.content.steam;
 
 import io.github.nishiki001.rttc.kinetic.ProcessorBlock;
 import io.github.nishiki001.rttc.multiblock.MultiblockController;
-import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;

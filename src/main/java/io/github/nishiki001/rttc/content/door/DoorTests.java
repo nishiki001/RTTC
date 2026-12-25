@@ -2,24 +2,16 @@ package io.github.nishiki001.rttc.content.door;
 
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.registry.ModBlocks;
-import io.github.nishiki001.rttc.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
-import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -74,48 +66,5 @@ public final class DoorTests {
             h.assertBlockProperty(DOOR, DoorBlock.OPEN, false);
             h.succeed();
         });
-    }
-
-    /** A signal opens it for a while, somebody in it keeps it open, a hand only opens it from inside, and it comes and goes in one piece. */
-    @GameTest(template = "empty", timeoutTicks = 600)
-    public static void vaultDoorKeepsStrangersOut(GameTestHelper h) {
-        BlockPos.betweenClosed(0, 1, 0, 7, 1, 7).forEach(pos -> h.setBlock(pos, Blocks.STONE));
-        Player player = h.makeMockPlayer(GameType.SURVIVAL);
-        Vec3 out = h.absoluteVec(new Vec3(3.5, 2, 1.5)), in = h.absoluteVec(new Vec3(3.5, 2, 6.5));
-        BlockPos ground = h.absolutePos(DOOR.below()), corner = DOOR.east().above(2), signal = DOOR.west(2).above();
-        player.moveTo(out.x, out.y, out.z, Direction.SOUTH.toYRot(), 0);
-        ItemStack stack = new ItemStack(ModItems.VAULT_DOOR.get(), 2);
-        player.setItemInHand(InteractionHand.MAIN_HAND, stack);
-        BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(ground).add(0, 0.5, 0), Direction.UP, ground, false);
-        h.setBlock(corner, Blocks.STONE);
-        stack.useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, hit));
-        h.assertBlockPresent(Blocks.AIR, DOOR); // no room
-        h.setBlock(corner, Blocks.AIR);
-        stack.useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, hit));
-        BlockPos.betweenClosed(DOOR.west(), corner).forEach(pos -> h.assertBlockPresent(ModBlocks.VAULT_DOOR.get(), pos));
-        h.assertTrue(stack.getCount() == 1, "one item");
-        player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
-        h.useBlock(DOOR, player);
-        h.assertBlockProperty(DOOR, VaultDoorBlock.OPEN, false); // from outside
-        h.setBlock(signal, Blocks.REDSTONE_BLOCK);
-        h.assertBlockProperty(corner, VaultDoorBlock.OPEN, true);
-        Pig pig = h.spawnWithNoFreeWill(EntityType.PIG, DOOR);
-        h.startSequence().thenIdle(VaultDoorBlockEntity.TIME + 5).thenExecute(() -> {
-            h.assertBlockProperty(DOOR, VaultDoorBlock.MOVING, false);
-            h.setBlock(signal, Blocks.AIR);
-            h.assertBlockProperty(DOOR, VaultDoorBlock.OPEN, true); // for a while
-        }).thenIdle(VaultDoorBlockEntity.STAY + VaultDoorBlockEntity.TIME + 10).thenExecute(() -> {
-            h.assertBlockProperty(DOOR, VaultDoorBlock.OPEN, false);
-            h.assertBlockProperty(DOOR, VaultDoorBlock.MOVING, true); // the pig
-            pig.discard();
-        }).thenIdle(3).thenExecute(() -> {
-            h.assertBlockProperty(DOOR, VaultDoorBlock.MOVING, false);
-            player.setPos(in);
-            h.useBlock(DOOR, player);
-            h.assertBlockProperty(DOOR, VaultDoorBlock.OPEN, true); // from inside
-            h.getLevel().destroyBlock(h.absolutePos(corner), true);
-            BlockPos.betweenClosed(DOOR.west(), corner).forEach(pos -> h.assertBlockPresent(Blocks.AIR, pos));
-            h.assertItemEntityCountIs(ModItems.VAULT_DOOR.get(), DOOR, 4, 1);
-        }).thenSucceed();
     }
 }

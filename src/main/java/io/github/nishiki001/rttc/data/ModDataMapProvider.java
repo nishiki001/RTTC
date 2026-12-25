@@ -120,7 +120,7 @@ public class ModDataMapProvider extends DataMapProvider {
                 .add(Items.LEATHER.builtInRegistryHolder(), new ParcelOrder(16, 4), false)
                 .add(Items.REDSTONE_LAMP.builtInRegistryHolder(), new ParcelOrder(8, 5), false);
         Builder<Warmth, Block> warmth = builder(Warmth.MAP);
-        Map.of(Blocks.LAVA, 4, ModBlocks.SMOKER_VENT.get(), 4, ModBlocks.STEAM_VENT.get(), 3, Blocks.SOUL_FIRE, 3, Blocks.SOUL_CAMPFIRE, 3, Blocks.MAGMA_BLOCK, 2, Blocks.FIRE, 2, Blocks.CAMPFIRE, 2)
+        Map.of(Blocks.LAVA, 4, ModBlocks.STEAM_VENT.get(), 3, Blocks.SOUL_FIRE, 3, Blocks.SOUL_CAMPFIRE, 3, Blocks.MAGMA_BLOCK, 2, Blocks.FIRE, 2, Blocks.CAMPFIRE, 2)
                 .forEach((block, value) -> warmth.add(block.builtInRegistryHolder(), new Warmth(value), false));
         Map.of(Blocks.WATER, -1, Blocks.ICE, -2, Blocks.SNOW_BLOCK, -2, Blocks.POWDER_SNOW, -2, Blocks.PACKED_ICE, -3, Blocks.BLUE_ICE, -4)
                 .forEach((block, value) -> warmth.add(block.builtInRegistryHolder(), new Warmth(value), false));

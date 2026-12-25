@@ -1,13 +1,9 @@
 package io.github.nishiki001.rttc.registry;
 
 import com.google.common.collect.Maps;
-import io.github.nishiki001.rttc.content.telegraph.TelegraphPoleBlock;
-import io.github.nishiki001.rttc.content.telegraph.TelegraphBlock;
 import io.github.nishiki001.rttc.content.comfort.HammockBlock;
-import io.github.nishiki001.rttc.content.zipline.RopeBridgeBlock;
 import io.github.nishiki001.rttc.content.farming.ScarecrowBlock;
 import io.github.nishiki001.rttc.content.rail.WaterTowerBlock;
-import io.github.nishiki001.rttc.content.comfort.ChandelierBlock;
 import io.github.nishiki001.rttc.content.comfort.WindChimesBlock;
 import io.github.nishiki001.rttc.content.collider.ParticleColliderBlock;
 import io.github.nishiki001.rttc.content.news.PrintingPressBlock;
@@ -15,7 +11,6 @@ import io.github.nishiki001.rttc.content.comfort.LavaLampBlock;
 import io.github.nishiki001.rttc.content.teleport.WarpGateBlock;
 import io.github.nishiki001.rttc.content.steam.SmokestackBlock;
 import io.github.nishiki001.rttc.content.gauge.CuckooClockBlock;
-import io.github.nishiki001.rttc.content.carousel.CarouselBlock;
 import io.github.nishiki001.rttc.content.defence.SearchlightBlock;
 import io.github.nishiki001.rttc.content.slide.WaterSlideBlock;
 import io.github.nishiki001.rttc.RTTC;
@@ -23,8 +18,6 @@ import io.github.nishiki001.rttc.content.arm.RobotArmBlock;
 import io.github.nishiki001.rttc.content.alarm.AlarmBlock;
 import io.github.nishiki001.rttc.content.anchor.WorldAnchorBlock;
 import io.github.nishiki001.rttc.content.arcade.ArcadeMachineBlock;
-import io.github.nishiki001.rttc.content.arcade.ClawMachineBlock;
-import io.github.nishiki001.rttc.content.asteroid.AsteroidCatcherBlock;
 import io.github.nishiki001.rttc.content.bank.BankTerminalBlock;
 import io.github.nishiki001.rttc.content.bank.BatteryBankBlock;
 import io.github.nishiki001.rttc.content.bank.BatteryCellBlock;
@@ -47,7 +40,6 @@ import io.github.nishiki001.rttc.content.cablecar.CablePylonBlock;
 import io.github.nishiki001.rttc.content.cannon.SupplyCannonBlock;
 import io.github.nishiki001.rttc.content.cannon.SupplyPodBlock;
 import io.github.nishiki001.rttc.content.carrier.CarrierMotorBlock;
-import io.github.nishiki001.rttc.content.cavegas.GasSeamBlock;
 import io.github.nishiki001.rttc.content.climate.TerraformerBlock;
 import io.github.nishiki001.rttc.content.coffee.CoffeeBlock;
 import io.github.nishiki001.rttc.content.coffee.CoffeeMachineBlock;
@@ -71,7 +63,6 @@ import io.github.nishiki001.rttc.content.desk.StorageCableBlock;
 import io.github.nishiki001.rttc.content.desk.StorageInterfaceBlock;
 import io.github.nishiki001.rttc.content.desk.StoreDeskBlock;
 import io.github.nishiki001.rttc.content.door.KeypadBlock;
-import io.github.nishiki001.rttc.content.door.VaultDoorBlock;
 import io.github.nishiki001.rttc.content.dredge.DredgeBlock;
 import io.github.nishiki001.rttc.content.drinks.KegBlock;
 import io.github.nishiki001.rttc.content.drinks.LaidTableBlock;
@@ -111,7 +102,6 @@ import io.github.nishiki001.rttc.content.export.TrophyBlock;
 import io.github.nishiki001.rttc.content.fabricator.MatterFabricatorBlock;
 import io.github.nishiki001.rttc.content.factory.CatwalkBlock;
 import io.github.nishiki001.rttc.content.factory.DiscoFloorBlock;
-import io.github.nishiki001.rttc.content.factory.DrawbridgeBlock;
 import io.github.nishiki001.rttc.content.factory.HardenedGlassBlock;
 import io.github.nishiki001.rttc.content.factory.NeonSignBlock;
 import io.github.nishiki001.rttc.content.factory.NeonTubeBlock;
@@ -125,7 +115,6 @@ import io.github.nishiki001.rttc.content.farming.RiceBlock;
 import io.github.nishiki001.rttc.content.farming.RiceEarsBlock;
 import io.github.nishiki001.rttc.content.farming.SeedCropBlock;
 import io.github.nishiki001.rttc.content.farming.SprinklerBlock;
-import io.github.nishiki001.rttc.content.fern.TremorFernBlock;
 import io.github.nishiki001.rttc.content.field.LightBlock;
 import io.github.nishiki001.rttc.content.field.LightEmitterBlock;
 import io.github.nishiki001.rttc.content.field.ProjectorBlock;
@@ -167,21 +156,17 @@ import io.github.nishiki001.rttc.content.kinetic.HorseMillBlock;
 import io.github.nishiki001.rttc.content.kinetic.MechanicalHandBlock;
 import io.github.nishiki001.rttc.content.kinetic.MillstoneBlock;
 import io.github.nishiki001.rttc.content.kinetic.SawBlock;
-import io.github.nishiki001.rttc.content.kinetic.TreadwheelBlock;
 import io.github.nishiki001.rttc.content.kinetic.WaterWheelBlock;
 import io.github.nishiki001.rttc.content.kinetic.WindmillBlock;
 import io.github.nishiki001.rttc.content.laser.CoreLaserBlock;
 import io.github.nishiki001.rttc.content.laser.LaserLensBlock;
 import io.github.nishiki001.rttc.content.launch.LaunchPadBlock;
-import io.github.nishiki001.rttc.content.lavawheel.LavaWheelBlock;
 import io.github.nishiki001.rttc.content.leaching.LeachingPlantBlock;
 import io.github.nishiki001.rttc.content.leather.AgitatedVatBlock;
 import io.github.nishiki001.rttc.content.lift.WinchBlock;
 import io.github.nishiki001.rttc.content.lighthouse.LighthouseBlock;
-import io.github.nishiki001.rttc.content.livestock.BaitPostBlock;
 import io.github.nishiki001.rttc.content.livestock.FeedingTroughBlock;
 import io.github.nishiki001.rttc.content.livestock.ShearerBlock;
-import io.github.nishiki001.rttc.content.livestock.SortingGateBlock;
 import io.github.nishiki001.rttc.content.logic.HourglassBlock;
 import io.github.nishiki001.rttc.content.logic.LogicPlateBlock;
 import io.github.nishiki001.rttc.content.logic.StepControllerBlock;
@@ -203,7 +188,6 @@ import io.github.nishiki001.rttc.content.moon.ReturnCapsuleBlock;
 import io.github.nishiki001.rttc.content.music.PhonographBlock;
 import io.github.nishiki001.rttc.content.music.SequencerBlock;
 import io.github.nishiki001.rttc.content.music.SpeakerBlock;
-import io.github.nishiki001.rttc.content.music.ThereminBlock;
 import io.github.nishiki001.rttc.content.notice.NoticeBoardBlock;
 import io.github.nishiki001.rttc.content.nuclear.CoolingTowerBlock;
 import io.github.nishiki001.rttc.content.nuclear.ReactorBlock;
@@ -246,7 +230,6 @@ import io.github.nishiki001.rttc.content.qsd.PortBlock;
 import io.github.nishiki001.rttc.content.qsd.QuantumStorageBlock;
 import io.github.nishiki001.rttc.content.race.RacePostBlock;
 import io.github.nishiki001.rttc.content.radio.RadioBlock;
-import io.github.nishiki001.rttc.content.raid.RaidSirenBlock;
 import io.github.nishiki001.rttc.content.rail.LevelCrossingBlock;
 import io.github.nishiki001.rttc.content.rail.LoadingStationBlock;
 import io.github.nishiki001.rttc.content.rail.MaglevFeederBlock;
@@ -266,8 +249,6 @@ import io.github.nishiki001.rttc.content.road.StreetLampBlock;
 import io.github.nishiki001.rttc.content.salt.EvaporatorBlock;
 import io.github.nishiki001.rttc.content.saucer.RadioTelescopeBlock;
 import io.github.nishiki001.rttc.content.scrap.RecyclerBlockEntity;
-import io.github.nishiki001.rttc.content.seafloor.MineralTrapBlock;
-import io.github.nishiki001.rttc.content.seafloor.SmokerVentBlock;
 import io.github.nishiki001.rttc.content.solar.HeliostatBlock;
 import io.github.nishiki001.rttc.content.solar.SolarTowerBlock;
 import io.github.nishiki001.rttc.content.steam.BeamEngineBlock;
@@ -297,18 +278,13 @@ import io.github.nishiki001.rttc.content.storm.LightningTowerBlock;
 import io.github.nishiki001.rttc.content.teleport.TeleporterBlock;
 import io.github.nishiki001.rttc.content.telescope.OrreryBlock;
 import io.github.nishiki001.rttc.content.telescope.TelescopeBlock;
-import io.github.nishiki001.rttc.content.swing.SwingBlock;
 import io.github.nishiki001.rttc.content.telescope.PeriscopeBlock;
 import io.github.nishiki001.rttc.content.telescope.PeriscopeTubeBlock;
 import io.github.nishiki001.rttc.content.thermal.ThermopileBlock;
-import io.github.nishiki001.rttc.content.toy.DominoBlock;
 import io.github.nishiki001.rttc.content.toy.ToyRailsBlock;
 import io.github.nishiki001.rttc.content.trade.TradingPostBlock;
 import io.github.nishiki001.rttc.content.tube.PassengerTubeBlock;
 import io.github.nishiki001.rttc.content.village.DraftingTableBlock;
-import io.github.nishiki001.rttc.content.voidwheel.VoidWheelBlock;
-import io.github.nishiki001.rttc.content.volcano.VolcanicSoilBlock;
-import io.github.nishiki001.rttc.content.volcano.VolcanicVentBlock;
 import io.github.nishiki001.rttc.content.ward.BrazierBlock;
 import io.github.nishiki001.rttc.content.weather.WeatherStationBlock;
 import io.github.nishiki001.rttc.content.weight.EscapementBlock;
@@ -330,7 +306,6 @@ import io.github.nishiki001.rttc.hearth.AirHatchBlock;
 import io.github.nishiki001.rttc.kinetic.ClutchBlock;
 import io.github.nishiki001.rttc.kinetic.GearboxBlock;
 import io.github.nishiki001.rttc.kinetic.KineticMaterial;
-import io.github.nishiki001.rttc.kinetic.KineticPart;
 import io.github.nishiki001.rttc.kinetic.ShaftBlock;
 import io.github.nishiki001.rttc.multiblock.FluidHatchBlock;
 import io.github.nishiki001.rttc.multiblock.ItemHatchBlock;
@@ -418,12 +393,8 @@ public final class ModBlocks {
     /** Counts as solid, or water would wash it away. */
     public static final DeferredBlock<WaterWheelBlock> WATER_WHEEL = ModRegistries.BLOCKS.register("water_wheel",
             () -> new WaterWheelBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).forceSolidOn().pushReaction(PushReaction.BLOCK)));
-    public static final DeferredBlock<TreadwheelBlock> TREADWHEEL = ModRegistries.BLOCKS.register("treadwheel",
-            () -> new TreadwheelBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).forceSolidOn().pushReaction(PushReaction.BLOCK)));
     public static final DeferredBlock<HorseMillBlock> HORSE_MILL = ModRegistries.BLOCKS.register("horse_mill",
             () -> new HorseMillBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).forceSolidOn().pushReaction(PushReaction.BLOCK)));
-    public static final DeferredBlock<CarouselBlock> CAROUSEL = ModRegistries.BLOCKS.register("carousel",
-            () -> new CarouselBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).lightLevel(state -> state.getValue(KineticPart.TURNING) ? 14 : 0).noOcclusion().forceSolidOn().pushReaction(PushReaction.BLOCK)));
     public static final DeferredBlock<WindmillBlock> WINDMILL = ModRegistries.BLOCKS.register("windmill",
             () -> new WindmillBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).forceSolidOn().pushReaction(PushReaction.BLOCK)));
     public static final DeferredBlock<SawBlock> SAW = ModRegistries.BLOCKS.register("saw",
@@ -447,19 +418,11 @@ public final class ModBlocks {
     public static final DeferredBlock<SteamVentBlock> STEAM_VENT = ModRegistries.BLOCKS.register("steam_vent",
             () -> new SteamVentBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BEDROCK).mapColor(MapColor.SAND).noLootTable()));
     public static final DeferredBlock<Block> SINTER = ModRegistries.BLOCKS.registerSimpleBlock("sinter", BlockBehaviour.Properties.ofFullCopy(Blocks.SANDSTONE));
-    /** In the floor of deep caves. */
-    public static final DeferredBlock<GasSeamBlock> GAS_SEAM = ModRegistries.BLOCKS.register("gas_seam",
-            () -> new GasSeamBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BEDROCK).mapColor(MapColor.COLOR_BLACK).noLootTable()));
     public static final DeferredBlock<Block> SALT_CRUST = ModRegistries.BLOCKS.registerSimpleBlock("salt_crust", BlockBehaviour.Properties.of().mapColor(MapColor.QUARTZ).strength(0.6F).sound(SoundType.SAND));
     /** In patches in the ground of swamps. */
     public static final DeferredBlock<PeatBlock> PEAT = ModRegistries.BLOCKS.register("peat", () -> new PeatBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.MUD).randomTicks()));
     public static final DeferredBlock<Block> DRIED_PEAT = ModRegistries.BLOCKS.registerSimpleBlock("dried_peat", BlockBehaviour.Properties.ofFullCopy(Blocks.DIRT));
     public static final DeferredBlock<SteamHoodBlock> STEAM_HOOD = ModRegistries.BLOCKS.register("steam_hood", () -> new SteamHoodBlock(steamMachine().noOcclusion()));
-    /** Black smokers on the floor of the deep sea. The vent glows, so that one finds it in the dark. */
-    public static final DeferredBlock<SmokerVentBlock> SMOKER_VENT = ModRegistries.BLOCKS.register("smoker_vent",
-            () -> new SmokerVentBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BEDROCK).mapColor(MapColor.COLOR_BLACK).lightLevel(state -> 12).noLootTable()));
-    public static final DeferredBlock<Block> SMOKER_STONE = ModRegistries.BLOCKS.registerSimpleBlock("smoker_stone", BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).mapColor(MapColor.COLOR_BLACK));
-    public static final DeferredBlock<MineralTrapBlock> MINERAL_TRAP = ModRegistries.BLOCKS.register("mineral_trap", () -> new MineralTrapBlock(steamMachine().noOcclusion()));
     public static final DeferredBlock<DredgeBlock> DREDGE = ModRegistries.BLOCKS.register("dredge", () -> new DredgeBlock(steamMachine()));
     public static final DeferredBlock<SmokestackBlock> SMOKESTACK = ModRegistries.BLOCKS.register("smokestack", () -> new SmokestackBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS).noOcclusion()));
     public static final DeferredBlock<SteamEngineBlock> STEAM_ENGINE = ModRegistries.BLOCKS.register("steam_engine",
@@ -485,8 +448,6 @@ public final class ModBlocks {
     public static final DeferredBlock<LevelCrossingBlock> LEVEL_CROSSING = ModRegistries.BLOCKS.register("level_crossing", () -> new LevelCrossingBlock(steamMachine().noOcclusion()));
     public static final DeferredBlock<LaunchPadBlock> LAUNCH_PAD = ModRegistries.BLOCKS.register("launch_pad", () -> new LaunchPadBlock(steamMachine().noOcclusion()));
     public static final DeferredBlock<FeedingTroughBlock> FEEDING_TROUGH = ModRegistries.BLOCKS.register("feeding_trough", () -> new FeedingTroughBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).noOcclusion()));
-    public static final DeferredBlock<BaitPostBlock> BAIT_POST = ModRegistries.BLOCKS.register("bait_post", () -> new BaitPostBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).noOcclusion()));
-    public static final DeferredBlock<SortingGateBlock> SORTING_GATE = ModRegistries.BLOCKS.register("sorting_gate", () -> new SortingGateBlock(sheetMetal().noOcclusion()));
     public static final DeferredBlock<WildNestBlock> WILD_NEST = ModRegistries.BLOCKS.register("wild_nest",
             () -> new WildNestBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).strength(0.4F).sound(SoundType.WOOD).noOcclusion().ignitedByLava().pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<HiveBlock> BEEHOUSE = ModRegistries.BLOCKS.register("beehouse", () -> new HiveBlock(HiveTier.BEEHOUSE, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).noOcclusion()));
@@ -554,10 +515,6 @@ public final class ModBlocks {
     /** The ground around the volcanoes of Mars, and what their fumes leave on it. */
     public static final DeferredBlock<Block> VOLCANIC_STONE = ModRegistries.BLOCKS.registerSimpleBlock("volcanic_stone", marsStone(2).mapColor(MapColor.COLOR_BLACK));
     public static final DeferredBlock<Block> SULPHUR_CRUST = ModRegistries.BLOCKS.registerSimpleBlock("sulphur_crust", marsStone(1).mapColor(MapColor.COLOR_YELLOW));
-    public static final DeferredBlock<VolcanicSoilBlock> VOLCANIC_SOIL = ModRegistries.BLOCKS.register("volcanic_soil", () -> new VolcanicSoilBlock(
-            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).strength(0.6F).sound(SoundType.GRAVEL).randomTicks()));
-    public static final DeferredBlock<VolcanicVentBlock> VOLCANIC_VENT = ModRegistries.BLOCKS.register("volcanic_vent", () -> new VolcanicVentBlock(
-            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(-1, 3_600_000).noLootTable().sound(SoundType.STONE).lightLevel(s -> 15).pushReaction(PushReaction.BLOCK)));
     public static final DeferredBlock<Block> MARS_BRICKS = ModRegistries.BLOCKS.registerSimpleBlock("mars_bricks", marsStone(2));
     public static final DeferredBlock<Block> MARS_DUST = ModRegistries.BLOCKS.registerSimpleBlock("mars_dust", BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_ORANGE).strength(0.5F).sound(SoundType.SAND));
     public static final DeferredBlock<Block> NIOBIUM_ORE = ModRegistries.BLOCKS.registerSimpleBlock("niobium_ore", marsStone(3));
@@ -593,8 +550,6 @@ public final class ModBlocks {
     public static final DeferredBlock<RelayBlock> RELAY = ModRegistries.BLOCKS.register("relay", () -> new RelayBlock(electricMachine()));
     public static final DeferredBlock<PizzaBlock> PIZZA = ModRegistries.BLOCKS.register("pizza", () -> new PizzaBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(0.5F).sound(SoundType.WOOL).pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<WaterSlideBlock> WATER_SLIDE = ModRegistries.BLOCKS.register("water_slide", () -> new WaterSlideBlock(BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).strength(0.8F).sound(SoundType.METAL).noOcclusion()));
-    public static final DeferredBlock<SwingBlock> SWING = ModRegistries.BLOCKS.register("swing",
-            () -> new SwingBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(0.5F).sound(SoundType.WOOD).noCollission().noOcclusion()));
     public static final DeferredBlock<TrampolineBlock> TRAMPOLINE = ModRegistries.BLOCKS.register("trampoline", () -> new TrampolineBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(0.8F).sound(SoundType.WOOL).noOcclusion()));
     public static final DeferredBlock<SleepingBagBlock> SLEEPING_BAG = ModRegistries.BLOCKS.register("sleeping_bag", () -> new SleepingBagBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(0.2F).sound(SoundType.WOOL).ignitedByLava().noOcclusion().pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<HammockBlock> HAMMOCK = ModRegistries.BLOCKS.register("hammock", () -> new HammockBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(0.2F).sound(SoundType.WOOL).ignitedByLava().noOcclusion().pushReaction(PushReaction.DESTROY)));
@@ -618,12 +573,8 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> GOLF_GREEN = ModRegistries.BLOCKS.registerSimpleBlock("golf_green", BlockBehaviour.Properties.of().mapColor(MapColor.GRASS).strength(0.6F).sound(SoundType.GRASS));
     public static final DeferredBlock<GolfHoleBlock> GOLF_HOLE = ModRegistries.BLOCKS.registerBlock("golf_hole", GolfHoleBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.GRASS).strength(0.6F).sound(SoundType.GRASS).noOcclusion());
-    public static final DeferredBlock<DominoBlock> DOMINO = ModRegistries.BLOCKS.register("domino",
-            () -> new DominoBlock(BlockBehaviour.Properties.of().mapColor(state -> state.getValue(DominoBlock.COLOUR).getMapColor()).instabreak().noCollission().sound(SoundType.WOOD).pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<BowlingPinsBlock> BOWLING_PINS = ModRegistries.BLOCKS.register("bowling_pins", () -> new BowlingPinsBlock(treatedWood().strength(1).noOcclusion().noCollission()));
     public static final DeferredBlock<ArcadeMachineBlock> ARCADE_MACHINE = ModRegistries.BLOCKS.register("arcade_machine", () -> new ArcadeMachineBlock(electricMachine().noOcclusion().pushReaction(PushReaction.BLOCK).lightLevel(state -> 7)));
-    public static final DeferredBlock<ClawMachineBlock> CLAW_MACHINE = ModRegistries.BLOCKS.register("claw_machine",
-            () -> new ClawMachineBlock(electricMachine().noOcclusion().pushReaction(PushReaction.BLOCK).lightLevel(state -> 10)));
     public static final DeferredBlock<FountainJetBlock> FOUNTAIN_JET = ModRegistries.BLOCKS.register("fountain_jet",
             () -> new FountainJetBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(2).sound(SoundType.COPPER).noOcclusion().lightLevel(state -> FountainJetBlock.height(state) > 0 ? 12 : 0)));
     public static final DeferredBlock<LaserProjectorBlock> LASER_PROJECTOR = ModRegistries.BLOCKS.register("laser_projector", () -> new LaserProjectorBlock(electricMachine().lightLevel(state -> state.getValue(LaserProjectorBlock.POWERED) ? 7 : 0)));
@@ -730,8 +681,6 @@ public final class ModBlocks {
     public static final DeferredBlock<HeliostatBlock> HELIOSTAT = ModRegistries.BLOCKS.register("heliostat", () -> new HeliostatBlock(electricMachine().noOcclusion()));
     public static final DeferredBlock<Block> MIRROR = ModRegistries.BLOCKS.register("mirror", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.DIAMOND).strength(1.5F).sound(SoundType.GLASS)));
     public static final DeferredBlock<WaterTurbineBlock> WATER_TURBINE = ModRegistries.BLOCKS.register("water_turbine", () -> new WaterTurbineBlock(electricMachine()));
-    public static final DeferredBlock<VoidWheelBlock> VOID_WHEEL = ModRegistries.BLOCKS.register("void_wheel", () -> new VoidWheelBlock(electricMachine()));
-    public static final DeferredBlock<LavaWheelBlock> LAVA_WHEEL = ModRegistries.BLOCKS.register("lava_wheel", () -> new LavaWheelBlock(electricMachine()));
     public static final DeferredBlock<WindTurbineBlock> WIND_TURBINE = ModRegistries.BLOCKS.register("wind_turbine", () -> new WindTurbineBlock(electricMachine()));
     public static final DeferredBlock<DistillationTowerBlock> DISTILLATION_TOWER = ModRegistries.BLOCKS.register("distillation_tower", () -> new DistillationTowerBlock(electricMachine()));
     public static final DeferredBlock<MixingTankBlock> MIXING_TANK = ModRegistries.BLOCKS.register("mixing_tank", () -> new MixingTankBlock(electricMachine()));
@@ -810,7 +759,6 @@ public final class ModBlocks {
     public static final DeferredBlock<CrystalVatBlock> CRYSTAL_VAT = ModRegistries.BLOCKS.register("crystal_vat", () -> new CrystalVatBlock(electricMachine()));
     public static final DeferredBlock<AtmosphereSpireBlock> ATMOSPHERE_SPIRE = ModRegistries.BLOCKS.register("atmosphere_spire", () -> new AtmosphereSpireBlock(electricMachine()));
     public static final DeferredBlock<InductionSpireBlock> INDUCTION_SPIRE = ModRegistries.BLOCKS.register("induction_spire", () -> new InductionSpireBlock(electricMachine()));
-    public static final DeferredBlock<AsteroidCatcherBlock> ASTEROID_CATCHER = ModRegistries.BLOCKS.register("asteroid_catcher", () -> new AsteroidCatcherBlock(electricMachine()));
     public static final DeferredBlock<ElectrolysisHallBlock> ELECTROLYSIS_HALL = ModRegistries.BLOCKS.register("electrolysis_hall",
             () -> new ElectrolysisHallBlock(electricMachine().lightLevel(s -> s.getValue(ElectrolysisHallBlock.LIT) ? 10 : 0)));
 
@@ -833,7 +781,6 @@ public final class ModBlocks {
                     .lightLevel(state -> state.getValue(NeonTubeBlock.LIT) ? 12 : 0)));
     public static final DeferredBlock<BarbedWireBlock> BARBED_WIRE = ModRegistries.BLOCKS.register("barbed_wire",
             () -> new BarbedWireBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2, 6).sound(SoundType.CHAIN).noOcclusion().pushReaction(PushReaction.DESTROY)));
-    public static final DeferredBlock<RaidSirenBlock> RAID_SIREN = ModRegistries.BLOCKS.register("raid_siren", () -> new RaidSirenBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).mapColor(MapColor.COLOR_RED).noOcclusion().lightLevel(state -> state.getValue(RaidSirenBlock.LIT) ? 10 : 0)));
     public static final DeferredBlock<SentryGunBlock> SENTRY_GUN = ModRegistries.BLOCKS.register("sentry_gun", () -> new SentryGunBlock(electricMachine().noOcclusion()));
     public static final DeferredBlock<SearchlightBlock> SEARCHLIGHT = ModRegistries.BLOCKS.register("searchlight", () -> new SearchlightBlock(electricMachine().noOcclusion().lightLevel(state -> state.getValue(SearchlightBlock.LIT) ? 12 : 0)));
     public static final DeferredBlock<LandMineBlock> LAND_MINE = ModRegistries.BLOCKS.register("land_mine",
@@ -874,10 +821,6 @@ public final class ModBlocks {
     public static final DeferredBlock<CableCarStationBlock> CABLE_CAR_STATION = ModRegistries.BLOCKS.register("cable_car_station", () -> new CableCarStationBlock(sheetMetal().noOcclusion().pushReaction(PushReaction.BLOCK)));
     public static final DeferredBlock<CablePylonBlock> CABLE_PYLON = ModRegistries.BLOCKS.register("cable_pylon", () -> new CablePylonBlock(sheetMetal().noOcclusion().pushReaction(PushReaction.BLOCK)));
     public static final DeferredBlock<ZipPostBlock> ZIP_POST = ModRegistries.BLOCKS.register("zip_post", () -> new ZipPostBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_FENCE).pushReaction(PushReaction.BLOCK)));
-    public static final DeferredBlock<TelegraphPoleBlock> TELEGRAPH_POLE = ModRegistries.BLOCKS.register("telegraph_pole",
-            () -> new TelegraphPoleBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_FENCE).pushReaction(PushReaction.BLOCK)));
-    public static final DeferredBlock<TelegraphBlock> TELEGRAPH = ModRegistries.BLOCKS.register("telegraph",
-            () -> new TelegraphBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1).sound(SoundType.WOOD).noOcclusion().pushReaction(PushReaction.BLOCK)));
     public static final DeferredBlock<LogicPlateBlock> LOGIC_PLATE = ModRegistries.BLOCKS.register("logic_plate",
             () -> new LogicPlateBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.REPEATER)));
     public static final DeferredBlock<DisplayBoardBlock> DISPLAY_BOARD = ModRegistries.BLOCKS.register("display_board",
@@ -897,8 +840,6 @@ public final class ModBlocks {
             () -> new StationClockBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(2).noOcclusion().pushReaction(PushReaction.DESTROY).lightLevel(state -> 6)));
     public static final DeferredBlock<KeypadBlock> KEYPAD = ModRegistries.BLOCKS.register("keypad",
             () -> new KeypadBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(5, STEEL_DOOR_RESISTANCE).noOcclusion().noCollission().pushReaction(PushReaction.DESTROY)));
-    public static final DeferredBlock<VaultDoorBlock> VAULT_DOOR = ModRegistries.BLOCKS.register("vault_door",
-            () -> new VaultDoorBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(20, STEEL_DOOR_RESISTANCE).noOcclusion().pushReaction(PushReaction.BLOCK)));
     public static final DeferredBlock<DoorBlock> STEEL_DOOR = ModRegistries.BLOCKS.register("steel_door",
             () -> new DoorBlock(BlockSetType.IRON, BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_DOOR).strength(10, STEEL_DOOR_RESISTANCE)));
     public static final DeferredBlock<TrapDoorBlock> STEEL_TRAPDOOR = ModRegistries.BLOCKS.register("steel_trapdoor",
@@ -912,9 +853,6 @@ public final class ModBlocks {
     public static final DeferredBlock<CatwalkBlock> CATWALK = ModRegistries.BLOCKS.register("catwalk", () -> new CatwalkBlock(sheetMetal().noOcclusion()));
     public static final DeferredBlock<ShutterBlock> SHUTTER = ModRegistries.BLOCKS.register("roller_shutter",
             () -> new ShutterBlock(sheetMetal().noOcclusion().pushReaction(PushReaction.BLOCK)));
-    /** As fast as the road that leads to it. */
-    public static final DeferredBlock<DrawbridgeBlock> DRAWBRIDGE = ModRegistries.BLOCKS.register("drawbridge",
-            () -> new DrawbridgeBlock(treatedWood().noOcclusion().speedFactor(1.25F).pushReaction(PushReaction.BLOCK)));
     public static final DeferredBlock<IronBarsBlock> CHAIN_LINK_FENCE = ModRegistries.BLOCKS.register("chain_link_fence", () -> new IronBarsBlock(sheetMetal().noOcclusion()));
     public static final DeferredBlock<TransparentBlock> FACTORY_WINDOW = ModRegistries.BLOCKS.register("factory_window",
             () -> new TransparentBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS).strength(1, 3)));
@@ -961,8 +899,6 @@ public final class ModBlocks {
 
     public static final DeferredBlock<CoffeeBlock> COFFEE_PLANT = ModRegistries.BLOCKS.register("coffee_plant", () -> new CoffeeBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT)));
     public static final DeferredBlock<TeaBushBlock> TEA_BUSH = ModRegistries.BLOCKS.register("tea_bush", () -> new TeaBushBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SWEET_BERRY_BUSH)));
-    public static final DeferredBlock<TremorFernBlock> TREMOR_FERN = ModRegistries.BLOCKS.register("tremor_fern",
-            () -> new TremorFernBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<GlowcapBlock> GLOWCAP = ModRegistries.BLOCKS.register("glowcap", () -> new GlowcapBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BROWN_MUSHROOM).lightLevel(state -> 8)));
     public static final Map<Timber, Timber.Parts> TIMBER = Maps.immutableEnumMap(Maps.toMap(List.of(Timber.values()), Timber::register));
     public static final Map<ParquetPattern, DeferredBlock<TwoWoodsBlock>> PARQUET = Maps.immutableEnumMap(Maps.toMap(List.of(ParquetPattern.values()),
@@ -976,19 +912,14 @@ public final class ModBlocks {
             () -> new LaidTableBlock(BlockBehaviour.Properties.of().instabreak().noCollission().noOcclusion().noLootTable().sound(SoundType.WOOD).pushReaction(PushReaction.DESTROY)));
     /** Everything that the woodworking bench makes, in the order of its buttons. */
     public static final List<DeferredBlock<? extends TwoWoodsBlock>> WOODWORK = Stream.<DeferredBlock<? extends TwoWoodsBlock>>concat(PARQUET.values().stream(), Stream.of(CHAIR, TABLE, CUPBOARD)).toList();
-    public static final DeferredBlock<ThereminBlock> THEREMIN = ModRegistries.BLOCKS.register("theremin", () -> new ThereminBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.NOTE_BLOCK).noOcclusion()));
     public static final DeferredBlock<HourglassBlock> HOURGLASS = ModRegistries.BLOCKS.register("hourglass",
             () -> new HourglassBlock(BlockBehaviour.Properties.of().strength(0.8F).sound(SoundType.WOOD).noOcclusion().pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<WindChimesBlock> WIND_CHIMES = ModRegistries.BLOCKS.register("wind_chimes",
             () -> new WindChimesBlock(BlockBehaviour.Properties.of().strength(0.5F).sound(SoundType.CHAIN).noOcclusion().noCollission().pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<LavaLampBlock> LAVA_LAMP = ModRegistries.BLOCKS.register("lava_lamp", () -> new LavaLampBlock(BlockBehaviour.Properties.of().mapColor(state -> state.getValue(DyedBlock.COLOUR).getMapColor()).strength(0.5F).sound(SoundType.GLASS)
             .noOcclusion().lightLevel(state -> state.getValue(TableLampBlock.LIT) ? 9 : 0).pushReaction(PushReaction.DESTROY)));
-    public static final DeferredBlock<RopeBridgeBlock> ROPE_BRIDGE = ModRegistries.BLOCKS.register("rope_bridge",
-            () -> new RopeBridgeBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(0.5F).sound(SoundType.WOOD).noOcclusion().ignitedByLava().pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<ScarecrowBlock> SCARECROW = ModRegistries.BLOCKS.register("scarecrow", () -> new ScarecrowBlock(BlockBehaviour.Properties.of().mapColor(state -> state.getValue(DyedBlock.COLOUR).getMapColor()).strength(0.8F).sound(SoundType.GRASS)
             .noOcclusion().ignitedByLava().pushReaction(PushReaction.DESTROY)));
-    public static final DeferredBlock<ChandelierBlock> CHANDELIER = ModRegistries.BLOCKS.register("chandelier", () -> new ChandelierBlock(BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).strength(0.8F).sound(SoundType.CHAIN)
-            .noOcclusion().lightLevel(state -> state.getValue(TableLampBlock.LIT) ? 15 : 0).pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<TableLampBlock> TABLE_LAMP = ModRegistries.BLOCKS.register("table_lamp", () -> new TableLampBlock(BlockBehaviour.Properties.of().mapColor(state -> state.getValue(DyedBlock.COLOUR).getMapColor()).strength(0.5F).sound(SoundType.WOOD)
             .noOcclusion().lightLevel(state -> state.getValue(TableLampBlock.LIT) ? 14 : 0).pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<PresentBlock> PRESENT = ModRegistries.BLOCKS.register("present", () -> new PresentBlock(BlockBehaviour.Properties.of().mapColor(state -> state.getValue(DyedBlock.COLOUR).getMapColor()).strength(0.2F).sound(SoundType.WOOL).noOcclusion().pushReaction(PushReaction.DESTROY)));

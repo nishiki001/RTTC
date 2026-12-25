@@ -171,16 +171,6 @@ public final class WoodTests {
         lampSwitches(h, ModBlocks.LAVA_LAMP.get());
     }
 
-    /** It hangs, and falls without anything to hang on. */
-    @GameTest(template = "empty")
-    public static void chandelierHangsAndSwitches(GameTestHelper h) {
-        h.assertFalse(ModBlocks.CHANDELIER.get().defaultBlockState().canSurvive(h.getLevel(), h.absolutePos(AT)), "nothing to hang on");
-        h.setBlock(AT.above(), Blocks.CHAIN);
-        lampSwitches(h, ModBlocks.CHANDELIER.get());
-        h.setBlock(AT.above(), Blocks.AIR);
-        h.assertBlockPresent(Blocks.AIR, AT);
-    }
-
     private static void lampSwitches(GameTestHelper h, Block lamp) {
         h.setBlock(AT, lamp);
         h.useBlock(AT);

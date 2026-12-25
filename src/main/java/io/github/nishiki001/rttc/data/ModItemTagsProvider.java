@@ -121,13 +121,13 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(Tags.Items.INGOTS).addTag(ModTags.ALUMINIUM_INGOTS).addTag(ModTags.TIN_INGOTS).addTag(ModTags.BRONZE_INGOTS).addTag(ModTags.STEEL_INGOTS).addTag(ModTags.URANIUM_INGOTS).addTag(ModTags.TITANIUM_INGOTS).addTag(ModTags.NIOBIUM_INGOTS);
         tag(ModTags.BORE_FILLING).addTag(Tags.Items.COBBLESTONES).addTag(Tags.Items.STONES).addTag(ItemTags.DIRT).add(ModItems.MOON_DUST.get(), ModItems.MARS_DUST.get());
         copy(BlockTags.RAILS, ItemTags.RAILS);
-        tag(ItemTags.DYEABLE).add(ModItems.FLARE.get(), ModItems.KITE.get(), ModItems.BALSA_GLIDER.get(), ModItems.GOLF_BALL.get(), ModItems.BACKPACK.get());
+        tag(ItemTags.DYEABLE).add(ModItems.FLARE.get(), ModItems.KITE.get(), ModItems.GOLF_BALL.get(), ModItems.BACKPACK.get());
         tag(ItemTags.HEAD_ARMOR).add(ModItems.DIVING_HELMET.get(), ModItems.GOGGLES.get(), ModItems.VOLT_HELMET.get(), ModItems.ECLIPSE_HELMET.get(), ModItems.NOVA_HELMET.get());
         tag(ItemTags.CHEST_ARMOR).add(ModItems.JETPACK.get(), ModItems.VOLT_CHESTPLATE.get(), ModItems.ECLIPSE_CHESTPLATE.get(), ModItems.NOVA_CHESTPLATE.get(), ModItems.ZERO_G_CHESTPLATE.get());
         tag(ItemTags.LEG_ARMOR).add(ModItems.ELECTRIC_LEGGINGS.get(), ModItems.VOLT_LEGGINGS.get(), ModItems.ECLIPSE_LEGGINGS.get(), ModItems.NOVA_LEGGINGS.get());
         tag(ItemTags.FOOT_ARMOR).add(ModItems.SKATES.get(), ModItems.SPRING_BOOTS.get(), ModItems.MOON_BOOTS.get(), ModItems.VOLT_BOOTS.get(), ModItems.ECLIPSE_BOOTS.get(), ModItems.NOVA_BOOTS.get());
         tag(ModTags.RESTOCKED).add(Items.BONE_MEAL, Items.ENDER_PEARL, Items.ENDER_EYE, Items.FIRE_CHARGE, Items.HONEYCOMB);
-        tag(Tags.Items.TOOLS).add(ModItems.ROCK_DRILL.get(), ModItems.FLAMETHROWER.get(), ModItems.ELECTRIC_DRILL.get(), ModItems.CHAINSAW.get(), ModItems.EXCHANGER.get(), ModItems.SUPPLY_LINK.get(), ModItems.STORAGE_TABLET.get(), ModItems.MAGNET.get(), ModItems.ORE_SCANNER.get(), ModItems.MINING_LASER.get(), ModItems.TRACTOR_BEAM.get());
+        tag(Tags.Items.TOOLS).add(ModItems.ROCK_DRILL.get(), ModItems.FLAMETHROWER.get(), ModItems.ELECTRIC_DRILL.get(), ModItems.CHAINSAW.get(), ModItems.EXCHANGER.get(), ModItems.STORAGE_TABLET.get(), ModItems.MAGNET.get(), ModItems.ORE_SCANNER.get(), ModItems.MINING_LASER.get(), ModItems.TRACTOR_BEAM.get());
         tag(ModTags.CHEESE).add(ModItems.CHEESE.get(), ModItems.MOON_CHEESE.get());
         tag(ItemTags.DURABILITY_ENCHANTABLE).add(ModItems.FIRE_STARTER.get());
     }

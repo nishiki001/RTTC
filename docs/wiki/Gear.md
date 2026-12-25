@@ -152,19 +152,7 @@ A Crafting Table, a Leather and a String. **Right-click with it, and a crafting 
 
 - It carries you when the heat is at most 4 blocks to the side, with only air in between.
 - So a row of campfires on hay bales, about 150 blocks apart, is a **way through the air** that costs almost nothing. Smoke shows where the next one is.
-- Lakes of lava, the crater of a [volcano](Volcano.md) and the lava sea of the Nether carry you as well, as long as you stay above them.
-
-## Pogo Stick
-
-| | | |
-|---|---|---|
-| Stick | Stick | Stick |
-| | Iron Ingot | |
-| | Slimeball | |
-
-**Hold it in either hand and jump.** Keep the jump key down, and every bounce is higher than the last, up to **7 blocks**. Let go of it, and they get lower until you stand. Sneak to stop at once. It takes 12 blocks off every fall, so your own bounces never hurt.
-
-![Bouncing on a pogo stick](images/pogo_stick.png)
+- Lakes of lava, the crater of a volcano on [Mars](Mars.md) and the lava sea of the Nether carry you as well, as long as you stay above them.
 
 ## Diving Helmet
 
@@ -226,21 +214,6 @@ Right-click to learn **how much of each ore** there is in the 3×3 chunks around
 - It doesn't pull what doesn't fit into your inventory.
 - What you have just thrown away gets 2 seconds to escape.
 
-## Supply Link
-
-| | | |
-|---|---|---|
-| | Ender Pearl | |
-| Titanium Plate | Circuit | Titanium Plate |
-| Titanium Plate | Battery | Titanium Plate |
-
-**What you hold never runs out**, as long as there is some in your [Quantum Storage Device](Crates.md#quantum-storage-device). Right-click its terminal with the link once, then just carry it. When less than half a stack is left in either hand, it fills up again.
-
-- Works **anywhere in the same world**, however far away, and after you have moved the storage as well. Not from the Moon to your base.
-- It fills up **blocks, food, seeds, redstone and what you throw**, also bone meal, Ender Pearls and Honeycomb. Diamonds and the like stay as they are.
-- Each time takes **5 kJ**. It holds 500 kJ, so that is 100 stacks. The storage itself needs no power for it, but must be complete.
-- Right-click to switch it off and on. While a chest is open, it waits.
-
 ## Storage Tablet
 
 ![The storage's screen, far away from home](images/storage_tablet.png)
@@ -248,12 +221,13 @@ Right-click to learn **how much of each ore** there is in the 3×3 chunks around
 | | | |
 |---|---|---|
 | | Shulker Shell | |
-| Titanium Plate | Supply Link | Titanium Plate |
-| | Store Desk | |
+| Titanium Plate | Circuit | Titanium Plate |
+| Ender Pearl | Store Desk | Battery |
 
 **Your whole storage in your hand.** Right-click, and the screen of your [Quantum Storage Device](Crates.md#quantum-storage-device) opens wherever you are in the same world: put away what you mined, take what you need, and craft in its grid. Shulkers live in the cities of the End.
 
-- It is a [Supply Link](#supply-link) as well, and **stays linked and charged** when you make it out of one. **Sneak and right-click** switches the refilling off and on.
+- **Right-click the storage's terminal** with it once to link it. It still works after you have moved the storage.
+- **What you hold never runs out:** while you carry the tablet and less than half a stack of blocks, food, seeds, redstone or things to throw is left in either hand, it fills up again. That takes 5 kJ each time. **Sneak and right-click** switches this off and on, and while a chest is open, it waits.
 - Each time you open it takes **10 kJ**. It holds 500 kJ.
 - **Having things made** only works while the storage's place is loaded: near it, or with a [World Anchor](#world-anchor) next to it.
 - From the Moon you don't reach your base.

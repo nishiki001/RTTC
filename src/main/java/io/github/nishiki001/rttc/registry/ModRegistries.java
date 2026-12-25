@@ -6,7 +6,6 @@ import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.entity.ai.village.poi.PoiType;
 import com.mojang.serialization.MapCodec;
 import io.github.nishiki001.rttc.RTTC;
-import io.github.nishiki001.rttc.content.cavegas.CaveGas;
 import net.minecraft.advancements.CriterionTrigger;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.registries.Registries;
@@ -22,8 +21,6 @@ import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.levelgen.DensityFunction;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.structure.StructureType;
-import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
@@ -55,8 +52,6 @@ public final class ModRegistries {
             DeferredRegister.create(Registries.BIOME_SOURCE, RTTC.MODID);
     public static final DeferredRegister<ParticleType<?>> PARTICLE_TYPES = DeferredRegister.create(Registries.PARTICLE_TYPE, RTTC.MODID);
     public static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(Registries.FEATURE, RTTC.MODID);
-    public static final DeferredRegister<StructureType<?>> STRUCTURE_TYPES = DeferredRegister.create(Registries.STRUCTURE_TYPE, RTTC.MODID);
-    public static final DeferredRegister<StructurePieceType> STRUCTURE_PIECES = DeferredRegister.create(Registries.STRUCTURE_PIECE, RTTC.MODID);
     public static final DeferredRegister<FluidType> FLUID_TYPES = DeferredRegister.create(NeoForgeRegistries.Keys.FLUID_TYPES, RTTC.MODID);
     public static final DeferredRegister<Fluid> FLUIDS = DeferredRegister.create(Registries.FLUID, RTTC.MODID);
     public static final DeferredRegister.DataComponents DATA_COMPONENTS =
@@ -88,11 +83,8 @@ public final class ModRegistries {
         ModWorldgen.init();
         ModMobEffects.init();
         Engineer.init();
-        CaveGas.init();
         BLOCKS.register(modBus);
         FEATURES.register(modBus);
-        STRUCTURE_TYPES.register(modBus);
-        STRUCTURE_PIECES.register(modBus);
         PARTICLE_TYPES.register(modBus);
         ITEMS.register(modBus);
         CREATIVE_TABS.register(modBus);

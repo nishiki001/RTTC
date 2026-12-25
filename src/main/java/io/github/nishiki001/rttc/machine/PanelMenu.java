@@ -4,7 +4,6 @@ import io.github.nishiki001.rttc.registry.ModMenus;
 import java.util.Arrays;
 import java.util.List;
 import java.util.function.Supplier;
-import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;

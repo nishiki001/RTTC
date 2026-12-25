@@ -9,7 +9,6 @@ import java.util.List;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -21,13 +20,11 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.Snowball;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.DyedItemColor;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -383,61 +380,6 @@ public final class GamesTests {
         h.assertTrue(far > 50 && Math.abs(far / down - 8) < 1.5, "should glide 8 to 1, went " + far + " and down " + down);
         h.assertTrue(steepest > Math.PI, "should turn a loop, got to " + steepest);
         h.assertTrue(moon.up() < -1 && moon.climb < -1, "nothing carries it without air");
-        h.succeed();
-    }
-
-    /** Against a wall, down to the ground, and back into the pocket with its colour and its record. */
-    @GameTest(template = "empty", timeoutTicks = 160)
-    public static void gliderComesDown(GameTestHelper h) {
-        ItemStack stack = ModItems.BALSA_GLIDER.toStack();
-        stack.set(DataComponents.DYED_COLOR, new DyedItemColor(0x3060C0, true));
-        Player player = h.makeMockPlayer(GameType.SURVIVAL);
-        player.setPos(h.absoluteVec(new Vec3(4, 2, 1.5)));
-        Vec3 way = h.absoluteVec(new Vec3(4, 2, 6)).subtract(player.position());
-        player.setYRot((float) Math.toDegrees(Math.atan2(-way.x, way.z)));
-        BalsaGlider glider = new BalsaGlider(h.getLevel(), player, stack, Gliding.TRIM, 0);
-        h.getLevel().addFreshEntity(glider);
-        glider.playerTouch(player);
-        h.assertTrue(!glider.isRemoved(), "nobody catches it in the air");
-        h.succeedWhen(() -> {
-            h.assertTrue(glider.isLanded(), "should come down");
-            glider.playerTouch(player);
-            ItemStack back = player.getInventory().getItem(0);
-            int best = back.getOrDefault(ModDataComponents.BEST_FLIGHT, 0);
-            h.assertTrue(glider.isRemoved() && back.is(ModItems.BALSA_GLIDER) && back.has(DataComponents.DYED_COLOR), "should be in the pocket again");
-            h.assertTrue(best >= 3 && best <= 7, "should know how far it came, " + best);
-        });
-    }
-
-    /** As high as it says, higher each time with the key held and lower without; and its rider doesn't get hurt. */
-    @GameTest(template = "empty")
-    public static void pogoStickBounces(GameTestHelper h) {
-        for (double height : new double[] {1, 3, PogoStickItem.HIGHEST}) {
-            double y = 0;
-            for (double speed = PogoStickItem.speed(height); speed > 0; speed = (speed - 0.08) * 0.98) {
-                y += speed;
-            }
-            h.assertTrue(Math.abs(y - height) < 0.3, "should go " + height + " high, went " + y);
-        }
-        double height = 1.25;
-        for (int i = 0; i < 6; i++) {
-            height = PogoStickItem.height(height, true);
-        }
-        h.assertTrue(height == PogoStickItem.HIGHEST, "six bounces to the top, got " + height);
-        int bounces = 0;
-        for (; height > 0; bounces++) {
-            height = PogoStickItem.height(height, false);
-        }
-        h.assertTrue(bounces > 3 && bounces < 8 && PogoStickItem.height(0.5, true) == 0, "comes to rest after " + bounces);
-
-        ServerPlayer player = h.makeMockServerPlayerInLevel();
-        LivingFallEvent without = new LivingFallEvent(player, 10, 1), with = new LivingFallEvent(player, 10, 1), deep = new LivingFallEvent(player, 30, 1);
-        PogoStickItem.onFall(without);
-        player.setItemInHand(InteractionHand.OFF_HAND, ModItems.POGO_STICK.toStack());
-        PogoStickItem.onFall(with);
-        PogoStickItem.onFall(deep);
-        h.getLevel().getServer().getPlayerList().remove(player);
-        h.assertTrue(without.getDistance() == 10 && with.getDistance() == 0 && deep.getDistance() == 18, "it catches 12 blocks of a fall");
         h.succeed();
     }
 }

@@ -1,12 +1,18 @@
 {
-  "type": "rttc:upgrade",
+  "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
+    "B": {
+      "item": "rttc:battery"
+    },
+    "C": {
+      "item": "rttc:circuit"
+    },
     "D": {
       "item": "rttc:store_desk"
     },
-    "L": {
-      "item": "rttc:supply_link"
+    "E": {
+      "tag": "c:ender_pearls"
     },
     "P": {
       "item": "rttc:titanium_plate"
@@ -17,8 +23,8 @@
   },
   "pattern": [
     " S ",
-    "PLP",
-    " D "
+    "PCP",
+    "EDB"
   ],
   "result": {
     "count": 1,

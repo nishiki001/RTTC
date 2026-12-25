@@ -35,7 +35,7 @@ public class Mower extends WorkVehicle {
     private static final double SIDE = 1.45, BEHIND = -0.6, AHEAD = 1.2;
 
     public Mower(EntityType<? extends Mower> type, Level level) {
-        super(type, level, DyeColor.GREEN, SMALL);
+        super(type, level, DyeColor.GREEN);
     }
 
     @Override

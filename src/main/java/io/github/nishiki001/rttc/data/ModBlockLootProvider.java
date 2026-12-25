@@ -18,7 +18,6 @@ import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.storage.loot.functions.CopyBlockState;
 import io.github.nishiki001.rttc.content.coffee.CoffeeBlock;
-import io.github.nishiki001.rttc.content.door.VaultDoorBlock;
 import io.github.nishiki001.rttc.content.farming.RiceBlock;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModDataComponents;
@@ -97,12 +96,9 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         ModBlocks.CLUTCHES.values().forEach(b -> dropSelf(b.get()));
         dropSelf(ModBlocks.WATER_WHEEL.get());
         dropSelf(ModBlocks.HORSE_MILL.get());
-        dropSelf(ModBlocks.TREADWHEEL.get());
-        dropSelf(ModBlocks.CAROUSEL.get());
         dropSelf(ModBlocks.WINDMILL.get());
         dropSelf(ModBlocks.SAW.get());
         dropSelf(ModBlocks.WORKBENCH.get());
-        dropSelf(ModBlocks.RAID_SIREN.get());
         dropSelf(ModBlocks.STORE_DESK.get());
         dropSelf(ModBlocks.STORAGE_CABLE.get());
         dropWith(ModBlocks.QUANTUM_STORAGE.get(), ModDataComponents.QUANTUM_STORE.get());
@@ -117,9 +113,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.BOILER.get());
         dropSelf(ModBlocks.SMOKESTACK.get());
         dropSelf(ModBlocks.STEAM_HOOD.get());
-        dropSelf(ModBlocks.MINERAL_TRAP.get());
         dropSelf(ModBlocks.DREDGE.get());
-        dropSelf(ModBlocks.SMOKER_STONE.get());
         dropSelf(ModBlocks.PEAT.get());
         dropSelf(ModBlocks.DRIED_PEAT.get());
         dropSelf(ModBlocks.SINTER.get());
@@ -146,21 +140,17 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dyed(ModBlocks.TRAMPOLINE.get());
         dyed(ModBlocks.WATER_SLIDE.get());
         dyed(ModBlocks.SOFA.get());
-        dyed(ModBlocks.DOMINO.get());
         dropSelf(ModBlocks.HOT_TUB.get());
         dropSelf(ModBlocks.SAUNA_STOVE.get());
         dyed(ModBlocks.GOLF_HOLE.get());
         dropSelf(ModBlocks.GOLF_GREEN.get());
         add(ModBlocks.LAWN.get(), block -> createSingleItemTableWithSilkTouch(block, Blocks.DIRT));
         dyed(ModBlocks.TABLE_LAMP.get());
-        dropOther(ModBlocks.ROPE_BRIDGE.get(), ModItems.ROPE_BRIDGE);
-        dyed(ModBlocks.CHANDELIER.get());
         Block scarecrow = ModBlocks.SCARECROW.get();
         add(scarecrow, LootTable.lootTable().withPool(applyExplosionCondition(scarecrow, LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(scarecrow).apply(CopyBlockState.copyState(scarecrow).copy(DyedBlock.COLOUR))
                 .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(scarecrow).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(TwoHigh.HALF, DoubleBlockHalf.LOWER)))))));
         dyed(ModBlocks.LAVA_LAMP.get());
         dropSelf(ModBlocks.WIND_CHIMES.get());
-        dropSelf(ModBlocks.THEREMIN.get());
         add(ModBlocks.PRESENT.get(), block -> LootTable.lootTable().withPool(applyExplosionCondition(block, LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(block)
                 .apply(CopyBlockState.copyState(block).copy(DyedBlock.COLOUR))
                 .apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY).include(DataComponents.CUSTOM_NAME).include(DataComponents.LORE).include(DataComponents.CONTAINER))))));
@@ -171,7 +161,6 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dyed(ModBlocks.FOUNTAIN_JET.get());
         dyed(ModBlocks.LIGHTHOUSE.get());
         add(ModBlocks.ARCADE_MACHINE.get(), block -> createSinglePropConditionTable(block, TwoHigh.HALF, DoubleBlockHalf.LOWER));
-        add(ModBlocks.CLAW_MACHINE.get(), block -> createSinglePropConditionTable(block, TwoHigh.HALF, DoubleBlockHalf.LOWER));
         dropSelf(ModBlocks.MOON_FIELD.get());
         dropSelf(ModBlocks.MOON_LAMP.get());
         dropSelf(ModBlocks.LIFE_SUPPORT.get());
@@ -192,7 +181,6 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
             dropSelf(block.get());
         }
         add(ModBlocks.NIOBIUM_ORE.get(), block -> createOreDrop(block, ModItems.RAW_NIOBIUM.get()));
-        dropSelf(ModBlocks.VOLCANIC_SOIL.get());
         for (var block : List.of(ModBlocks.SULPHUR_ORE, ModBlocks.SULPHUR_CRUST)) {
             add(block.get(), b -> createSilkTouchDispatchTable(b, applyExplosionDecay(b, LootItem.lootTableItem(ModItems.SULPHUR.get())
                     .apply(SetItemCountFunction.setCount(UniformGenerator.between(2, 3))).apply(ApplyBonusCount.addOreBonusCount(this.registries.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE))))));
@@ -254,7 +242,6 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.RADAR.get());
         dropSelf(ModBlocks.HOLOGRAM_TABLE.get());
         dropSelf(ModBlocks.STAR_PROJECTOR.get());
-        dropSelf(ModBlocks.SWING.get());
         dropSelf(ModBlocks.PHONOGRAPH.get());
         dropSelf(ModBlocks.SPEAKER.get());
         dropWith(ModBlocks.SEQUENCER.get(), ModDataComponents.TUNE.get());
@@ -262,8 +249,6 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.WATCHER.get());
         dropSelf(ModBlocks.SHEARER.get());
         dropSelf(ModBlocks.FEEDING_TROUGH.get());
-        dropSelf(ModBlocks.BAIT_POST.get());
-        dropSelf(ModBlocks.SORTING_GATE.get());
         dropSelf(ModBlocks.CENTRIFUGE.get());
         dropSelf(ModBlocks.PRINTING_PRESS.get());
         dropSelf(ModBlocks.APIARY.get());
@@ -313,14 +298,11 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.KEYPAD.get());
         dropSelf(ModBlocks.STEEL_TRAPDOOR.get());
         add(ModBlocks.STEEL_DOOR.get(), this::createDoorTable);
-        add(ModBlocks.VAULT_DOOR.get(), block -> LootTable.lootTable().withPool(applyExplosionCondition(block, LootPool.lootPool().add(LootItem.lootTableItem(block).when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(VaultDoorBlock.PART, VaultDoorBlock.MIDDLE)))))));
         dropSelf(ModBlocks.RADIO.get());
         dropSelf(ModBlocks.LOGIC_PLATE.get());
         dropSelf(ModBlocks.HOURGLASS.get());
         dropSelf(ModBlocks.GARLAND_HOOK.get());
         dropSelf(ModBlocks.ZIP_POST.get());
-        dropSelf(ModBlocks.TELEGRAPH.get());
-        dropSelf(ModBlocks.TELEGRAPH_POLE.get());
         dropSelf(ModBlocks.DART_BOARD.get());
         dropSelf(ModBlocks.GALLERY.get());
         dropSelf(ModBlocks.DRAUGHTS_TABLE.get());
@@ -390,11 +372,9 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.ELECTROLYSIS_HALL.get());
         dropSelf(ModBlocks.LEACHING_PLANT.get());
         dropSelf(ModBlocks.CRYSTAL_VAT.get());
-        dropSelf(ModBlocks.TREMOR_FERN.get());
         dropSelf(ModBlocks.GLOWCAP.get());
         dropSelf(ModBlocks.ATMOSPHERE_SPIRE.get());
         dropSelf(ModBlocks.INDUCTION_SPIRE.get());
-        dropSelf(ModBlocks.ASTEROID_CATCHER.get());
         dropSelf(ModBlocks.RADIO_TELESCOPE.get());
         dropSelf(ModBlocks.PARTICLE_COLLIDER.get());
         dropSelf(ModBlocks.SPACE_ELEVATOR.get());

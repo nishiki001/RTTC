@@ -4,7 +4,6 @@ import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.electric.AlternatorBlock;
 import io.github.nishiki001.rttc.content.electric.ElectricTests;
 import io.github.nishiki001.rttc.content.electric.PowerTerminalBlockEntity;
-import io.github.nishiki001.rttc.content.fluid.TankBlock;
 import io.github.nishiki001.rttc.content.fluid.TankBlockEntity;
 import io.github.nishiki001.rttc.content.fluid.TankMaterial;
 import io.github.nishiki001.rttc.electric.ElectricPort;

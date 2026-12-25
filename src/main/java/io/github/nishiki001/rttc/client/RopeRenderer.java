@@ -22,7 +22,7 @@ class RopeRenderer<T extends RopeEnd> implements BlockEntityRenderer<T> {
     static final int PIECE = 2;
     /** In blocks. */
     private static final int DISTANCE = 128;
-    static final ModelResourceLocation WIRE = ModelResourceLocation.standalone(RTTC.id("block/power_wire")), TELEGRAPH_WIRE = ModelResourceLocation.standalone(RTTC.id("block/telegraph_wire"));
+    static final ModelResourceLocation WIRE = ModelResourceLocation.standalone(RTTC.id("block/power_wire"));
 
     private final ModelResourceLocation model;
     private final double piece;

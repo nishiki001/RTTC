@@ -23,7 +23,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
@@ -206,7 +205,7 @@ public class Trailer extends DrivenVehicle implements Hitch.Owner {
             return "off";
         }
         Vec3 front = position().add(heading().scale(this.bar));
-        Hitch nearest = level().getEntities(this, getBoundingBox().inflate(this.bar + REACH + 2), other -> !(other instanceof Hovercraft || other instanceof Flyer) && other instanceof Hitch.Owner).stream().map(other -> ((Hitch.Owner) other).hitch())
+        Hitch nearest = level().getEntities(this, getBoundingBox().inflate(this.bar + REACH + 2), other -> !(other instanceof Flyer) && other instanceof Hitch.Owner).stream().map(other -> ((Hitch.Owner) other).hitch())
                 .filter(other -> other.isFree() && !pulls(other) && other.place().closerThan(front, REACH)).min(Comparator.comparingDouble(other -> other.place().distanceToSqr(front))).orElse(null);
         if (nearest == null) {
             return "none";

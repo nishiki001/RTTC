@@ -93,28 +93,6 @@ Turns **kerosene into rocket fuel**, a bucket into a bucket, 50 mB a second. **[
 - At full power it burns **48 mB of diesel a second**, so one Distillation Tower feeds one engine and has some left. With less to do it burns less, and without work nothing.
 - It starts **at once**, with a tenth of a bucket. A **redstone signal** at its front block stops it, so it makes a good reserve.
 
-## Gas in Caves
-
-![Somebody came near a gas seam with a torch](images/cave_gas.png)
-
-Deep down, in the lowest 50 blocks of the world, gas leaks out of black **Gas Seams** in the floors of caves. You hear it hiss and see a pale haze. **Whoever comes within 4 blocks with a torch in a hand sets it off.** The flash hurts up to 5 hearts, less from further away or in armor, and burns for a moment. It never breaks a block.
-
-**Safety Lamp**
-
-| | | |
-|---|---|---|
-| | Bronze Plate | |
-| Glass Pane | Lantern | Glass Pane |
-| | Bronze Plate | |
-
-- Hold the **Safety Lamp**, also in the other hand: within **16 blocks** of a seam its flame turns blue, and it says how far away the gas is.
-- **Lanterns** and electric light are safe. Torches, fire and lighters aren't.
-- After a flash it takes **2 minutes** until there is enough gas again. Where a torch keeps standing nearby, the gas burns off quietly.
-- **Any solid block on top** shuts a seam for good. Nobody can break the seam itself.
-- Monsters get hurt as well.
-
-**Gas for ever:** put a [Steam Hood](Steam.md#hot-springs) on the seam. It catches **20 mB of petroleum gas a second** and gives it to [pipes](Pipes.md#fluid-pipes) and [tanks](Tanks.md). Three seams heat a [Large Bronze Boiler](Steam.md#large-boilers) without coal and without a distillation tower.
-
 ## What else
 
 - **Diesel Locomotive**: half as fast again as the steam locomotive, and it needs no water. See [Trains](Trains.md#diesel-locomotive).

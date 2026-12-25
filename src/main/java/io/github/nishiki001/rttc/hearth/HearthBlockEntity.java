@@ -40,15 +40,12 @@ public abstract class HearthBlockEntity extends BaseContainerBlockEntity impleme
     /** The fuel bar holds this many pieces. */
     public static final int MAX_FUEL_ITEMS = 16;
     public static final int MAX_FUEL = MAX_FUEL_ITEMS * TICKS_PER_FUEL;
-    /** How long it can light itself again after it has run out of something, and how often it looks. */
-    static final int EMBERS = 1200, LOOKS = 10;
 
     private final int inputs, ticks;
     private final int[] inputSlots, outputSlots;
     private NonNullList<ItemStack> items;
     private int fuel; // in ticks
     private int progress;
-    private int embers; // in ticks
     private long lastTick;
     private int bellows; // that blew since the last tick
     /** Only in those that run on steam. It comes through the hatch behind the controller, or from a boiler against that hatch. */
@@ -125,9 +122,6 @@ public abstract class HearthBlockEntity extends BaseContainerBlockEntity impleme
         this.bellows = 0;
         if (!isLit()) {
             tickUnlit();
-            if (this.embers > 0 && --this.embers % LOOKS == 0 && canLight() && isFormed()) {
-                setLit(true);
-            }
             return;
         }
         switch (this.watch.whileRunning(this.level, this.worldPosition, getBlockState().getValue(HearthBlock.FACING))) {
@@ -170,7 +164,6 @@ public abstract class HearthBlockEntity extends BaseContainerBlockEntity impleme
     protected final void burn(int work) {
         if (blocker() != Problem.NONE) {
             setLit(false);
-            this.embers = EMBERS;
             return;
         }
         this.fuel--;
@@ -285,7 +278,6 @@ public abstract class HearthBlockEntity extends BaseContainerBlockEntity impleme
     public void clearContent() {
         super.clearContent();
         this.fuel = 0;
-        this.embers = 0;
     }
 
     /** Only the mouth and the bottom can be reached, the walls cover the rest: things go in, and the result comes out below. */
@@ -310,7 +302,6 @@ public abstract class HearthBlockEntity extends BaseContainerBlockEntity impleme
         ContainerHelper.saveAllItems(tag, this.items, registries);
         tag.putInt("burn", this.fuel);
         tag.putInt("progress", this.progress);
-        tag.putInt("embers", this.embers);
         if (this.steam != null) {
             this.steam.save(tag, registries);
         }
@@ -323,7 +314,6 @@ public abstract class HearthBlockEntity extends BaseContainerBlockEntity impleme
         ContainerHelper.loadAllItems(tag, this.items, registries);
         this.fuel = tag.getInt("burn");
         this.progress = tag.getInt("progress");
-        this.embers = tag.getInt("embers");
         if (this.steam != null) {
             this.steam.load(tag, registries);
         }

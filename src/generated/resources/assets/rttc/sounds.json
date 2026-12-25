@@ -122,14 +122,5 @@
       }
     ],
     "subtitle": "subtitles.rttc.steam_whistle"
-  },
-  "theremin": {
-    "sounds": [
-      {
-        "attenuation_distance": 24,
-        "name": "rttc:theremin"
-      }
-    ],
-    "subtitle": "subtitles.rttc.theremin"
   }
 }

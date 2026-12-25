@@ -29,7 +29,6 @@ turns in **rad/s**. Neither has much to do with real physics.
 | Clutch | A shaft that lets go while it has a redstone signal. A lever fits on a gearbox next to it |
 | Water Wheel | Makes 200 Nm at 1 rad/s |
 | Horse Mill | Makes 100 or 200 Nm at 1 rad/s, without water, see [below](#horse-mill) |
-| Treadwheel | Makes 150 Nm at 1 rad/s, with a monster in it, see [below](#treadwheel) |
 | Windmill | Makes up to 600 Nm in clear weather, at 2 rad/s, see [Wind Power](Wind-Power.md) |
 | Bellows | Needs 100 Nm while the fire burns. Makes a [bloomery](Bloomery.md) twice as fast, and a [crucible](Crucible.md) hot |
 | Weight Drum, Escapement | Store power, see [below](#weight-drum) |
@@ -83,22 +82,6 @@ Shafts, gearboxes and clutches come in wood, iron and bronze, and they all fit t
 - Chickens, wolves, cats and young animals are too small.
 - **Sneak and right-click** to let the animal go. You get the lead back. You can also just take it away with another lead.
 - It only walks while the shafts turn, it never tires, and it needs no food.
-- Recipe: [Shafts and machines](Recipes.md#shafts-and-machines).
-
-## Treadwheel
-
-![A zombie runs in a treadwheel](images/treadwheel.png)
-
-**Let the monsters work for once.** A wheel of 5 x 5 blocks, one block thick, that makes **150 Nm** and turns as fast as a water wheel.
-
-1. Place its axle **two blocks above the ground**, against a shaft. The wheel needs 5 x 5 free blocks.
-2. Stand on the other side of it at night, so that a **zombie, skeleton or spider walks through its bottom** to get to you. The wheel catches it. Creepers and other monsters up to 2 blocks high work as well, but a creeper still blows up.
-3. It runs as long as it **sees a player or a villager** within 10 blocks. So put a villager behind a fence or glass, not too close.
-
-- **One is not enough for a saw**, which needs 200 Nm. Several wheels can share one shaft, with a block of room between them.
-- It never tires and never disappears.
-- **Zombies and skeletons burn in the sun,** so build a roof.
-- **Sneak and right-click** the axle to let it go.
 - Recipe: [Shafts and machines](Recipes.md#shafts-and-machines).
 
 ## Bellows
@@ -228,27 +211,6 @@ At 1 rad/s it empties a bucket every **4 seconds**, and a windmill makes it twic
 | In the sea | 40 with Sand, 25 with Gravel, 17 with Clay Balls, 10 with Prismarine Shards, 5 or 6 with Prismarine Crystals, 1 or 2 with a Nautilus Shell, nearly 1 with a Wet Sponge, and one Heart of the Sea in 1000 |
 
 So a dredge by the river has the clay for [fire bricks](Coke-and-Steel.md#fire-bricks), and one at the coast saves you the fight for a sponge.
-
-## Lava Wheel
-
-![A lava wheel on the shore of the lava sea](images/lava_wheel.png)
-
-| | | |
-|---|---|---|
-| Steel Plate | Magma Block | Steel Plate |
-| Fire Bricks | Machine Casing | Fire Bricks |
-| Steel Plate | Steel Shaft | Steel Plate |
-
-**Power on shafts in the Nether**, where there is neither water nor wind. The lava sea turns it for ever, without fuel: **8000 Nm at 2 rad/s**, as much as 40 water wheels. With an [alternator](Electricity.md#alternator) that is 12 kW.
-
-![Lava Wheel](images/structures/lava_wheel.png)
-
-1. Build it on the shore of the lava sea, with its **back to the lava**: 9 [Machine Casings](Electricity.md#machines), 8 blocks of Nether Bricks, and the Lava Wheel in the middle of the front. The back of the bearing stands **right at the edge**, and the wheel comes by itself behind it, over the lava, 11 blocks across.
-2. The Lava Wheel must be **2 blocks above the lava**, so that the paddles dip into it. The sea ends at y = 31, so put it at **y = 33**.
-3. Below the wheel it needs lava 11 blocks wide, 5 long and 4 deep, and not more than a quarter of it may be missing. No rock may be in the way of the paddles. Right-click it, and it tells you what is wrong.
-4. The shaft comes out at the front. Take steel: bronze is at its limit there.
-
-Anywhere else, lava is as thick as honey, and the wheel stands still.
 
 ## Weight Drum
 

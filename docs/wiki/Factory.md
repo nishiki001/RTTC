@@ -39,26 +39,6 @@ A grate to walk on, high above your machines. **It gets railings by itself** whe
 
 A gate **as big as you like**: all shutters that touch each other in one wall open together, up to 1024 of them. Right-click it, or give any one of them a redstone signal. When it is open, only the roll at its top is left.
 
-## Drawbridge
-
-![A drawbridge on its way down](images/drawbridge.png)
-
-**6 Drawbridges**
-
-| | | |
-|---|---|---|
-| Treated Planks | Treated Planks | Treated Planks |
-| Iron Plate | Iron Plate | Iron Plate |
-| Chain | Redstone Dust | Chain |
-
-For the moat of your castle, or where a [road](Roads.md) crosses the way of a [steamboat](Steamboat.md).
-
-- Put the first one **against the side of the bank**, and the next ones against that. It can be **16 blocks long** and as wide as you like.
-- For a wider river, build a second one towards it **from the other bank**. Where they meet, both go up together.
-- **Right-click it, or give it a redstone signal**, and it folds up in two seconds. Click the axle at the bank to bring it down again. The signal can come from a [radio](Radio.md) in your car.
-- Whoever stands on it when it goes up **falls down**. When it comes down, it lifts up whoever is in its way.
-- Leave as much room above it as it is long. Cars are as fast on it as on asphalt, but rails would fall off.
-
 ## Steel Door
 
 **3 Steel Doors**
@@ -92,26 +72,6 @@ They open **only with redstone**, like iron ones, and **explosions don't break t
 2. From now on it opens the door for **3 seconds** for everybody who knows the code.
 
 After a wrong code it doesn't listen for a second. To change the code, break the keypad and place it again. It gives a redstone signal to everything around it and around the block it hangs on, so no other wiring is needed.
-
-## Vault Door
-
-![A vault door swings open](images/vault_door.png)
-
-| | | |
-|---|---|---|
-| Block of Steel | Steel Plate | Block of Steel |
-| Steel Plate | Steel Door | Steel Plate |
-| Block of Steel | Steel Gearbox | Block of Steel |
-
-**A round steel door, 3 blocks wide and high,** for your diamonds, or for the reactor. First the wheel turns, and then all of it swings out.
-
-1. Leave a hole of **3 x 3 blocks** in the wall, stand **outside** and click the ground in the middle of it. Keep some room in front, or the open door sticks in something.
-2. Hang a [keypad](#keypad) on the wall beside it, best on the left, away from the hinges, or bring another **redstone signal** to any part of it.
-
-- From outside **only a signal** opens it. It stays open for **5 seconds** after the signal is gone.
-- From inside a **right-click** turns the wheel, so nobody gets locked in. Then it stays open until the next right-click or signal.
-- It doesn't close on anybody who stands in it.
-- **Explosions don't break it.** It comes off in one piece, with an iron pickaxe.
 
 ## Station Clock
 
@@ -417,18 +377,6 @@ The [Woodworking Bench](#parquet) makes these out of two kinds of planks, too. T
 
 Right-click it to switch it, or use redstone.
 
-**Chandelier**
-
-![A chandelier in a hall](images/chandelier.png)
-
-| | | |
-|---|---|---|
-| | Chain | |
-| Gold Ingot | Gold Ingot | Gold Ingot |
-| Candle | Candle | Candle |
-
-For a big hall. Hang it under the ceiling or a chain: it is 3 blocks wide, but only its middle is in the way. It works just like a table lamp, only brighter, and dye colours its candles.
-
 **Lava Lamp**
 
 ![Lava lamps](images/lava_lamps.png)
@@ -451,7 +399,7 @@ There is no lava in it, only wax that goes up and down. It is dimmer than a tabl
 
 Click at a wall or window to hang one there, and at another curtain to hang one beside or under it. A right-click draws all that hang together, and so does a redstone signal at any of them.
 
-Any wool does for both. Right-click a lamp, a chandelier, a lava lamp or a curtain with a dye to give it another colour.
+Any wool does for both. Right-click a lamp, a lava lamp or a curtain with a dye to give it another colour.
 
 ## Sequencer
 
@@ -469,23 +417,6 @@ Any wool does for both. Right-click a lamp, a chandelier, a lava lamp or a curta
 - The three lowest rows give a **redstone signal** to the left, the back and the right of the sequencer, as you look at its front. Put lamps, [laser projectors](#laser-projector) or a [smoke machine](#smoke-machine) there.
 - All sequencers with the same speed **play together**, no matter when you switched them on. One for the bass, one for the drums and one for the tune make a band.
 - It keeps its tune when you break it, so you can give it to a friend.
-
-## Theremin
-
-![Playing a theremin](images/theremin.png)
-
-| | | |
-|---|---|---|
-| Copper Ingot | | Copper Ingot |
-| Oak Planks | Note Block | Oak Planks |
-| Oak Planks | Redstone Dust | Oak Planks |
-
-**An instrument that you play without touching it,** and it sounds like an old film about flying saucers. Any planks will do.
-
-- **Right-click** it to turn it on or off.
-- **Look up** for high notes and **down** for low ones: two octaves in all. You always hit a real note. **Sneak** to glide freely between them.
-- **Come nearer** to make it louder. From 3 blocks away it is silent.
-- Whoever is nearest plays it, and that may be a cow. Or a Creeper, so it isn't a bad alarm either.
 
 ## Disco Floor
 
@@ -556,39 +487,6 @@ Makes 8, and you keep the bucket. **Step into its beginning, and you slide down 
 ![Wind chimes under the roof of a porch](images/wind_chimes.png)
 
 Any planks will do. **Hang them under a roof, a fence or a branch, with open sky beside them.** They play softly in the same [wind](Wind-Power.md) that turns your windmill: more in rain, a lot in a thunderstorm, and not at all indoors or on the Moon. All their notes sound well together, so hang up as many as you like. A click or an arrow rings them, too.
-
-## Swing
-
-![Three swings under a beam](images/swing.png)
-
-| | | |
-|---|---|---|
-| String | | String |
-| String | | String |
-| String | Oak Slab | String |
-
-Any wooden slab will do. **Place it under a beam, a branch or a ceiling**, 3 to 16 blocks below: the ropes reach up by themselves. It swings the way you look when you place it.
-
-- **Right-click** to sit down. Hold the **forward** key, and you swing higher and higher.
-- **Jump** to fly off, as fast as the swing is just then. The best moment is on the way up in front. With longer ropes you fly farther. A [trampoline](#trampoline) or water is a good place to land, because a fall hurts as usual.
-- Sneak to get off without a jump. A wall in its way stops the swing.
-
-## Carousel
-
-![The carousel at night](images/carousel.png)
-
-| | | |
-|---|---|---|
-| White Wool | White Wool | White Wool |
-| Gold Ingot | Wooden Shaft | Gold Ingot |
-| Oak Planks | Oak Planks | Oak Planks |
-
-Any wool and any planks will do. **It needs 7 x 7 free blocks, 5 high, and 50 Nm from a shaft below it.** The easiest way is a gearbox under the post, with a shaft that leads there under the floor. A [horse mill](Water-Power.md#horse-mill) is enough.
-
-- **Right-click the post** to get on the nearest free horse. There is room for six. Sneak to get off beside it.
-- It starts and stops gently, and goes around once in 8 seconds.
-- While it turns, it gives light. While somebody rides, it plays a **waltz**.
-- Sneak and right-click the post to see the power, or what is in its way.
 
 ## Sofa
 
@@ -746,21 +644,6 @@ Hang the board on a wall, stand **3 blocks away** and right-click to throw. The 
 
 Everybody has a game of their own, and you take turns after each frame. If somebody goes away in the middle of a frame, the next one can go on. Right-click the pins with an empty hand for the eight best games.
 
-## Dominoes
-
-![A row that has begun to fall](images/dominoes.png)
-
-**Any planks and a Bone Meal** make 16 of them. Two stand on each block.
-
-1. Put them up in a row. Go around a corner, and the last ones **turn by themselves**.
-2. Push the first ones **with an empty hand**: they fall away from you. An arrow or a redstone signal does it too.
-3. **Sneak and right-click with an empty hand**, and the whole row stands again.
-
-- They go a step up or down, and where a row meets the side of another, it falls **both ways**.
-- Right-click them with a dye to paint them. They keep their colour when you pick them up.
-- What the last ones fall towards gets a **redstone signal** until you put them up again: a lamp, a door, or [TNT](Explosives.md).
-- Five blocks of them fall in a second.
-
 ## Shooting Gallery
 
 ![A gallery with ducks, some of them standing](images/gallery.png)
@@ -900,21 +783,3 @@ Right-click the hole with an empty hand for the eight players with the fewest st
 ![Playing Pinball](images/pinball.png)
 
 Play with the **arrow keys or WASD**, and **Space** to shoot, jump and play again. When you walk away in the middle of a game, your points count.
-
-## Claw Machine
-
-![A claw machine full of prizes](images/claw_machine.png)
-
-| | | |
-|---|---|---|
-| Glass | Chain | Glass |
-| Glass | Redstone Lamp | Glass |
-| Iron Plate | Chest | Iron Plate |
-
-**Win what somebody else has put in.** Up to 9 different prizes lie in three rows of three.
-
-1. **Fill it:** right-click it with an item at any side but the front, or use a hopper or a pipe. An empty hand takes the last one out again.
-2. **Play:** right-click the front. The claw goes from side to side. Press again when it is over a prize, and it goes to and fro in depth. Press once more, and it grabs.
-3. If it was close enough to the prize, you get one of it out of the flap. There is no luck in it, only timing.
-
-It needs no power.

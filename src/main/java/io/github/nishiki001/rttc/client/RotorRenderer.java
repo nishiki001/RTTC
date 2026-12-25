@@ -79,24 +79,6 @@ public abstract class RotorRenderer implements BlockEntityRenderer<RotorBlockEnt
         }
     }
 
-    /** A model can't be 5 blocks big, so it is drawn larger than it is made. */
-    static final class Treadwheel extends RotorRenderer {
-        static final ModelResourceLocation WHEEL = ModelResourceLocation.standalone(RTTC.id("block/treadwheel_rotor"));
-        private static final float LARGER = 5 / 3F;
-
-        Treadwheel(BlockEntityRendererProvider.Context context) {
-            super(context, 2, 128);
-        }
-
-        @Override
-        protected void draw(Brush brush, PoseStack pose) {
-            pose.pushPose();
-            pose.scale(1, LARGER, LARGER);
-            brush.model(WHEEL);
-            pose.popPose();
-        }
-    }
-
     /** A model can't be 9 blocks big, so each sail is drawn by itself. */
     static final class Windmill extends RotorRenderer {
         static final ModelResourceLocation HUB = ModelResourceLocation.standalone(RTTC.id("block/windmill_hub"));

@@ -132,7 +132,7 @@ There must be no other cable around it. If the same cable is on both sides, it l
 
 | Hot | | Cold | |
 |---|---|---|---|
-| Lava, [Smoker Vent](Deep-Sea.md) | 4 | Blue Ice | 4 |
+| Lava | 4 | Blue Ice | 4 |
 | [Steam Vent](Steam.md#hot-springs), Soul Fire, Soul Campfire | 3 | Packed Ice | 3 |
 | Magma Block, Fire, Campfire | 2 | Ice, Snow Block, Powder Snow | 2 |
 | | | Water | 1 |
@@ -287,7 +287,7 @@ Makes **Ice** out of a bucket of water and **Obsidian** out of a bucket of lava,
 | Snow Block | half a bucket of water | 1 s |
 | Stone, Cobblestone, Netherrack, Obsidian, Moon Rock | 1 bucket of lava | 50 s |
 
-- **Water on the Moon and Mars** by pipe: ice from the lava tubes, the pole or an [Asteroid Catcher](Asteroid-Belt.md).
+- **Water on the Moon and Mars** by pipe: ice from the lava tubes or the pole.
 - **Lava without the Nether:** out of the cobblestone that a quarry brings anyway, for the jacket of a [Geothermal Well](Nuclear.md#geothermal-well) or for [thermopiles](#thermopile).
 - A bucket of lava costs **200 kJ**, twice what a [Lava Generator](#lava-generator) makes of it. So that isn't a way to get power.
 
@@ -513,7 +513,7 @@ The controller:
 
 ![Sulphur ore in the Nether](images/sulphur.png)
 
-You get it early from the slopes of a **[volcano](Volcano.md)**. **Sulphur Ore** is in the **Nether**, below height 56 and mostly around the lava. Any pickaxe will do. Each gives 2 or 3 Sulphur, and more with Fortune.
+**Sulphur Ore** is in the **Nether**, below height 56 and mostly around the lava. Any pickaxe will do. Each gives 2 or 3 Sulphur, and more with Fortune.
 
 A Sulphur, a [Saltpetre](Bees.md) and a coal or charcoal make **4 Gunpowder**.
 

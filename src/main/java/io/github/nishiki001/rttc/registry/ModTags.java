@@ -23,8 +23,6 @@ public final class ModTags {
     public static final TagKey<Block> SLEDGE_RUNS = TagKey.create(Registries.BLOCK, RTTC.id("sledge_runs"));
     /** Under a hot tub. What can be lit has to be. */
     public static final TagKey<Block> WARMS_HOT_TUBS = TagKey.create(Registries.BLOCK, RTTC.id("warms_hot_tubs"));
-    /** What a chimney carries the smoke of, while it is lit. */
-    public static final TagKey<Block> SMOKES = TagKey.create(Registries.BLOCK, RTTC.id("smokes"));
     /** What a snow plough throws off the track. */
     public static final TagKey<Block> PLOUGHED = TagKey.create(Registries.BLOCK, RTTC.id("ploughed"));
     /** What is gone when a flamethrower hits it. */
@@ -112,8 +110,6 @@ public final class ModTags {
     public static final TagKey<Block> GREENHOUSE_GLASS = TagKey.create(Registries.BLOCK, RTTC.id("greenhouse_glass"));
     /** What a greenhouse makes grow faster, as far as it grows by random ticks. */
     public static final TagKey<Block> GREENHOUSE_PLANTS = TagKey.create(Registries.BLOCK, RTTC.id("greenhouse_plants"));
-    /** What a monster truck drives through. */
-    public static final TagKey<Block> FLATTENED = TagKey.create(Registries.BLOCK, RTTC.id("flattened_by_monster_truck"));
 
     /** What a supply link fills up as well, besides blocks, food and what one throws. */
     public static final TagKey<Item> RESTOCKED = TagKey.create(Registries.ITEM, RTTC.id("restocked"));

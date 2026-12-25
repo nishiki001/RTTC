@@ -35,8 +35,7 @@ block, `.` stays empty.
   The [Steam Bloomery](Steam.md#steam-bloomery) is faster still and saves charcoal.
 - You can add more while it burns. It goes out when it runs out of iron or charcoal, when 64 ingots are waiting, or when a
   wall is broken.
-- **The embers stay hot for a minute.** If it has what it was missing before they are cold, it lights again by itself. After that
-  you have to light it again.
+- When it has gone out, fill in what was missing and light it again.
 - If you break the Bloomery block, everything in it drops, but a charcoal that was already burning is lost. Use a pickaxe, or
   the block itself won't drop.
 - It pauses if part of the tower is in an area that isn't loaded.

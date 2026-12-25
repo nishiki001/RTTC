@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_link": {
+    "has_storage": {
       "conditions": {
         "items": [
           {
-            "items": "rttc:supply_link"
+            "items": "rttc:quantum_storage"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_link"
+      "has_storage"
     ]
   ],
   "rewards": {

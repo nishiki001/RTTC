@@ -1164,3 +1164,11 @@ Since Anton asked for machines, biomes, materials and mechanics instead of vehic
 - **What:** stands for a whole kind in a filter: enchanted, worn, gear, ores, metals, food, plants, fuel or blocks. Works in the Diamond Pipe, the Robot Arm, the Loading Station and the Watcher.
 - **How to get it:** four Paper and Redstone make four cards. Right-click changes the kind.
 - **Tried in the game:** a Diamond Pipe that sorts loot into four chests. Not yet: the Robot Arm, the Loading Station and the Watcher with a card.
+
+### Taken out after the review of everything
+- **Vehicles:** bicycle, motorbike, hovercraft, monster truck, walker, tractor, bulldozer, bucket-wheel excavator, wrecking crane, fire engine, caravan, biplane, helicopter, dining car.
+- **Power and machines:** treadwheel, lava wheel, void wheel, power from the northern lights, asteroid catcher, Supply Link (the Storage Tablet fills your hand now).
+- **World and animals:** volcanoes of the Overworld, gas in caves and the safety lamp, black smokers and the mineral trap, tremor fern, bait post, sorting gate.
+- **House and toys:** rope bridge, pogo stick, chandelier, vault door, drawbridge, claw machine, dominoes, carousel, swing, theremin, balsa glider.
+- **Other:** raid siren and raids, telegraph, embers. The smokestack is only decoration now.
+- What is written about them above is history.
