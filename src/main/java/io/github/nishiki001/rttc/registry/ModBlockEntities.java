@@ -37,6 +37,7 @@ import io.github.nishiki001.rttc.content.dam.WaterTurbineBlockEntity;
 import io.github.nishiki001.rttc.content.defence.RadarBlockEntity;
 import io.github.nishiki001.rttc.content.defence.SentryGunBlockEntity;
 import io.github.nishiki001.rttc.content.door.KeypadBlockEntity;
+import io.github.nishiki001.rttc.content.door.VaultDoorBlockEntity;
 import io.github.nishiki001.rttc.content.drinks.KegBlockEntity;
 import io.github.nishiki001.rttc.content.drinks.LaidTableBlockEntity;
 import io.github.nishiki001.rttc.content.electric.AccumulatorBlockEntity;
@@ -287,6 +288,8 @@ public final class ModBlockEntities {
             ModRegistries.BLOCK_ENTITY_TYPES.register("whistle", () -> BlockEntityType.Builder.of(WhistleBlockEntity::new, ModBlocks.WHISTLE.get(), ModBlocks.CALLIOPE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FloodGateBlockEntity>> FLOOD_GATE = ModRegistries.BLOCK_ENTITY_TYPES.register("flood_gate",
             () -> BlockEntityType.Builder.of(FloodGateBlockEntity::new, ModBlocks.FLOOD_GATE.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<VaultDoorBlockEntity>> VAULT_DOOR = ModRegistries.BLOCK_ENTITY_TYPES.register("vault_door",
+            () -> BlockEntityType.Builder.of(VaultDoorBlockEntity::new, ModBlocks.VAULT_DOOR.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DrawbridgeBlockEntity>> DRAWBRIDGE = ModRegistries.BLOCK_ENTITY_TYPES.register("drawbridge",
             () -> BlockEntityType.Builder.of(DrawbridgeBlockEntity::new, ModBlocks.DRAWBRIDGE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LevelCrossingBlockEntity>> LEVEL_CROSSING = ModRegistries.BLOCK_ENTITY_TYPES.register("level_crossing",

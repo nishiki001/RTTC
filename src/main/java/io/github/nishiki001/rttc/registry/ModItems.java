@@ -566,6 +566,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> CUCKOO_CLOCK = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.CUCKOO_CLOCK);
     public static final DeferredItem<BlockItem> KEYPAD = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.KEYPAD);
     public static final DeferredItem<DoubleHighBlockItem> STEEL_DOOR = ModRegistries.ITEMS.registerItem("steel_door", p -> new DoubleHighBlockItem(ModBlocks.STEEL_DOOR.get(), p));
+    public static final DeferredItem<BlockItem> VAULT_DOOR = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.VAULT_DOOR);
     public static final DeferredItem<BlockItem> STEEL_TRAPDOOR = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STEEL_TRAPDOOR);
     public static final DeferredItem<BlockItem> RADIO = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.RADIO);
     public static final DeferredItem<PagerItem> PAGER = ModRegistries.ITEMS.registerItem("pager", PagerItem::new);

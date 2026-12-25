@@ -3337,6 +3337,87 @@ public class ModBlockStateProvider extends BlockStateProvider {
         directional(block, model);
     }
 
+    /** With the same pixels as the blocks around it, however large it is. */
+    private static void tiled(BlockModelBuilder model, String texture, float x1, float y1, float z1, float x2, float y2, float z2) {
+        for (float x = x1; x < x2; x = 16 * (float) Math.floor(x / 16) + 16) {
+            for (float y = y1; y < y2; y = 16 * (float) Math.floor(y / 16) + 16) {
+                float tileX = 16 * (float) Math.floor(x / 16), tileY = 16 * (float) Math.floor(y / 16), endX = Math.min(x2, tileX + 16), endY = Math.min(y2, tileY + 16);
+                float left = x - tileX, right = endX - tileX, bottom = y - tileY, top = endY - tileY;
+                model.element().from(x, y, z1).to(endX, endY, z2).allFaces((face, builder) -> {
+                    switch (face.getAxis()) {
+                        case X -> builder.uvs(z1, 16 - top, z2, 16 - bottom).texture(texture);
+                        case Y -> builder.uvs(left, z1, right, z2).texture(texture);
+                        case Z -> builder.uvs(left, 16 - top, right, 16 - bottom).texture(texture);
+                    }
+                }).end();
+            }
+        }
+    }
+
+    /** Half as wide as a circle of 20 pixels is here, which is the hole. */
+    private static float vaultHole(int y) {
+        return Math.round(Math.sqrt(20.5 * 20.5 - (y + 2) * (y + 2)));
+    }
+
+    private static void vaultFrame(BlockModelBuilder model) {
+        for (int y = -24; y < 24; y += 4) {
+            float hole = y < -20 || y >= 20 ? 0 : vaultHole(y);
+            if (hole == 0) {
+                tiled(model, "#frame", -16, 8 + y, 2, 32, 12 + y, 14);
+            } else {
+                tiled(model, "#frame", -16, 8 + y, 2, 8 - hole, 12 + y, 14);
+                tiled(model, "#frame", 8 + hole, 8 + y, 2, 32, 12 + y, 14);
+            }
+        }
+        for (int y : new int[] {-10, 6}) {
+            tiled(model, "#dark", -15, 8 + y, 0, -9, 12 + y, 2); // the hinges
+        }
+    }
+
+    private static void vaultLeaf(BlockModelBuilder model) {
+        for (int y = -20; y < 20; y += 4) {
+            float half = vaultHole(y);
+            tiled(model, "#metal", 8 - half, 8 + y, 4, 8 + half, 12 + y, 12);
+            if (y >= -16 && y < 16) {
+                float inner = Math.round(Math.sqrt(16.5 * 16.5 - (y + 2) * (y + 2)));
+                tiled(model, "#frame", 8 - inner, 8 + y, 3, 8 + inner, 12 + y, 13);
+            }
+        }
+        for (int i = 0; i < 8; i++) { // bolts
+            float x = 8 + Math.round(13 * Math.cos(Math.PI * (i + 0.5) / 4)), y = 8 + Math.round(13 * Math.sin(Math.PI * (i + 0.5) / 4));
+            tiled(model, "#dark", x - 1, y - 1, 2, x + 1, y + 1, 14);
+        }
+    }
+
+    private static void vaultWheel(BlockModelBuilder model, float z) {
+        for (int[] bar : new int[][] {{4, 14, 12, 16}, {4, 0, 12, 2}, {0, 4, 2, 12}, {14, 4, 16, 12}, {2, 12, 4, 14}, {12, 12, 14, 14}, {2, 2, 4, 4}, {12, 2, 14, 4}, {2, 7, 14, 9}, {7, 2, 9, 14}}) {
+            tiled(model, "#wheel", bar[0], bar[1], z + 7.5F, bar[2], bar[3], z + 8.5F);
+        }
+        tiled(model, "#dark", 6, 6, z + 7, 10, 10, z + 9);
+    }
+
+    private BlockModelBuilder vaultPart(String name) {
+        return part(name, "steel_block").texture("metal", mcLoc("block/iron_block")).texture("frame", modLoc("block/steel_block")).texture("dark", mcLoc("block/gray_concrete")).texture("wheel", mcLoc("block/red_concrete"));
+    }
+
+    private void vaultDoor() {
+        BlockModelBuilder frame = vaultPart("vault_door"), leaf = vaultPart("vault_door_leaf"), wheel = vaultPart("vault_door_wheel"), item = vaultPart("vault_door_item");
+        vaultFrame(frame);
+        vaultLeaf(leaf);
+        vaultWheel(wheel, 0);
+        vaultFrame(item);
+        vaultLeaf(item);
+        vaultWheel(item, -7.5F);
+        item.transforms().transform(ItemDisplayContext.GUI).rotation(15, 205, 0).scale(0.31F).end()
+                .transform(ItemDisplayContext.GROUND).translation(0, 3, 0).scale(0.2F).end()
+                .transform(ItemDisplayContext.FIXED).rotation(0, 0, 0).scale(0.33F).end()
+                .transform(ItemDisplayContext.THIRD_PERSON_RIGHT_HAND).rotation(75, 45, 0).translation(0, 2.5F, 0).scale(0.2F).end()
+                .transform(ItemDisplayContext.FIRST_PERSON_RIGHT_HAND).rotation(0, 200, 0).scale(0.22F).end()
+                .transform(ItemDisplayContext.FIRST_PERSON_LEFT_HAND).rotation(0, 160, 0).scale(0.22F).end();
+        horizontalBlock(ModBlocks.VAULT_DOOR.get(), frame);
+        simpleBlockItem(ModBlocks.VAULT_DOOR.get(), item);
+    }
+
     /** A radio-like box with a rod for the notes and a loop for the loudness. */
     private void theremin() {
         BlockModelBuilder[] models = new BlockModelBuilder[2];
@@ -3378,6 +3459,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
     private void hotTub() {
         saunaStove();
         theremin();
+        vaultDoor();
         BlockModelBuilder floor = part("hot_tub_floor", "hot_tub"), wall = part("hot_tub_wall", "hot_tub"), all = part("hot_tub", "hot_tub");
         BlockModelBuilder water = models().getBuilder("hot_tub_water").ao(false).renderType("translucent").texture("water", mcLoc("block/water_still")).texture("particle", "#water");
         water.element().from(0, 12, 0).to(16, 12, 16).face(Direction.UP).uvs(0, 0, 16, 16).texture("#water").tintindex(0).end().end();

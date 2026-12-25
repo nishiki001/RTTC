@@ -1510,6 +1510,8 @@ public class ModRecipeProvider extends RecipeProvider {
 
     private static void factory(RecipeOutput output) {
         Block checker = ModBlocks.SHEETS.get(0).block().get(), corrugated = ModBlocks.SHEETS.get(1).block().get(), rusty = ModBlocks.SHEETS.get(2).block().get();
+        building(ModItems.VAULT_DOOR, 1).pattern("BPB").pattern("PDP").pattern("BGB").define('P', ModTags.STEEL_PLATES).define('B', ModBlocks.STEEL_BLOCK).define('D', ModItems.STEEL_DOOR)
+                .define('G', ModBlocks.GEARBOXES.get(KineticMaterial.STEEL)).unlockedBy("has_steel", has(ModTags.STEEL_PLATES)).save(output);
         building(ModItems.STEEL_DOOR, 3).pattern("PP").pattern("PP").pattern("PP").define('P', ModTags.STEEL_PLATES).unlockedBy("has_steel", has(ModTags.STEEL_PLATES)).save(output);
         building(ModItems.STEEL_TRAPDOOR, 2).pattern("PPP").pattern("PPP").define('P', ModTags.STEEL_PLATES).unlockedBy("has_steel", has(ModTags.STEEL_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.KEYPAD).pattern("BBB").pattern("PCP").pattern(" R ")

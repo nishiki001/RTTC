@@ -513,6 +513,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] VV. **Laser Satellite:** launch it, point, and a beam comes down from the sky.
 - [x] WW. **Sauna:** water on hot stones in a closed room, and then a jump into cold water.
 - [x] XX. **Theremin:** an instrument played without touching it.
+- [x] YY. **Vault Door:** a round steel door of 3 by 3 blocks, for the keypad.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

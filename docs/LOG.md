@@ -791,3 +791,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** animals and monsters play it, too, when they come near.
 - **How to get it:** copper, planks, a note block and redstone.
 - **Tried in the game:** turned on and played by hand, and by a villager; the tone runs without a gap in the engine and glides to the right notes. Not yet: listening to it with real ears.
+
+### Vault Door
+- **What:** a round bank vault door, 3 blocks wide and high. The wheel turns first, and then it swings out.
+- **Also:** from outside only a signal opens it, such as a keypad; from inside a right-click will do. Explosions don't break it.
+- **How to get it:** steel blocks and plates, a steel door and a steel gearbox.
+- **Tried in the game:** placed by hand in a wall and opened with redstone; the swing looks right from both sides. Not yet: a real keypad code on it, several players, and a nuke.

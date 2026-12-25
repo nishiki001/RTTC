@@ -356,6 +356,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.CUCKOO_CLOCK.get());
                         out.accept(ModItems.TOWER_BELL.get());
                         out.accept(ModItems.STEEL_DOOR.get());
+                        out.accept(ModItems.VAULT_DOOR.get());
                         out.accept(ModItems.STEEL_TRAPDOOR.get());
                         out.accept(ModItems.KEYPAD.get());
                         out.accept(ModItems.LOGIC_PLATE.get());

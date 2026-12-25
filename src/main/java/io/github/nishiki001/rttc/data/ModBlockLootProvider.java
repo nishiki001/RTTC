@@ -18,6 +18,7 @@ import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.storage.loot.functions.CopyBlockState;
 import io.github.nishiki001.rttc.content.coffee.CoffeeBlock;
+import io.github.nishiki001.rttc.content.door.VaultDoorBlock;
 import io.github.nishiki001.rttc.content.farming.RiceBlock;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModDataComponents;
@@ -275,6 +276,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.KEYPAD.get());
         dropSelf(ModBlocks.STEEL_TRAPDOOR.get());
         add(ModBlocks.STEEL_DOOR.get(), this::createDoorTable);
+        add(ModBlocks.VAULT_DOOR.get(), block -> LootTable.lootTable().withPool(applyExplosionCondition(block, LootPool.lootPool().add(LootItem.lootTableItem(block).when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(VaultDoorBlock.PART, VaultDoorBlock.MIDDLE)))))));
         dropSelf(ModBlocks.RADIO.get());
         dropSelf(ModBlocks.LOGIC_PLATE.get());
         dropSelf(ModBlocks.GARLAND_HOOK.get());

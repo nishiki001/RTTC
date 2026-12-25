@@ -140,6 +140,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("power_line", "accumulator", ModItems.POWER_LINE, placed(ModBlocks.POWER_POLE.get()), "High Tension", "Put up an insulator for a power line"),
                 task("electricity_meter", "accumulator", ModBlocks.ELECTRICITY_METER, placed(ModBlocks.ELECTRICITY_METER.get()), "Who Left the Lights On?", "Put down an electricity meter"),
                 task("keypad", "accumulator", ModItems.KEYPAD, placed(ModBlocks.KEYPAD.get()), "1234", "Protect something with a keypad"),
+                task("vault_door", "steel", ModItems.VAULT_DOOR, placed(ModBlocks.VAULT_DOOR.get()), "Bank Holiday", "Build a vault door"),
                 task("display_board", "accumulator", ModItems.DISPLAY_BOARD, placed(ModBlocks.DISPLAY_BOARD.get()), "Control Room", "Hang up a display board"),
                 task("map_board", "display_board", ModItems.MAP_BOARD, placed(ModBlocks.MAP_BOARD.get()), "Fat Controller", "Hang up a rail map, and see where all your trains are"),
                 task("notice_board", "root", ModItems.NOTICE_BOARD, placed(ModBlocks.NOTICE_BOARD.get()), "Writing on the Wall", "Hang up a notice board"),

@@ -1658,6 +1658,10 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.gauge", "Hang it on a machine, boiler, tank, chest, shaft or cable to see how full or busy it is. Sneak and right-click to set a mark; then it gives a redstone signal only from there on.");
         add("block.rttc.catwalk", "Catwalk");
         add("block.rttc.drawbridge", "Drawbridge");
+        add("block.rttc.vault_door", "Vault Door");
+        add("message.rttc.vault_door.room", "It needs 3 x 3 free blocks");
+        add("message.rttc.vault_door.locked", "From outside only a redstone signal opens it, from a keypad for example");
+        add("jei.rttc.vault_door", "A round steel door, 3 blocks wide and high. The side with you is the outside: from there only a redstone signal opens it, a keypad beside it for example, and it closes 5 seconds after that. From inside a right-click will do. Explosions don't break it.");
         add("message.rttc.drawbridge.long", "A drawbridge can be %s blocks long at most. Build another one towards it from the other side.");
         add("jei.rttc.drawbridge", "Build it out from the bank, up to 16 blocks long and as wide as you like. It folds up by hand or with a redstone signal, and two that meet in the middle go together.");
         add("block.rttc.roller_shutter", "Roller Shutter");

@@ -67,6 +67,7 @@ import io.github.nishiki001.rttc.content.desk.StorageCableBlock;
 import io.github.nishiki001.rttc.content.desk.StorageInterfaceBlock;
 import io.github.nishiki001.rttc.content.desk.StoreDeskBlock;
 import io.github.nishiki001.rttc.content.door.KeypadBlock;
+import io.github.nishiki001.rttc.content.door.VaultDoorBlock;
 import io.github.nishiki001.rttc.content.drinks.KegBlock;
 import io.github.nishiki001.rttc.content.drinks.LaidTableBlock;
 import io.github.nishiki001.rttc.content.electric.AccumulatorBlock;
@@ -773,6 +774,8 @@ public final class ModBlocks {
             () -> new StationClockBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(2).noOcclusion().pushReaction(PushReaction.DESTROY).lightLevel(state -> 6)));
     public static final DeferredBlock<KeypadBlock> KEYPAD = ModRegistries.BLOCKS.register("keypad",
             () -> new KeypadBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(5, STEEL_DOOR_RESISTANCE).noOcclusion().noCollission().pushReaction(PushReaction.DESTROY)));
+    public static final DeferredBlock<VaultDoorBlock> VAULT_DOOR = ModRegistries.BLOCKS.register("vault_door",
+            () -> new VaultDoorBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(20, STEEL_DOOR_RESISTANCE).noOcclusion().pushReaction(PushReaction.BLOCK)));
     public static final DeferredBlock<DoorBlock> STEEL_DOOR = ModRegistries.BLOCKS.register("steel_door",
             () -> new DoorBlock(BlockSetType.IRON, BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_DOOR).strength(10, STEEL_DOOR_RESISTANCE)));
     public static final DeferredBlock<TrapDoorBlock> STEEL_TRAPDOOR = ModRegistries.BLOCKS.register("steel_trapdoor",

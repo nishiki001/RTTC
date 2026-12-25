@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "B": {
+      "item": "rttc:steel_block"
+    },
+    "D": {
+      "item": "rttc:steel_door"
+    },
+    "G": {
+      "item": "rttc:steel_gearbox"
+    },
+    "P": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "pattern": [
+    "BPB",
+    "PDP",
+    "BGB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:vault_door"
+  }
+}

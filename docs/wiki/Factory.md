@@ -93,6 +93,26 @@ They open **only with redstone**, like iron ones, and **explosions don't break t
 
 After a wrong code it doesn't listen for a second. To change the code, break the keypad and place it again. It gives a redstone signal to everything around it and around the block it hangs on, so no other wiring is needed.
 
+## Vault Door
+
+![A vault door swings open](images/vault_door.png)
+
+| | | |
+|---|---|---|
+| Block of Steel | Steel Plate | Block of Steel |
+| Steel Plate | Steel Door | Steel Plate |
+| Block of Steel | Steel Gearbox | Block of Steel |
+
+**A round steel door, 3 blocks wide and high,** for your diamonds, or for the reactor. First the wheel turns, and then all of it swings out.
+
+1. Leave a hole of **3 x 3 blocks** in the wall, stand **outside** and click the ground in the middle of it. Keep some room in front, or the open door sticks in something.
+2. Hang a [keypad](#keypad) on the wall beside it, best on the left, away from the hinges, or bring another **redstone signal** to any part of it.
+
+- From outside **only a signal** opens it. It stays open for **5 seconds** after the signal is gone.
+- From inside a **right-click** turns the wheel, so nobody gets locked in. Then it stays open until the next right-click or signal.
+- It doesn't close on anybody who stands in it.
+- **Explosions don't break it.** It comes off in one piece, with an iron pickaxe.
+
 ## Station Clock
 
 **3 Station Clocks**

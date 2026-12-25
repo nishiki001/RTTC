@@ -1,0 +1,544 @@
+{
+  "variants": {
+    "facing=east,moving=false,open=false,part=0": {
+      "model": "rttc:block/vault_door",
+      "y": 90
+    },
+    "facing=east,moving=false,open=false,part=1": {
+      "model": "rttc:block/vault_door",
+      "y": 90
+    },
+    "facing=east,moving=false,open=false,part=2": {
+      "model": "rttc:block/vault_door",
+      "y": 90
+    },
+    "facing=east,moving=false,open=false,part=3": {
+      "model": "rttc:block/vault_door",
+      "y": 90
+    },
+    "facing=east,moving=false,open=false,part=4": {
+      "model": "rttc:block/vault_door",
+      "y": 90
+    },
+    "facing=east,moving=false,open=false,part=5": {
+      "model": "rttc:block/vault_door",
+      "y": 90
+    },
+    "facing=east,moving=false,open=false,part=6": {
+      "model": "rttc:block/vault_door",
+      "y": 90
+    },
+    "facing=east,moving=false,open=false,part=7": {
+      "model": "rttc:block/vault_door",
+      "y": 90
+    },
+    "facing=east,moving=false,open=false,part=8": {
+      "model": "rttc:block/vault_door",
+      "y": 90
+    },
+    "facing=east,moving=false,open=true,part=0": {
+      "model": "rttc:block/vault_door",
+      "y": 90
+    },
+    "facing=east,moving=false,open=true,part=1": {
+      "model": "rttc:block/vault_door",
+      "y": 90
+    },
+    "facing=east,moving=false,open=true,part=2": {
+      "model": "rttc:block/vault_door",
+      "y": 90
+    },
+    "facing=east,moving=false,open=true,part=3": {
+      "model": "rttc:block/vault_door",
+      "y": 90
+    },
+    "facing=east,moving=false,open=true,part=4": {
+      "model": "rttc:block/vault_door",
+      "y": 90
+    },
+    "facing=east,moving=false,open=true,part=5": {
+      "model": "rttc:block/vault_door",
+      "y": 90
+    },
+    "facing=east,moving=false,open=true,part=6": {
+      "model": "rttc:block/vault_door",
+      "y": 90
+    },
+    "facing=east,moving=false,open=true,part=7": {
+      "model": "rttc:block/vault_door",
+      "y": 90
+    },
+    "facing=east,moving=false,open=true,part=8": {
+      "model": "rttc:block/vault_door",
+      "y": 90
+    },
+    "facing=east,moving=true,open=false,part=0": {
+      "model": "rttc:block/vault_door",
+      "y": 90
+    },
+    "facing=east,moving=true,open=false,part=1": {
+      "model": "rttc:block/vault_door",
+      "y": 90
+    },
+    "facing=east,moving=true,open=false,part=2": {
+      "model": "rttc:block/vault_door",
+      "y": 90
+    },
+    "facing=east,moving=true,open=false,part=3": {
+      "model": "rttc:block/vault_door",
+      "y": 90
+    },
+    "facing=east,moving=true,open=false,part=4": {
+      "model": "rttc:block/vault_door",
+      "y": 90
+    },
+    "facing=east,moving=true,open=false,part=5": {
+      "model": "rttc:block/vault_door",
+      "y": 90
+    },
+    "facing=east,moving=true,open=false,part=6": {
+      "model": "rttc:block/vault_door",
+      "y": 90
+    },
+    "facing=east,moving=true,open=false,part=7": {
+      "model": "rttc:block/vault_door",
+      "y": 90
+    },
+    "facing=east,moving=true,open=false,part=8": {
+      "model": "rttc:block/vault_door",
+      "y": 90
+    },
+    "facing=east,moving=true,open=true,part=0": {
+      "model": "rttc:block/vault_door",
+      "y": 90
+    },
+    "facing=east,moving=true,open=true,part=1": {
+      "model": "rttc:block/vault_door",
+      "y": 90
+    },
+    "facing=east,moving=true,open=true,part=2": {
+      "model": "rttc:block/vault_door",
+      "y": 90
+    },
+    "facing=east,moving=true,open=true,part=3": {
+      "model": "rttc:block/vault_door",
+      "y": 90
+    },
+    "facing=east,moving=true,open=true,part=4": {
+      "model": "rttc:block/vault_door",
+      "y": 90
+    },
+    "facing=east,moving=true,open=true,part=5": {
+      "model": "rttc:block/vault_door",
+      "y": 90
+    },
+    "facing=east,moving=true,open=true,part=6": {
+      "model": "rttc:block/vault_door",
+      "y": 90
+    },
+    "facing=east,moving=true,open=true,part=7": {
+      "model": "rttc:block/vault_door",
+      "y": 90
+    },
+    "facing=east,moving=true,open=true,part=8": {
+      "model": "rttc:block/vault_door",
+      "y": 90
+    },
+    "facing=north,moving=false,open=false,part=0": {
+      "model": "rttc:block/vault_door"
+    },
+    "facing=north,moving=false,open=false,part=1": {
+      "model": "rttc:block/vault_door"
+    },
+    "facing=north,moving=false,open=false,part=2": {
+      "model": "rttc:block/vault_door"
+    },
+    "facing=north,moving=false,open=false,part=3": {
+      "model": "rttc:block/vault_door"
+    },
+    "facing=north,moving=false,open=false,part=4": {
+      "model": "rttc:block/vault_door"
+    },
+    "facing=north,moving=false,open=false,part=5": {
+      "model": "rttc:block/vault_door"
+    },
+    "facing=north,moving=false,open=false,part=6": {
+      "model": "rttc:block/vault_door"
+    },
+    "facing=north,moving=false,open=false,part=7": {
+      "model": "rttc:block/vault_door"
+    },
+    "facing=north,moving=false,open=false,part=8": {
+      "model": "rttc:block/vault_door"
+    },
+    "facing=north,moving=false,open=true,part=0": {
+      "model": "rttc:block/vault_door"
+    },
+    "facing=north,moving=false,open=true,part=1": {
+      "model": "rttc:block/vault_door"
+    },
+    "facing=north,moving=false,open=true,part=2": {
+      "model": "rttc:block/vault_door"
+    },
+    "facing=north,moving=false,open=true,part=3": {
+      "model": "rttc:block/vault_door"
+    },
+    "facing=north,moving=false,open=true,part=4": {
+      "model": "rttc:block/vault_door"
+    },
+    "facing=north,moving=false,open=true,part=5": {
+      "model": "rttc:block/vault_door"
+    },
+    "facing=north,moving=false,open=true,part=6": {
+      "model": "rttc:block/vault_door"
+    },
+    "facing=north,moving=false,open=true,part=7": {
+      "model": "rttc:block/vault_door"
+    },
+    "facing=north,moving=false,open=true,part=8": {
+      "model": "rttc:block/vault_door"
+    },
+    "facing=north,moving=true,open=false,part=0": {
+      "model": "rttc:block/vault_door"
+    },
+    "facing=north,moving=true,open=false,part=1": {
+      "model": "rttc:block/vault_door"
+    },
+    "facing=north,moving=true,open=false,part=2": {
+      "model": "rttc:block/vault_door"
+    },
+    "facing=north,moving=true,open=false,part=3": {
+      "model": "rttc:block/vault_door"
+    },
+    "facing=north,moving=true,open=false,part=4": {
+      "model": "rttc:block/vault_door"
+    },
+    "facing=north,moving=true,open=false,part=5": {
+      "model": "rttc:block/vault_door"
+    },
+    "facing=north,moving=true,open=false,part=6": {
+      "model": "rttc:block/vault_door"
+    },
+    "facing=north,moving=true,open=false,part=7": {
+      "model": "rttc:block/vault_door"
+    },
+    "facing=north,moving=true,open=false,part=8": {
+      "model": "rttc:block/vault_door"
+    },
+    "facing=north,moving=true,open=true,part=0": {
+      "model": "rttc:block/vault_door"
+    },
+    "facing=north,moving=true,open=true,part=1": {
+      "model": "rttc:block/vault_door"
+    },
+    "facing=north,moving=true,open=true,part=2": {
+      "model": "rttc:block/vault_door"
+    },
+    "facing=north,moving=true,open=true,part=3": {
+      "model": "rttc:block/vault_door"
+    },
+    "facing=north,moving=true,open=true,part=4": {
+      "model": "rttc:block/vault_door"
+    },
+    "facing=north,moving=true,open=true,part=5": {
+      "model": "rttc:block/vault_door"
+    },
+    "facing=north,moving=true,open=true,part=6": {
+      "model": "rttc:block/vault_door"
+    },
+    "facing=north,moving=true,open=true,part=7": {
+      "model": "rttc:block/vault_door"
+    },
+    "facing=north,moving=true,open=true,part=8": {
+      "model": "rttc:block/vault_door"
+    },
+    "facing=south,moving=false,open=false,part=0": {
+      "model": "rttc:block/vault_door",
+      "y": 180
+    },
+    "facing=south,moving=false,open=false,part=1": {
+      "model": "rttc:block/vault_door",
+      "y": 180
+    },
+    "facing=south,moving=false,open=false,part=2": {
+      "model": "rttc:block/vault_door",
+      "y": 180
+    },
+    "facing=south,moving=false,open=false,part=3": {
+      "model": "rttc:block/vault_door",
+      "y": 180
+    },
+    "facing=south,moving=false,open=false,part=4": {
+      "model": "rttc:block/vault_door",
+      "y": 180
+    },
+    "facing=south,moving=false,open=false,part=5": {
+      "model": "rttc:block/vault_door",
+      "y": 180
+    },
+    "facing=south,moving=false,open=false,part=6": {
+      "model": "rttc:block/vault_door",
+      "y": 180
+    },
+    "facing=south,moving=false,open=false,part=7": {
+      "model": "rttc:block/vault_door",
+      "y": 180
+    },
+    "facing=south,moving=false,open=false,part=8": {
+      "model": "rttc:block/vault_door",
+      "y": 180
+    },
+    "facing=south,moving=false,open=true,part=0": {
+      "model": "rttc:block/vault_door",
+      "y": 180
+    },
+    "facing=south,moving=false,open=true,part=1": {
+      "model": "rttc:block/vault_door",
+      "y": 180
+    },
+    "facing=south,moving=false,open=true,part=2": {
+      "model": "rttc:block/vault_door",
+      "y": 180
+    },
+    "facing=south,moving=false,open=true,part=3": {
+      "model": "rttc:block/vault_door",
+      "y": 180
+    },
+    "facing=south,moving=false,open=true,part=4": {
+      "model": "rttc:block/vault_door",
+      "y": 180
+    },
+    "facing=south,moving=false,open=true,part=5": {
+      "model": "rttc:block/vault_door",
+      "y": 180
+    },
+    "facing=south,moving=false,open=true,part=6": {
+      "model": "rttc:block/vault_door",
+      "y": 180
+    },
+    "facing=south,moving=false,open=true,part=7": {
+      "model": "rttc:block/vault_door",
+      "y": 180
+    },
+    "facing=south,moving=false,open=true,part=8": {
+      "model": "rttc:block/vault_door",
+      "y": 180
+    },
+    "facing=south,moving=true,open=false,part=0": {
+      "model": "rttc:block/vault_door",
+      "y": 180
+    },
+    "facing=south,moving=true,open=false,part=1": {
+      "model": "rttc:block/vault_door",
+      "y": 180
+    },
+    "facing=south,moving=true,open=false,part=2": {
+      "model": "rttc:block/vault_door",
+      "y": 180
+    },
+    "facing=south,moving=true,open=false,part=3": {
+      "model": "rttc:block/vault_door",
+      "y": 180
+    },
+    "facing=south,moving=true,open=false,part=4": {
+      "model": "rttc:block/vault_door",
+      "y": 180
+    },
+    "facing=south,moving=true,open=false,part=5": {
+      "model": "rttc:block/vault_door",
+      "y": 180
+    },
+    "facing=south,moving=true,open=false,part=6": {
+      "model": "rttc:block/vault_door",
+      "y": 180
+    },
+    "facing=south,moving=true,open=false,part=7": {
+      "model": "rttc:block/vault_door",
+      "y": 180
+    },
+    "facing=south,moving=true,open=false,part=8": {
+      "model": "rttc:block/vault_door",
+      "y": 180
+    },
+    "facing=south,moving=true,open=true,part=0": {
+      "model": "rttc:block/vault_door",
+      "y": 180
+    },
+    "facing=south,moving=true,open=true,part=1": {
+      "model": "rttc:block/vault_door",
+      "y": 180
+    },
+    "facing=south,moving=true,open=true,part=2": {
+      "model": "rttc:block/vault_door",
+      "y": 180
+    },
+    "facing=south,moving=true,open=true,part=3": {
+      "model": "rttc:block/vault_door",
+      "y": 180
+    },
+    "facing=south,moving=true,open=true,part=4": {
+      "model": "rttc:block/vault_door",
+      "y": 180
+    },
+    "facing=south,moving=true,open=true,part=5": {
+      "model": "rttc:block/vault_door",
+      "y": 180
+    },
+    "facing=south,moving=true,open=true,part=6": {
+      "model": "rttc:block/vault_door",
+      "y": 180
+    },
+    "facing=south,moving=true,open=true,part=7": {
+      "model": "rttc:block/vault_door",
+      "y": 180
+    },
+    "facing=south,moving=true,open=true,part=8": {
+      "model": "rttc:block/vault_door",
+      "y": 180
+    },
+    "facing=west,moving=false,open=false,part=0": {
+      "model": "rttc:block/vault_door",
+      "y": 270
+    },
+    "facing=west,moving=false,open=false,part=1": {
+      "model": "rttc:block/vault_door",
+      "y": 270
+    },
+    "facing=west,moving=false,open=false,part=2": {
+      "model": "rttc:block/vault_door",
+      "y": 270
+    },
+    "facing=west,moving=false,open=false,part=3": {
+      "model": "rttc:block/vault_door",
+      "y": 270
+    },
+    "facing=west,moving=false,open=false,part=4": {
+      "model": "rttc:block/vault_door",
+      "y": 270
+    },
+    "facing=west,moving=false,open=false,part=5": {
+      "model": "rttc:block/vault_door",
+      "y": 270
+    },
+    "facing=west,moving=false,open=false,part=6": {
+      "model": "rttc:block/vault_door",
+      "y": 270
+    },
+    "facing=west,moving=false,open=false,part=7": {
+      "model": "rttc:block/vault_door",
+      "y": 270
+    },
+    "facing=west,moving=false,open=false,part=8": {
+      "model": "rttc:block/vault_door",
+      "y": 270
+    },
+    "facing=west,moving=false,open=true,part=0": {
+      "model": "rttc:block/vault_door",
+      "y": 270
+    },
+    "facing=west,moving=false,open=true,part=1": {
+      "model": "rttc:block/vault_door",
+      "y": 270
+    },
+    "facing=west,moving=false,open=true,part=2": {
+      "model": "rttc:block/vault_door",
+      "y": 270
+    },
+    "facing=west,moving=false,open=true,part=3": {
+      "model": "rttc:block/vault_door",
+      "y": 270
+    },
+    "facing=west,moving=false,open=true,part=4": {
+      "model": "rttc:block/vault_door",
+      "y": 270
+    },
+    "facing=west,moving=false,open=true,part=5": {
+      "model": "rttc:block/vault_door",
+      "y": 270
+    },
+    "facing=west,moving=false,open=true,part=6": {
+      "model": "rttc:block/vault_door",
+      "y": 270
+    },
+    "facing=west,moving=false,open=true,part=7": {
+      "model": "rttc:block/vault_door",
+      "y": 270
+    },
+    "facing=west,moving=false,open=true,part=8": {
+      "model": "rttc:block/vault_door",
+      "y": 270
+    },
+    "facing=west,moving=true,open=false,part=0": {
+      "model": "rttc:block/vault_door",
+      "y": 270
+    },
+    "facing=west,moving=true,open=false,part=1": {
+      "model": "rttc:block/vault_door",
+      "y": 270
+    },
+    "facing=west,moving=true,open=false,part=2": {
+      "model": "rttc:block/vault_door",
+      "y": 270
+    },
+    "facing=west,moving=true,open=false,part=3": {
+      "model": "rttc:block/vault_door",
+      "y": 270
+    },
+    "facing=west,moving=true,open=false,part=4": {
+      "model": "rttc:block/vault_door",
+      "y": 270
+    },
+    "facing=west,moving=true,open=false,part=5": {
+      "model": "rttc:block/vault_door",
+      "y": 270
+    },
+    "facing=west,moving=true,open=false,part=6": {
+      "model": "rttc:block/vault_door",
+      "y": 270
+    },
+    "facing=west,moving=true,open=false,part=7": {
+      "model": "rttc:block/vault_door",
+      "y": 270
+    },
+    "facing=west,moving=true,open=false,part=8": {
+      "model": "rttc:block/vault_door",
+      "y": 270
+    },
+    "facing=west,moving=true,open=true,part=0": {
+      "model": "rttc:block/vault_door",
+      "y": 270
+    },
+    "facing=west,moving=true,open=true,part=1": {
+      "model": "rttc:block/vault_door",
+      "y": 270
+    },
+    "facing=west,moving=true,open=true,part=2": {
+      "model": "rttc:block/vault_door",
+      "y": 270
+    },
+    "facing=west,moving=true,open=true,part=3": {
+      "model": "rttc:block/vault_door",
+      "y": 270
+    },
+    "facing=west,moving=true,open=true,part=4": {
+      "model": "rttc:block/vault_door",
+      "y": 270
+    },
+    "facing=west,moving=true,open=true,part=5": {
+      "model": "rttc:block/vault_door",
+      "y": 270
+    },
+    "facing=west,moving=true,open=true,part=6": {
+      "model": "rttc:block/vault_door",
+      "y": 270
+    },
+    "facing=west,moving=true,open=true,part=7": {
+      "model": "rttc:block/vault_door",
+      "y": 270
+    },
+    "facing=west,moving=true,open=true,part=8": {
+      "model": "rttc:block/vault_door",
+      "y": 270
+    }
+  }
+}
