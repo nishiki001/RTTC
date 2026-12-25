@@ -366,6 +366,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.FAN.get());
         dropSelf(ModBlocks.BLOCK_BREAKER.get());
         dropSelf(ModBlocks.BLOCK_PLACER.get());
+        dropSelf(ModBlocks.MECHANICAL_HAND.get());
         dropSelf(ModBlocks.WINCH.get());
         dropSelf(ModBlocks.WEIGHT_DRUM.get());
         dropSelf(ModBlocks.ESCAPEMENT.get());

@@ -174,6 +174,33 @@ It also plants saplings and seeds.
 - A **redstone signal stops** them.
 - Recipes: [Shafts and machines](Recipes.md#shafts-and-machines).
 
+## Mechanical Hand
+
+![One hand spreads bone meal on wheat, another shows its claw, and a third has stripped a log](images/mechanical-hand.png)
+
+| | | |
+|---|---|---|
+| Bronze Plate | Piston | Bronze Plate |
+| Iron Shaft | Iron Gearbox | Iron Shaft |
+| Cobblestone | Iron Plate | Cobblestone |
+
+**It uses what it holds, like you with a right-click.** First on an animal in front of it, else on the block there. If there is only air, it reaches one block further. What it gets comes out at the **back**, into a chest or a pipe.
+
+| It holds | It does |
+|---|---|
+| Bucket | milks cows, and takes up water and lava |
+| Wheat, seeds, carrots | feeds the animals that stand there |
+| Bone Meal | makes crops grow, and stops when they are ripe |
+| An axe | strips logs, for example those that a Block Placer puts there |
+| A hoe | tills dirt: let it look down with a block of air in between |
+| Dye | dyes sheep |
+| What a machine takes when you click it | puts it in |
+
+- It holds one stack: right-click it, use its slot, or let hoppers and pipes fill it. One use a second at 1 rad/s, for 200 Nm.
+- Tools wear as in your own hand.
+- A **redstone signal stops** it. With a [Step Controller](Logic.md#step-controller) it works only when you want.
+- It **doesn't** pull levers, push buttons, trade or hit, and it can't use what you have to hold down, like food or a bow. It takes no leads.
+
 ## Dredge
 
 ![A dredge on the shore, with its ladder in the water](images/dredge.png)

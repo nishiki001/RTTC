@@ -606,6 +606,7 @@ Ideas talked over with Gemini. Dropped: Moon Stone as insulation, which only mak
 
 ### R38 Places with a reason (2026-12-25)
 - [x] A. **Glowcap:** a mushroom of the mushroom fields that brews a Potion of Haste
+- [x] B. **Mechanical Hand:** uses what it holds on the animal or block in front of it
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

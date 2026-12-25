@@ -1154,3 +1154,8 @@ Since Anton asked for machines, biomes, materials and mechanics instead of vehic
 - **What:** a glowing mushroom that grows only in mushroom fields. It brews a Potion of Haste, up to Haste II. With a Vaporizer a whole mine works faster.
 - **How to get it:** find a mushroom island. Take some mycelium home with Silk Touch, and it grows there.
 - **Tried in the game:** patches in a mushroom field of a Classic world, and Haste II from a Vaporizer. Not yet: finding a real mushroom island on foot.
+
+### Mechanical Hand
+- **What:** a machine on a shaft that uses what it holds on the animal or block in front of it, as you do with a right-click: milks, feeds, dyes, spreads bone meal, tills, strips logs, fills buckets. What it gets comes out at the back.
+- **How to get it:** Bronze Plates, a Piston, Iron Shafts, an Iron Gearbox, Cobblestone and an Iron Plate.
+- **Tried in the game:** twelve buckets of milk into a chest, a stripped log, tilled dirt from above, and ripe wheat from bone meal. Not yet: feeding, dyeing, and filling machines of the mod with it.

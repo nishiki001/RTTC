@@ -112,6 +112,7 @@ import io.github.nishiki001.rttc.content.kinetic.BlockBreakerBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.BlockPlacerBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.FanBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.HorseMillBlockEntity;
+import io.github.nishiki001.rttc.content.kinetic.MechanicalHandBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.MillstoneBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.SawBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.TreadwheelBlockEntity;
@@ -614,6 +615,8 @@ public final class ModBlockEntities {
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BlockPlacerBlockEntity>> BLOCK_PLACER = ModRegistries.BLOCK_ENTITY_TYPES.register("block_placer",
             () -> BlockEntityType.Builder.of(BlockPlacerBlockEntity::new, ModBlocks.BLOCK_PLACER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MechanicalHandBlockEntity>> MECHANICAL_HAND = ModRegistries.BLOCK_ENTITY_TYPES.register("mechanical_hand",
+            () -> BlockEntityType.Builder.of(MechanicalHandBlockEntity::new, ModBlocks.MECHANICAL_HAND.get()).build(null));
 
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CrateBlockEntity>> CRATE =
@@ -931,6 +934,7 @@ public final class ModBlockEntities {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, METAL_CHEST.get(), (chest, side) -> new InvWrapper(chest));
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, TANK.get(), (tank, side) -> tank.tank);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, BLOCK_PLACER.get(), (placer, side) -> placer.items);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, MECHANICAL_HAND.get(), (hand, side) -> hand.items);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, CRATE.get(), (crate, side) -> crate.items);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, AGITATED_VAT.get(), (vat, side) -> vat.items);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, AGITATED_VAT.get(), (vat, side) -> vat.tank);

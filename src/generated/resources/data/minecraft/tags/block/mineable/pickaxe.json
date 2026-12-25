@@ -1,5 +1,6 @@
 {
   "values": [
+    "rttc:mechanical_hand",
     "rttc:fluid_spout",
     "rttc:watcher",
     "rttc:step_controller",

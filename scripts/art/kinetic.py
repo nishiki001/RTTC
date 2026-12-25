@@ -259,9 +259,24 @@ siding.save(OUT.parent / "item" / "siding.png")
 HOLE = (24, 24, 28)
 
 
+FINGERS = """
+.aab....aab.
+.abc....abc.
+.abc....abc.
+.cccc..cccc.
+..aab..aab..
+..abc..abc..
+...cc..cc...
+............
+....aaab....
+....abbc....
+....cccc....
+....abbc...."""  # two and a thumb
+
+
 def arm(part):
-    """Block breaker and placer: stone in an iron frame, with the drill, the opening or the shaft's hole in the middle."""
-    stone, iron = vanilla("cobblestone"), ramp(vanilla("iron_block"))
+    """Block breaker, placer and mechanical hand: stone in an iron frame, with the drill, the opening or the shaft's hole in the middle."""
+    stone, iron, bronze = vanilla("cobblestone"), ramp(vanilla("iron_block")), ramp(vanilla("bronze"))
     im = Image.new("RGBA", (16, 16))
     for y in range(16):
         for x in range(16):
@@ -278,11 +293,13 @@ def arm(part):
                 c = shade(iron, 1 if far < 1.5 else 0.9 if dx + dy < 0 else 0.55) if tooth else HOLE
             elif part == "placer" and rim > 3:
                 c = shade(iron, 0.35) if rim == 4 else HOLE
+            elif part == "hand" and rim > 1:
+                c = {"a": shade(bronze, 0.95), "b": shade(bronze, 0.7), "c": shade(bronze, 0.3)}.get(FINGERS.split()[y - 2][x - 2], HOLE)
             elif part == "back" and rim > 5:
                 c = HOLE
             im.putpixel((x, y), (*c, 255))
     return im
 
 
-for name, part in (("arm_side", "side"), ("arm_back", "back"), ("block_breaker_front", "breaker"), ("block_placer_front", "placer")):
+for name, part in (("arm_side", "side"), ("arm_back", "back"), ("block_breaker_front", "breaker"), ("block_placer_front", "placer"), ("mechanical_hand_front", "hand")):
     save(name, [arm(part)])

@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "B": {
+      "tag": "c:plates/bronze"
+    },
+    "C": {
+      "tag": "c:cobblestones"
+    },
+    "G": {
+      "item": "rttc:iron_gearbox"
+    },
+    "P": {
+      "tag": "c:plates/iron"
+    },
+    "S": {
+      "item": "rttc:iron_shaft"
+    },
+    "T": {
+      "item": "minecraft:piston"
+    }
+  },
+  "pattern": [
+    "BTB",
+    "SGS",
+    "CPC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:mechanical_hand"
+  }
+}

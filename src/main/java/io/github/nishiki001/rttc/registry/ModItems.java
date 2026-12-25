@@ -733,6 +733,7 @@ public final class ModItems {
         items.add(ModRegistries.ITEMS.register("inclined_belt", () -> new InclinedBeltItem(ModBlocks.INCLINED_BELT.get(), new Item.Properties())));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BLOCK_BREAKER));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BLOCK_PLACER));
+        items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MECHANICAL_HAND));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.FAN));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.WINCH));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.WEIGHT_DRUM));

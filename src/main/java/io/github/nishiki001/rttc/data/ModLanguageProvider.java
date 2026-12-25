@@ -120,6 +120,9 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.fan", "Fan");
         add("block.rttc.block_breaker", "Block Breaker");
         add("block.rttc.block_placer", "Block Placer");
+        add("block.rttc.mechanical_hand", "Mechanical Hand");
+        add("message.rttc.mechanical_hand.empty", "It holds nothing");
+        add("jei.rttc.mechanical_hand", "Uses what it holds on the animal or block in front of it, like you with a right-click: milks, feeds, dyes, tills, strips logs, spreads bone meal, fills buckets. What it gets comes out at the back. Needs 200 Nm. A redstone signal stops it.");
         add("message.rttc.kinetic.signal", "Stopped by a redstone signal");
         add("message.rttc.block_breaker.too_hard", "Can't break %s");
         add("message.rttc.block_placer.holds", "Holds %s %s");

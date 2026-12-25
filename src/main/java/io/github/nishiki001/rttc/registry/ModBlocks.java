@@ -164,6 +164,7 @@ import io.github.nishiki001.rttc.content.kinetic.BlockBreakerBlock;
 import io.github.nishiki001.rttc.content.kinetic.BlockPlacerBlock;
 import io.github.nishiki001.rttc.content.kinetic.FanBlock;
 import io.github.nishiki001.rttc.content.kinetic.HorseMillBlock;
+import io.github.nishiki001.rttc.content.kinetic.MechanicalHandBlock;
 import io.github.nishiki001.rttc.content.kinetic.MillstoneBlock;
 import io.github.nishiki001.rttc.content.kinetic.SawBlock;
 import io.github.nishiki001.rttc.content.kinetic.TreadwheelBlock;
@@ -668,6 +669,7 @@ public final class ModBlocks {
 
     public static final DeferredBlock<BlockBreakerBlock> BLOCK_BREAKER = ModRegistries.BLOCKS.register("block_breaker", () -> new BlockBreakerBlock(arm()));
     public static final DeferredBlock<BlockPlacerBlock> BLOCK_PLACER = ModRegistries.BLOCKS.register("block_placer", () -> new BlockPlacerBlock(arm()));
+    public static final DeferredBlock<MechanicalHandBlock> MECHANICAL_HAND = ModRegistries.BLOCKS.register("mechanical_hand", () -> new MechanicalHandBlock(arm()));
     public static final DeferredBlock<FanBlock> FAN = ModRegistries.BLOCKS.register("fan", () -> new FanBlock(treatedWood().noOcclusion()));
     public static final DeferredBlock<WinchBlock> WINCH = ModRegistries.BLOCKS.register("winch", () -> new WinchBlock(treatedWood().noOcclusion()));
     public static final DeferredBlock<WeightDrumBlock> WEIGHT_DRUM = ModRegistries.BLOCKS.register("weight_drum", () -> new WeightDrumBlock(treatedWood().noOcclusion()));

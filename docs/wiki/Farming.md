@@ -366,7 +366,7 @@ That makes 8 **Greenhouse Glass**. Any other glass block does as well.
 
 ## Cheese and Pizza
 
-A Milk Bucket and a Brown Mushroom make **3 Cheese**; you get the bucket back.
+A Milk Bucket and a Brown Mushroom make **3 Cheese**; you get the bucket back. A [Mechanical Hand](Water-Power.md#mechanical-hand) milks the cows for you.
 
 | | | |
 |---|---|---|

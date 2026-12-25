@@ -362,6 +362,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         fan();
         arm(ModBlocks.BLOCK_BREAKER.get(), "block_breaker");
         arm(ModBlocks.BLOCK_PLACER.get(), "block_placer");
+        arm(ModBlocks.MECHANICAL_HAND.get(), "mechanical_hand");
         winch();
         weightDrum();
         cable(ModBlocks.COPPER_CABLE.get(), "copper_cable", 2);

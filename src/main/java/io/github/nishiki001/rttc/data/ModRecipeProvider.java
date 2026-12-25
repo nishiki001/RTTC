@@ -1070,6 +1070,10 @@ public class ModRecipeProvider extends RecipeProvider {
                     .define('S', ModBlocks.SHAFTS.get(KineticMaterial.IRON)).define('G', ModBlocks.GEARBOXES.get(KineticMaterial.IRON)).define('P', ModTags.IRON_PLATES)
                     .unlockedBy("has_gearbox", has(ModBlocks.GEARBOXES.get(KineticMaterial.IRON))).save(output);
         }
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModBlocks.MECHANICAL_HAND)
+                .pattern("BTB").pattern("SGS").pattern("CPC").define('B', ModTags.BRONZE_PLATES).define('T', Items.PISTON).define('C', Tags.Items.COBBLESTONES)
+                .define('S', ModBlocks.SHAFTS.get(KineticMaterial.IRON)).define('G', ModBlocks.GEARBOXES.get(KineticMaterial.IRON)).define('P', ModTags.IRON_PLATES)
+                .unlockedBy("has_gearbox", has(ModBlocks.GEARBOXES.get(KineticMaterial.IRON))).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.FAN)
                 .pattern("PIP").pattern("ISI").pattern("PIP")
                 .define('P', ModItems.TREATED_PLANKS).define('I', ModTags.IRON_PLATES).define('S', ModBlocks.SHAFTS.get(KineticMaterial.WOOD))
