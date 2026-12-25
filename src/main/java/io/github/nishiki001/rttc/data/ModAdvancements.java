@@ -315,6 +315,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("motorbike", "road_car", ModItems.MOTORBIKE, has(ModItems.MOTORBIKE), "Born to Be Mild", "Build a motorbike"),
                 task("helicopter", "biplane", ModItems.HELICOPTER, has(ModItems.HELICOPTER), "Get to the Chopper", "Build a helicopter"),
                 task("mower", "asphalt", ModItems.MOWER, has(ModItems.MOWER), "Keep Off the Grass", "Build a ride-on mower"),
+                task("tractor", "asphalt", ModItems.TRACTOR, has(ModItems.TRACTOR), "Ploughing On", "Build a tractor"),
                 task("flamethrower", "asphalt", ModItems.FLAMETHROWER, has(ModItems.FLAMETHROWER), "Playing With Fire", "Make a flamethrower"),
                 task("forklift", "asphalt", ModItems.FORKLIFT, has(ModItems.FORKLIFT), "Heavy Lifting", "Build a forklift"),
                 task("trailer", "asphalt", ModItems.TRAILER, has(ModItems.TRAILER), "Moving House", "Build a trailer for your car"),

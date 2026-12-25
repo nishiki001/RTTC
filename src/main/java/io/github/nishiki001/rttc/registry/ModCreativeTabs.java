@@ -343,6 +343,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.BIPLANE.get());
                         out.accept(ModItems.HELICOPTER.get());
                         out.accept(ModItems.MOWER.get());
+                        out.accept(ModItems.TRACTOR.get());
                         out.accept(ModItems.FIRE_ENGINE.get());
                         out.accept(ModItems.FORKLIFT.get());
                         out.accept(ModItems.TRAILER.get());

@@ -146,6 +146,27 @@ For everything around the house. It seats one and burns diesel like the car.
 - It keeps up to 27 stacks of cut grass. A [Fermenter](Biofuel.md#fermenter) makes **ethanol** of that, so mowing pays for its own fuel. The hold opens as the bulldozer's does, and when it is full, the rest just stays on the lawn.
 - A [golf ball](Factory.md#mini-golf) rolls further on a lawn than on other ground, but not as far as on a Golf Green.
 
+## Tractor
+
+![A tractor on its field](images/tractor.png)
+
+| | | |
+|---|---|---|
+| Red Dye | Leather | Steel Plate |
+| Steel Plate | Piston | Steel Plate |
+| Block of Coal | Iron Hoe | Block of Coal |
+
+**For a big field that you still work yourself.** It drives like the car, at 9 blocks a second on any ground, and also needs diesel.
+
+1. **Sneak and right-click** it, or press the key for your inventory on it, and put seeds into its hold.
+2. Press **jump** to lower the plough, and drive over a meadow. Behind you is a field, **5 blocks wide**, and it is sown.
+3. When it is ripe, drive over it again. The harvest goes into the hold, and **the same crop is sown again**.
+
+- It sows the first seeds that it finds in its hold: wheat, carrots, potatoes, beetroots and everything else that grows on a field.
+- What isn't ripe yet stays as it is, and so do paths. The tractor harms nothing that it drives over.
+- It doesn't water. Leave a row for a ditch: it drives over one that is 1 block wide.
+- The [Cultivator](Farming.md#cultivator) does all this by itself, but it is much more expensive.
+
 ## Forklift
 
 ![A forklift with a macerator on its fork](images/forklift.png)

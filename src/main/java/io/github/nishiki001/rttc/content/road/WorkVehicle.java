@@ -1,6 +1,8 @@
 package io.github.nishiki001.rttc.content.road;
 
 import io.github.nishiki001.rttc.machine.CargoHold;
+import java.util.function.Consumer;
+import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -16,6 +18,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 
 /** For one, with a hold, and with a tool that the driver lowers by jumping. While that is down and it drives forward, it works. */
 public abstract class WorkVehicle extends RoadCar implements HasCustomInventoryScreen {
@@ -50,6 +53,22 @@ public abstract class WorkVehicle extends RoadCar implements HasCustomInventoryS
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(DOWN, false);
+    }
+
+    /**
+     * Every loaded place on the ground around it whose middle is no further to a side than this, and between these two ahead of it (less than 0 is
+     * behind). They should be further apart than it drives from one look to the next.
+     */
+    protected final void strip(ServerLevel level, double side, double from, double to, Consumer<BlockPos> action) {
+        Vec3 ahead = heading();
+        BlockPos middle = BlockPos.containing(getX(), Mth.floor(getY() + 0.5), getZ());
+        int reach = Mth.ceil(Math.hypot(side, Math.max(Math.abs(from), Math.abs(to))));
+        for (BlockPos pos : BlockPos.betweenClosed(middle.offset(-reach, 0, -reach), middle.offset(reach, 0, reach))) {
+            double x = pos.getX() + 0.5 - getX(), z = pos.getZ() + 0.5 - getZ(), far = x * ahead.x + z * ahead.z;
+            if (Math.abs(x * ahead.z - z * ahead.x) <= side && far >= from && far <= to && level.isLoaded(pos)) {
+                action.accept(pos.immutable());
+            }
+        }
     }
 
     /** Every tick on the server, for one with a tool that moves while it works. */

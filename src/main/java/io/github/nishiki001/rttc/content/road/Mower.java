@@ -33,7 +33,6 @@ public class Mower extends WorkVehicle {
     private static final double FAST = 0.35, MOWING = 0.22;
     /** From its middle to that of a block: to each side, behind and ahead. The last two together are more than it drives from one look to the next. */
     private static final double SIDE = 1.45, BEHIND = -0.6, AHEAD = 1.2;
-    private static final int REACH = 2;
 
     public Mower(EntityType<? extends Mower> type, Level level) {
         super(type, level, DyeColor.GREEN, SMALL);
@@ -48,16 +47,8 @@ public class Mower extends WorkVehicle {
 
     @Override
     void work(ServerLevel level, ServerPlayer driver) {
-        Vec3 ahead = heading();
-        int floor = Mth.floor(getY() + 0.5);
         BlockState lawn = ModBlocks.LAWN.get().defaultBlockState().setValue(LawnBlock.DARK, LawnBlock.isDark(Direction.fromYRot(getYRot())));
-        BlockPos middle = BlockPos.containing(getX(), floor, getZ());
-        for (BlockPos pos : BlockPos.betweenClosed(middle.offset(-REACH, 0, -REACH), middle.offset(REACH, 0, REACH))) {
-            double x = pos.getX() + 0.5 - getX(), z = pos.getZ() + 0.5 - getZ(), far = x * ahead.x + z * ahead.z;
-            if (Math.abs(x * ahead.z - z * ahead.x) <= SIDE && far >= BEHIND && far <= AHEAD && level.isLoaded(pos)) {
-                mow(level, pos.above(), lawn, driver);
-            }
-        }
+        strip(level, SIDE, BEHIND, AHEAD, pos -> mow(level, pos.above(), lawn, driver));
     }
 
     /** From the top down to the ground, which may be a step higher or lower than where it stands. */

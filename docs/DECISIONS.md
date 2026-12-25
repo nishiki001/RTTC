@@ -765,3 +765,4 @@
 - 2026-12-25: **Motorbike:** it moves on in the same tick when vanilla has stopped it at the second step of some stairs, and only so it is fast enough up there to jump. The car keeps vanilla's way: it is made for roads.
 - 2026-12-25: **Radio Telescope and saucer:** the saucer entity stands still at its place and knows only when it came and when it leaves; clients draw the flight from that, so nothing moves over the network. Prices are recipes (`TradingRecipe`), so JEI shows them. It is saved, and one whose time has passed while nobody was there is simply gone.
 - 2026-12-25: **Light that things stay visible in** is `Glow.CLEAR` (it was the lighthouse's own): vanilla's lightning layer hides what is drawn after it, such as a cow in a beam.
+- 2026-12-25: **Tractor:** what a tool reaches beside and behind a vehicle is `WorkVehicle.strip`, shared with the mower. It never waters, so the Cultivator and the sprinkler keep their jobs.

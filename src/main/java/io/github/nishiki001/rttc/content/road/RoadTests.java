@@ -33,6 +33,7 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ChestBlock;
+import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.FarmBlock;
 import net.minecraft.world.level.block.Rotation;
@@ -961,5 +962,42 @@ public final class RoadTests {
         h.assertFalse(bike.causeFallDamage(9, 1, h.getLevel().damageSources().fall()), "good springs");
         double top = h.absolutePos(new BlockPos(0, 4, 0)).getY();
         h.succeedWhen(() -> h.assertTrue(bike.getY() > top + 0.5 && !bike.onGround(), "should fly, is " + (bike.getY() - top) + " above the stairs"));
+    }
+
+    /** First it makes a field of a meadow and sows it, then it brings in the harvest and sows the same again. What isn't ripe stays, and so does a path. */
+    @GameTest(template = "empty", batch = "tractor")
+    public static void tractorTendsField(GameTestHelper h) {
+        floor(h, Blocks.GRASS_BLOCK);
+        BlockPos ripe = new BlockPos(3, 2, 3), young = new BlockPos(3, 2, 4), weeds = new BlockPos(3, 2, 2), path = new BlockPos(3, 1, 5);
+        h.setBlock(weeds, Blocks.SHORT_GRASS);
+        h.setBlock(path, Blocks.DIRT_PATH);
+        Tractor tractor = VehicleItem.at(ModEntities.TRACTOR.get(), h.getLevel(), h.absoluteVec(new Vec3(5.1, 2, 3.5)), h.getTestRotation().rotate(Direction.EAST).toYRot());
+        h.getLevel().addFreshEntity(tractor);
+        ServerPlayer driver = h.makeMockServerPlayerInLevel();
+        driver.setPos(tractor.position());
+        driver.startRiding(tractor, true);
+        tractor.cargo.addItem(new ItemStack(Items.STICK));
+        tractor.cargo.addItem(new ItemStack(Items.CARROT, 3));
+        tractor.work(h.getLevel(), driver);
+        h.assertBlockPresent(Blocks.FARMLAND, ripe.below());
+        h.assertBlockPresent(Blocks.DIRT_PATH, path);
+        h.assertTrue(tractor.cargo.countItem(Items.CARROT) == 0, "three carrots are in the ground");
+        h.assertTrue(BlockPos.betweenClosedStream(3, 2, 1, 4, 2, 5).filter(pos -> h.getBlockState(pos).is(Blocks.CARROTS)).count() == 3, "and there they grow");
+        BlockPos.betweenClosedStream(2, 2, 1, 4, 2, 5).forEach(pos -> h.setBlock(pos, Blocks.AIR));
+        CropBlock wheat = (CropBlock) Blocks.WHEAT;
+        h.setBlock(ripe, wheat.getStateForAge(CropBlock.MAX_AGE));
+        h.setBlock(young, wheat.getStateForAge(3));
+        tractor.cargo.clearContent();
+        tractor.cargo.addItem(new ItemStack(Items.POTATO));
+        tractor.cargo.addItem(new ItemStack(Items.WHEAT_SEEDS, 5));
+        tractor.work(h.getLevel(), driver);
+        h.assertBlockProperty(ripe, CropBlock.AGE, 0);
+        h.assertBlockProperty(young, CropBlock.AGE, 3);
+        h.assertTrue(tractor.cargo.countItem(Items.WHEAT) == 1, "the harvest is in the hold");
+        driver.stopRiding();
+        driver.disconnect();
+        h.getLevel().getServer().getPlayerList().remove(driver);
+        tractor.discard();
+        h.succeed();
     }
 }

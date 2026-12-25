@@ -809,3 +809,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** its beam lifts what they want: cakes, honey, paintings, and cows. Players can float in it.
 - **How to get it:** late: a star crystal from the asteroid belt, and 100 kW for 2 minutes a visit.
 - **Tried in the game:** built it, sent a record, saw the saucer come, a cow and cakes go up and the pay come down, and floated in the beam. Not yet: hearing it, several players in the beam, and a visit on the Moon.
+
+### Tractor
+- **What:** its plough makes a field 5 blocks wide and sows it from the hold.
+- **Also:** over a ripe field it brings in the harvest and sows the same crop again.
+- **How to get it:** as soon as you have diesel: steel plates, a piston, an iron hoe, leather and coal blocks.
+- **Tried in the game:** ploughed a meadow and brought in a field of wheat, which was sown again behind it. Not yet: hills, a trailer behind it, and a slow connection.
