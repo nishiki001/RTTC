@@ -821,3 +821,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** a cupboard with 54 slots at the back, and light in the windows while somebody sleeps.
 - **How to get it:** a trailer, planks, glass panes and a bed.
 - **Tried in the game:** hitched it, slept in it, woke up beside the door and drove on. Not yet: two people in it, and a real night that passes.
+
+### Wrecking Crane
+- **What:** a crane with an iron ball. Look up or down to raise or lower it, and jump to swing it through a wall.
+- **Also:** it stops at obsidian, chests and force fields.
+- **How to get it:** a bulldozer, a diesel engine, steel beams, chains and a block of iron.
+- **Tried in the game:** knocked holes into a house. Not yet: the sound with real ears, several players, and a slow connection.

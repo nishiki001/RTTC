@@ -43,6 +43,7 @@ import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.ChestType;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
@@ -1038,6 +1039,41 @@ public final class RoadTests {
             player.disconnect();
             h.getLevel().getServer().getPlayerList().remove(player);
             caravan.discard();
+        }).thenSucceed();
+    }
+
+    /** One swing breaks a hole into a wall, but not into obsidian, and then the ball hangs still again. Without diesel nothing moves. */
+    @GameTest(template = "empty", batch = "wrecking_crane", timeoutTicks = 300)
+    public static void wreckingCraneBreaksWalls(GameTestHelper h) {
+        BlockPos low = new BlockPos(0, 60, 0), high = new BlockPos(10, 70, 7); // it is too tall for the room
+        for (BlockPos pos : BlockPos.betweenClosed(0, 60, 0, 7, 60, 7)) {
+            h.setBlock(pos, Blocks.STONE);
+        }
+        BlockPos.betweenClosed(9, 61, 1, 9, 66, 6).forEach(pos -> h.setBlock(pos, Blocks.BRICKS));
+        BlockPos.betweenClosed(10, 61, 1, 10, 66, 6).forEach(pos -> h.setBlock(pos, Blocks.OBSIDIAN));
+        WreckingCrane crane = VehicleItem.at(ModEntities.WRECKING_CRANE.get(), h.getLevel(), h.absoluteVec(new Vec3(2, 61, 4)), -90);
+        h.getLevel().addFreshEntity(crane);
+        ServerPlayer driver = h.makeMockServerPlayerInLevel();
+        driver.startRiding(crane, true);
+        driver.setXRot(20);
+        crane.jumped(driver);
+        h.startSequence().thenExecuteAfter(5, () -> {
+            h.assertTrue(crane.angle(0) == 0, "no diesel");
+            crane.diesel.fill(new FluidStack(ModFluids.DIESEL.source, 1000), IFluidHandler.FluidAction.EXECUTE);
+        }).thenExecuteAfter(80, () -> {
+            h.assertTrue(crane.rope(0) > 8, "the ball is let down, rope " + crane.rope(0));
+            crane.jumped(driver);
+        }).thenExecuteAfter(70, () -> {
+            long bricks = BlockPos.betweenClosedStream(9, 61, 1, 9, 66, 6).filter(pos -> h.getBlockState(pos).is(Blocks.BRICKS)).count();
+            h.assertTrue(bricks < 32 && bricks > 0, "a hole, but not all of it; left " + bricks);
+            h.assertTrue(BlockPos.betweenClosedStream(10, 61, 1, 10, 66, 6).allMatch(pos -> h.getBlockState(pos).is(Blocks.OBSIDIAN)), "too hard");
+            h.assertTrue(crane.angle(0) == 0, "hangs still again");
+            driver.stopRiding();
+            driver.disconnect();
+            h.getLevel().getServer().getPlayerList().remove(driver);
+            crane.discard();
+            BlockPos.betweenClosedStream(low, high).forEach(pos -> h.setBlock(pos, Blocks.AIR));
+            h.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(h.absolutePos(low)).inflate(70)).forEach(ItemEntity::discard);
         }).thenSucceed();
     }
 }

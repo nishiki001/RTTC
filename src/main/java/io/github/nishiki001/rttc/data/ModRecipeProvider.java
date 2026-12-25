@@ -1233,6 +1233,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_chain", has(Items.CHAIN)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.WALKER).pattern("PCP").pattern("AEA").pattern("P P").define('P', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT).define('A', ModBlocks.ROBOT_ARM)
                 .define('E', ModBlocks.DIESEL_ENGINE).unlockedBy("has_arm", has(ModBlocks.ROBOT_ARM)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.WRECKING_CRANE).pattern("BBC").pattern("PEC").pattern("PDI").define('B', ModBlocks.STEEL_BEAM).define('C', Items.CHAIN).define('P', ModTags.STEEL_PLATES)
+                .define('E', ModBlocks.DIESEL_ENGINE).define('D', ModItems.BULLDOZER).define('I', Items.IRON_BLOCK).unlockedBy("has_bulldozer", has(ModItems.BULLDOZER)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.EXCAVATOR).pattern("SDS").pattern("EBE").pattern("SCS").define('S', ModItems.STEEL_BLOCK).define('D', Tags.Items.STORAGE_BLOCKS_DIAMOND).define('E', ModBlocks.DIESEL_ENGINE)
                 .define('B', ModItems.BULLDOZER).define('C', ModItems.CIRCUIT).unlockedBy("has_bulldozer", has(ModItems.BULLDOZER)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.FORKLIFT).pattern("SLY").pattern("PEP").pattern("IIP").define('P', ModTags.STEEL_PLATES).define('Y', Tags.Items.DYES_YELLOW).define('L', Items.LEATHER)

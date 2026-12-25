@@ -767,3 +767,4 @@
 - 2026-12-25: **Light that things stay visible in** is `Glow.CLEAR` (it was the lighthouse's own): vanilla's lightning layer hides what is drawn after it, such as a cow in a beam.
 - 2026-12-25: **Tractor:** what a tool reaches beside and behind a vehicle is `WorkVehicle.strip`, shared with the mower. It never waters, so the Cultivator and the sprinkler keep their jobs.
 - 2026-12-25: **Caravan:** sleeping without a bed block works through NeoForge's `CanContinueSleepingEvent`: vanilla does all the rest, also the counting of who sleeps. The caravan only remembers who is in it, and sets them down beside its door. How long its bar is belongs to each kind of trailer now.
+- 2026-12-25: **Wrecking Crane:** only the length of the rope and two times are sent; server and clients work out the angle from them (`WreckingCrane.angle`). Unlike the excavator it may break what players have built, but only with the driver's own rights and nothing with an inventory.

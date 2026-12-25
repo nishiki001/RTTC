@@ -914,6 +914,9 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.forklift.loaded", "Set down the %s first");
         add("entity.rttc.mower", "Ride-on Mower");
         add("jei.rttc.mower", "Drive it, and jump to lower the deck: it cuts the grass 3 blocks wide, and there and back makes light and dark stripes. It keeps the cut grass, which a fermenter turns into ethanol. Flowers stay. It takes diesel, and dye.");
+        add("item.rttc.wrecking_crane", "Wrecking Crane");
+        add("entity.rttc.wrecking_crane", "Wrecking Crane");
+        add("jei.rttc.wrecking_crane", "Look up or down to raise or lower the ball, and jump to swing it. It breaks walls, houses and whoever stands behind them, and what it breaks falls down. It stops at whatever is harder than stone, like obsidian or Reinforced Stone. It takes diesel, and dye.");
         add("item.rttc.tractor", "Tractor");
         add("entity.rttc.tractor", "Tractor");
         add("jei.rttc.tractor", "Put seeds into its hold (sneak and right-click), drive, and jump to lower the plough. It makes a field 5 blocks wide and sows it. When the field is ripe, drive over it again: it brings in the harvest and sows the same crop. It takes diesel, and dye.");

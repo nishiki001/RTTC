@@ -129,6 +129,24 @@ For the way before the road. It seats one, burns diesel like the car, and drives
 - As with the bulldozer, it takes only **natural ground, ores, plants and whole trees**, and it fills holes in its way.
 - The hold has 54 slots. **When it is full, stone, earth, sand and gravel are ground to dust**, so there is always room for ores. Only a hold full of better things stops it.
 
+## Wrecking Crane
+
+![The ball goes through a house](images/wrecking_crane.png)
+
+| | | |
+|---|---|---|
+| Steel Beam | Steel Beam | Chain |
+| Steel Plate | Diesel Engine | Chain |
+| Steel Plate | Bulldozer | Block of Iron |
+
+**An iron ball on a rope, for whatever you don't like any more.** The boom is 12 blocks high and holds the ball 5 blocks in front of the crane.
+
+- **Look up or down** to raise or lower the ball.
+- **Jump** to swing it. It goes back first, and then forwards through about 25 blocks of stone, or more of wood.
+- What it breaks falls down as items. Whoever stands in its way is hit hard.
+- It stops at everything that is **much harder than stone**, such as obsidian and Reinforced Stone, at everything with something inside, like a chest, and at force fields.
+- It drives 3 blocks a second and seats one. Diesel and dye work as with the [road car](#road-car).
+
 ## Ride-on Mower
 
 ![A lawn with stripes, and the mower on it](images/mower.png)
