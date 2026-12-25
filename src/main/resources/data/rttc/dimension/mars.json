@@ -4,8 +4,54 @@
     "type": "minecraft:noise",
     "settings": "rttc:mars",
     "biome_source": {
-      "type": "minecraft:fixed",
-      "biome": "rttc:mars"
+      "type": "minecraft:multi_noise",
+      "biomes": [
+        {
+          "biome": "rttc:mars_ice",
+          "parameters": {
+            "temperature": [
+              -2.0,
+              -0.3
+            ],
+            "humidity": 0.0,
+            "continentalness": 0.0,
+            "erosion": 0.0,
+            "depth": 0.0,
+            "weirdness": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "rttc:mars",
+          "parameters": {
+            "temperature": [
+              -0.3,
+              0.3
+            ],
+            "humidity": 0.0,
+            "continentalness": 0.0,
+            "erosion": 0.0,
+            "depth": 0.0,
+            "weirdness": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "rttc:mars_volcanoes",
+          "parameters": {
+            "temperature": [
+              0.3,
+              2.0
+            ],
+            "humidity": 0.0,
+            "continentalness": 0.0,
+            "erosion": 0.0,
+            "depth": 0.0,
+            "weirdness": 0.0,
+            "offset": 0.0
+          }
+        }
+      ]
     }
   }
 }

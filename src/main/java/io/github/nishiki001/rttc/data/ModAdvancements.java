@@ -299,6 +299,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("tractor_beam", "belt_landing", ModItems.TRACTOR_BEAM, has(ModItems.TRACTOR_BEAM), "Not the Droids", "Make a tractor beam out of star crystals"),
                 task("belt_ruin", "belt_landing", ModBlocks.TITANIUM_SHELL, LootTableTrigger.TriggerInstance.lootTableUsed(Ruins.BELT_LOOT), "Salvage Rights", "Find a wreck in the Asteroid Belt"),
                 task("mars_ruin", "mars_landing", ModBlocks.MARS_BRICKS, LootTableTrigger.TriggerInstance.lootTableUsed(Ruins.MARS_LOOT), "Potatoes Not Included", "Find what others have left on Mars"),
+                task("mars_volcano", "mars_landing", ModBlocks.VOLCANIC_STONE, has(ModBlocks.VOLCANIC_STONE), "The Floor Was Lava", "Find a volcano on Mars and bring home a piece of it"),
                 task("recall_device", "moon_landing", ModItems.RECALL_DEVICE, has(ModItems.RECALL_DEVICE), "Beam Me Home", "Make a recall device out of moon crystals"),
                 task("moon_field", "moon_landing", ModItems.MOON_FIELD, has(ModItems.MOON_FIELD), "Weight Watchers", "Bring the gravity of the moon home"),
                 task("moon_ruin", "moon_landing", ModBlocks.MOON_BRICKS, LootTableTrigger.TriggerInstance.lootTableUsed(Ruins.MOON_LOOT), "Not the First", "Find out who was on the moon before you"),

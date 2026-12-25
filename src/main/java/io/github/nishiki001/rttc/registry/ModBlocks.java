@@ -467,6 +467,9 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> STAR_CRYSTAL_ORE = ModRegistries.BLOCKS.registerSimpleBlock("star_crystal_ore", BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(3).requiresCorrectToolForDrops().sound(SoundType.STONE).lightLevel(state -> 7).emissiveRendering((state, level, pos) -> true));
     public static final DeferredBlock<Block> MARS_STONE = ModRegistries.BLOCKS.registerSimpleBlock("mars_stone", marsStone(2));
     public static final DeferredBlock<Block> BANDED_MARS_STONE = ModRegistries.BLOCKS.registerSimpleBlock("banded_mars_stone", marsStone(2));
+    /** The ground around the volcanoes of Mars, and what their fumes leave on it. */
+    public static final DeferredBlock<Block> VOLCANIC_STONE = ModRegistries.BLOCKS.registerSimpleBlock("volcanic_stone", marsStone(2).mapColor(MapColor.COLOR_BLACK));
+    public static final DeferredBlock<Block> SULPHUR_CRUST = ModRegistries.BLOCKS.registerSimpleBlock("sulphur_crust", marsStone(1).mapColor(MapColor.COLOR_YELLOW));
     public static final DeferredBlock<Block> MARS_BRICKS = ModRegistries.BLOCKS.registerSimpleBlock("mars_bricks", marsStone(2));
     public static final DeferredBlock<Block> MARS_DUST = ModRegistries.BLOCKS.registerSimpleBlock("mars_dust", BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_ORANGE).strength(0.5F).sound(SoundType.SAND));
     public static final DeferredBlock<Block> NIOBIUM_ORE = ModRegistries.BLOCKS.registerSimpleBlock("niobium_ore", marsStone(3));

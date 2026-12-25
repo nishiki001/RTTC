@@ -1,0 +1,33 @@
+{
+  "parent": "rttc:mars_landing",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:volcanic_stone"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.mars_volcano.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:volcanic_stone"
+    },
+    "title": {
+      "translate": "advancements.rttc.mars_volcano.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

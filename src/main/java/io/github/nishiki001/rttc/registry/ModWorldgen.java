@@ -4,6 +4,7 @@ import io.github.nishiki001.rttc.content.bees.WildNestFeature;
 import io.github.nishiki001.rttc.content.moon.AsteroidFeature;
 import io.github.nishiki001.rttc.content.moon.CraterFeature;
 import com.mojang.serialization.MapCodec;
+import io.github.nishiki001.rttc.content.moon.VolcanoFeature;
 import io.github.nishiki001.rttc.content.oil.OilWellFeature;
 import io.github.nishiki001.rttc.world.classic.ClassicBiomeSource;
 import io.github.nishiki001.rttc.world.classic.ClassicTerrain;
@@ -19,6 +20,7 @@ public final class ModWorldgen {
 
     public static final DeferredHolder<Feature<?>, OilWellFeature> OIL_WELL = ModRegistries.FEATURES.register("oil_well", OilWellFeature::new);
     public static final DeferredHolder<Feature<?>, CraterFeature> CRATER = ModRegistries.FEATURES.register("crater", CraterFeature::new);
+    public static final DeferredHolder<Feature<?>, VolcanoFeature> VOLCANO = ModRegistries.FEATURES.register("volcano", VolcanoFeature::new);
 
     public static final DeferredHolder<Feature<?>, WildNestFeature> WILD_NEST = ModRegistries.FEATURES.register("wild_nest", WildNestFeature::new);
 

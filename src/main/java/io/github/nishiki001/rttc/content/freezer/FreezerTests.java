@@ -108,6 +108,10 @@ public final class FreezerTests {
         Cooling alone = new Cooling();
         alone.remember(0, Cooling.COLDEST);
         h.assertTrue(Math.abs(alone.limit(0) - Cooling.MOST) < 1 && alone.kelvin(20) > Cooling.COLDEST + 1 && alone.limit(100) < Cooling.MOST, "gets warmer and carries less");
+        Cooling frosty = new Cooling();
+        frosty.remember(0, Cooling.COLDEST);
+        frosty.setAround(0, Cooling.FROST);
+        h.assertTrue(CryostatBlockEntity.cost(90, frosty.kelvin(20)) <= 31 && frosty.kelvin(800) < Cooling.CRITICAL && frosty.kelvin(1_000_000) <= Cooling.FROST, "on the ice a third is enough");
         h.assertTrue(alone.kelvin(400) > Cooling.CRITICAL && alone.limit(400) == 0 && alone.kelvin(1_000_000) <= Cooling.ROOM, "until it carries nothing");
     }
 }

@@ -526,7 +526,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 "Refrain from adding more vehicles and redundant things such as tractors, and focus on functional things instead (machines, biomes, materials, new gameplay mechanics)." Each one must let the player do something that nothing else does.
 - [x] A. **Sulphur:** a yellow ore in the Nether, for acid and gunpowder.
 - [x] B. **Leaching Plant:** a large machine that gets three ingots out of an ore with acid, instead of two.
-- [ ] C. **Mars has regions:** volcanic highlands and polar ice beside the desert, each with a reason to go there.
+- [x] C. **Mars has regions:** volcanic highlands and polar ice beside the desert, each with a reason to go there.
 - [ ] D. **Hot springs:** a little steam without fuel, long before the Geothermal Well.
 - [ ] E. **Aluminium:** light metal that needs a lot of power, for power lines with a much longer span.
 

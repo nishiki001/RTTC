@@ -5,6 +5,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 
 /** RTTC's own tags. Contents come from datagen. */
@@ -101,6 +102,9 @@ public final class ModTags {
     public static final TagKey<Block> GREENHOUSE_PLANTS = TagKey.create(Registries.BLOCK, RTTC.id("greenhouse_plants"));
     /** What a monster truck drives through. */
     public static final TagKey<Block> FLATTENED = TagKey.create(Registries.BLOCK, RTTC.id("flattened_by_monster_truck"));
+
+    /** So cold that a superconducting cable needs only a third of the nitrogen. */
+    public static final TagKey<Biome> FRIGID = TagKey.create(Registries.BIOME, RTTC.id("is_frigid"));
 
     private ModTags() {}
 }

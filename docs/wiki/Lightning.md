@@ -85,7 +85,7 @@ The screen of the Cryostat draws the last 16 seconds, and goes on drawing while 
 
 **Too much current breaks the superconductivity.** Then the cable jumps to 120 K and carries nothing until the Cryostat has cooled it again, two or three seconds later. What was left of the strike is lost. A strike is strongest at first: 12 MW from a large tower with perfect coils, 5 MW from a medium one and 1.5 MW from a small one. So a large tower needs a cable below about 83 K.
 
-A new cable is as warm as the world around it. It takes about 15 seconds to cool down, and four times as much nitrogen in that time. Without any nitrogen a cold one lasts for about 15 seconds.
+A new cable is as warm as the world around it. It takes about 15 seconds to cool down, and four times as much nitrogen in that time. Without any nitrogen a cold one lasts for about 15 seconds. On the [ice cap of Mars](Mars.md#regions) it is all three times as slow, and costs a third.
 
 **Air Compressor**
 

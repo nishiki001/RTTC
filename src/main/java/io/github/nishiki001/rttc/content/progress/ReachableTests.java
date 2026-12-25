@@ -149,7 +149,7 @@ public final class ReachableTests {
         step(rocket(Rocket.SMALL, ModFluids.ROCKET_FUEL.source.get()), MOON);
         step(List.of(MOON), ModItems.MOON_DUST, ModItems.MOON_ROCK, ModItems.MOON_CHEESE, ModItems.MOON_CRYSTAL, ModItems.MOON_STONE);
         step(rocket(Rocket.LARGE, ModFluids.ROCKET_FUEL.source.get(), ModFluids.OXYGEN.get(), MOON), MARS, BELT);
-        step(List.of(MARS), ModItems.MARS_DUST, ModItems.MARS_STONE, ModItems.BANDED_MARS_STONE, ModItems.RAW_NIOBIUM, ModItems.MARS_POTATO);
+        step(List.of(MARS), ModItems.MARS_DUST, ModItems.MARS_STONE, ModItems.BANDED_MARS_STONE, ModItems.VOLCANIC_STONE, ModItems.SULPHUR_CRUST, ModItems.RAW_NIOBIUM, ModItems.MARS_POTATO);
         step(List.of(BELT), ModItems.STAR_CRYSTAL, ModItems.ASTEROID_STONE);
 
         // what else one can do

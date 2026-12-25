@@ -1,0 +1,33 @@
+{
+  "carvers": {},
+  "downfall": 0.0,
+  "effects": {
+    "fog_color": 11032636,
+    "sky_color": 10246724,
+    "water_color": 2776831,
+    "water_fog_color": 791104,
+    "particle": {
+      "options": {
+        "type": "minecraft:white_ash"
+      },
+      "probability": 0.004
+    }
+  },
+  "features": [
+    [],
+    [],
+    [
+      "rttc:mars_volcanoes"
+    ],
+    [],
+    [],
+    [],
+    [
+      "rttc:ore_niobium_volcanic"
+    ]
+  ],
+  "has_precipitation": false,
+  "spawn_costs": {},
+  "spawners": {},
+  "temperature": 1.0
+}

@@ -848,3 +848,9 @@ Since Anton asked for machines, biomes, materials and mechanics instead of vehic
 - **Also:** gunpowder from sulphur, saltpetre and coal.
 - **How to get it:** two macerators, circuits and steel plates for the controller; machine casings, glass and smooth stone for the rest.
 - **Tried in the game:** a whole plant running, its screen, and the ore in a real Nether (about 30 blocks a chunk). Not yet: fed by a real quarry and pipes.
+
+### Mars has regions
+- **What:** two new biomes beside the desert. Volcanoes: dark stone, cones with a lake of lava, Sulphur Crust, three times as much niobium. Ice cap: snow over ten blocks of ice, and superconducting cables that need a third of the nitrogen.
+- **Also:** ruins in all three, an advancement for the volcano.
+- **How to get it:** fly to Mars and walk 300 to 900 blocks.
+- **Tried in the game:** flew over both on a real Mars. On three seeds the nearest of each was 300 to 850 blocks from the middle. Not yet: walking there in survival, and a Geothermal Well on Mars.

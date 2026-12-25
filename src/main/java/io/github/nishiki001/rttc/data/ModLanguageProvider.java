@@ -773,6 +773,11 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.star_crystal", "Only in the Asteroid Belt, where the large rocket goes. The ore glows green: look for it from rock to rock. One rock in ten is full of it. Needs an iron pickaxe.");
         add("block.rttc.mars_stone", "Mars Stone");
         add("block.rttc.banded_mars_stone", "Banded Mars Stone");
+        add("block.rttc.volcanic_stone", "Volcanic Stone");
+        add("block.rttc.sulphur_crust", "Sulphur Crust");
+        add("biome.rttc.mars", "Desert of Mars");
+        add("biome.rttc.mars_volcanoes", "Volcanoes of Mars");
+        add("biome.rttc.mars_ice", "Ice Cap of Mars");
         add("block.rttc.mars_bricks", "Mars Bricks");
         add("block.rttc.niobium_ore", "Niobium Ore");
         add("block.rttc.niobium_block", "Block of Niobium");

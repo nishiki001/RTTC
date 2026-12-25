@@ -11,6 +11,7 @@ import io.github.nishiki001.rttc.machine.Panel;
 import io.github.nishiki001.rttc.machine.Panelled;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import io.github.nishiki001.rttc.registry.ModFluids;
+import io.github.nishiki001.rttc.registry.ModTags;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
@@ -70,6 +71,7 @@ public class CryostatBlockEntity extends BlockEntity implements Panelled, Descri
         this.peak = Math.max(this.peak, cable.flow());
         long time = now + (this.worldPosition.hashCode() & 0xFF);
         if (time % INTERVAL == 0) {
+            cable.cooling().setAround(now, level.getBiome(this.worldPosition).is(ModTags.FRIGID) ? Cooling.FROST : Cooling.ROOM);
             int cost = cost(cable.size(), cable.cooling().kelvin(now));
             if (cost > 0 && this.tank.getFluidAmount() >= cost) {
                 this.tank.drain(cost, IFluidHandler.FluidAction.EXECUTE);

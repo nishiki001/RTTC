@@ -347,6 +347,8 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> MARS_DUST = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MARS_DUST);
     public static final DeferredItem<BlockItem> MARS_STONE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MARS_STONE);
     public static final DeferredItem<BlockItem> BANDED_MARS_STONE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BANDED_MARS_STONE);
+    public static final DeferredItem<BlockItem> VOLCANIC_STONE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.VOLCANIC_STONE);
+    public static final DeferredItem<BlockItem> SULPHUR_CRUST = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SULPHUR_CRUST);
     public static final DeferredItem<BlockItem> MARS_BRICKS = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MARS_BRICKS);
     public static final DeferredItem<BlockItem> NIOBIUM_ORE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.NIOBIUM_ORE);
     public static final DeferredItem<BlockItem> NIOBIUM_BLOCK = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.NIOBIUM_BLOCK);
@@ -362,7 +364,7 @@ public final class ModItems {
     /** In the order of the creative tab. */
     public static final List<DeferredItem<? extends Item>> BELT = List.of(STAR_CRYSTAL_ORE, STAR_CRYSTAL, LIGHT_BRIDGE, AIR_CURTAIN, ASTEROID_STONE);
     /** In the order of the creative tab. */
-    public static final List<DeferredItem<? extends Item>> MARS = List.of(NIOBIUM_ORE, RAW_NIOBIUM, CRUSHED_NIOBIUM, NIOBIUM_INGOT, NIOBIUM_PLATE, NIOBIUM_BLOCK, MARS_BRICKS, MARS_STONE, BANDED_MARS_STONE, MARS_DUST);
+    public static final List<DeferredItem<? extends Item>> MARS = List.of(NIOBIUM_ORE, RAW_NIOBIUM, CRUSHED_NIOBIUM, NIOBIUM_INGOT, NIOBIUM_PLATE, NIOBIUM_BLOCK, MARS_BRICKS, MARS_STONE, BANDED_MARS_STONE, MARS_DUST, VOLCANIC_STONE, SULPHUR_CRUST);
     public static final DeferredItem<Item> MOON_CRYSTAL = ModRegistries.ITEMS.registerSimpleItem("moon_crystal", new Item.Properties().rarity(Rarity.RARE));
     public static final DeferredItem<RecallDeviceItem> RECALL_DEVICE = ModRegistries.ITEMS.registerItem("recall_device", RecallDeviceItem::new, new Item.Properties().rarity(Rarity.RARE));
     public static final DeferredItem<BlockItem> MOON_LAMP = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MOON_LAMP);

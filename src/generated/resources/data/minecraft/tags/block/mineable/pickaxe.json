@@ -252,6 +252,8 @@
     "#c:ores/uranium",
     "#c:ores/niobium",
     "rttc:banded_mars_stone",
+    "rttc:volcanic_stone",
+    "rttc:sulphur_crust",
     "rttc:niobium_block",
     "rttc:mars_stone",
     "rttc:mars_bricks",

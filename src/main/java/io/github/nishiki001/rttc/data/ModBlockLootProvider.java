@@ -175,12 +175,14 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.WEATHER_STATION.get());
         dropSelf(ModBlocks.MOON_PANEL.get());
         dropSelf(ModBlocks.MOON_BRICKS.get());
-        for (var block : List.of(ModBlocks.MARS_DUST, ModBlocks.MARS_STONE, ModBlocks.BANDED_MARS_STONE, ModBlocks.MARS_BRICKS, ModBlocks.NIOBIUM_BLOCK)) {
+        for (var block : List.of(ModBlocks.MARS_DUST, ModBlocks.MARS_STONE, ModBlocks.BANDED_MARS_STONE, ModBlocks.VOLCANIC_STONE, ModBlocks.MARS_BRICKS, ModBlocks.NIOBIUM_BLOCK)) {
             dropSelf(block.get());
         }
         add(ModBlocks.NIOBIUM_ORE.get(), block -> createOreDrop(block, ModItems.RAW_NIOBIUM.get()));
-        add(ModBlocks.SULPHUR_ORE.get(), block -> createSilkTouchDispatchTable(block, applyExplosionDecay(block, LootItem.lootTableItem(ModItems.SULPHUR.get())
-                .apply(SetItemCountFunction.setCount(UniformGenerator.between(2, 3))).apply(ApplyBonusCount.addOreBonusCount(this.registries.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE))))));
+        for (var block : List.of(ModBlocks.SULPHUR_ORE, ModBlocks.SULPHUR_CRUST)) {
+            add(block.get(), b -> createSilkTouchDispatchTable(b, applyExplosionDecay(b, LootItem.lootTableItem(ModItems.SULPHUR.get())
+                    .apply(SetItemCountFunction.setCount(UniformGenerator.between(2, 3))).apply(ApplyBonusCount.addOreBonusCount(this.registries.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE))))));
+        }
         add(ModBlocks.MOON_STONE.get(), block -> createSingleItemTableWithSilkTouch(block, ModItems.MOON_ROCK));
         dropSelf(ModBlocks.MOON_DUST.get());
         dropSelf(ModBlocks.ASTEROID_STONE.get());

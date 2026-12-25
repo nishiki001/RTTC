@@ -249,7 +249,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         horizontalBlock(ModBlocks.MISSION_CONTROL.get(), state -> control);
         simpleBlock(ModBlocks.MOON_STONE.get(), ConfiguredModel.allRotations(cubeAll(ModBlocks.MOON_STONE.get()), false));
         simpleBlock(ModBlocks.MOON_DUST.get());
-        for (var block : List.of(ModBlocks.MARS_DUST, ModBlocks.MARS_STONE, ModBlocks.BANDED_MARS_STONE, ModBlocks.MARS_BRICKS, ModBlocks.NIOBIUM_ORE, ModBlocks.NIOBIUM_BLOCK)) {
+        for (var block : List.of(ModBlocks.MARS_DUST, ModBlocks.MARS_STONE, ModBlocks.BANDED_MARS_STONE, ModBlocks.VOLCANIC_STONE, ModBlocks.SULPHUR_CRUST, ModBlocks.MARS_BRICKS, ModBlocks.NIOBIUM_ORE, ModBlocks.NIOBIUM_BLOCK)) {
             simpleBlock(block.get());
         }
         simpleBlock(ModBlocks.MOON_CHEESE_ORE.get());

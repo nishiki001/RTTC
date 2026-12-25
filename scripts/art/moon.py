@@ -323,3 +323,29 @@ rows("item/star_crystal", {c: shade(STAR_GREEN, v) for c, v in zip("dmlw", (0, 0
 ......dlmd......
 ......dmmd......
 .......dd.......""")
+
+BASALT, SULPHUR = [(26, 22, 24), (48, 42, 44), (74, 66, 66), (104, 94, 92)], [(140, 132, 20), (204, 200, 36), (236, 236, 72), (252, 252, 160)]
+
+
+def volcanic(x, y):
+    """Lava that has set: dark, with little bubbles in it."""
+    if (x * 7 + y * 11) % 23 < 2:
+        return shade(BASALT, 0.05)
+    if (x * 7 + (y - 1) * 11) % 23 < 2:
+        return shade(BASALT, 0.9)
+    return shade(BASALT, 0.5 + noise.uniform(-0.16, 0.16))
+
+
+def crust(x, y):
+    """Crumbs of sulphur with the stone between them."""
+    for cx, cy, rx, ry in PEBBLES:
+        far = ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2
+        if far < 1.5:
+            return shade(SULPHUR, (0.95 if y < cy else 0.6) + noise.uniform(-0.1, 0.05))
+        if far < 2.6 and y > cy:
+            return shade(SULPHUR, 0.1)
+    return volcanic(x, y)
+
+
+save("block/volcanic_stone", volcanic)
+save("block/sulphur_crust", crust)

@@ -35,6 +35,8 @@
     "rttc:mars_stone",
     "rttc:banded_mars_stone",
     "rttc:mars_dust",
+    "rttc:volcanic_stone",
+    "rttc:sulphur_crust",
     "rttc:asteroid_stone"
   ]
 }

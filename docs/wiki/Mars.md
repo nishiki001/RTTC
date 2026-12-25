@@ -23,14 +23,33 @@ The rocket itself is back **after about 10 minutes**, twice as long as from the 
 - There are days and nights. The sun is small, so a Solar Panel gives **at most 100 W**, half as much as at home, and a Moon Panel nothing. There is no wind and no weather, and beds explode.
 - No monsters.
 
-The land is wide and flat, with craters, table mountains and long, winding **canyons**. At the bottom of the canyons lies **ice**. Break it and you have water, and an [Electrolyzer](Electricity.md#machines) makes oxygen out of that.
+Most of it is a **desert**, wide and flat, with craters, table mountains and long, winding **canyons**. At the bottom of the canyons lies **ice**. Break it and you have water, and an [Electrolyzer](Electricity.md#machines) makes oxygen out of that.
 
 | Block | Where | Use |
 |---|---|---|
 | Mars Dust | on top | Melts into Glass, and [Mars Potatoes](Farming.md#odd-crops) grow on it |
 | Mars Stone, Banded Mars Stone | below, and in the cliffs | 4 in a square make 4 **Mars Bricks** |
 | Ice | in the canyons | Water, and oxygen from it |
+| Volcanic Stone | around the volcanoes | Building |
+| Sulphur Crust | on the volcanoes | [Sulphur](Electricity.md#sulphur) |
 | Niobium Ore | below height 45, needs a **diamond pickaxe** | Raw Niobium |
+
+## Regions
+
+Walk far enough, 300 to 900 blocks as a rule, and the desert ends. You see it from afar by the colour of the sky. There are ruins in every region.
+
+![A volcano with its lake of lava](images/mars_volcano.png)
+
+**Volcanoes.** Dark stone, a rusty sky, and cones 18 to 24 blocks high. Around them you find:
+
+- **Lava**, a whole lake in every top. It is the only lava on Mars, so this is the place for a [Geothermal Well](Nuclear.md#geothermal-well), or for any machine that burns it.
+- **Sulphur Crust** on the slopes, as good as the ore from the Nether. With a [Leaching Plant](Electricity.md#leaching-plant) you get three crushed niobium out of every raw one.
+- **Three times as much niobium** in the depth as elsewhere.
+- **Magma** in the streaks on the slopes and at the bottom of the canyons. Sneak over it, or it burns you.
+
+![The ice cap](images/mars_ice.png)
+
+**Ice Cap.** Snow, bare ice and cracks of Blue Ice, and wherever you dig about ten blocks of ice: more water than any base can use, for oxygen, for a farm, or for the heavy water that Mars has so much of. It is also so cold that a superconducting cable warms up **only a third as fast**. A [Cryostat](Lightning.md#how-cold-it-is) that stands here needs a third of the nitrogen, and without any the cable lasts for about 45 seconds instead of 15.
 
 ## Niobium
 
