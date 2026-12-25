@@ -1122,3 +1122,7 @@ Since Anton asked for machines, biomes, materials and mechanics instead of vehic
 - **Also:** its screen says how much, and its tip sparks.
 - **How to get it:** any Lightning Tower where it snows.
 - **Tried in the game:** the small tower under the lights with copper coils: 6 kW on its screen, power in a machine on a copper cable, and nothing by day. Not yet: the medium and large tower, and a whole night into a Battery Bank.
+
+### Steady wind on windswept hills
+- **What:** windmills and wind turbines have no gusts there: always 100% instead of 70 to 100%.
+- **Tried in the game:** only in the automatic tests.

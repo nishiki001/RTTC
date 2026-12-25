@@ -25,9 +25,11 @@ In clear weather a windmill makes up to **600 Nm**, three times a water wheel, b
 | Space | (free blocks / 128)². It looks from 3 blocks above, below, left and right of the axle, 16 blocks to the front and 16 to the back. The first solid block or liquid ends each line |
 | Neighbours | 1 / (1 + S). Each other windmill or [wind turbine](#wind-turbine) closer than 32 blocks adds 1 − distance / 32 to S |
 | Weather | 1 when clear, 1.3 in rain, 2 in a thunderstorm |
-| Gusts | 0.85 + 0.15 × sin(360° × t / 7000), with the world's age t in ticks. A slow wave between 0.7 and 1, about 6 minutes long |
+| Gusts | 0.85 + 0.15 × sin(360° × t / 7000), with the world's age t in ticks. A slow wave between 0.7 and 1, about 6 minutes long. **Always 1 on windswept hills** |
 
 It looks around every 5 seconds, so changes take a moment.
+
+So **windswept hills** are the best place: the ground is high already, and the wind never gets weaker. What needs all the power of a windmill doesn't stop there every few minutes.
 
 Some heights with everything else perfect:
 

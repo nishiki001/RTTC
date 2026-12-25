@@ -593,7 +593,7 @@ Ideas talked over with Gemini. Dropped: Moon Stone as insulation, which only mak
 - [x] A. **Bait Post:** calls animals or monsters, so that herds go through gates and into traps by themselves.
 - [x] B. **Northern lights for the Lightning Tower:** where it snows, it draws power from them at night.
 - C. Pollination: dropped. A busy hive helps the field of a Cultivator already.
-- [ ] D. **Steady wind on the ridges:** no gusts on windswept hills, and a cliff carries a hang glider.
+- [x] D. **Steady wind on the ridges:** no gusts on windswept hills. (Cliffs that carry a hang glider: dropped, campfires do that.)
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

@@ -2,8 +2,10 @@ package io.github.nishiki001.rttc.content.kinetic;
 
 import io.github.nishiki001.rttc.content.moon.DustStorm;
 import io.github.nishiki001.rttc.content.moon.Planet;
+import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
+import net.neoforged.neoforge.common.Tags;
 
 /**
  * What a windmill makes: the product of everything here. It is odd on purpose, so that there is something to work out; the wiki
@@ -59,6 +61,11 @@ public final class Wind {
     /** One windmill at its best breaks wooden shafts in a thunderstorm, but not in rain. */
     static double weather(boolean raining, boolean thundering) {
         return thundering ? 2 : raining ? 1.3 : 1;
+    }
+
+    /** On windswept hills it blows as hard all the time. */
+    static double gusts(Level level, BlockPos hub) {
+        return level.getBiome(hub).is(Tags.Biomes.IS_WINDSWEPT) ? 1 : gusts(level.getGameTime());
     }
 
     /** A slow wave, not in step with the days. */

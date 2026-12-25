@@ -23,11 +23,14 @@ import java.util.List;
 import java.util.Objects;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.contents.TranslatableContents;
+import net.minecraft.server.commands.FillBiomeCommand;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -39,6 +42,8 @@ import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
@@ -869,6 +874,19 @@ public final class KineticTests {
         }
         h.assertTrue(Math.abs(least - 0.7) < 0.001 && Math.abs(most - 1) < 0.001, "gusts go from 70% to 100%, not " + least + " to " + most);
         h.assertTrue(Wind.power(1, 1, 1, 1, least) >= MillstoneBlockEntity.POWER, "the best windmill should always turn a millstone");
+        h.succeed();
+    }
+
+    /** No gusts on windswept hills. */
+    @GameTest(template = "empty")
+    public static void windIsSteadyOnTheRidges(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        BlockPos hub = h.absolutePos(new BlockPos(3, 3, 3));
+        Holder<Biome> before = level.getBiome(hub);
+        h.assertTrue(Wind.gusts(level, hub) == Wind.gusts(level.getGameTime()), "a wave everywhere else");
+        FillBiomeCommand.fill(level, hub.offset(-8, -8, -8), hub.offset(8, 8, 8), level.registryAccess().holderOrThrow(Biomes.WINDSWEPT_HILLS));
+        h.assertTrue(Wind.gusts(level, hub) == 1, "steady here");
+        FillBiomeCommand.fill(level, hub.offset(-8, -8, -8), hub.offset(8, 8, 8), before);
         h.succeed();
     }
 
