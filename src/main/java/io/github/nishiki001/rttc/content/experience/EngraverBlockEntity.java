@@ -26,6 +26,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.EnchantmentTags;
+import net.minecraft.util.Mth;
 import net.minecraft.world.item.EnchantedBookItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -41,7 +42,7 @@ import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import net.neoforged.neoforge.items.wrapper.CombinedInvWrapper;
 
-/** Enchants with liquid experience, or lifts enchantments off an item, one onto each book. */
+/** Enchants with liquid experience, lifts enchantments off an item, one onto each book, or mends what is worn. */
 public class EngraverBlockEntity extends ElectricBlockEntity implements Described {
     public static final int WATTS = 2000;
     /** For one round. */
@@ -51,13 +52,33 @@ public class EngraverBlockEntity extends ElectricBlockEntity implements Describe
     /** For each enchantment that is lifted off, in points. */
     static final int LIFT = 100;
     static final int OUTPUTS = 6;
+    /** At most in one round, in points, and what a point mends: as much as with the Mending enchantment. */
+    static final int MEND = 100, WEAR = 2;
+
+    /** With the message for when there is nothing to do, and for what it lacks beside the item. */
+    enum Job {
+        ENGRAVE("engraving", "nothing_to_engrave", "no_lapis"), LIFT("lifting", "nothing_to_lift", "no_books"), MEND("mending", "nothing_to_mend", "");
+
+        final String running, idle, lacking;
+
+        Job(String running, String idle, String lacking) {
+            this.running = running;
+            this.idle = idle;
+            this.lacking = lacking;
+        }
+
+        Job next() {
+            return values()[(ordinal() + 1) % values().length];
+        }
+    }
+
     private static final int INTERVAL = 20, CAPACITY = 16 * FluidType.BUCKET_VOLUME;
 
     public final StorePort port = new StorePort(this, ElectricPort.Role.MACHINE, Voltage.LOW, this.energy, true);
     public final SavedTank tank = new SavedTank(this, CAPACITY, f -> f.is(ModFluids.EXPERIENCE.source));
     public final InputSlot item = new InputSlot(this, this::fits);
     /** Lapis, or books for what comes off. */
-    public final InputSlot supply = new InputSlot(this, stack -> stack.is(supply()));
+    public final InputSlot supply = new InputSlot(this, stack -> supplies() > 0 && stack.is(supply()));
     final ItemStackHandler out = new ItemStackHandler(OUTPUTS) {
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
@@ -71,7 +92,7 @@ public class EngraverBlockEntity extends ElectricBlockEntity implements Describe
     };
     /** For pipes and hoppers. */
     public final IItemHandler items = new CombinedInvWrapper(this.item, this.supply, this.out);
-    private boolean lifting;
+    private Job job = Job.ENGRAVE;
     private int done;
 
     public EngraverBlockEntity(BlockPos pos, BlockState state) {
@@ -79,11 +100,24 @@ public class EngraverBlockEntity extends ElectricBlockEntity implements Describe
     }
 
     private Item supply() {
-        return this.lifting ? Items.BOOK : Items.LAPIS_LAZULI;
+        return this.job == Job.LIFT ? Items.BOOK : Items.LAPIS_LAZULI;
+    }
+
+    /** How many of them one round takes. */
+    private int supplies() {
+        return switch (this.job) {
+            case ENGRAVE -> LAPIS;
+            case LIFT -> 1;
+            case MEND -> 0;
+        };
     }
 
     private boolean fits(ItemStack stack) {
-        return this.lifting ? next(stack) != null : stack.copyWithCount(1).isEnchantable();
+        return switch (this.job) {
+            case ENGRAVE -> stack.copyWithCount(1).isEnchantable();
+            case LIFT -> next(stack) != null;
+            case MEND -> stack.isDamaged();
+        };
     }
 
     /** What comes off next, or null. Curses stay, and a book with a single enchantment is what one wants. */
@@ -95,7 +129,7 @@ public class EngraverBlockEntity extends ElectricBlockEntity implements Describe
 
     /** The button. */
     void change() {
-        this.lifting = !this.lifting;
+        this.job = this.job.next();
         this.done = 0;
         setChanged();
     }
@@ -123,12 +157,12 @@ public class EngraverBlockEntity extends ElectricBlockEntity implements Describe
             return;
         }
         this.done = 0;
-        if (this.lifting) {
-            lift();
-        } else {
-            engrave(level);
-        }
         this.tank.drain(price() * Experience.POINT, IFluidHandler.FluidAction.EXECUTE);
+        switch (this.job) {
+            case ENGRAVE -> engrave(level);
+            case LIFT -> lift();
+            case MEND -> mend();
+        }
         level.playSound(null, this.worldPosition, SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.BLOCKS, 1, 0.9F + level.random.nextFloat() * 0.1F);
         level.sendParticles(ParticleTypes.ENCHANT, this.worldPosition.getX() + 0.5, this.worldPosition.getY() + 1.5, this.worldPosition.getZ() + 0.5, 30, 0.4, 0.3, 0.4, 0.3);
     }
@@ -160,6 +194,16 @@ public class EngraverBlockEntity extends ElectricBlockEntity implements Describe
         this.item.setStackInSlot(0, stack);
     }
 
+    private void mend() {
+        ItemStack stack = this.item.stack().copy();
+        stack.setDamageValue(stack.getDamageValue() - price() * WEAR);
+        if (!stack.isDamaged()) {
+            put(stack);
+            stack = ItemStack.EMPTY;
+        }
+        this.item.setStackInSlot(0, stack);
+    }
+
     private void put(ItemStack stack) {
         for (int slot = 0; slot < OUTPUTS; slot++) {
             if (this.out.getStackInSlot(slot).isEmpty()) {
@@ -171,7 +215,11 @@ public class EngraverBlockEntity extends ElectricBlockEntity implements Describe
     }
 
     private int price() {
-        return this.lifting ? LIFT : ENGRAVE;
+        return switch (this.job) {
+            case ENGRAVE -> ENGRAVE;
+            case LIFT -> LIFT;
+            case MEND -> Math.min(MEND, Mth.positiveCeilDiv(this.item.stack().getDamageValue(), WEAR));
+        };
     }
 
     @Nullable
@@ -180,15 +228,15 @@ public class EngraverBlockEntity extends ElectricBlockEntity implements Describe
         for (int slot = 0; slot < OUTPUTS; slot++) {
             free += this.out.getStackInSlot(slot).isEmpty() ? 1 : 0;
         }
-        return this.level.hasNeighborSignal(this.worldPosition) ? "stopped" : this.item.stack().isEmpty() || !fits(this.item.stack()) ? this.lifting ? "nothing_to_lift" : "nothing_to_engrave"
-                : !this.supply.stack().is(supply()) || this.supply.stack().getCount() < (this.lifting ? 1 : LAPIS) ? this.lifting ? "no_books" : "no_lapis"
+        return this.level.hasNeighborSignal(this.worldPosition) ? "stopped" : this.item.stack().isEmpty() || !fits(this.item.stack()) ? this.job.idle
+                : supplies() > 0 && (!this.supply.stack().is(supply()) || this.supply.stack().getCount() < supplies()) ? this.job.lacking
                 : this.tank.getFluidAmount() < price() * Experience.POINT ? "no_experience" : free < 2 ? "full" : this.energy.energy() < WATTS ? "no_power" : null;
     }
 
     @Override
     public Component describe() {
         String problem = problem();
-        return Component.translatable("message.rttc.engraver." + (problem != null ? problem : this.lifting ? "lifting" : "engraving"), this.tank.getFluidAmount() / Experience.POINT, price());
+        return Component.translatable("message.rttc.engraver." + (problem != null ? problem : this.job.running), this.tank.getFluidAmount() / Experience.POINT, price());
     }
 
     /** What is inside, when the block breaks. */
@@ -205,7 +253,7 @@ public class EngraverBlockEntity extends ElectricBlockEntity implements Describe
         tag.put("supply", this.supply.serializeNBT(registries));
         tag.put("out", this.out.serializeNBT(registries));
         tag.put("tank", this.tank.writeToNBT(registries, new CompoundTag()));
-        tag.putBoolean("lifting", this.lifting);
+        tag.putInt("job", this.job.ordinal());
         tag.putInt("done", this.done);
     }
 
@@ -216,7 +264,7 @@ public class EngraverBlockEntity extends ElectricBlockEntity implements Describe
         this.supply.deserializeNBT(registries, tag.getCompound("supply"));
         this.out.deserializeNBT(registries, tag.getCompound("out"));
         this.tank.readFromNBT(registries, tag.getCompound("tank"));
-        this.lifting = tag.getBoolean("lifting");
+        this.job = Job.values()[Mth.clamp(tag.getInt("job"), 0, Job.values().length - 1)];
         this.done = tag.getInt("done");
     }
 
@@ -227,6 +275,6 @@ public class EngraverBlockEntity extends ElectricBlockEntity implements Describe
         for (int slot = 0; slot < OUTPUTS; slot++) {
             panel.out(this.out, slot);
         }
-        panel.button(() -> Component.translatable("gui.rttc.engraver." + (this.lifting ? "engrave" : "lift")), player -> change());
+        panel.button(() -> Component.translatable("gui.rttc.engraver." + this.job.next().running), player -> change());
     }
 }

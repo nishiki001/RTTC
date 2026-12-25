@@ -1055,7 +1055,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.monster_machine.no_power", "Needs 16 kW with 1000 V");
         add("message.rttc.monster_machine.peaceful", "No monsters on Peaceful");
         add("block.rttc.engraver", "Engraver");
-        add("jei.rttc.engraver", "Enchants like an enchanting table at level 30, with 3 lapis and liquid experience instead of your levels. Its other half lifts enchantments off an item, each onto a book, and leaves the item whole. Needs 100 V and 2 kW.");
+        add("jei.rttc.engraver", "Enchants like an enchanting table at level 30, with 3 lapis and liquid experience instead of your levels. It also lifts enchantments off an item, each onto a book, and leaves the item whole, and it mends worn gear. Needs 100 V and 2 kW.");
         add("message.rttc.engraver.engraving", "Enchants. %s points left");
         add("message.rttc.engraver.lifting", "Lifts off. %s points left");
         add("message.rttc.engraver.nothing_to_engrave", "Needs a tool, armour or a book without enchantments");
@@ -1066,8 +1066,11 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.engraver.full", "Take out what is done");
         add("message.rttc.engraver.no_power", "Needs 2 kW with 100 V");
         add("message.rttc.engraver.stopped", "Stopped by redstone");
-        add("gui.rttc.engraver.engrave", "Enchant Instead");
-        add("gui.rttc.engraver.lift", "Lift Off Instead");
+        add("gui.rttc.engraver.engraving", "Enchant Instead");
+        add("gui.rttc.engraver.lifting", "Lift Off Instead");
+        add("gui.rttc.engraver.mending", "Mend Instead");
+        add("message.rttc.engraver.mending", "Mends. %s points left");
+        add("message.rttc.engraver.nothing_to_mend", "Needs a worn tool, weapon or piece of armour");
         add("message.rttc.gauge.pipe", "%s items a minute");
         add("block.rttc.passenger_tube", "Passenger Tube");
         add("message.rttc.passenger_tube.too_far", "The air is only enough for 64 tubes, and one that goes up counts as 4");

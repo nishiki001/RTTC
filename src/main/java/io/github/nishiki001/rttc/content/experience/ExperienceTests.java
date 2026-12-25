@@ -173,4 +173,25 @@ public final class ExperienceTests {
         h.assertTrue(machine.item.isItemValid(0, both), "one with two can be split");
         h.succeed();
     }
+
+    /** A point for two uses, no more than it takes, and the enchantments stay. */
+    @GameTest(template = "empty")
+    public static void engraverMends(GameTestHelper h) {
+        EngraverBlockEntity machine = engraver(h, 200);
+        machine.change();
+        machine.change();
+        h.assertTrue(machine.items.insertItem(1, new ItemStack(Items.BOOK), false).getCount() == 1, "needs nothing but experience");
+        ItemStack pick = new ItemStack(Items.IRON_PICKAXE);
+        h.assertFalse(machine.item.isItemValid(0, pick), "as good as new");
+        pick.enchant(enchantment(h, Enchantments.EFFICIENCY), 2);
+        pick.setDamageValue(EngraverBlockEntity.MEND * EngraverBlockEntity.WEAR + 21);
+        h.assertTrue(machine.items.insertItem(0, pick, false).isEmpty(), "takes it");
+        work(h, machine, 1);
+        h.assertTrue(machine.item.stack().getDamageValue() == 21 && made(machine).isEmpty(), "one round isn't enough");
+        work(h, machine, 2);
+        List<ItemStack> made = made(machine);
+        h.assertTrue(made.size() == 1 && !made.getFirst().isDamaged() && made.getFirst().isEnchanted() && machine.item.stack().isEmpty(), "whole again, made " + made);
+        h.assertTrue(machine.tank.getFluidAmount() == (100 - 11) * Experience.POINT, "only what it took");
+        h.succeed();
+    }
 }
