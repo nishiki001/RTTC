@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:magma_block"
+    },
+    "C": {
+      "item": "rttc:circuit"
+    },
+    "M": {
+      "item": "rttc:machine_casing"
+    },
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "W": {
+      "item": "rttc:copper_winding"
+    }
+  },
+  "pattern": [
+    "WCW",
+    "PMP",
+    "PBP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:melter"
+  }
+}

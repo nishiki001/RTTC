@@ -268,6 +268,29 @@ Once a second it puts **everything that lies within 6 blocks** (3 up and down) i
 
 Makes **Ice** out of a bucket of water and **Obsidian** out of a bucket of lava, one in 5 seconds. Out of the air of an Air Compressor it makes [liquid nitrogen](Lightning.md#superconducting-cable). It needs 100 V and 800 W. Fill it with buckets or a [fluid pipe](Pipes.md#fluid-pipes); what it makes comes out at the front, into a chest or a pipe if there is one. It keeps going with one kind at a time: the tank has to be empty before the other goes in.
 
+### Melter
+
+![A Melter fills a tank with lava](images/melter.png)
+
+| | | |
+|---|---|---|
+| Copper Winding | Circuit | Copper Winding |
+| Steel Plate | Machine Casing | Steel Plate |
+| Steel Plate | Magma Block | Steel Plate |
+
+**The opposite of the Freezer.** Put something solid in, by hand, hopper or pipe, and the liquid flows into [pipes](Pipes.md#fluid-pipes) and [tanks](Tanks.md) on any side. Or take it out with a bucket. It needs **4 kW** at 100 V.
+
+| In | Out | Time |
+|---|---|---|
+| Ice | 1 bucket of water | 2 s |
+| Packed Ice | 9 buckets of water | 18 s |
+| Snow Block | half a bucket of water | 1 s |
+| Stone, Cobblestone, Netherrack, Obsidian, Moon Rock | 1 bucket of lava | 50 s |
+
+- **Water on the Moon and Mars** by pipe: ice from the lava tubes, the pole or an [Asteroid Catcher](Asteroid-Belt.md).
+- **Lava without the Nether:** out of the cobblestone that a quarry brings anyway, for the jacket of a [Geothermal Well](Nuclear.md#geothermal-well) or for [thermopiles](#thermopile).
+- A bucket of lava costs **200 kJ**, twice what a [Lava Generator](#lava-generator) makes of it. So that isn't a way to get power.
+
 ## 1000 volts
 
 ![Large boiler, beam engine, alternator, transformer, and machines for 100 V behind it](images/chain.png)

@@ -1194,6 +1194,8 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.FERTILIZER, 8).requires(Items.BONE_MEAL, 2).requires(ModItems.SALTPETRE).requires(ItemTags.DIRT).unlockedBy("has_saltpetre", has(ModItems.SALTPETRE)).save(output, RTTC.id("fertilizer_from_saltpetre"));
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.PASSENGER_TUBE, 8).pattern("GGG").pattern("P P").pattern("GGG").define('G', Tags.Items.GLASS_BLOCKS_COLORLESS).define('P', ModTags.BRONZE_PLATES)
                 .unlockedBy("has_plate", has(ModTags.BRONZE_PLATES)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.MELTER).pattern("WCW").pattern("PMP").pattern("PBP").define('W', ModBlocks.WINDING).define('C', ModItems.CIRCUIT).define('M', ModBlocks.MACHINE_CASING).define('P', ModTags.STEEL_PLATES)
+                .define('B', Items.MAGMA_BLOCK).unlockedBy("has_casing", has(ModBlocks.MACHINE_CASING)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.FREEZER).pattern("WCW").pattern("PMP").define('W', ModBlocks.WINDING).define('C', ModItems.CIRCUIT).define('M', ModBlocks.MACHINE_CASING).define('P', ModTags.IRON_PLATES)
                 .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.ENGRAVER).pattern("SDS").pattern("CTC").pattern("SMS")

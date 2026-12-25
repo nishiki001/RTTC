@@ -37,6 +37,7 @@
     "rttc:coffee_machine",
     "rttc:popcorn_machine",
     "rttc:freezer",
+    "rttc:melter",
     "rttc:monster_machine",
     "rttc:engraver",
     "rttc:brewing_vat",

@@ -283,6 +283,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         simpleBlockItem(ModBlocks.VAPORIZER.get());
         simpleBlockItem(ModBlocks.TELEPORT_JAMMER.get());
         simpleBlockItem(ModBlocks.FREEZER.get());
+        simpleBlockItem(ModBlocks.MELTER.get());
         cubeAll("passenger_tube", modLoc("block/passenger_tube")).renderType("cutout");
         basicItem(ModItems.COFFEE_BEANS.get());
         basicItem(ModItems.ROASTED_COFFEE_BEANS.get());

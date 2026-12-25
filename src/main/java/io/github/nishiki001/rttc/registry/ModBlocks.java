@@ -133,6 +133,7 @@ import io.github.nishiki001.rttc.content.fountain.FountainJetBlock;
 import io.github.nishiki001.rttc.content.freezer.AirCompressorBlock;
 import io.github.nishiki001.rttc.content.freezer.CryostatBlock;
 import io.github.nishiki001.rttc.content.freezer.FreezerBlock;
+import io.github.nishiki001.rttc.content.freezer.MelterBlock;
 import io.github.nishiki001.rttc.content.fusion.FusionReactorBlock;
 import io.github.nishiki001.rttc.content.games.BowlingPinsBlock;
 import io.github.nishiki001.rttc.content.games.DartBoardBlock;
@@ -479,6 +480,7 @@ public final class ModBlocks {
     public static final DeferredBlock<PopcornMachineBlock> POPCORN_MACHINE = ModRegistries.BLOCKS.register("popcorn_machine", () -> new PopcornMachineBlock(steamMachine().noOcclusion()));
     public static final DeferredBlock<PassengerTubeBlock> PASSENGER_TUBE = ModRegistries.BLOCKS.register("passenger_tube", () -> new PassengerTubeBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS).strength(0.8F)));
     public static final DeferredBlock<FreezerBlock> FREEZER = ModRegistries.BLOCKS.register("freezer", () -> new FreezerBlock(electricMachine()));
+    public static final DeferredBlock<MelterBlock> MELTER = ModRegistries.BLOCKS.register("melter", () -> new MelterBlock(electricMachine()));
     public static final DeferredBlock<MonsterMachineBlock> MONSTER_MACHINE = ModRegistries.BLOCKS.register("monster_machine", () -> new MonsterMachineBlock(electricMachine()));
     public static final DeferredBlock<ExperienceDrainBlock> EXPERIENCE_DRAIN = ModRegistries.BLOCKS.register("experience_drain", () -> new ExperienceDrainBlock(steamMachine()));
     public static final DeferredBlock<EngraverBlock> ENGRAVER = ModRegistries.BLOCKS.register("engraver", () -> new EngraverBlock(electricMachine()));

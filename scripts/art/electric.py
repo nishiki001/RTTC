@@ -1211,7 +1211,22 @@ def monsters(x, y):
     return (226, 38, 28) if x in (5, 6, 9, 10) and y == 6 or x in (6, 9) and y == 7 else (16, 12, 20)
 
 
+def melter(x, y):
+    """The freezer's window, with something hot that drips."""
+    if 3 <= x <= 12 and 12 <= y <= 13:
+        return (250, 170, 50) if 6 <= x <= 9 else (40, 24, 18)
+    if not (2 <= x <= 13 and 2 <= y <= 10):
+        return None
+    if x in (2, 13) or y in (2, 10):
+        return (92, 62, 52)
+    level = {3: 6, 4: 5, 5: 5, 6: 8, 7: 8, 8: 5, 9: 4, 10: 6, 11: 7, 12: 5}[x]
+    if y <= level:
+        return (112, 108, 104) if (x * 3 + y * 5) % 4 else (138, 134, 128)
+    return (255, 226, 120) if y == level + 1 else (246, 146, 36) if (x + y) % 3 else (222, 92, 20)
+
+
 front("freezer_front", freezer)
+front("melter_front", melter)
 front("monster_machine_front", monsters)
 
 ENGRAVER = """

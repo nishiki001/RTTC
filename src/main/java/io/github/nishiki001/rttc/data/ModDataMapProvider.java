@@ -2,6 +2,8 @@ package io.github.nishiki001.rttc.data;
 
 import io.github.nishiki001.rttc.content.biofuel.PlantOil;
 import io.github.nishiki001.rttc.content.export.ExportGoods;
+import io.github.nishiki001.rttc.content.freezer.MelterBlockEntity;
+import io.github.nishiki001.rttc.content.freezer.Melting;
 import io.github.nishiki001.rttc.content.parcel.ParcelOrder;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModFluids;
@@ -21,7 +23,9 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.registries.datamaps.builtin.Strippable;
 
 /** NeoForge's data maps: what our crops are worth in the composter, as much as vanilla's, and how long things burn. */
@@ -119,6 +123,13 @@ public class ModDataMapProvider extends DataMapProvider {
                 .forEach((block, value) -> warmth.add(block.builtInRegistryHolder(), new Warmth(value), false));
         Map.of(Blocks.WATER, -1, Blocks.ICE, -2, Blocks.SNOW_BLOCK, -2, Blocks.POWDER_SNOW, -2, Blocks.PACKED_ICE, -3, Blocks.BLUE_ICE, -4)
                 .forEach((block, value) -> warmth.add(block.builtInRegistryHolder(), new Warmth(value), false));
+        Melting lava = new Melting(Fluids.LAVA, FluidType.BUCKET_VOLUME, MelterBlockEntity.LAVA_SECONDS);
+        builder(Melting.MAP)
+                .add(Items.ICE.builtInRegistryHolder(), new Melting(Fluids.WATER, FluidType.BUCKET_VOLUME, MelterBlockEntity.ICE_SECONDS), false)
+                .add(Items.SNOW_BLOCK.builtInRegistryHolder(), new Melting(Fluids.WATER, FluidType.BUCKET_VOLUME / 2, 1), false)
+                .add(Items.PACKED_ICE.builtInRegistryHolder(), new Melting(Fluids.WATER, 9 * FluidType.BUCKET_VOLUME, 9 * MelterBlockEntity.ICE_SECONDS), false)
+                .add(Tags.Items.STONES, lava, false).add(Tags.Items.COBBLESTONES, lava, false).add(Items.OBSIDIAN.builtInRegistryHolder(), lava, false)
+                .add(Items.NETHERRACK.builtInRegistryHolder(), lava, false).add(ModItems.MOON_ROCK, lava, false);
         builder(Heaviness.MAP)
                 .add(Tags.Items.STONES, new Heaviness(1), false).add(Tags.Items.COBBLESTONES, new Heaviness(1), false).add(Items.STONE_BRICKS.builtInRegistryHolder(), new Heaviness(1), false)
                 .add(Tags.Items.STORAGE_BLOCKS_IRON, new Heaviness(3), false).add(Tags.Items.STORAGE_BLOCKS_COPPER, new Heaviness(3), false).add(ModBlocks.STEEL_BLOCK.asItem().builtInRegistryHolder(), new Heaviness(3), false)

@@ -545,7 +545,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] S. **Weight Drum and Escapement:** storage for shafts, a heavy weight in a deep shaft.
 - [ ] T. **Gas in caves:** vents deep in caves that can be capped, a safety lamp that warns of them, and a flash for who carries a torch (idea; Gemini agrees).
 - [ ] U. **Void Siphon:** in the outer End, for Dragon's Breath.
-- [ ] V. **Melter:** ice to water, stone to lava, by pipe. The opposite of the Freezer.
+- [x] V. **Melter:** ice to water, stone to lava, by pipe. The opposite of the Freezer.
 - [ ] W. **Thumper:** shows on the Hologram Table what is below the ground: oil, bunkers, caves.
 
 ## Milestones

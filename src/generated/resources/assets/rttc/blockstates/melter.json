@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "rttc:block/melter",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "rttc:block/melter"
+    },
+    "facing=south": {
+      "model": "rttc:block/melter",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "rttc:block/melter",
+      "y": 270
+    }
+  }
+}

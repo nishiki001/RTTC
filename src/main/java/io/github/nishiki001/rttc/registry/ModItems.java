@@ -312,6 +312,7 @@ public final class ModItems {
     public static final DeferredItem<BoneMealItem> FERTILIZER = ModRegistries.ITEMS.registerItem("fertilizer", BoneMealItem::new);
     public static final DeferredItem<BlockItem> PASSENGER_TUBE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.PASSENGER_TUBE);
     public static final DeferredItem<BlockItem> FREEZER = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.FREEZER);
+    public static final DeferredItem<BlockItem> MELTER = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MELTER);
     public static final DeferredItem<BlockItem> MONSTER_MACHINE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MONSTER_MACHINE);
     public static final DeferredItem<BlockItem> EXPERIENCE_DRAIN = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.EXPERIENCE_DRAIN);
     public static final DeferredItem<BlockItem> ENGRAVER = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ENGRAVER);

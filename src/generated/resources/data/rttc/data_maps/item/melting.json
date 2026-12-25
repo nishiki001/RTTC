@@ -1,0 +1,44 @@
+{
+  "values": {
+    "#c:cobblestones": {
+      "amount": 1000,
+      "fluid": "minecraft:lava",
+      "seconds": 50
+    },
+    "#c:stones": {
+      "amount": 1000,
+      "fluid": "minecraft:lava",
+      "seconds": 50
+    },
+    "minecraft:ice": {
+      "amount": 1000,
+      "fluid": "minecraft:water",
+      "seconds": 2
+    },
+    "minecraft:netherrack": {
+      "amount": 1000,
+      "fluid": "minecraft:lava",
+      "seconds": 50
+    },
+    "minecraft:obsidian": {
+      "amount": 1000,
+      "fluid": "minecraft:lava",
+      "seconds": 50
+    },
+    "minecraft:packed_ice": {
+      "amount": 9000,
+      "fluid": "minecraft:water",
+      "seconds": 18
+    },
+    "minecraft:snow_block": {
+      "amount": 500,
+      "fluid": "minecraft:water",
+      "seconds": 1
+    },
+    "rttc:moon_rock": {
+      "amount": 1000,
+      "fluid": "minecraft:lava",
+      "seconds": 50
+    }
+  }
+}

@@ -20,6 +20,7 @@ import io.github.nishiki001.rttc.content.export.ExportGoods;
 import io.github.nishiki001.rttc.content.farming.RiceBlock;
 import io.github.nishiki001.rttc.content.field.ForceFields;
 import io.github.nishiki001.rttc.content.flare.FlareItem;
+import io.github.nishiki001.rttc.content.freezer.Melting;
 import io.github.nishiki001.rttc.content.gear.DivingHelmetItem;
 import io.github.nishiki001.rttc.content.gear.ElectricGear;
 import io.github.nishiki001.rttc.content.gear.HangGliderItem;
@@ -94,7 +95,7 @@ public final class RTTC {
         modBus.addListener(Graves::onSetup);
         modBus.addListener((RegisterTicketControllersEvent event) -> List.of(Locomotive.TICKETS, WorldAnchorBlockEntity.TICKETS).forEach(event::register));
         modBus.addListener(ModBlockEntities::registerCapabilities);
-        modBus.addListener((RegisterDataMapTypesEvent event) -> List.of(MonsterBait.MAP, Warmth.MAP, Heaviness.MAP, ParcelOrder.MAP, PlantOil.MAP, ExportGoods.ITEMS, ExportGoods.FLUIDS).forEach(event::register));
+        modBus.addListener((RegisterDataMapTypesEvent event) -> List.of(MonsterBait.MAP, Warmth.MAP, Heaviness.MAP, Melting.MAP, ParcelOrder.MAP, PlantOil.MAP, ExportGoods.ITEMS, ExportGoods.FLUIDS).forEach(event::register));
         modBus.addListener(ClassicWorldPayload::register);
         modBus.addListener(JetpackItem.Jets::register);
         modBus.addListener(Horn::register);

@@ -219,6 +219,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.POCKET_ROOM.get());
                         out.accept(ModItems.MONSTER_MACHINE.get());
                         out.accept(ModItems.FREEZER.get());
+                        out.accept(ModItems.MELTER.get());
                         out.accept(ModItems.PASSENGER_TUBE.get());
                         out.accept(ModItems.COFFEE_MACHINE.get());
                         out.accept(ModItems.POPCORN_MACHINE.get());

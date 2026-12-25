@@ -453,6 +453,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
         raidSiren();
         ModelFile freezer = electricMachine("freezer", "freezer_front"), monsters = electricMachine("monster_machine", "monster_machine_front");
         horizontalBlock(ModBlocks.FREEZER.get(), state -> freezer);
+        ModelFile melter = electricMachine("melter", "melter_front");
+        horizontalBlock(ModBlocks.MELTER.get(), state -> melter);
         horizontalBlock(ModBlocks.MONSTER_MACHINE.get(), state -> monsters);
         ModelFile engraver = electricMachine("engraver", "engraver_front");
         horizontalBlock(ModBlocks.ENGRAVER.get(), state -> engraver);

@@ -37,14 +37,14 @@ public class FluidGeneratorBlock extends FacingElectricBlock {
         /** A bucket is 100 kJ. */
         LAVA("lava_generator", 1000) {
             @Override
-            int ticks(FluidStack fluid) {
+            public int ticks(FluidStack fluid) {
                 return fluid.is(Fluids.LAVA) ? 2 : 0;
             }
         },
         /** A bucket is 600 kJ, or half of it for what the fields give by themselves. A diesel engine gets nearly twice as much out of it. */
         COMBUSTION("combustion_generator", 2000) {
             @Override
-            int ticks(FluidStack fluid) {
+            public int ticks(FluidStack fluid) {
                 return DieselTank.isDiesel(fluid) || fluid.is(ModFluids.KEROSENE.source) ? 6 : fluid.is(ModFluids.ETHANOL.source) || fluid.is(ModFluids.PLANT_OIL.source) ? 3 : 0;
             }
         };
@@ -58,7 +58,7 @@ public class FluidGeneratorBlock extends FacingElectricBlock {
         }
 
         /** How long 1 mB of it burns, or 0. */
-        abstract int ticks(FluidStack fluid);
+        public abstract int ticks(FluidStack fluid);
     }
 
     final Kind kind;

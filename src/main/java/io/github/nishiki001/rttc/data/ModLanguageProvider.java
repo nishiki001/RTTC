@@ -1064,6 +1064,12 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.freezer.full", "No room in front");
         add("message.rttc.freezer.empty", "Needs water, lava or compressed air");
         add("message.rttc.freezer.no_power", "Needs 800 W with 100 V. Buckets: %s of %s");
+        add("block.rttc.melter", "Melter");
+        add("message.rttc.melter.running", "Melts %s");
+        add("message.rttc.melter.empty", "Needs ice, snow or stone");
+        add("message.rttc.melter.full", "The tank must be emptied first");
+        add("message.rttc.melter.no_power", "Needs 4 kW with 100 V");
+        add("jei.rttc.melter", "Melts ice to water in 2 seconds, packed ice to 9 buckets in 18, and stone, cobblestone, netherrack, obsidian or moon rock to a bucket of lava in 50. 4 kW at 100 V. The liquid flows into pipes and tanks on any side.");
         add("block.rttc.monster_machine", "Monster Machine");
         add("jei.rttc.monster_machine", "Put in what a monster drops, and it makes 4 of them out of each item, one in 4 seconds. Needs 1000 V and 16 kW. A redstone signal stops it.");
         add("message.rttc.monster_machine.running", "Next: %s");

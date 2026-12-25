@@ -956,3 +956,9 @@ Since Anton asked for machines, biomes, materials and mechanics instead of vehic
 - **Also:** one water wheel can wind up over night what drives a millstone by day.
 - **How to get it:** treated planks, iron plates, string and iron shafts, long before electricity.
 - **Tried in the game:** half a stack of iron on a tower turned a millstone, and the drum lost just what that took. Not yet: winding it with real water wheels over a night, a shaft of 64 blocks.
+
+### Melter
+- **What:** the opposite of the Freezer: ice and snow to water, stone and netherrack to lava, into pipes and tanks.
+- **Also:** water by pipe on the Moon and Mars, and lava out of a quarry's cobblestone. It costs twice the power that lava gives.
+- **How to get it:** a machine casing, steel plates, windings, a circuit and a magma block.
+- **Tried in the game:** packed ice filled a tank with 9 buckets of water, cobblestone gave a bucket of lava. Not yet: with a real cable, and ice by pipe on the Moon.
