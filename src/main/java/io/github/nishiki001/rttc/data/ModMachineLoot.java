@@ -4,6 +4,7 @@ import io.github.nishiki001.rttc.content.export.ExportDepotBlockEntity;
 import io.github.nishiki001.rttc.content.laser.CoreLaserBlockEntity;
 import io.github.nishiki001.rttc.content.moon.Planet;
 import io.github.nishiki001.rttc.content.raid.RaidSirenBlockEntity;
+import io.github.nishiki001.rttc.content.seafloor.MineralTrapBlockEntity;
 import io.github.nishiki001.rttc.registry.ModItems;
 import java.util.List;
 import java.util.function.BiConsumer;
@@ -29,6 +30,7 @@ record ModMachineLoot(HolderLookup.Provider registries) implements LootTableSubP
         output.accept(CoreLaserBlockEntity.table(Level.OVERWORLD), table(new Ore(Items.COAL, 200, 1, 2), new Ore(Items.RAW_IRON, 220, 1, 1), new Ore(Items.RAW_COPPER, 160, 1, 2),
                 new Ore(ModItems.RAW_TIN, 120, 1, 1), new Ore(Items.REDSTONE, 100, 3, 5), new Ore(Items.LAPIS_LAZULI, 50, 3, 6), new Ore(Items.RAW_GOLD, 60, 1, 1),
                 new Ore(Items.DIAMOND, 20, 1, 1), new Ore(Items.EMERALD, 10, 1, 1), new Ore(ModItems.RAW_URANIUM, 20, 1, 1)));
+        output.accept(MineralTrapBlockEntity.TABLE, table(new Ore(Items.RAW_COPPER, 40, 1, 1), new Ore(Items.RAW_IRON, 30, 1, 1), new Ore(ModItems.RAW_TIN, 12, 1, 1), new Ore(ModItems.SULPHUR, 12, 1, 2), new Ore(Items.RAW_GOLD, 6, 1, 1)));
         for (int rank = 1; rank <= 5; rank++) {
             output.accept(ExportDepotBlockEntity.presents(rank), presents(rank));
         }

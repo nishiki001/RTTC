@@ -245,6 +245,8 @@ import io.github.nishiki001.rttc.content.road.StreetLampBlock;
 import io.github.nishiki001.rttc.content.salt.EvaporatorBlock;
 import io.github.nishiki001.rttc.content.saucer.RadioTelescopeBlock;
 import io.github.nishiki001.rttc.content.scrap.RecyclerBlockEntity;
+import io.github.nishiki001.rttc.content.seafloor.MineralTrapBlock;
+import io.github.nishiki001.rttc.content.seafloor.SmokerVentBlock;
 import io.github.nishiki001.rttc.content.solar.HeliostatBlock;
 import io.github.nishiki001.rttc.content.solar.SolarTowerBlock;
 import io.github.nishiki001.rttc.content.steam.BeamEngineBlock;
@@ -418,6 +420,11 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> SINTER = ModRegistries.BLOCKS.registerSimpleBlock("sinter", BlockBehaviour.Properties.ofFullCopy(Blocks.SANDSTONE));
     public static final DeferredBlock<Block> SALT_CRUST = ModRegistries.BLOCKS.registerSimpleBlock("salt_crust", BlockBehaviour.Properties.of().mapColor(MapColor.QUARTZ).strength(0.6F).sound(SoundType.SAND));
     public static final DeferredBlock<SteamHoodBlock> STEAM_HOOD = ModRegistries.BLOCKS.register("steam_hood", () -> new SteamHoodBlock(steamMachine().noOcclusion()));
+    /** Black smokers on the floor of the deep sea. The vent glows, so that one finds it in the dark. */
+    public static final DeferredBlock<SmokerVentBlock> SMOKER_VENT = ModRegistries.BLOCKS.register("smoker_vent",
+            () -> new SmokerVentBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BEDROCK).mapColor(MapColor.COLOR_BLACK).lightLevel(state -> 12).noLootTable()));
+    public static final DeferredBlock<Block> SMOKER_STONE = ModRegistries.BLOCKS.registerSimpleBlock("smoker_stone", BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).mapColor(MapColor.COLOR_BLACK));
+    public static final DeferredBlock<MineralTrapBlock> MINERAL_TRAP = ModRegistries.BLOCKS.register("mineral_trap", () -> new MineralTrapBlock(steamMachine().noOcclusion()));
     public static final DeferredBlock<SmokestackBlock> SMOKESTACK = ModRegistries.BLOCKS.register("smokestack", () -> new SmokestackBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS).noOcclusion()));
     public static final DeferredBlock<SteamEngineBlock> STEAM_ENGINE = ModRegistries.BLOCKS.register("steam_engine",
             () -> new SteamEngineBlock(steamMachine().noOcclusion()));

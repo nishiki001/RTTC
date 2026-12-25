@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "tag": "c:plates/bronze"
+    },
+    "C": {
+      "item": "rttc:bronze_casing"
+    },
+    "I": {
+      "item": "minecraft:iron_bars"
+    },
+    "W": {
+      "tag": "minecraft:wool"
+    }
+  },
+  "pattern": [
+    "BIB",
+    "WCW",
+    "BIB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:mineral_trap"
+  }
+}

@@ -173,6 +173,7 @@ import io.github.nishiki001.rttc.content.road.WorkVehicle;
 import io.github.nishiki001.rttc.content.salt.EvaporatorBlockEntity;
 import io.github.nishiki001.rttc.content.saucer.RadioTelescopeBlockEntity;
 import io.github.nishiki001.rttc.content.scrap.RecyclerBlockEntity;
+import io.github.nishiki001.rttc.content.seafloor.MineralTrapBlockEntity;
 import io.github.nishiki001.rttc.content.solar.HeliostatBlockEntity;
 import io.github.nishiki001.rttc.content.solar.SolarTowerBlockEntity;
 import io.github.nishiki001.rttc.content.steam.BeamEngineBlockEntity;
@@ -273,6 +274,8 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(SmokestackBlockEntity::new, ModBlocks.SMOKESTACK.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SteamHoodBlockEntity>> STEAM_HOOD = ModRegistries.BLOCK_ENTITY_TYPES.register("steam_hood",
             () -> BlockEntityType.Builder.of(SteamHoodBlockEntity::new, ModBlocks.STEAM_HOOD.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MineralTrapBlockEntity>> MINERAL_TRAP = ModRegistries.BLOCK_ENTITY_TYPES.register("mineral_trap",
+            () -> BlockEntityType.Builder.of(MineralTrapBlockEntity::new, ModBlocks.MINERAL_TRAP.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BoilerBlockEntity>> BOILER =
             ModRegistries.BLOCK_ENTITY_TYPES.register("boiler",
                     () -> BlockEntityType.Builder.of(BoilerBlockEntity::new, ModBlocks.BOILER.get()).build(null));
@@ -857,6 +860,7 @@ public final class ModBlockEntities {
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, BOILER.get(), (boiler, side) -> boiler.water);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, STEAM_ENGINE.get(), (engine, side) -> engine.steamInlet(side));
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, STEAM_HOOD.get(), (hood, side) -> side == Direction.DOWN ? null : hood.outlet);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, MINERAL_TRAP.get(), (trap, side) -> trap.items);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, PUMP.get(), // holds nothing, but pipes connect to it
                 (pump, side) -> side == Direction.DOWN ? null : EmptyFluidHandler.INSTANCE);
         event.registerBlock(Capabilities.FluidHandler.BLOCK,

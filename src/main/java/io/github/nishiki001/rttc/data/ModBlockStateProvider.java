@@ -498,6 +498,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(ModBlocks.URANIUM_ORE.get());
         simpleBlock(ModBlocks.SULPHUR_ORE.get());
         simpleBlock(ModBlocks.SINTER.get());
+        simpleBlock(ModBlocks.SMOKER_STONE.get());
+        simpleBlock(ModBlocks.SMOKER_VENT.get(), models().cubeBottomTop("smoker_vent", modLoc("block/smoker_stone"), modLoc("block/smoker_stone"), modLoc("block/smoker_vent")));
         simpleBlock(ModBlocks.SALT_CRUST.get());
         simpleBlock(ModBlocks.BAUXITE.get());
         simpleBlock(ModBlocks.ALUMINIUM_BLOCK.get());
@@ -3131,6 +3133,11 @@ public class ModBlockStateProvider extends BlockStateProvider {
         box(model, "#metal", 5, 9, 5, 11, 14, 11);
         box(model, "#metal", 4, 14, 4, 12, 16, 12);
         simpleBlock(ModBlocks.STEAM_HOOD.get(), model);
+        BlockModelBuilder trap = part("mineral_trap", "bronze_casing").texture("filter", modLoc("block/mineral_filter"));
+        box(trap, "#metal", 0, 0, 0, 16, 3, 16);
+        box(trap, "#filter", 1, 3, 1, 15, 13, 15);
+        box(trap, "#metal", 0, 13, 0, 16, 16, 16);
+        simpleBlock(ModBlocks.MINERAL_TRAP.get(), trap);
     }
 
     private void whistle() {

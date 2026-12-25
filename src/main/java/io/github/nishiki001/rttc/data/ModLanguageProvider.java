@@ -565,6 +565,13 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.steam_hood.running", "Catches %s mB of steam a second");
         add("message.rttc.steam_hood.full", "Full of steam");
         add("message.rttc.steam_hood.no_vent", "Put it on the vent of a hot spring");
+        add("block.rttc.smoker_vent", "Smoker Vent");
+        add("block.rttc.smoker_stone", "Smoker Stone");
+        add("block.rttc.mineral_trap", "Mineral Trap");
+        add("message.rttc.mineral_trap.running", "Catches a piece of metal every %s seconds");
+        add("message.rttc.mineral_trap.no_vent", "Put it on top of a black smoker, on the floor of the deep sea");
+        add("message.rttc.mineral_trap.dry", "It must stand in water");
+        add("jei.rttc.mineral_trap", "Put it on the Smoker Vent on top of a black smoker, on the floor of the deep sea. Every 20 seconds it catches raw copper, iron, tin or gold, or sulphur, for ever and without power. It must stand in water, and it hands everything to a pipe or chest on top of it.");
         add("jei.rttc.steam_hood", "Put it on the Steam Vent under the middle of a hot spring. It gives 200 mB of steam a second, as much as a Boiler, without coal or water. What uses the steam touches the hood or gets it through fluid pipes.");
         add("tooltip.rttc.diving_helmet", "Air for %s:%s");
         add("tooltip.rttc.rock_drill", "%s of %s mB steam");

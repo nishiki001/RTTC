@@ -8,6 +8,7 @@ import io.github.nishiki001.rttc.content.geothermal.HotSpringFeature;
 import io.github.nishiki001.rttc.content.moon.VolcanoFeature;
 import io.github.nishiki001.rttc.content.oil.OilWellFeature;
 import io.github.nishiki001.rttc.content.salt.SaltFlatFeature;
+import io.github.nishiki001.rttc.content.seafloor.BlackSmokerFeature;
 import io.github.nishiki001.rttc.world.classic.ClassicBiomeSource;
 import io.github.nishiki001.rttc.world.classic.ClassicTerrain;
 import net.minecraft.world.level.levelgen.feature.Feature;
@@ -22,6 +23,7 @@ public final class ModWorldgen {
 
     public static final DeferredHolder<Feature<?>, OilWellFeature> OIL_WELL = ModRegistries.FEATURES.register("oil_well", OilWellFeature::new);
     public static final DeferredHolder<Feature<?>, HotSpringFeature> HOT_SPRING = ModRegistries.FEATURES.register("hot_spring", HotSpringFeature::new);
+    public static final DeferredHolder<Feature<?>, BlackSmokerFeature> BLACK_SMOKER = ModRegistries.FEATURES.register("black_smoker", BlackSmokerFeature::new);
     public static final DeferredHolder<Feature<?>, SaltFlatFeature> SALT_FLAT = ModRegistries.FEATURES.register("salt_flat", SaltFlatFeature::new);
     public static final DeferredHolder<Feature<?>, CraterFeature> CRATER = ModRegistries.FEATURES.register("crater", CraterFeature::new);
     public static final DeferredHolder<Feature<?>, VolcanoFeature> VOLCANO = ModRegistries.FEATURES.register("volcano", VolcanoFeature::new);

@@ -925,3 +925,10 @@ Since Anton asked for machines, biomes, materials and mechanics instead of vehic
 - **Also:** the End is good for something now: it takes shulker shells and chorus fruit.
 - **How to get it:** right-click to go in; the door in the wall leads out again.
 - **Tried in the game:** in, out again, and raw iron from a hopper outside at the port inside. The block was taken away with somebody inside and put down elsewhere: the way out led to the old place, then to the new one. Not yet: a whole workshop on real cables, two players, saving and loading a world.
+
+### Black smokers
+- **What:** glowing chimneys on the floor of the deep ocean. A Mineral Trap on top catches copper, iron, tin, gold and sulphur for ever, without power.
+- **Also:** a reason to dive, to drain a room under water and to live down there.
+- **How to get it:** look for a light on the floor of a deep ocean; the trap takes bronze, iron bars and wool.
+- **Tried in the game:** a real group of five in the deep sea of a Classic world, and a trap that put sulphur into the chest above it. The first try showed that a Classic sea is only 20 deep, so hardly any were built; now they need 12 blocks of water. Not yet: diving there in survival, a normal world's ocean, pipes on several traps.
+- **Tests:** the Asteroid Catcher's test sometimes failed because it looked before the far chunks were running; it waits now. The Horse Mill's test for its lead failed once with only one of two leads found, and then not in 60 repeats. Not explained.

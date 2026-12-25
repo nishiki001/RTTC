@@ -47,8 +47,8 @@ public final class CatcherTests {
         h.startSequence().thenExecuteAfter(110, () -> {
             h.assertTrue(says(catcher, "elsewhere") && catcher.progress(0) == 0, "there are no rocks here");
             catcher.anywhere = true;
-        }).thenExecuteAfter(110, () -> {
-            h.assertTrue(says(catcher, "no_sky") && catcher.progress(0) == 0, "there is a roof");
+        }).thenWaitUntil(() -> h.assertTrue(says(catcher, "no_sky"), "there is a roof")).thenExecute(() -> { // the chunks may take a while to tick
+            h.assertTrue(catcher.progress(0) == 0, "not under a roof");
             h.setBlock(roof, Blocks.AIR);
             for (int slot = 0; slot <= AsteroidCatcherBlockEntity.SLOTS - AsteroidCatcherBlockEntity.ROOM; slot++) {
                 catcher.items.setStackInSlot(slot, new ItemStack(Items.STONE, FULL));
