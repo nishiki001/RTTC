@@ -762,3 +762,4 @@
 - 2026-12-25: **Sauna:** the closed room is the one of the Oxygen Vent (`AirRoom`), the fire that of the hot tub. How long somebody has sweated is only the length of a mob effect, which vanilla saves and shows.
 - 2026-12-25: **Theremin:** every client works out the tone by itself from who stands near and where they look, so nothing is sent and the server does nothing. Its tone is our first looping sound.
 - 2026-12-25: **Vault Door:** no `GateBlock`, because it has one size and is one item: nine parts that hold each other as the halves of a door do, and a block entity in the middle, which only ticks while it is open or moves. While it swings one can walk through, and it only gets solid when nobody is in it.
+- 2026-12-25: **Motorbike:** it moves on in the same tick when vanilla has stopped it at the second step of some stairs, and only so it is fast enough up there to jump. The car keeps vanilla's way: it is made for roads.

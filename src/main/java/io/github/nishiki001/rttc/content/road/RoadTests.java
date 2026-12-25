@@ -36,6 +36,7 @@ import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.FarmBlock;
 import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.ChestType;
@@ -942,5 +943,23 @@ public final class RoadTests {
             engine.discard();
             h.succeed();
         });
+    }
+
+    /** Up the stairs and off their end: much higher than they are, and it lands without harm. */
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void motorbikeJumps(GameTestHelper h) {
+        floor(h, Blocks.STONE);
+        for (int z = 3; z <= 4; z++) {
+            for (int i = 0; i < 2; i++) {
+                h.setBlock(new BlockPos(3 + i, 2 + i, z), Blocks.OAK_STAIRS.defaultBlockState().setValue(StairBlock.FACING, Direction.EAST));
+            }
+        }
+        Motorbike bike = VehicleItem.at(ModEntities.MOTORBIKE.get(), h.getLevel(), h.absoluteVec(new Vec3(0.8, 2, 4)), -90);
+        h.getLevel().addFreshEntity(bike);
+        bike.setOnGround(true);
+        bike.setDeltaMovement(0.8, 0, 0);
+        h.assertFalse(bike.causeFallDamage(9, 1, h.getLevel().damageSources().fall()), "good springs");
+        double top = h.absolutePos(new BlockPos(0, 4, 0)).getY();
+        h.succeedWhen(() -> h.assertTrue(bike.getY() > top + 0.5 && !bike.onGround(), "should fly, is " + (bike.getY() - top) + " above the stairs"));
     }
 }

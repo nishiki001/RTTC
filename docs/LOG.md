@@ -797,3 +797,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** from outside only a signal opens it, such as a keypad; from inside a right-click will do. Explosions don't break it.
 - **How to get it:** steel blocks and plates, a steel door and a steel gearbox.
 - **Tried in the game:** placed by hand in a wall and opened with redstone; the swing looks right from both sides. Not yet: a real keypad code on it, several players, and a nuke.
+
+### Motorbike
+- **What:** for two, faster than the car and better off the road. It leans into turns.
+- **Also:** it jumps where a ramp of stairs or slabs ends, and lands softly from up to 10 blocks.
+- **How to get it:** a bicycle, steel plates, a piston, leather and coal blocks. It burns diesel.
+- **Tried in the game:** ridden along a road at full speed, up a ramp of stairs and far through the air. Not yet: two people on it, a slow connection, and a race against the car.

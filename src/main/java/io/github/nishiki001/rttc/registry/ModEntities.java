@@ -40,6 +40,7 @@ import io.github.nishiki001.rttc.content.road.Bulldozer;
 import io.github.nishiki001.rttc.content.road.FireEngine;
 import io.github.nishiki001.rttc.content.road.Helicopter;
 import io.github.nishiki001.rttc.content.road.Hovercraft;
+import io.github.nishiki001.rttc.content.road.Motorbike;
 import io.github.nishiki001.rttc.content.road.Mower;
 import io.github.nishiki001.rttc.content.road.RoadCar;
 import io.github.nishiki001.rttc.content.road.Trailer;
@@ -101,6 +102,8 @@ public final class ModEntities {
             () -> EntityType.Builder.<Helicopter>of(Helicopter::new, MobCategory.MISC).sized(Helicopter.WIDTH, Helicopter.HEIGHT).clientTrackingRange(12).build("helicopter"));
     public static final DeferredHolder<EntityType<?>, EntityType<FireEngine>> FIRE_ENGINE = ModRegistries.ENTITY_TYPES.register("fire_engine",
             () -> EntityType.Builder.<FireEngine>of(FireEngine::new, MobCategory.MISC).sized(FireEngine.WIDTH, FireEngine.HEIGHT).clientTrackingRange(10).build("fire_engine"));
+    public static final DeferredHolder<EntityType<?>, EntityType<Motorbike>> MOTORBIKE = ModRegistries.ENTITY_TYPES.register("motorbike",
+            () -> EntityType.Builder.<Motorbike>of(Motorbike::new, MobCategory.MISC).sized(Motorbike.WIDTH, Motorbike.HEIGHT).clientTrackingRange(10).build("motorbike"));
     public static final DeferredHolder<EntityType<?>, EntityType<Biplane>> BIPLANE = ModRegistries.ENTITY_TYPES.register("biplane",
             () -> EntityType.Builder.<Biplane>of(Biplane::new, MobCategory.MISC).sized(Biplane.WIDTH, Biplane.HEIGHT).clientTrackingRange(12).build("biplane"));
     public static final DeferredHolder<EntityType<?>, EntityType<Hovercraft>> HOVERCRAFT = ModRegistries.ENTITY_TYPES.register("hovercraft",

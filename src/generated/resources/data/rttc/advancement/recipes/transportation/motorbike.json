@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_bicycle": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:bicycle"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "rttc:motorbike"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_bicycle"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "rttc:motorbike"
+    ]
+  }
+}

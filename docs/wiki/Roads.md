@@ -36,6 +36,21 @@ What [asphalt](Oil.md#what-else) is really for.
 - **Right-click with any dye** to paint it.
 - Hit it a few times to pick it up. It keeps its colour and its diesel.
 
+## Motorbike
+
+![A motorbike jumps off a ramp](images/motorbike.png)
+
+| | | |
+|---|---|---|
+| | Leather | |
+| Steel Plate | Piston | Steel Plate |
+| Block of Coal | Bicycle | Block of Coal |
+
+**Faster than the car, narrower, and better off the road:** 22 blocks a second on asphalt and 10 anywhere else. It takes two, one behind the other. Fuel, paint and everything else work as with the [road car](#road-car).
+
+- **It jumps.** Build a ramp of **stairs or slabs**, two blocks wide or more, and go up it at full speed. Where it ends the bike takes off, and the steeper the ramp the higher.
+- In the air you can't steer. It lands softly from up to **10 blocks**.
+
 ## Hovercraft
 
 ![Three hovercraft at a lake](images/hovercraft.png)

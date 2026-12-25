@@ -38,7 +38,7 @@ final class BicycleRenderer extends EntityRenderer<Bicycle> {
             pose.mulPose(Axis.ZP.rotationDegrees(steer * LEAN));
         } // else it stands on its own; it has always done that
         double r = Bicycle.RADIUS;
-        wheel(draw, pose, AXLE, wheels, dark, iron);
+        wheel(draw, pose, AXLE, wheels, r, 0.035, 0.07, dark, iron);
         tube(draw, pose, paint, colour, r, AXLE, 0.4, 0.12); // from the back axle to the pedals
         tube(draw, pose, paint, colour, 0.4, 0.12, 0.92, 0.28); // up to the saddle
         tube(draw, pose, paint, colour, r, AXLE, 0.85, 0.26);
@@ -59,7 +59,7 @@ final class BicycleRenderer extends EntityRenderer<Bicycle> {
         pose.translate(0, 0, -AXLE + 0.12); // what the handlebar turns
         pose.mulPose(Axis.YP.rotationDegrees(steer));
         pose.translate(0, 0, AXLE - 0.12);
-        wheel(draw, pose, -AXLE, wheels, dark, iron);
+        wheel(draw, pose, -AXLE, wheels, r, 0.035, 0.07, dark, iron);
         for (int side = -1; side <= 1; side += 2) {
             pose.pushPose();
             pose.translate(side * 0.09, 0, 0);
@@ -75,18 +75,19 @@ final class BicycleRenderer extends EntityRenderer<Bicycle> {
         super.render(bicycle, yaw, partialTick, pose, buffers, light);
     }
 
-    private static void wheel(Cuboids draw, PoseStack pose, double at, float turned, TextureAtlasSprite dark, TextureAtlasSprite iron) {
-        double r = Bicycle.RADIUS, half = r * Math.tan(Math.PI / SEGMENTS);
+    /** One that rolls along: r and side are half of its size, and tyre is how thick that is. */
+    static void wheel(Cuboids draw, PoseStack pose, double at, float turned, double r, double side, double tyre, TextureAtlasSprite dark, TextureAtlasSprite iron) {
+        double half = r * Math.tan(Math.PI / SEGMENTS);
         pose.pushPose();
         pose.translate(0, r, at);
         pose.mulPose(Axis.XP.rotation(-turned));
-        draw.box(iron, WHITE, -0.09, -0.04, -0.04, 0.09, 0.04, 0.04);
+        draw.box(iron, WHITE, -side - 0.055, -0.04, -0.04, side + 0.055, 0.04, 0.04);
         for (int i = 0; i < SEGMENTS; i++) {
             pose.pushPose();
             pose.mulPose(Axis.XP.rotation(i * Mth.TWO_PI / SEGMENTS));
-            draw.box(dark, WHITE, -0.035, r - 0.07, -half, 0.035, r, half);
+            draw.box(dark, WHITE, -side, r - tyre, -half, side, r, half);
             if (i < SPOKES * 2 && i % 2 == 0) {
-                draw.box(iron, WHITE, -0.01, 0.07 - r, -0.01, 0.01, r - 0.07, 0.01);
+                draw.box(iron, WHITE, -0.01, tyre - r, -0.01, 0.01, r - tyre, 0.01);
             }
             pose.popPose();
         }
@@ -94,7 +95,7 @@ final class BicycleRenderer extends EntityRenderer<Bicycle> {
     }
 
     /** Between two places in the middle plane, each with its height first. */
-    private static void tube(Cuboids draw, PoseStack pose, TextureAtlasSprite sprite, int colour, double y0, double z0, double y1, double z1) {
+    static void tube(Cuboids draw, PoseStack pose, TextureAtlasSprite sprite, int colour, double y0, double z0, double y1, double z1) {
         double length = Math.hypot(y1 - y0, z1 - z0);
         pose.pushPose();
         pose.translate(0, y0, z0);

@@ -886,6 +886,9 @@ public class ModLanguageProvider extends LanguageProvider {
         add("item.rttc.bicycle", "Bicycle");
         add("entity.rttc.bicycle", "Bicycle");
         add("jei.rttc.bicycle", "Needs no fuel. 11 blocks a second on stone, planks and paths, and a bit faster than running anywhere else, but much less tiring. A friend can sit on the back. The horn key rings its bell. Dye it in any colour.");
+        add("item.rttc.motorbike", "Motorbike");
+        add("entity.rttc.motorbike", "Motorbike");
+        add("jei.rttc.motorbike", "For two, and it burns diesel like the car. 22 blocks a second on asphalt and 10 anywhere else. Drive up some stairs or slabs at full speed, and it jumps where they end. It lands softly from up to 10 blocks.");
         add("item.rttc.walker", "Walker");
         add("entity.rttc.walker", "Walker");
         add("jei.rttc.walker", "A machine on two legs, for one. It walks where you look, steps over two blocks, jumps, and walks on the ground of the sea. Falls don't hurt you, but monsters where it lands. The horn key is its fist. Burns diesel, and takes dye.");
