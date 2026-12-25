@@ -1098,3 +1098,9 @@ Since Anton asked for machines, biomes, materials and mechanics instead of vehic
 - **Also:** elsewhere lava is too thick, so it stands still.
 - **How to get it:** fire bricks, steel, a magma block; then machine casings and nether bricks.
 - **Tried in the game:** on the shore of the real lava sea with a millstone on its shaft, 8000 Nm. One block too far inland it stood still and said why.
+
+### Rising air
+- **What:** hot air lifts a hang glider: over campfires, lava, magma and the volcano. Fly in circles to go up.
+- **Also:** with hay under a campfire twice as high, so a row of them is a way through the air.
+- **How to get it:** a hang glider and a campfire.
+- **Tried in the game:** circles over a campfire on hay, from 4 to 20 blocks up in about 10 seconds. Not yet: with the mouse, over a volcano, and how it looks to a second player (the wing may vanish for them while one rises).

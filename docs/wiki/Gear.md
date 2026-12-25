@@ -135,7 +135,24 @@ A Crafting Table, a Leather and a String. **Right-click with it, and a crafting 
 | Leather | Iron Plate | Leather |
 | Stick | | Stick |
 
-**Hold it in either hand while you fall**: it stops the fall within a few blocks and carries you where you look, 9 blocks a second, while you sink slowly. From a height of 10 blocks you get about 50 blocks far. Jump off a cliff, a [balloon](Balloon.md) or a [launch pad](Factory.md#launch-pad), or let the [steam cannon](Steam.md#steam-cannon) shoot you. It never lifts you, and it doesn't work in water or [on the Moon](Moon.md), where there is no air.
+**Hold it in either hand while you fall**: it stops the fall within a few blocks and carries you where you look, 9 blocks a second, while you sink slowly. From a height of 10 blocks you get about 50 blocks far. Jump off a cliff, a [balloon](Balloon.md) or a [launch pad](Factory.md#launch-pad), or let the [steam cannon](Steam.md#steam-cannon) shoot you. It doesn't work in water or [on the Moon](Moon.md), where there is no air.
+
+### Rising Air
+
+![Up from a campfire on a hay bale](images/rising_air.png)
+
+**Hot air carries a hang glider up**, 6 blocks a second. Fly over something hot, or jump beside it with the glider in your hand, and **turn in circles** to stay above it.
+
+| Up to | Over |
+|---|---|
+| 16 blocks | a Campfire, a Fire, a Magma Block |
+| 24 blocks | a Soul Campfire, Soul Fire |
+| 32 blocks | Lava, or a Campfire on a Hay Bale |
+| 48 blocks | a Soul Campfire on a Hay Bale |
+
+- It carries you when the heat is at most 4 blocks to the side, with only air in between.
+- So a row of campfires on hay bales, about 150 blocks apart, is a **way through the air** that costs almost nothing. Smoke shows where the next one is.
+- Lakes of lava, the crater of a [volcano](Volcano.md) and the lava sea of the Nether carry you as well, as long as you stay above them.
 
 ## Pogo Stick
 

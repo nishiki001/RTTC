@@ -585,7 +585,7 @@ Ideas talked over with Gemini. Dropped: gas vents in the Nether (gas in caves do
 Ideas talked over with Gemini. Dropped: frozen gas in the snow (gas in caves does that already), a mycelium that turns waste into something useful (the Fermenter does).
 - [x] A. **Tremor Fern** in the jungle: feels footsteps and gives a redstone signal. Classic worlds have no sculk.
 - [x] B. **Lava Wheel** in the lava sea of the Nether: power on shafts where there is neither water nor wind.
-- [ ] C. **Updrafts** in the windswept hills: a hang glider climbs there, and wind turbines make more.
+- [x] C. **Rising air:** campfires, lava and the volcano carry a hang glider up. Better than fixed places in the hills, because players can build them.
 - [ ] D. **Helium for the Force Field Projector:** holds even the Wither.
 
 ## Milestones

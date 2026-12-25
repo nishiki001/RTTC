@@ -59,6 +59,7 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.RepeaterBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -615,6 +616,34 @@ public final class GearTests {
         player.setOnGround(false);
         player.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
         h.assertFalse(HangGliderItem.glides(player), "not without it");
+        h.succeed();
+    }
+
+    /** Over a campfire, twice as high with hay under it. Not over one that is out, nor through a roof. */
+    @GameTest(template = "empty", skyAccess = true)
+    public static void hotAirLiftsAGlider(GameTestHelper h) {
+        BlockPos fire = new BlockPos(3, 2, 3);
+        h.setBlock(fire, Blocks.CAMPFIRE.defaultBlockState().setValue(CampfireBlock.LIT, false));
+        Vec3 near = Vec3.atBottomCenterOf(h.absolutePos(fire.offset(1, 16, 2))), high = near.add(0, 16, 0);
+        h.assertFalse(RisingAir.carries(h.getLevel(), near), "the fire is out");
+        h.setBlock(fire, Blocks.CAMPFIRE);
+        h.assertTrue(RisingAir.carries(h.getLevel(), near) && !RisingAir.carries(h.getLevel(), near.add(0, 1, 0)), "16 blocks high");
+        h.assertFalse(RisingAir.carries(h.getLevel(), near.add(RisingAir.WIDE, 0, 0)), "too far to the side");
+        h.setBlock(fire, Blocks.CAMPFIRE.defaultBlockState().setValue(CampfireBlock.SIGNAL_FIRE, true));
+        h.assertTrue(RisingAir.carries(h.getLevel(), high) && !RisingAir.carries(h.getLevel(), high.add(0, 1, 0)), "32 with hay");
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        player.setPos(near);
+        player.setOnGround(false);
+        player.yo = player.getY() + 0.1;
+        player.tickCount = RisingAir.INTERVAL;
+        HangGliderItem.onPlayerTick(new PlayerTickEvent.Post(player));
+        h.assertFalse(player.hasEffect(MobEffects.LEVITATION), "without a glider it carries nobody");
+        player.setItemInHand(InteractionHand.MAIN_HAND, ModItems.HANG_GLIDER.toStack());
+        HangGliderItem.onPlayerTick(new PlayerTickEvent.Post(player));
+        player.yo = player.getY() - 0.3;
+        h.assertTrue(player.hasEffect(MobEffects.LEVITATION) && HangGliderItem.glides(player), "goes up, and still glides");
+        BlockPos.betweenClosed(fire.offset(-1, 2, -1), fire.offset(1, 2, 1)).forEach(pos -> h.setBlock(pos, Blocks.GLASS));
+        h.assertFalse(RisingAir.carries(h.getLevel(), near), "not through a roof");
         h.succeed();
     }
 

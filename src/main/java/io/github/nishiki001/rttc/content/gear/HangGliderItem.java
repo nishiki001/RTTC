@@ -6,6 +6,7 @@ import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -13,7 +14,7 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
-/** Whoever holds it in either hand while falling glides forwards instead. Needs air, so it is no use on the Moon or Mars. */
+/** Whoever holds it in either hand while falling glides forwards instead, and goes up in {@link RisingAir}. Needs air, so it is no use on the Moon or Mars. */
 public class HangGliderItem extends Item {
     /** In blocks a tick. More than {@link Player}s may sink before the server takes them for cheats who fly. */
     public static final double SINK = 0.08;
@@ -28,7 +29,7 @@ public class HangGliderItem extends Item {
 
     /** On both sides. */
     public static boolean glides(Player player) {
-        return player.isHolding(ModItems.HANG_GLIDER.get()) && !player.onGround() && speed(player) < 0 && !player.isInWaterOrBubble() && !player.isInLava() && !player.isPassenger()
+        return player.isHolding(ModItems.HANG_GLIDER.get()) && !player.onGround() && (speed(player) < 0 || player.hasEffect(MobEffects.LEVITATION)) && !player.isInWaterOrBubble() && !player.isInLava() && !player.isPassenger()
                 && !player.isSpectator() && !player.isFallFlying() && !player.getAbilities().flying && !player.onClimbable() && Planet.of(player.level()) == null;
     }
 
@@ -47,6 +48,7 @@ public class HangGliderItem extends Item {
             if (speed(player) > SOFT) {
                 player.resetFallDistance();
             }
+            RisingAir.lift(player);
         } else if (player.isLocalPlayer()) {
             steer(player);
         }
