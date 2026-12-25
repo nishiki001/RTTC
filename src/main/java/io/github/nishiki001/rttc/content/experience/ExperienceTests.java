@@ -7,14 +7,25 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.entity.item.ItemEntity;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.registry.ModBlocks;
+import java.util.List;
+import java.util.Set;
+import java.util.stream.IntStream;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.EnchantedBookItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.item.enchantment.EnchantmentInstance;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -86,6 +97,80 @@ public final class ExperienceTests {
         ExperienceDrainBlockEntity again = h.getBlockEntity(PLACE);
         again.applyComponentsFromItemStack(stack);
         h.assertTrue(again.tank.getFluidAmount() == 5000, "should keep it, has " + again.tank.getFluidAmount());
+        h.succeed();
+    }
+
+    private static EngraverBlockEntity engraver(GameTestHelper h, int points) {
+        BlockPos pos = new BlockPos(3, 2, 3);
+        h.setBlock(pos, ModBlocks.ENGRAVER.get());
+        EngraverBlockEntity machine = h.getBlockEntity(pos);
+        machine.tank.setFluid(new FluidStack(ModFluids.EXPERIENCE.source, points * Experience.POINT));
+        return machine;
+    }
+
+    private static void work(GameTestHelper h, EngraverBlockEntity machine, int rounds) {
+        for (int i = 0; i < rounds * EngraverBlockEntity.SECONDS; i++) {
+            machine.energy.set(2 * EngraverBlockEntity.WATTS);
+            machine.second(h.getLevel());
+        }
+    }
+
+    private static List<ItemStack> made(EngraverBlockEntity machine) {
+        return IntStream.range(0, EngraverBlockEntity.OUTPUTS).mapToObj(machine.out::getStackInSlot).filter(stack -> !stack.isEmpty()).toList();
+    }
+
+    private static Holder<Enchantment> enchantment(GameTestHelper h, ResourceKey<Enchantment> key) {
+        return h.getLevel().registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(key);
+    }
+
+    /** One book out of a stack for three lapis, and no more than the experience lasts. */
+    @GameTest(template = "empty")
+    public static void engraverEnchants(GameTestHelper h) {
+        EngraverBlockEntity machine = engraver(h, 2 * EngraverBlockEntity.ENGRAVE - 1);
+        h.assertTrue(machine.items.insertItem(0, new ItemStack(Items.DIRT), false).getCount() == 1 && machine.items.insertItem(1, new ItemStack(Items.BOOK), false).getCount() == 1, "no dirt, and lapis beside it");
+        h.assertTrue(machine.items.insertItem(0, new ItemStack(Items.BOOK, 5), false).isEmpty() && machine.items.insertItem(1, new ItemStack(Items.LAPIS_LAZULI, 7), false).isEmpty(), "books and lapis");
+        machine.second(h.getLevel());
+        h.assertTrue(machine.items.getStackInSlot(0).getCount() == 5 && made(machine).isEmpty(), "nothing without power");
+        work(h, machine, 3);
+        List<ItemStack> made = made(machine);
+        h.assertTrue(made.size() == 1 && made.getFirst().is(Items.ENCHANTED_BOOK) && !EnchantmentHelper.getEnchantmentsForCrafting(made.getFirst()).isEmpty(), "one book, made " + made);
+        h.assertTrue(machine.item.stack().getCount() == 4 && machine.supply.stack().getCount() == 4 && machine.tank.getFluidAmount() == (EngraverBlockEntity.ENGRAVE - 1) * Experience.POINT, "for its price");
+        ItemStack pick = new ItemStack(Items.DIAMOND_PICKAXE);
+        pick.setDamageValue(100);
+        machine.item.setStackInSlot(0, pick);
+        machine.tank.fill(new FluidStack(ModFluids.EXPERIENCE.source, 1000), IFluidHandler.FluidAction.EXECUTE);
+        work(h, machine, 1);
+        ItemStack better = made(machine).getLast();
+        h.assertTrue(better.is(Items.DIAMOND_PICKAXE) && better.isEnchanted() && better.getDamageValue() == 100, "a pickaxe, as worn as before");
+        h.assertFalse(machine.item.isItemValid(0, better), "not twice");
+        h.succeed();
+    }
+
+    /** Each on a book of its own, with its level. The curse and the wear stay. */
+    @GameTest(template = "empty")
+    public static void engraverLiftsOff(GameTestHelper h) {
+        EngraverBlockEntity machine = engraver(h, 2 * EngraverBlockEntity.LIFT);
+        machine.change();
+        ItemStack sword = new ItemStack(Items.IRON_SWORD);
+        h.assertFalse(machine.item.isItemValid(0, sword), "nothing on it");
+        sword.setDamageValue(50);
+        sword.enchant(enchantment(h, Enchantments.SHARPNESS), 4);
+        sword.enchant(enchantment(h, Enchantments.MENDING), 1);
+        sword.enchant(enchantment(h, Enchantments.VANISHING_CURSE), 1);
+        h.assertTrue(machine.items.insertItem(0, sword, false).isEmpty() && machine.items.insertItem(1, new ItemStack(Items.BOOK, 3), false).isEmpty(), "takes both");
+        work(h, machine, 1);
+        h.assertTrue(made(machine).size() == 1 && machine.item.stack().isEnchanted(), "one after the other");
+        work(h, machine, 3);
+        List<ItemStack> made = made(machine);
+        h.assertTrue(made.size() == 3 && machine.item.stack().isEmpty() && machine.supply.stack().getCount() == 1 && machine.tank.isEmpty(), "two books and the sword, made " + made);
+        h.assertTrue(made.stream().anyMatch(book -> EnchantmentHelper.getEnchantmentsForCrafting(book).getLevel(enchantment(h, Enchantments.SHARPNESS)) == 4)
+                && made.stream().anyMatch(book -> EnchantmentHelper.getEnchantmentsForCrafting(book).getLevel(enchantment(h, Enchantments.MENDING)) == 1), "with their levels");
+        ItemStack bare = made.getLast();
+        h.assertTrue(bare.is(Items.IRON_SWORD) && bare.getDamageValue() == 50 && EnchantmentHelper.getEnchantmentsForCrafting(bare).keySet().equals(Set.of(enchantment(h, Enchantments.VANISHING_CURSE))), "only the curse is left");
+        h.assertFalse(machine.item.isItemValid(0, made.getFirst()), "a book with one enchantment is done");
+        ItemStack both = EnchantedBookItem.createForEnchantment(new EnchantmentInstance(enchantment(h, Enchantments.UNBREAKING), 3));
+        both.enchant(enchantment(h, Enchantments.EFFICIENCY), 5);
+        h.assertTrue(machine.item.isItemValid(0, both), "one with two can be split");
         h.succeed();
     }
 }

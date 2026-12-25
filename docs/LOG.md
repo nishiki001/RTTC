@@ -884,3 +884,9 @@ Since Anton asked for machines, biomes, materials and mechanics instead of vehic
 - **Also:** ilmenite, a titanium ore that needs neither water nor a Mixing Tank, and ice, so that a base on the Moon has water of its own.
 - **How to get it:** walk down from the pale hills. An Electrolyzer makes titanium out of ilmenite.
 - **Tried in the game:** flew over a dark plain and into a tube with ice and ore. The tubes were made more common after that, and I have not counted them again. Not yet: a base down there on foot, and breaking the ice for water on the Moon.
+
+### Engraver
+- **What:** a machine that enchants with liquid experience, and does what nothing in the game can: it lifts enchantments off an item, each onto a book, and leaves the item whole.
+- **Also:** it splits books with several enchantments, and works with pipes, so a monster farm can feed it.
+- **How to get it:** an enchanting table, a diamond, circuits and steel plates.
+- **Tried in the game:** lifted two enchantments off a bow on its screen. Not yet: a real cable and pipes on it, and enchanting with the gear of other mods.

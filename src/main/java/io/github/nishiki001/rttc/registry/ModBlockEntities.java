@@ -66,6 +66,7 @@ import io.github.nishiki001.rttc.content.elevator.OrbitalDockBlockEntity;
 import io.github.nishiki001.rttc.content.elevator.SpaceElevatorBlockEntity;
 import io.github.nishiki001.rttc.content.ender.EnderBlock;
 import io.github.nishiki001.rttc.content.ender.EnderChannels;
+import io.github.nishiki001.rttc.content.experience.EngraverBlockEntity;
 import io.github.nishiki001.rttc.content.experience.ExperienceDrainBlockEntity;
 import io.github.nishiki001.rttc.content.export.ExportDepotBlockEntity;
 import io.github.nishiki001.rttc.content.fabricator.MatterFabricatorBlockEntity;
@@ -394,6 +395,8 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(MonsterMachineBlockEntity::new, ModBlocks.MONSTER_MACHINE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ExperienceDrainBlockEntity>> EXPERIENCE_DRAIN = ModRegistries.BLOCK_ENTITY_TYPES.register("experience_drain",
             () -> BlockEntityType.Builder.of(ExperienceDrainBlockEntity::new, ModBlocks.EXPERIENCE_DRAIN.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<EngraverBlockEntity>> ENGRAVER = ModRegistries.BLOCK_ENTITY_TYPES.register("engraver",
+            () -> BlockEntityType.Builder.of(EngraverBlockEntity::new, ModBlocks.ENGRAVER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<NeonSignBlockEntity>> NEON_SIGN = ModRegistries.BLOCK_ENTITY_TYPES.register("neon_sign",
             () -> BlockEntityType.Builder.of(NeonSignBlockEntity::new, ModBlocks.NEON_SIGN.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SkySignBlockEntity>> SKY_SIGN = ModRegistries.BLOCK_ENTITY_TYPES.register("sky_sign",
@@ -746,6 +749,9 @@ public final class ModBlockEntities {
         event.registerBlockEntity(ElectricPort.CAPABILITY, MONSTER_MACHINE.get(), (machine, side) -> machine.port);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, MONSTER_MACHINE.get(), (machine, side) -> machine.bait);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, EXPERIENCE_DRAIN.get(), (drain, side) -> drain.tank);
+        event.registerBlockEntity(ElectricPort.CAPABILITY, ENGRAVER.get(), (machine, side) -> machine.port);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ENGRAVER.get(), (machine, side) -> machine.items);
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, ENGRAVER.get(), (machine, side) -> machine.tank);
         event.registerBlockEntity(ElectricPort.CAPABILITY, COLLECTOR.get(), (collector, side) -> collector.port);
         event.registerBlockEntity(ElectricPort.CAPABILITY, ROBOT_ARM.get(), (arm, side) -> arm.port);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, PARCEL_OFFICE.get(), (office, side) -> office.items);

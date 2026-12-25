@@ -1214,6 +1214,28 @@ def monsters(x, y):
 front("freezer_front", freezer)
 front("monster_machine_front", monsters)
 
+ENGRAVER = """
+.kkkkkkkkkkkk.
+.kvvvvssvvvvk.
+.kvvvvsSvvvvk.
+.kvvvvsSvvvvk.
+.kvvvvvdvvvvk.
+.kvppppdppppk.
+.kpgggpkpppbk.
+.kppppgkppppk.
+.kbbbbbkbbbbk.
+.kkkkkkkkkkkk."""
+
+
+def engraver(x, y):
+    """A needle over an open book, and the letters glow."""
+    lines = ENGRAVER.strip("\n").split("\n")
+    c = lines[y - 3][x - 1] if 3 <= y <= 12 and 1 <= x <= 14 else "."
+    return {"k": (30, 22, 34), "v": (58, 40, 74), "s": (120, 124, 134), "S": (188, 192, 200), "p": (224, 214, 178), "g": (122, 220, 60), "d": (92, 224, 214), "w": (244, 244, 236), "b": (92, 26, 30)}.get(c)
+
+
+front("engraver_front", engraver)
+
 
 def funnel(x, y):
     """Into the dark."""

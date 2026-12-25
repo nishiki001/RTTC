@@ -532,6 +532,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] F. **Thermite Charge:** melts a shaft straight down and smelts the ores it meets.
 - [x] G. **Solar Tower:** a field of aluminium mirrors that makes steam, and keeps heat for the night.
 - [x] H. **The dark plains of the Moon:** basins with lava tubes, ice and titanium ore.
+- [x] I. **Engraver:** enchants with liquid experience, and lifts enchantments off onto books.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

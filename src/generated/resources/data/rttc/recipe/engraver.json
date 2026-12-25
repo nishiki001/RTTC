@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "rttc:circuit"
+    },
+    "D": {
+      "tag": "c:gems/diamond"
+    },
+    "M": {
+      "item": "rttc:machine_casing"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "T": {
+      "item": "minecraft:enchanting_table"
+    }
+  },
+  "pattern": [
+    "SDS",
+    "CTC",
+    "SMS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:engraver"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "rttc:block/engraver",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "rttc:block/engraver"
+    },
+    "facing=south": {
+      "model": "rttc:block/engraver",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "rttc:block/engraver",
+      "y": 270
+    }
+  }
+}

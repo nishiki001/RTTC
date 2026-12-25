@@ -210,6 +210,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.NEON_SIGN.get());
                         out.accept(ModItems.SKY_SIGN.get());
                         out.accept(ModItems.EXPERIENCE_DRAIN.get());
+                        out.accept(ModItems.ENGRAVER.get());
                         out.accept(ModItems.MONSTER_MACHINE.get());
                         out.accept(ModItems.FREEZER.get());
                         out.accept(ModItems.PASSENGER_TUBE.get());

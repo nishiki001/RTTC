@@ -1183,6 +1183,9 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_plate", has(ModTags.BRONZE_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.FREEZER).pattern("WCW").pattern("PMP").define('W', ModBlocks.WINDING).define('C', ModItems.CIRCUIT).define('M', ModBlocks.MACHINE_CASING).define('P', ModTags.IRON_PLATES)
                 .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.ENGRAVER).pattern("SDS").pattern("CTC").pattern("SMS")
+                .define('S', ModTags.STEEL_PLATES).define('D', Tags.Items.GEMS_DIAMOND).define('C', ModItems.CIRCUIT).define('T', Items.ENCHANTING_TABLE).define('M', ModBlocks.MACHINE_CASING)
+                .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.MONSTER_MACHINE).pattern("SCS").pattern("DMD").pattern("SES")
                 .define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT).define('M', ModBlocks.MACHINE_CASING).define('D', Tags.Items.STORAGE_BLOCKS_DIAMOND).define('E', Items.ENDER_EYE)
                 .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);

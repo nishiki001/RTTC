@@ -17,6 +17,28 @@
 
 It holds 64 buckets. A bucket is **50 points**, so that is enough for level 40. Nothing gets lost on the way in and out, and it keeps everything when you break it and put it somewhere else.
 
+## Engraver
+
+![An Engraver beside a tank of liquid experience](images/engraver.png)
+
+| | | |
+|---|---|---|
+| Steel Plate | Diamond | Steel Plate |
+| Circuit | Enchanting Table | Circuit |
+| Steel Plate | Machine Casing | Steel Plate |
+
+It works with liquid experience instead of your levels, needs **2 kW with 100 V**, and takes 5 seconds for each round. A button on its screen changes between its two jobs:
+
+| Job | Goes in | Points | What it does |
+|---|---|---|---|
+| **Enchant** | a tool, armour or books, and 3 Lapis Lazuli | 306 | The same as the best offer of an enchanting table with all its shelves |
+| **Lift off** | something enchanted, and a book for each enchantment | 100 each | Puts **every enchantment on a book of its own**, with its level, and gives the item back unharmed |
+
+- So a found bow with Mending is worth something, even if you never use a bow: put Mending on a book and that on your pickaxe, with an anvil. **Books with several enchantments** can be split as well.
+- **Curses** stay where they are.
+- Pipes and hoppers bring items and take out what is done, and [fluid pipes](Pipes.md#fluid-pipes) bring the experience, for example from a drain under your monster farm. It holds 16 buckets, which is 800 points.
+- A redstone signal stops it.
+
 ## More room
 
 A [Fluid Extractor Pipe](Pipes.md#taking-things-out) with a Mechanical Actuator pumps liquid experience out into [fluid pipes](Pipes.md#fluid-pipes) and [tanks](Tanks.md), and back in. You can carry it in buckets, too.

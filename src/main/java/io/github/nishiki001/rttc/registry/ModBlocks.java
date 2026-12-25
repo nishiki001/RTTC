@@ -99,6 +99,7 @@ import io.github.nishiki001.rttc.content.elevator.OrbitalDockBlock;
 import io.github.nishiki001.rttc.content.elevator.SpaceElevatorBlock;
 import io.github.nishiki001.rttc.content.ender.EnderCrateBlock;
 import io.github.nishiki001.rttc.content.ender.EnderTankBlock;
+import io.github.nishiki001.rttc.content.experience.EngraverBlock;
 import io.github.nishiki001.rttc.content.experience.ExperienceDrainBlock;
 import io.github.nishiki001.rttc.content.export.ExportDepotBlock;
 import io.github.nishiki001.rttc.content.export.TrophyBlock;
@@ -461,6 +462,7 @@ public final class ModBlocks {
     public static final DeferredBlock<FreezerBlock> FREEZER = ModRegistries.BLOCKS.register("freezer", () -> new FreezerBlock(electricMachine()));
     public static final DeferredBlock<MonsterMachineBlock> MONSTER_MACHINE = ModRegistries.BLOCKS.register("monster_machine", () -> new MonsterMachineBlock(electricMachine()));
     public static final DeferredBlock<ExperienceDrainBlock> EXPERIENCE_DRAIN = ModRegistries.BLOCKS.register("experience_drain", () -> new ExperienceDrainBlock(steamMachine()));
+    public static final DeferredBlock<EngraverBlock> ENGRAVER = ModRegistries.BLOCKS.register("engraver", () -> new EngraverBlock(electricMachine()));
     public static final DeferredBlock<NeonSignBlock> NEON_SIGN = ModRegistries.BLOCKS.register("neon_sign", () -> new NeonSignBlock(BlockBehaviour.Properties.of().strength(0.5F).sound(SoundType.GLASS).noCollission().lightLevel(s -> s.getValue(NeonSignBlock.LIT) ? 12 : 0)));
     public static final DeferredBlock<SkySignBlock> SKY_SIGN = ModRegistries.BLOCKS.register("sky_sign", () -> new SkySignBlock(treatedWood().noOcclusion()));
     public static final DeferredBlock<RobotArmBlock> ROBOT_ARM = ModRegistries.BLOCKS.register("robot_arm", () -> new RobotArmBlock(electricMachine().noOcclusion()));
