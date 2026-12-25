@@ -1116,3 +1116,9 @@ Since Anton asked for machines, biomes, materials and mechanics instead of vehic
 - **Also:** a redstone signal hides the bait. Behind a sorting gate it sorts young from old without you.
 - **How to get it:** a bowl, a stick and planks.
 - **Tried in the game:** a pen with six cows and calves, with gates and without, and five kinds of monsters around Rotten Flesh. Not yet: a herd that walks between two posts on a clock.
+
+### Northern lights for the Lightning Tower
+- **What:** in snowy lands the tower draws up to 64 kW out of the northern lights, two nights out of three.
+- **Also:** its screen says how much, and its tip sparks.
+- **How to get it:** any Lightning Tower where it snows.
+- **Tried in the game:** the small tower under the lights with copper coils: 6 kW on its screen, power in a machine on a copper cable, and nothing by day. Not yet: the medium and large tower, and a whole night into a Battery Bank.

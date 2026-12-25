@@ -591,8 +591,8 @@ Ideas talked over with Gemini. Dropped: frozen gas in the snow (gas in caves doe
 ### R35 Creatures, bees and weather at work (2026-12-25)
 Ideas talked over with Gemini. Dropped: Moon Stone as insulation, which only makes machines a little better.
 - [x] A. **Bait Post:** calls animals or monsters, so that herds go through gates and into traps by themselves.
-- [ ] B. **Northern lights for the Lightning Tower:** where it snows, it draws power from them at night.
-- [ ] C. **Pollination:** bees near a field bring a bigger harvest, and mushroom islands get a bee of their own.
+- [x] B. **Northern lights for the Lightning Tower:** where it snows, it draws power from them at night.
+- C. Pollination: dropped. A busy hive helps the field of a Cultivator already.
 - [ ] D. **Steady wind on the ridges:** no gusts on windswept hills, and a cliff carries a hang glider.
 
 ## Milestones

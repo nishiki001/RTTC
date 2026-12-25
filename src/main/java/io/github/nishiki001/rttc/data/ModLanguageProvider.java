@@ -791,6 +791,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.pogo_stick", "Hold it in either hand and jump. Keep the jump key down, and every bounce is higher than the last, up to 7 blocks. Sneak to stop. Falls of up to 15 blocks don't hurt.");
         add("message.rttc.lightning_tower.calm", "Waits for a thunderstorm. Then lightning strikes about every %s seconds and brings %s MJ");
         add("message.rttc.lightning_tower.storm", "Draws lightning about every %s seconds. Each brings %s MJ");
+        add("message.rttc.lightning_tower.glow", "Draws %s kW out of the northern lights");
         add("message.rttc.lightning_tower.incomplete", "Something of the tower is missing");
         add("message.rttc.lightning_tower.no_sky", "Something is above its tip");
         add("message.rttc.lightning_tower.shadow", "A higher tower within %s blocks takes the lightning");
@@ -798,7 +799,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.fluid_generator.idle", "Nobody needs its power. %2$s: %3$s buckets");
         add("message.rttc.lava_generator.no_fuel", "Needs lava");
         add("jei.rttc.hang_glider", "Hold it in either hand while you fall: it stops the fall and carries you forwards, where you look. It needs air, so not on the Moon.");
-        add("jei.rttc.lightning_tower", "Draws lightning out of thunderstorms, more often the higher its tip is. There are three sizes. A strike lasts for 2 seconds, and what is not used or stored by then is lost. 1000 V, and up to 1 MW into ordinary cables. The better its coils, the more of a strike they keep.\n\nOnly one tower works within 64 blocks. A Storm Rocket can call the storm.");
+        add("jei.rttc.lightning_tower", "Draws lightning out of thunderstorms, more often the higher its tip is. There are three sizes. A strike lasts for 2 seconds, and what is not used or stored by then is lost. 1000 V, and up to 1 MW into ordinary cables. The better its coils, the more of a strike they keep.\n\nOnly one tower works within 64 blocks. A Storm Rocket can call the storm.\n\nWhere it snows, it also draws up to 64 kW out of the northern lights, two nights out of three.");
         add("jei.rttc.lava_generator", "Makes 1 kW with 100 V out of lava; a bucket lasts 100 seconds. Only runs when somebody needs power. Fill it with buckets or pipes.");
         add("jei.rttc.pizza", "Put it down and eat it slice by slice: there are four.");
         add("jei.rttc.mission_control", "The front of the launch site for rockets. It shows what the rocket still needs and starts it. The multiblock is on its own page here, the flight in the manual under Rocket.");

@@ -91,6 +91,25 @@ public final class LightningTests {
         });
     }
 
+    /** A little power out of the northern lights, which nobody can save up in the tower. Two nights out of three, from dusk to dawn. */
+    @GameTest(template = "empty")
+    public static void towerDrawsNorthernLights(GameTestHelper h) {
+        h.assertTrue(NorthernLights.isTheirNight(18_000) && NorthernLights.isTheirNight(42_000) && !NorthernLights.isTheirNight(66_000) && NorthernLights.isTheirNight(90_000), "two nights out of three");
+        h.assertTrue(NorthernLights.isTheirNight(6000) && NorthernLights.isTheirNight(29_999), "the same all night");
+        h.assertTrue(NorthernLights.isDark(37_500) && !NorthernLights.isDark(30_000), "only at night");
+        h.assertFalse(NorthernLights.areDue(h.getLevel(), h.absolutePos(AT)), "not where it is warm");
+        LightningTowerBlockEntity tower = tower(h);
+        h.runAfterDelay(2, () -> {
+            tower.look();
+            tower.glow();
+            tower.glow();
+            double tick = LightningTowerBlockEntity.GLOW[0] * (double) WindingBlock.COPPER / WindingBlock.PERFECT / 20;
+            h.assertTrue(Math.abs(tower.port.available() - tick) < 0.01, "should have " + tick + ", has " + tower.port.available());
+            remove(h);
+            h.succeed();
+        });
+    }
+
     /** Higher is better, but only up to a point, and only one tower draws the lightning of a place. */
     @GameTest(template = "empty")
     public static void towersShareTheSky(GameTestHelper h) {

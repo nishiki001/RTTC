@@ -52,6 +52,22 @@ So a hill is a good place. Within **64 blocks only the highest tower** draws lig
 - [Superconducting Cable](#superconducting-cable) takes all of it. The medium and the large tower need it.
 - At the other end belongs a [Battery Bank](#battery-bank). An accumulator only takes 2 kW.
 
+### Northern Lights
+
+![A tower under the northern lights](images/tower_lights.png)
+
+**Where it snows, the tower works on clear nights, too.** It draws a steady stream out of the [northern lights](Snow.md#northern-lights), two nights out of three, from dusk to dawn:
+
+| | With perfect coils | With Copper Windings |
+|---|---|---|
+| Small | 8 kW | 6 kW |
+| Medium | 24 kW | 18 kW |
+| Large | 64 kW | 48 kW |
+
+- Ordinary cables are enough for it. Keep it in a [Battery Bank](#battery-bank) for the day.
+- It needs free sky here as well, and only the highest tower within 64 blocks gets something.
+- So the best place for a tower is a **snowy** one. In a storm it draws lightning there like everywhere else.
+
 ## Superconducting Cable
 
 ![The cable goes through the cryostat, with a freezer and a compressor beside it](images/superconducting_cable.png)

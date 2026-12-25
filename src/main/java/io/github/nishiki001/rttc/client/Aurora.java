@@ -7,24 +7,23 @@ import com.mojang.blaze3d.vertex.BufferUploader;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.Tesselator;
 import com.mojang.blaze3d.vertex.VertexFormat;
+import io.github.nishiki001.rttc.content.storm.NorthernLights;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.FogRenderer;
 import net.minecraft.client.renderer.GameRenderer;
-import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import org.joml.Matrix4f;
 
-/** Northern lights, two nights out of three, where it snows and the sky is clear. Curtains of flat stripes in front of the stars. */
+/** {@link NorthernLights} in a clear sky. Curtains of flat stripes in front of the stars. */
 final class Aurora {
     private static final float FAR = 100;
     private static final int CURTAINS = 3, STRIPES = 40;
     /** Ticks between two looks at the ground, and how much of the way to its new brightness it goes each time. */
     private static final int LOOK_INTERVAL = 10;
     private static final float CHANGE = 0.04F;
-    private static final int NIGHTS = 3;
     /** Degrees: how wide a curtain is, and how high it begins and is. */
     private static final float WIDE = 150, LOW = 14, HIGH = 26;
     private static final float GREEN_ALPHA = 0.5F;
@@ -38,13 +37,8 @@ final class Aurora {
         if (level == null || minecraft.player == null) {
             strength = 0;
         } else if (level.getGameTime() % LOOK_INTERVAL == 0 && !minecraft.isPaused()) {
-            strength += (shines(level, minecraft.player.blockPosition()) ? 1 - strength : -strength) * CHANGE;
+            strength += (NorthernLights.areDue(level, minecraft.player.blockPosition()) ? 1 - strength : -strength) * CHANGE;
         }
-    }
-
-    private static boolean shines(ClientLevel level, BlockPos pos) {
-        // from noon to noon, so that it doesn't change during a night
-        return level.dimensionType().natural() && Math.floorMod((level.getDayTime() - 6000) / 24_000, NIGHTS) != 2 && level.getBiome(pos).value().coldEnoughToSnow(pos);
     }
 
     static void render(RenderLevelStageEvent event) {
