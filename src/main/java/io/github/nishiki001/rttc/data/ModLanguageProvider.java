@@ -1449,6 +1449,13 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.feeding_trough.filled", "%s × %s");
         add("message.rttc.feeding_trough.crowded", "%s × %s. There are %3$s of a kind around, which is enough");
         add("jei.rttc.feeding_trough", "Animals within 8 blocks come here to eat and have young ones, two at a time, until there are 16 of a kind. Hoppers and pipes can fill it.");
+        add("block.rttc.sorting_gate", "Sorting Gate");
+        add("message.rttc.sorting_gate.players", "Lets through: players, and what they ride or lead");
+        add("message.rttc.sorting_gate.adults", "Lets through: grown animals");
+        add("message.rttc.sorting_gate.young", "Lets through: young animals");
+        add("message.rttc.sorting_gate.monsters", "Lets through: monsters");
+        add("message.rttc.sorting_gate.items", "Lets through: items");
+        add("jei.rttc.sorting_gate", "Bars that only one kind can walk through: players, grown animals, young animals, monsters or items. Right-click to choose, for all that touch each other. Build it two blocks high.");
         add("jei.rttc.shearer", "Shears all sheep within 4 blocks, one after the other, and puts the wool out at its front. Needs 200 Nm.");
         add("block.rttc.flood_gate", "Flood Gate");
         add("block.rttc.level_crossing", "Level Crossing");

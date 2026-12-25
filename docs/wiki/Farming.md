@@ -205,6 +205,30 @@ Any planks will do:
 - One kind of feed at a time. Wheat is for cows and sheep, seeds for chickens, carrots for pigs.
 - Wild wolves, cats and horses only eat from your hand.
 
+## Sorting Gate
+
+| | | |
+|---|---|---|
+| Iron Bars | Redstone Torch | Iron Bars |
+| Iron Bars | Redstone Torch | Iron Bars |
+
+Makes 4. **Bars that only one kind can walk through.** For everybody else they are as solid as iron bars. Right-click to choose who, and all gates that touch each other in one wall change with it. The sign shows it:
+
+| Sign | Lets through |
+|---|---|
+| Face | Players, and what they ride or lead |
+| Cow | Grown animals |
+| Chick | Young animals |
+| Creeper | Monsters |
+| Gem | Items and experience |
+
+- **Build it two blocks high**, or they jump over it.
+- **Old and young apart:** stand behind the gate with [their feed](#feeding-trough) in your hand. All come running, but only the ones on the sign get through. The next time turn the sign round and take the grown ones out.
+- On their own, animals hardly ever go through: young ones stay with their parents.
+- **At a monster farm** with the gem on the sign, loot gets out and monsters stay in.
+
+![Calves come through for wheat, the cows stay behind](images/sorting_gate.png)
+
 ## Shearer
 
 ![A trough, a shearer, and a field with a sprinkler](images/livestock.png)

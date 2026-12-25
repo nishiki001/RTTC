@@ -992,3 +992,9 @@ Since Anton asked for machines, biomes, materials and mechanics instead of vehic
 - **Also:** it shares its way over a wall with the Builder's Wand.
 - **How to get it:** a battery, diamonds, an ender pearl, steel plates and a circuit.
 - **Tried in the game:** in survival, two clicks turned 32 cobblestone of a wall into bricks, and no water came through from the basin behind it. Not yet: the wall of a room on the Moon, choosing a block by sneaking with a real key.
+
+### Sorting Gate
+- **What:** bars that only one kind can walk through: players, grown animals, young animals, monsters or items. Right-click to choose.
+- **Also:** hold wheat behind it, and only the calves come through, or only the cows.
+- **How to get it:** iron bars and redstone torches, early on.
+- **Tried in the game:** three cows and six calves. Left alone for 4 minutes, none went through (they stay together). With wheat in hand on the other side, calves came through and no cow did. Not yet: monsters and items in a real farm, riding through on a horse.

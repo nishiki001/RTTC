@@ -1154,6 +1154,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('W', Tags.Items.DYES_WHITE).define('R', Tags.Items.DYES_RED).define('P', ModTags.IRON_PLATES).unlockedBy("has_plate", has(ModTags.IRON_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.LAUNCH_PAD, 2).pattern("PPP").pattern("SIS").pattern("PPP").define('P', ModTags.STEEL_PLATES).define('S', Tags.Items.SLIMEBALLS).define('I', Items.PISTON)
                 .unlockedBy("has_steel", has(ModTags.STEEL_PLATES)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.SORTING_GATE, 4).pattern("BTB").pattern("BTB").define('B', Items.IRON_BARS).define('T', Items.REDSTONE_TORCH)
+                .unlockedBy("has_bars", has(Items.IRON_BARS)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.FEEDING_TROUGH).pattern("P P").pattern("PPP").pattern("S S").define('P', ItemTags.PLANKS).define('S', Tags.Items.RODS_WOODEN)
                 .unlockedBy("has_wheat", has(Items.WHEAT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.SHEARER).pattern("PSP").pattern("BCB").define('P', ModItems.TREATED_PLANKS).define('S', ModBlocks.SHAFTS.get(KineticMaterial.IRON)).define('B', ModTags.BRONZE_PLATES).define('C', Items.SHEARS)

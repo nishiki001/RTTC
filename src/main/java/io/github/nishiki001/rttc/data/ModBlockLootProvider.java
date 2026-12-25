@@ -252,6 +252,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropWith(ModBlocks.SEQUENCER.get(), ModDataComponents.TUNE.get());
         dropSelf(ModBlocks.SHEARER.get());
         dropSelf(ModBlocks.FEEDING_TROUGH.get());
+        dropSelf(ModBlocks.SORTING_GATE.get());
         dropSelf(ModBlocks.CENTRIFUGE.get());
         dropSelf(ModBlocks.PRINTING_PRESS.get());
         dropSelf(ModBlocks.APIARY.get());

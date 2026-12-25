@@ -19,17 +19,17 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** Goes over a wall or floor from the clicked block outwards: all like it that touch each other in one plane. */
-final class WallWork {
+public final class WallWork {
     /** It gives up after this many blocks, when nothing can be done with them. */
     private static final int SEARCHED = 256;
 
     /** What came of one place: DONE counts, NOTHING goes on beyond it, EDGE doesn't, and STOP ends it all. */
-    enum Step { DONE, NOTHING, EDGE, STOP }
+    public enum Step { DONE, NOTHING, EDGE, STOP }
 
     private WallWork() {}
 
     /** Returns how many were done, at most so many. */
-    static int walk(Level level, BlockPos clicked, Direction face, int most, Function<BlockPos, Step> work) {
+    public static int walk(Level level, BlockPos clicked, Direction face, int most, Function<BlockPos, Step> work) {
         Block block = level.getBlockState(clicked).getBlock();
         Deque<BlockPos> open = new ArrayDeque<>(List.of(clicked));
         Set<BlockPos> seen = new HashSet<>(open);

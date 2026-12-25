@@ -242,6 +242,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> LEVEL_CROSSING = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.LEVEL_CROSSING);
     public static final DeferredItem<BlockItem> LAUNCH_PAD = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.LAUNCH_PAD);
     public static final DeferredItem<BlockItem> FEEDING_TROUGH = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.FEEDING_TROUGH);
+    public static final DeferredItem<BlockItem> SORTING_GATE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SORTING_GATE);
     public static final DeferredItem<BlockItem> BEEHOUSE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BEEHOUSE);
     public static final DeferredItem<BlockItem> APIARY = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.APIARY);
     public static final DeferredItem<BlockItem> GRAND_APIARY = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.GRAND_APIARY);

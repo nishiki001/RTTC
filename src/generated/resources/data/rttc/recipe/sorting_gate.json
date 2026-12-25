@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:iron_bars"
+    },
+    "T": {
+      "item": "minecraft:redstone_torch"
+    }
+  },
+  "pattern": [
+    "BTB",
+    "BTB"
+  ],
+  "result": {
+    "count": 4,
+    "id": "rttc:sorting_gate"
+  }
+}

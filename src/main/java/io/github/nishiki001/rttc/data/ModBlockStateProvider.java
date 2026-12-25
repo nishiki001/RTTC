@@ -53,6 +53,7 @@ import io.github.nishiki001.rttc.content.launch.LaunchPadBlock;
 import io.github.nishiki001.rttc.content.leather.AgitatedVatBlock;
 import io.github.nishiki001.rttc.content.lighthouse.LighthouseBlock;
 import io.github.nishiki001.rttc.content.livestock.FeedingTroughBlock;
+import io.github.nishiki001.rttc.content.livestock.SortingGateBlock;
 import io.github.nishiki001.rttc.content.logic.LogicPlateBlock;
 import io.github.nishiki001.rttc.content.moon.AuraBlock;
 import io.github.nishiki001.rttc.content.music.PhonographBlock;
@@ -4679,7 +4680,29 @@ public class ModBlockStateProvider extends BlockStateProvider {
         }
     }
 
+    /** Panes as in the game, once for each kind of creature. */
+    private void sortingGate() {
+        MultiPartBlockStateBuilder builder = getMultipartBuilder(ModBlocks.SORTING_GATE.get());
+        ResourceLocation edge = modLoc("block/corrugated_iron");
+        for (SortingGateBlock.Who who : SortingGateBlock.Who.values()) {
+            String name = "sorting_gate_" + who.getSerializedName();
+            ResourceLocation pane = modLoc("block/" + name);
+            ModelFile post = models().panePost(name + "_post", pane, edge).renderType("cutout_mipped");
+            ModelFile side = models().paneSide(name + "_side", pane, edge).renderType("cutout_mipped"), sideAlt = models().paneSideAlt(name + "_side_alt", pane, edge).renderType("cutout_mipped");
+            ModelFile noSide = models().paneNoSide(name + "_noside", pane).renderType("cutout_mipped"), noSideAlt = models().paneNoSideAlt(name + "_noside_alt", pane).renderType("cutout_mipped");
+            builder.part().modelFile(post).addModel().condition(SortingGateBlock.WHO, who).end();
+            for (Direction dir : Direction.Plane.HORIZONTAL) {
+                BooleanProperty joined = PipeBlock.PROPERTY_BY_DIRECTION.get(dir);
+                builder.part().modelFile(dir == Direction.SOUTH || dir == Direction.WEST ? sideAlt : side).rotationY(dir.getAxis() == Direction.Axis.X ? 90 : 0).addModel()
+                        .condition(joined, true).condition(SortingGateBlock.WHO, who).end();
+                builder.part().modelFile(dir == Direction.SOUTH || dir == Direction.EAST ? noSideAlt : noSide).rotationY(dir == Direction.WEST ? 270 : dir == Direction.SOUTH ? 90 : 0).addModel()
+                        .condition(joined, false).condition(SortingGateBlock.WHO, who).end();
+            }
+        }
+    }
+
     private void factory() {
+        sortingGate();
         simpleBlock(ModBlocks.HAZARD_BLOCK.get());
         simpleBlock(ModBlocks.FACTORY_WINDOW.get(), models().cubeAll("factory_window", modLoc("block/factory_window")).renderType("cutout"));
         paneBlockWithRenderType(ModBlocks.CHAIN_LINK_FENCE.get(), modLoc("block/chain_link_fence"), modLoc("block/corrugated_iron"), "cutout_mipped");

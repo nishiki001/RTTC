@@ -549,7 +549,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] X. **Atmosphere Spire:** a dome of air under the open sky, for colonies on the Moon and Mars.
 - [x] Y. **Stasis Capsule:** carries one animal or villager, also through a warp gate.
 - [x] Z. **Exchanger:** a tool that replaces walls in place, without letting air out or water in.
-- [ ] AA. **Selective gate:** lets only players, animals, young ones, monsters or items through.
+- [x] AA. **Sorting Gate:** lets only players, animals, young ones, monsters or items through.
 - [ ] AB. **Relay:** the six sides of a machine again, up to 16 blocks away.
 
 ## Milestones
