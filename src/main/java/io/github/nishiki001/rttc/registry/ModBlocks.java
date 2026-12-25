@@ -151,6 +151,7 @@ import io.github.nishiki001.rttc.content.geothermal.SteamVentBlock;
 import io.github.nishiki001.rttc.content.geothermal.WellPipeBlock;
 import io.github.nishiki001.rttc.content.hologram.HologramTableBlock;
 import io.github.nishiki001.rttc.content.hologram.StarProjectorBlock;
+import io.github.nishiki001.rttc.content.jammer.TeleportJammerBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.BellowsBlock;
 import io.github.nishiki001.rttc.content.kinetic.BlockBreakerBlock;
 import io.github.nishiki001.rttc.content.kinetic.BlockPlacerBlock;
@@ -483,6 +484,7 @@ public final class ModBlocks {
     public static final DeferredBlock<RoomPortBlock> ROOM_PORT = ModRegistries.BLOCKS.register("room_port", () -> new RoomPortBlock(pocketWall()));
     public static final DeferredBlock<RoomExitBlock> ROOM_EXIT = ModRegistries.BLOCKS.register("room_exit", () -> new RoomExitBlock(pocketWall()));
     public static final DeferredBlock<AuraBlock> VAPORIZER = ModRegistries.BLOCKS.register("vaporizer", () -> new AuraBlock(VaporizerBlockEntity::new, () -> ParticleTypes.EFFECT, electricMachine()));
+    public static final DeferredBlock<AuraBlock> TELEPORT_JAMMER = ModRegistries.BLOCKS.register("teleport_jammer", () -> new AuraBlock(TeleportJammerBlockEntity::new, () -> ParticleTypes.REVERSE_PORTAL, electricMachine()));
     public static final DeferredBlock<NeonSignBlock> NEON_SIGN = ModRegistries.BLOCKS.register("neon_sign", () -> new NeonSignBlock(BlockBehaviour.Properties.of().strength(0.5F).sound(SoundType.GLASS).noCollission().lightLevel(s -> s.getValue(NeonSignBlock.LIT) ? 12 : 0)));
     public static final DeferredBlock<SkySignBlock> SKY_SIGN = ModRegistries.BLOCKS.register("sky_sign", () -> new SkySignBlock(treatedWood().noOcclusion()));
     public static final DeferredBlock<RobotArmBlock> ROBOT_ARM = ModRegistries.BLOCKS.register("robot_arm", () -> new RobotArmBlock(electricMachine().noOcclusion()));

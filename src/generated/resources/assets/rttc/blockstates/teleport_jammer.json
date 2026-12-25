@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "rttc:block/teleport_jammer"
+    },
+    "lit=true": {
+      "model": "rttc:block/teleport_jammer_on"
+    }
+  }
+}

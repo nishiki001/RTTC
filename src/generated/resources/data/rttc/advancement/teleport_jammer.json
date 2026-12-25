@@ -1,0 +1,34 @@
+{
+  "parent": "rttc:monster_machine",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "location": [
+          {
+            "block": "rttc:teleport_jammer",
+            "condition": "minecraft:block_state_property"
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.teleport_jammer.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:teleport_jammer"
+    },
+    "title": {
+      "translate": "advancements.rttc.teleport_jammer.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

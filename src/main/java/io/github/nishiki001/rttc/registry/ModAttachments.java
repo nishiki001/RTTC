@@ -65,6 +65,10 @@ public final class ModAttachments {
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<Set<BlockPos>>> HELIOSTATS =
             ModRegistries.ATTACHMENT_TYPES.register("heliostats", () -> AttachmentType.<Set<BlockPos>>builder(() -> new HashSet<>()).build());
 
+    /** Server levels only: every teleport jammer that runs. Not saved, they add themselves. */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Set<BlockPos>>> JAMMERS =
+            ModRegistries.ATTACHMENT_TYPES.register("jammers", () -> AttachmentType.<Set<BlockPos>>builder(() -> new HashSet<>()).build());
+
     /** Server levels only: every lighthouse that shines. Not saved, they add themselves. */
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<Set<BlockPos>>> LIGHTHOUSES =
             ModRegistries.ATTACHMENT_TYPES.register("lighthouses", () -> AttachmentType.<Set<BlockPos>>builder(() -> new HashSet<>()).build());

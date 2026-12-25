@@ -932,3 +932,9 @@ Since Anton asked for machines, biomes, materials and mechanics instead of vehic
 - **How to get it:** look for a light on the floor of a deep ocean; the trap takes bronze, iron bars and wool.
 - **Tried in the game:** a real group of five in the deep sea of a Classic world, and a trap that put sulphur into the chest above it. The first try showed that a Classic sea is only 20 deep, so hardly any were built; now they need 12 blocks of water. Not yet: diving there in survival, a normal world's ocean, pipes on several traps.
 - **Tests:** the Asteroid Catcher's test sometimes failed because it looked before the far chunks were running; it waits now. The Horse Mill's test for its lead failed once with only one of two leads found, and then not in 60 repeats. Not explained.
+
+### Teleport Jammer
+- **What:** within 16 blocks endermen and shulkers can't teleport, and pearls and chorus fruit do nothing.
+- **Also:** makes a pearl farm out of a Monster Machine.
+- **How to get it:** an Eye of Ender, circuits, steel plates and a machine casing.
+- **Tried in the game:** five endermen in the rain vanished at once without it, and all stood still and got hurt with it. Not yet: a whole pearl farm on cables, shulkers.

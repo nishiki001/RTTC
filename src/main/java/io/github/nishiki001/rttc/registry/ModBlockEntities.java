@@ -99,6 +99,7 @@ import io.github.nishiki001.rttc.content.geothermal.GeothermalWellBlockEntity;
 import io.github.nishiki001.rttc.content.geothermal.SteamHoodBlockEntity;
 import io.github.nishiki001.rttc.content.hologram.HologramTableBlockEntity;
 import io.github.nishiki001.rttc.content.hologram.StarProjectorBlockEntity;
+import io.github.nishiki001.rttc.content.jammer.TeleportJammerBlockEntity;
 import io.github.nishiki001.rttc.content.swing.SwingBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.BellowsBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.BlockBreakerBlockEntity;
@@ -411,6 +412,8 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(BrewingVatBlockEntity::new, ModBlocks.BREWING_VAT.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<VaporizerBlockEntity>> VAPORIZER = ModRegistries.BLOCK_ENTITY_TYPES.register("vaporizer",
             () -> BlockEntityType.Builder.of(VaporizerBlockEntity::new, ModBlocks.VAPORIZER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TeleportJammerBlockEntity>> TELEPORT_JAMMER = ModRegistries.BLOCK_ENTITY_TYPES.register("teleport_jammer",
+            () -> BlockEntityType.Builder.of(TeleportJammerBlockEntity::new, ModBlocks.TELEPORT_JAMMER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PocketRoomBlockEntity>> POCKET_ROOM = ModRegistries.BLOCK_ENTITY_TYPES.register("pocket_room",
             () -> BlockEntityType.Builder.of(PocketRoomBlockEntity::new, ModBlocks.POCKET_ROOM.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RoomPortBlockEntity>> ROOM_PORT = ModRegistries.BLOCK_ENTITY_TYPES.register("room_port",
@@ -775,6 +778,7 @@ public final class ModBlockEntities {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, BREWING_VAT.get(), (machine, side) -> machine.items);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, BREWING_VAT.get(), BrewingVatBlockEntity::tank);
         event.registerBlockEntity(ElectricPort.CAPABILITY, VAPORIZER.get(), (machine, side) -> machine.port);
+        event.registerBlockEntity(ElectricPort.CAPABILITY, TELEPORT_JAMMER.get(), (machine, side) -> machine.port);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, VAPORIZER.get(), (machine, side) -> machine.inlet);
         event.registerBlockEntity(ElectricPort.CAPABILITY, POCKET_ROOM.get(), (block, side) -> block.port);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, POCKET_ROOM.get(), PocketRoomBlockEntity::items);

@@ -1194,6 +1194,8 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.BREWING_VAT).pattern("GBG").pattern("CMC").pattern("PPP")
                 .define('G', Tags.Items.GLASS_BLOCKS).define('B', Items.BREWING_STAND).define('C', ModItems.CIRCUIT).define('M', ModBlocks.MACHINE_CASING).define('P', ModTags.IRON_PLATES)
                 .unlockedBy("has_stand", has(Items.BREWING_STAND)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.TELEPORT_JAMMER).pattern("SES").pattern("CMC").pattern("SRS").define('S', ModTags.STEEL_PLATES).define('E', Items.ENDER_EYE).define('C', ModItems.CIRCUIT)
+                .define('M', ModBlocks.MACHINE_CASING).define('R', Items.REDSTONE_BLOCK).unlockedBy("has_eye", has(Items.ENDER_EYE)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.VAPORIZER).pattern("BBB").pattern("CMC").pattern("PFP")
                 .define('B', Items.IRON_BARS).define('C', ModItems.CIRCUIT).define('M', ModBlocks.MACHINE_CASING).define('P', ModTags.IRON_PLATES).define('F', ModBlocks.FLUID_PIPE)
                 .unlockedBy("has_vat", has(ModItems.BREWING_VAT)).save(output);

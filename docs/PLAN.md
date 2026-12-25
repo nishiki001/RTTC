@@ -539,6 +539,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] M. **Potions:** a Brewing Vat that does whole recipes by the bucket, potions in pipes and tanks, tipped arrows, and a Vaporizer that keeps an effect in the air.
 - [x] N. **Pocket Room:** a block with a room of 9x9x9 inside, out of things from the End. Its six sides are ports in the walls.
 - [x] O. **Black smokers:** chimneys on the floor of the deep sea, and a Mineral Trap that catches metal out of them for ever.
+- [x] P. **Teleport Jammer:** holds endermen and shulkers, and stops pearls and chorus fruit.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

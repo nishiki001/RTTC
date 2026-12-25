@@ -458,6 +458,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         ModelFile vat = electricMachine("brewing_vat", "brewing_vat_front");
         horizontalBlock(ModBlocks.BREWING_VAT.get(), state -> vat);
         auraBlock(ModBlocks.VAPORIZER);
+        auraBlock(ModBlocks.TELEPORT_JAMMER);
         simpleBlock(ModBlocks.POCKET_ROOM.get(), models().cubeBottomTop("pocket_room", modLoc("block/pocket_room"), modLoc("block/pocket_room_top"), modLoc("block/pocket_room_top")));
         simpleBlock(ModBlocks.POCKET_WALL.get());
         simpleBlock(ModBlocks.ROOM_PORT.get());

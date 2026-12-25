@@ -753,6 +753,9 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.life_support", "Air for 8 blocks around it, on the Moon and under water. 300 W at 100 V, only while somebody is near.");
         add("jei.rttc.oxygen_vent", "Fills a closed room of up to 4096 blocks with air, on the Moon and under water. Needs 200 W at 100 V and 1 mB of oxygen a second for each 100 blocks, from any side except the front. A redstone signal switches it off.");
         add("jei.rttc.moon_field", "Everything alive within 8 blocks is as light as on the Moon. 500 W at 100 V, only while somebody is near. A redstone signal switches it off.");
+        add("block.rttc.teleport_jammer", "Teleport Jammer");
+        add("message.rttc.teleport_jammer.running", "Nobody teleports within 16 blocks. Power for %2$s seconds");
+        add("jei.rttc.teleport_jammer", "Within 16 blocks of it endermen and shulkers can't teleport, and ender pearls and chorus fruit do nothing. Nobody jumps in from outside either. 200 W at 100 V. A redstone signal switches it off.");
         add("message.rttc.moon.here", "A rocket can only be launched from home");
         add("message.rttc.moon.roof", "Launch aborted: something is above the pad");
         add("block.rttc.moon_field", "Moon Field");
