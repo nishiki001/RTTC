@@ -153,6 +153,7 @@ import io.github.nishiki001.rttc.content.geothermal.SteamVentBlock;
 import io.github.nishiki001.rttc.content.geothermal.WellPipeBlock;
 import io.github.nishiki001.rttc.content.hologram.HologramTableBlock;
 import io.github.nishiki001.rttc.content.hologram.StarProjectorBlock;
+import io.github.nishiki001.rttc.content.ion.InductionSpireBlock;
 import io.github.nishiki001.rttc.content.jammer.TeleportJammerBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.BellowsBlock;
 import io.github.nishiki001.rttc.content.kinetic.BlockBreakerBlock;
@@ -522,6 +523,9 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> ASTEROID_STONE = ModRegistries.BLOCKS.registerSimpleBlock("asteroid_stone", BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(2, 6).requiresCorrectToolForDrops().sound(SoundType.STONE));
     /** Glows, so that one sees it from the next rock. */
     public static final DeferredBlock<Block> STAR_CRYSTAL_ORE = ModRegistries.BLOCKS.registerSimpleBlock("star_crystal_ore", BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(3).requiresCorrectToolForDrops().sound(SoundType.STONE).lightLevel(state -> 7).emissiveRendering((state, level, pos) -> true));
+    /** From the ion cloud. */
+    public static final DeferredBlock<Block> ION_CRYSTAL_ORE = ModRegistries.BLOCKS.registerSimpleBlock("ion_crystal_ore", BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(3).requiresCorrectToolForDrops().sound(SoundType.STONE).lightLevel(state -> 7).emissiveRendering((state, level, pos) -> true));
+    public static final DeferredBlock<Block> ION_CRYSTAL_BLOCK = ModRegistries.BLOCKS.registerSimpleBlock("ion_crystal_block", BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(5, 6).requiresCorrectToolForDrops().sound(SoundType.AMETHYST).lightLevel(state -> 12).emissiveRendering((state, level, pos) -> true));
     public static final DeferredBlock<Block> MARS_STONE = ModRegistries.BLOCKS.registerSimpleBlock("mars_stone", marsStone(2));
     public static final DeferredBlock<Block> BANDED_MARS_STONE = ModRegistries.BLOCKS.registerSimpleBlock("banded_mars_stone", marsStone(2));
     /** The ground around the volcanoes of Mars, and what their fumes leave on it. */
@@ -770,6 +774,7 @@ public final class ModBlocks {
             () -> new RadioTelescopeBlock(electricMachine().lightLevel(s -> s.getValue(RadioTelescopeBlock.LIT) ? 10 : 0)));
     public static final DeferredBlock<LeachingPlantBlock> LEACHING_PLANT = ModRegistries.BLOCKS.register("leaching_plant", () -> new LeachingPlantBlock(electricMachine()));
     public static final DeferredBlock<AtmosphereSpireBlock> ATMOSPHERE_SPIRE = ModRegistries.BLOCKS.register("atmosphere_spire", () -> new AtmosphereSpireBlock(electricMachine()));
+    public static final DeferredBlock<InductionSpireBlock> INDUCTION_SPIRE = ModRegistries.BLOCKS.register("induction_spire", () -> new InductionSpireBlock(electricMachine()));
     public static final DeferredBlock<AsteroidCatcherBlock> ASTEROID_CATCHER = ModRegistries.BLOCKS.register("asteroid_catcher", () -> new AsteroidCatcherBlock(electricMachine()));
     public static final DeferredBlock<ElectrolysisHallBlock> ELECTROLYSIS_HALL = ModRegistries.BLOCKS.register("electrolysis_hall",
             () -> new ElectrolysisHallBlock(electricMachine().lightLevel(s -> s.getValue(ElectrolysisHallBlock.LIT) ? 10 : 0)));

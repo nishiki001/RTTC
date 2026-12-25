@@ -60,7 +60,7 @@ final class ArcFurnaceRenderer extends MovingPartRenderer<ArcFurnaceBlockEntity>
             }
             pose.popPose();
             for (int i = 0; i < ARCS; i++) {
-                arc(electrode.add(spread(random, 0.35), TIP, spread(random, 0.35)), electrode.add(spread(random, 0.8), ArcFurnaceBlock.SURFACE, spread(random, 0.8)), random, pose, glow);
+                Glow.arc(electrode.add(Glow.spread(random, 0.35), TIP, Glow.spread(random, 0.35)), electrode.add(Glow.spread(random, 0.8), ArcFurnaceBlock.SURFACE, Glow.spread(random, 0.8)), BENDS, 0.2, CORE, AROUND, random, pose, glow);
             }
         }
         pose.popPose();
@@ -76,23 +76,6 @@ final class ArcFurnaceRenderer extends MovingPartRenderer<ArcFurnaceBlockEntity>
         if (Math.abs(z) == ArcFurnaceBlock.BATH) {
             paint.face(pose.last(), z > 0 ? Direction.SOUTH : Direction.NORTH, box);
         }
-    }
-
-    private static void arc(Vec3 from, Vec3 to, RandomSource random, PoseStack pose, VertexConsumer glow) {
-        Vec3 at = from;
-        for (int i = 1; i <= BENDS; i++) {
-            Vec3 next = from.lerp(to, i / (double) BENDS);
-            if (i < BENDS) {
-                next = next.add(spread(random, 0.2), 0, spread(random, 0.2));
-            }
-            Glow.line(at, next, 0.025, CORE, pose, glow);
-            Glow.line(at, next, 0.08, AROUND, pose, glow);
-            at = next;
-        }
-    }
-
-    private static double spread(RandomSource random, double most) {
-        return (random.nextDouble() * 2 - 1) * most;
     }
 
     @Override

@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.moon;
 
+import io.github.nishiki001.rttc.content.ion.IonCloud;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
@@ -26,7 +27,7 @@ public class AsteroidFeature extends Feature<NoneFeatureConfiguration> {
 
     /** With the share of crystals among so many blocks of stone. */
     enum Kind {
-        STONE(220), METAL(220), ICE(0), CRYSTAL(14);
+        STONE(220), METAL(220), ICE(0), CRYSTAL(14), ION(12);
 
         final int crystals;
 
@@ -35,7 +36,7 @@ public class AsteroidFeature extends Feature<NoneFeatureConfiguration> {
         }
 
         static Kind any(RandomSource random) {
-            int roll = random.nextInt(10);
+            int roll = random.nextInt(10); // the last kind is only in the ion cloud
             return roll < 5 ? STONE : roll < 7 ? METAL : roll < 9 ? ICE : CRYSTAL;
         }
     }
@@ -48,7 +49,7 @@ public class AsteroidFeature extends Feature<NoneFeatureConfiguration> {
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
         RandomSource random = context.random();
         int radius = random.nextInt(BIG_ONE_IN) == 0 ? Mth.nextInt(random, 8, LARGEST) : Mth.nextInt(random, 3, 7);
-        return CraterFeature.isClear(context.level(), context.origin(), radius) && place(context.level(), context.origin(), radius, Kind.any(random), random);
+        return CraterFeature.isClear(context.level(), context.origin(), radius) && place(context.level(), context.origin(), radius, random.nextInt(3) == 0 && IonCloud.isAt(context.level(), context.origin()) ? Kind.ION : Kind.any(random), random);
     }
 
     static boolean place(WorldGenLevel level, BlockPos middle, int radius, Kind kind, RandomSource random) {
@@ -82,7 +83,7 @@ public class AsteroidFeature extends Feature<NoneFeatureConfiguration> {
         if (kind == Kind.METAL && far < 0.7 && random.nextInt(3) == 0) {
             return metal.defaultBlockState();
         }
-        return (random.nextInt(kind.crystals) == 0 ? ModBlocks.STAR_CRYSTAL_ORE : ModBlocks.ASTEROID_STONE).get().defaultBlockState();
+        return (random.nextInt(kind.crystals) != 0 ? ModBlocks.ASTEROID_STONE : kind == Kind.ION ? ModBlocks.ION_CRYSTAL_ORE : ModBlocks.STAR_CRYSTAL_ORE).get().defaultBlockState();
     }
 
     /** Where nothing is, a flat rock to land on. Returns the first free place on top of its middle. */

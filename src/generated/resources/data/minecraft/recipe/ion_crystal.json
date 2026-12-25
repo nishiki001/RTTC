@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "rttc:ion_crystal_block"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "rttc:ion_crystal"
+  }
+}

@@ -377,11 +377,13 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> ALUMINIUM_BLOCK = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ALUMINIUM_BLOCK);
     public static final DeferredItem<BlockItem> ASTEROID_STONE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ASTEROID_STONE);
     public static final DeferredItem<BlockItem> STAR_CRYSTAL_ORE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STAR_CRYSTAL_ORE);
+    public static final DeferredItem<BlockItem> ION_CRYSTAL_ORE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ION_CRYSTAL_ORE), ION_CRYSTAL_BLOCK = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ION_CRYSTAL_BLOCK);
+    public static final DeferredItem<Item> ION_CRYSTAL = ModRegistries.ITEMS.registerSimpleItem("ion_crystal", new Item.Properties().rarity(Rarity.RARE));
     public static final DeferredItem<BlockItem> LIGHT_BRIDGE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.LIGHT_BRIDGE);
     public static final DeferredItem<BlockItem> AIR_CURTAIN = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.AIR_CURTAIN);
     public static final DeferredItem<Item> STAR_CRYSTAL = ModRegistries.ITEMS.registerSimpleItem("star_crystal", new Item.Properties().rarity(Rarity.RARE));
     /** In the order of the creative tab. */
-    public static final List<DeferredItem<? extends Item>> BELT = List.of(STAR_CRYSTAL_ORE, STAR_CRYSTAL, LIGHT_BRIDGE, AIR_CURTAIN, ASTEROID_STONE);
+    public static final List<DeferredItem<? extends Item>> BELT = List.of(STAR_CRYSTAL_ORE, STAR_CRYSTAL, ION_CRYSTAL_ORE, ION_CRYSTAL, ION_CRYSTAL_BLOCK, LIGHT_BRIDGE, AIR_CURTAIN, ASTEROID_STONE);
     /** In the order of the creative tab. */
     public static final List<DeferredItem<? extends Item>> MARS = List.of(NIOBIUM_ORE, RAW_NIOBIUM, CRUSHED_NIOBIUM, NIOBIUM_INGOT, NIOBIUM_PLATE, NIOBIUM_BLOCK, MARS_BRICKS, MARS_STONE, BANDED_MARS_STONE, MARS_DUST, VOLCANIC_STONE, SULPHUR_CRUST);
     public static final DeferredItem<Item> MOON_CRYSTAL = ModRegistries.ITEMS.registerSimpleItem("moon_crystal", new Item.Properties().rarity(Rarity.RARE));
@@ -658,7 +660,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> LOADING_STATION = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.LOADING_STATION);
     public static final DeferredItem<BlockItem> WATER_TOWER = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.WATER_TOWER);
     /** The controller first. */
-    public static final List<DeferredItem<BlockItem>> FUSION = Stream.of(ModBlocks.FUSION_REACTOR, ModBlocks.TITANIUM_SHELL, ModBlocks.FUSION_COIL, ModBlocks.ARC_FURNACE, ModBlocks.PARTICLE_COLLIDER, ModBlocks.RADIO_TELESCOPE, ModBlocks.ELECTROLYSIS_HALL, ModBlocks.ASTEROID_CATCHER, ModBlocks.ATMOSPHERE_SPIRE, ModBlocks.LEACHING_PLANT, ModBlocks.CORE_LASER, ModBlocks.LASER_LENS, ModBlocks.SPACE_ELEVATOR, ModBlocks.ORBITAL_DOCK, ModBlocks.WARP_GATE, ModBlocks.SUPPLY_CANNON).map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
+    public static final List<DeferredItem<BlockItem>> FUSION = Stream.of(ModBlocks.FUSION_REACTOR, ModBlocks.TITANIUM_SHELL, ModBlocks.FUSION_COIL, ModBlocks.ARC_FURNACE, ModBlocks.PARTICLE_COLLIDER, ModBlocks.RADIO_TELESCOPE, ModBlocks.ELECTROLYSIS_HALL, ModBlocks.ASTEROID_CATCHER, ModBlocks.INDUCTION_SPIRE, ModBlocks.ATMOSPHERE_SPIRE, ModBlocks.LEACHING_PLANT, ModBlocks.CORE_LASER, ModBlocks.LASER_LENS, ModBlocks.SPACE_ELEVATOR, ModBlocks.ORBITAL_DOCK, ModBlocks.WARP_GATE, ModBlocks.SUPPLY_CANNON).map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
     public static final DeferredItem<SupplyFlareItem> SUPPLY_FLARE = ModRegistries.ITEMS.register("supply_flare", () -> new SupplyFlareItem(ModBlocks.SUPPLY_POD.get(), new Item.Properties().stacksTo(16)));
     /** Seed press, fermenter, bio refinery and the generator that burns what they make. */
     public static final List<DeferredItem<BlockItem>> BIOFUEL = Stream.of(ModBlocks.SEED_PRESS, ModBlocks.FERMENTER, ModBlocks.BIO_REFINERY, ModBlocks.COMBUSTION_GENERATOR)

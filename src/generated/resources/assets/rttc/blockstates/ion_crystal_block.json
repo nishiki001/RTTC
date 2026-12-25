@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "rttc:block/ion_crystal_block"
+    }
+  }
+}

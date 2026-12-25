@@ -1,6 +1,9 @@
 {
   "type": "minecraft:jigsaw",
-  "biomes": "rttc:belt",
+  "biomes": [
+    "rttc:belt",
+    "rttc:ion_cloud"
+  ],
   "step": "surface_structures",
   "terrain_adaptation": "none",
   "spawn_overrides": {},

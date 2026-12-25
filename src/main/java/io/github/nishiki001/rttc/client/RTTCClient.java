@@ -214,6 +214,7 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.ELECTROLYSIS_HALL.get(), ElectrolysisHallRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.LEACHING_PLANT.get(), LeachingPlantRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.ATMOSPHERE_SPIRE.get(), AtmosphereSpireRenderer::new);
+            e.registerBlockEntityRenderer(ModBlockEntities.INDUCTION_SPIRE.get(), InductionSpireRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.ASTEROID_CATCHER.get(), AsteroidCatcherRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.WEIGHT_DRUM.get(), WeightDrumRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.RADIO_TELESCOPE.get(), RadioTelescopeRenderer::new);

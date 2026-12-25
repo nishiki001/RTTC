@@ -8,6 +8,7 @@
     "#c:ores/uranium",
     "rttc:ilmenite_ore",
     "rttc:moon_crystal_ore",
-    "rttc:star_crystal_ore"
+    "rttc:star_crystal_ore",
+    "rttc:ion_crystal_ore"
   ]
 }

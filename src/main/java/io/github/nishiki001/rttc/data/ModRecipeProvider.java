@@ -1253,6 +1253,7 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.NEODYMIUM_DUST).pattern("PP").pattern("PP").define('P', ModItems.NEODYMIUM_PILE).unlockedBy("has_neodymium_pile", has(ModItems.NEODYMIUM_PILE)).save(output);
         smelting(output, ModItems.TITANIUM_DUST, ModItems.TITANIUM_INGOT, 1);
         nineBlockStorageRecipes(output, RecipeCategory.MISC, ModItems.TITANIUM_INGOT, RecipeCategory.BUILDING_BLOCKS, ModItems.TITANIUM_BLOCK);
+        nineBlockStorageRecipes(output, RecipeCategory.MISC, ModItems.ION_CRYSTAL, RecipeCategory.BUILDING_BLOCKS, ModItems.ION_CRYSTAL_BLOCK);
         nineBlockStorageRecipes(output, RecipeCategory.MISC, ModItems.NIOBIUM_INGOT, RecipeCategory.BUILDING_BLOCKS, ModItems.NIOBIUM_BLOCK);
         nineBlockStorageRecipes(output, RecipeCategory.MISC, ModItems.ALUMINIUM_INGOT, RecipeCategory.BUILDING_BLOCKS, ModItems.ALUMINIUM_BLOCK);
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.MARS_BRICKS, 4).pattern("SS").pattern("SS").define('S', Ingredient.of(ModItems.MARS_STONE, ModItems.BANDED_MARS_STONE)).unlockedBy("has_mars_stone", has(ModItems.MARS_STONE)).save(output);
@@ -1392,6 +1393,8 @@ public class ModRecipeProvider extends RecipeProvider {
         Map.of(Items.CAKE, new ItemStack(ModItems.STAR_CRYSTAL.get()), Items.HONEY_BOTTLE, new ItemStack(ModItems.MOON_CRYSTAL.get()), Items.PUMPKIN_PIE, new ItemStack(Items.DIAMOND),
                 Items.PAINTING, new ItemStack(Items.ENDER_PEARL, 2), Items.GOLDEN_CARROT, new ItemStack(Items.EXPERIENCE_BOTTLE, 4), Items.EGG, new ItemStack(Items.ECHO_SHARD))
                 .forEach((from, to) -> output.accept(RTTC.id("trading/" + getItemName(from)), new TradingRecipe("", Ingredient.of(from), to), null));
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.INDUCTION_SPIRE).pattern("SXS").pattern("CPC").pattern("SXS").define('S', ModBlocks.TITANIUM_SHELL).define('X', ModItems.ION_CRYSTAL)
+                .define('C', ModItems.CIRCUIT).define('P', ModBlocks.CHARGING_PAD).unlockedBy("has_ion_crystal", has(ModItems.ION_CRYSTAL)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.ATMOSPHERE_SPIRE).pattern("SXS").pattern("CLC").pattern("SXS").define('S', ModBlocks.TITANIUM_SHELL).define('X', ModItems.STAR_CRYSTAL)
                 .define('C', ModItems.CIRCUIT).define('L', ModItems.LIFE_SUPPORT).unlockedBy("has_star_crystal", has(ModItems.STAR_CRYSTAL)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.WARP_GATE).pattern("SXS").pattern("CTC").pattern("SXS").define('S', ModBlocks.TITANIUM_SHELL).define('X', ModItems.STAR_CRYSTAL)

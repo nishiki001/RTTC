@@ -1,11 +1,14 @@
 package io.github.nishiki001.rttc.content.moon;
 
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.content.ion.IonCloud;
 import io.github.nishiki001.rttc.content.worldgen.Ruins;
 import io.github.nishiki001.rttc.registry.ModAttachments;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModItems;
+import java.io.IOException;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.QuartPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -15,6 +18,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.DensityFunction;
@@ -47,7 +51,7 @@ public final class AsteroidTests {
         for (AsteroidFeature.Kind kind : AsteroidFeature.Kind.values()) {
             for (int radius : new int[] {3, 12}) {
                 AsteroidFeature.place(h.getLevel(), h.absolutePos(AT), radius, kind, RandomSource.create(7 + radius));
-                int all = 0, crystals = 0, metal = 0, ice = 0;
+                int all = 0, crystals = 0, ion = 0, metal = 0, ice = 0;
                 for (BlockPos pos : BlockPos.betweenClosed(AT.offset(-16, -16, -16), AT.offset(16, 16, 16))) {
                     BlockState state = h.getBlockState(pos);
                     if (state.isAir()) {
@@ -56,6 +60,7 @@ public final class AsteroidTests {
                     h.assertTrue(Math.max(Math.abs(pos.getX() - AT.getX()), Math.max(Math.abs(pos.getY() - AT.getY()), Math.abs(pos.getZ() - AT.getZ()))) <= AsteroidFeature.REACH, "reaches too far");
                     all++;
                     crystals += state.is(ModBlocks.STAR_CRYSTAL_ORE) ? 1 : 0;
+                    ion += state.is(ModBlocks.ION_CRYSTAL_ORE) ? 1 : 0;
                     metal += state.is(Blocks.RAW_IRON_BLOCK) || state.is(Blocks.RAW_COPPER_BLOCK) || state.is(Blocks.RAW_GOLD_BLOCK) ? 1 : 0;
                     ice += state.is(Blocks.ICE) || state.is(Blocks.PACKED_ICE) || state.is(Blocks.BLUE_ICE) ? 1 : 0;
                 }
@@ -64,6 +69,7 @@ public final class AsteroidTests {
                 h.assertTrue(all > radius * radius * radius && all < 6 * radius * radius * radius, what);
                 h.assertTrue(kind == AsteroidFeature.Kind.ICE ? ice == all : ice == 0, what);
                 h.assertTrue(kind == AsteroidFeature.Kind.METAL ? metal > 0 : metal == 0, what);
+                h.assertTrue(kind == AsteroidFeature.Kind.ION ? ion > all / 30 && crystals == 0 : ion == 0, what);
                 h.assertTrue(kind != AsteroidFeature.Kind.CRYSTAL || crystals > all / 30, what);
             }
         }
@@ -79,6 +85,29 @@ public final class AsteroidTests {
         h.assertTrue(random.router().finalDensity().compute(new DensityFunction.SinglePointContext(5, 0, 5)) < 0 && settings.defaultBlock().isAir(), "should be air");
         var biome = registries.registryOrThrow(Registries.BIOME).getOrThrow(ResourceKey.create(Registries.BIOME, RTTC.id("belt")));
         h.assertTrue(biome.getGenerationSettings().features().stream().anyMatch(step -> step.stream().anyMatch(feature -> feature.is(RTTC.id("asteroids")))), "with asteroids");
+        h.succeed();
+    }
+
+    /** About a quarter of it, never too far from where one lands, with the rocks of the belt. */
+    @GameTest(template = EMPTY)
+    public static void beltHasIonClouds(GameTestHelper h) throws IOException {
+        BiomeSource source = Land.regions(h.getLevel(), "belt");
+        for (long seed : new long[] {1, 1976, -42}) {
+            RandomState random = Land.of(h.getLevel(), "belt", seed).random();
+            int cloud = 0, all = 0, nearest = Integer.MAX_VALUE;
+            for (int x = -6000; x <= 6000; x += 100) {
+                for (int z = -6000; z <= 6000; z += 100, all++) {
+                    if (source.getNoiseBiome(QuartPos.fromBlock(x), 30, QuartPos.fromBlock(z), random.sampler()).is(IonCloud.BIOME)) {
+                        cloud++;
+                        nearest = Math.min(nearest, (int) Math.hypot(x, z));
+                    }
+                }
+            }
+            h.assertTrue(cloud > all * 0.15 && cloud < all * 0.38 && nearest < 1000, cloud + " of " + all + ", the nearest " + nearest + " away");
+        }
+        var biomes = h.getLevel().registryAccess().registryOrThrow(Registries.BIOME);
+        h.assertTrue(biomes.getOrThrow(IonCloud.BIOME).getGenerationSettings().features().equals(
+                biomes.getOrThrow(ResourceKey.create(Registries.BIOME, RTTC.id("belt"))).getGenerationSettings().features()), "with the same rocks");
         h.succeed();
     }
 

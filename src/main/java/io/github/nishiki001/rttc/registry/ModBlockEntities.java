@@ -100,6 +100,7 @@ import io.github.nishiki001.rttc.content.geothermal.GeothermalWellBlockEntity;
 import io.github.nishiki001.rttc.content.geothermal.SteamHoodBlockEntity;
 import io.github.nishiki001.rttc.content.hologram.HologramTableBlockEntity;
 import io.github.nishiki001.rttc.content.hologram.StarProjectorBlockEntity;
+import io.github.nishiki001.rttc.content.ion.InductionSpireBlockEntity;
 import io.github.nishiki001.rttc.content.jammer.TeleportJammerBlockEntity;
 import io.github.nishiki001.rttc.content.swing.SwingBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.BellowsBlockEntity;
@@ -397,6 +398,8 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(LeachingPlantBlockEntity::new, ModBlocks.LEACHING_PLANT.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AtmosphereSpireBlockEntity>> ATMOSPHERE_SPIRE = ModRegistries.BLOCK_ENTITY_TYPES.register("atmosphere_spire",
             () -> BlockEntityType.Builder.of(AtmosphereSpireBlockEntity::new, ModBlocks.ATMOSPHERE_SPIRE.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<InductionSpireBlockEntity>> INDUCTION_SPIRE = ModRegistries.BLOCK_ENTITY_TYPES.register("induction_spire",
+            () -> BlockEntityType.Builder.of(InductionSpireBlockEntity::new, ModBlocks.INDUCTION_SPIRE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AsteroidCatcherBlockEntity>> ASTEROID_CATCHER = ModRegistries.BLOCK_ENTITY_TYPES.register("asteroid_catcher",
             () -> BlockEntityType.Builder.of(AsteroidCatcherBlockEntity::new, ModBlocks.ASTEROID_CATCHER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ElectrolysisHallBlockEntity>> ELECTROLYSIS_HALL = ModRegistries.BLOCK_ENTITY_TYPES.register("electrolysis_hall",

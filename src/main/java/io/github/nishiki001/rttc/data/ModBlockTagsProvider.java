@@ -181,15 +181,15 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(ModTags.URANIUM_ORES).add(ModBlocks.URANIUM_ORE.get(), ModBlocks.DEEPSLATE_URANIUM_ORE.get());
         tag(Tags.Blocks.ORES).addTag(ModTags.URANIUM_ORES);
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.MARE_STONE.get(), ModBlocks.ILMENITE_ORE.get());
-        tag(Tags.Blocks.ORES).add(ModBlocks.ILMENITE_ORE.get(), ModBlocks.MOON_CHEESE_ORE.get(), ModBlocks.MOON_CRYSTAL_ORE.get(), ModBlocks.STAR_CRYSTAL_ORE.get());
-        tag(BlockTags.NEEDS_IRON_TOOL).add(ModBlocks.ILMENITE_ORE.get(), ModBlocks.MOON_CRYSTAL_ORE.get(), ModBlocks.STAR_CRYSTAL_ORE.get());
+        tag(Tags.Blocks.ORES).add(ModBlocks.ILMENITE_ORE.get(), ModBlocks.MOON_CHEESE_ORE.get(), ModBlocks.MOON_CRYSTAL_ORE.get(), ModBlocks.STAR_CRYSTAL_ORE.get(), ModBlocks.ION_CRYSTAL_ORE.get());
+        tag(BlockTags.NEEDS_IRON_TOOL).add(ModBlocks.ILMENITE_ORE.get(), ModBlocks.MOON_CRYSTAL_ORE.get(), ModBlocks.STAR_CRYSTAL_ORE.get(), ModBlocks.ION_CRYSTAL_ORE.get());
         tag(Tags.Blocks.ORES).add(ModBlocks.BAUXITE.get(), ModBlocks.SULPHUR_ORE.get());
         tag(Tags.Blocks.ORES_IN_GROUND_NETHERRACK).add(ModBlocks.SULPHUR_ORE.get());
         tag(ModTags.NIOBIUM_ORES).add(ModBlocks.NIOBIUM_ORE.get());
         tag(Tags.Blocks.ORES).addTag(ModTags.NIOBIUM_ORES);
         tag(BlockTags.NEEDS_DIAMOND_TOOL).addTag(ModTags.NIOBIUM_ORES);
         tag(BlockTags.MINEABLE_WITH_PICKAXE).addTag(ModTags.NIOBIUM_ORES).add(ModBlocks.BANDED_MARS_STONE.get(), ModBlocks.VOLCANIC_STONE.get(), ModBlocks.SULPHUR_CRUST.get(), ModBlocks.NIOBIUM_BLOCK.get(), ModBlocks.MARS_STONE.get(), ModBlocks.MARS_BRICKS.get(),
-                ModBlocks.ASTEROID_STONE.get(), ModBlocks.STAR_CRYSTAL_ORE.get(), ModBlocks.LIGHT_BRIDGE.get(), ModBlocks.AIR_CURTAIN.get());
+                ModBlocks.ASTEROID_STONE.get(), ModBlocks.STAR_CRYSTAL_ORE.get(), ModBlocks.ION_CRYSTAL_ORE.get(), ModBlocks.ION_CRYSTAL_BLOCK.get(), ModBlocks.LIGHT_BRIDGE.get(), ModBlocks.AIR_CURTAIN.get());
         tag(BlockTags.MINEABLE_WITH_SHOVEL).add(ModBlocks.MOON_DUST.get(), ModBlocks.MARS_DUST.get());
         tag(Tags.Blocks.ORES_IN_GROUND_STONE).add(ModBlocks.URANIUM_ORE.get());
         tag(Tags.Blocks.ORES_IN_GROUND_DEEPSLATE).add(ModBlocks.DEEPSLATE_URANIUM_ORE.get());
@@ -198,7 +198,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(ModTags.GREENHOUSE_GLASS).addTag(Tags.Blocks.GLASS_BLOCKS).add(ModBlocks.HARDENED_GLASS.get(), ModBlocks.FACTORY_WINDOW.get(), ModBlocks.REINFORCED_GLASS.get(), ModBlocks.GREENHOUSE_GLASS.get(),
                 ModBlocks.GLASS_FLUID_PIPE.get(), ModBlocks.GLASS_ITEM_PIPE.get(), ModBlocks.GLASS_CABLE.get());
         tag(BlockTags.IMPERMEABLE).add(ModBlocks.GREENHOUSE_GLASS.get());
-        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.GREENHOUSE.get(), ModBlocks.TERRAFORMER.get(), ModBlocks.CORE_LASER.get(), ModBlocks.WARP_GATE.get(), ModBlocks.ARC_FURNACE.get(), ModBlocks.PARTICLE_COLLIDER.get(), ModBlocks.RADIO_TELESCOPE.get(), ModBlocks.ELECTROLYSIS_HALL.get(), ModBlocks.ASTEROID_CATCHER.get(), ModBlocks.ATMOSPHERE_SPIRE.get(), ModBlocks.LEACHING_PLANT.get(), ModBlocks.SULPHUR_ORE.get(), ModBlocks.SPACE_ELEVATOR.get(), ModBlocks.ORBITAL_DOCK.get(), ModBlocks.SUPPLY_CANNON.get(), ModBlocks.SUPPLY_POD.get(), ModBlocks.LASER_LENS.get(), ModBlocks.FUSION_REACTOR.get(), ModBlocks.LOADING_STATION.get(), ModBlocks.TITANIUM_SHELL.get(), ModBlocks.FUSION_COIL.get(), ModBlocks.SEED_PRESS.get(), ModBlocks.FERMENTER.get(), ModBlocks.BIO_REFINERY.get(), ModBlocks.COMBUSTION_GENERATOR.get());
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.GREENHOUSE.get(), ModBlocks.TERRAFORMER.get(), ModBlocks.CORE_LASER.get(), ModBlocks.WARP_GATE.get(), ModBlocks.ARC_FURNACE.get(), ModBlocks.PARTICLE_COLLIDER.get(), ModBlocks.RADIO_TELESCOPE.get(), ModBlocks.ELECTROLYSIS_HALL.get(), ModBlocks.ASTEROID_CATCHER.get(), ModBlocks.INDUCTION_SPIRE.get(), ModBlocks.ATMOSPHERE_SPIRE.get(), ModBlocks.LEACHING_PLANT.get(), ModBlocks.SULPHUR_ORE.get(), ModBlocks.SPACE_ELEVATOR.get(), ModBlocks.ORBITAL_DOCK.get(), ModBlocks.SUPPLY_CANNON.get(), ModBlocks.SUPPLY_POD.get(), ModBlocks.LASER_LENS.get(), ModBlocks.FUSION_REACTOR.get(), ModBlocks.LOADING_STATION.get(), ModBlocks.TITANIUM_SHELL.get(), ModBlocks.FUSION_COIL.get(), ModBlocks.SEED_PRESS.get(), ModBlocks.FERMENTER.get(), ModBlocks.BIO_REFINERY.get(), ModBlocks.COMBUSTION_GENERATOR.get());
         tag(ModTags.GREENHOUSE_PLANTS).addTag(BlockTags.CROPS).addTag(BlockTags.SAPLINGS).add(Blocks.SUGAR_CANE, Blocks.CACTUS, Blocks.BAMBOO, Blocks.BAMBOO_SAPLING, Blocks.NETHER_WART, Blocks.COCOA,
                 Blocks.SWEET_BERRY_BUSH, Blocks.CAVE_VINES, Blocks.KELP, Blocks.BROWN_MUSHROOM, Blocks.RED_MUSHROOM, ModBlocks.TEA_BUSH.get(), ModBlocks.RICE.get());
         ModBlocks.FRUIT_LEAVES.values().forEach(leaves -> tag(ModTags.GREENHOUSE_PLANTS).add(leaves.get()));

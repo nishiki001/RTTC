@@ -1607,6 +1607,29 @@ front("atmosphere_spire_front", spire(False))
 front("atmosphere_spire_front_on", spire(True))
 
 
+def induction(lit):
+    """The coil with its ring, and arcs on both sides."""
+    def pixel(x, y):
+        if not (1 <= x <= 14 and 2 <= y <= 13):
+            return None
+        if y == 13:
+            return shade(TITANIUM, 0.6)
+        if x in (7, 8) and y in (2, 3):
+            return (240, 220, 255) if lit else (116, 52, 190)
+        if y in (4, 5) and 4 <= x <= 11:
+            return shade(TITANIUM, 0.95 if y == 4 else 0.45)
+        if 6 <= x <= 9 and y > 5:
+            return shade(COPPER, 0.9 if y % 2 else 0.35)
+        if lit and (x, y) in {(3, 6), (2, 7), (3, 8), (2, 9), (3, 10), (12, 6), (13, 7), (12, 8), (13, 9), (12, 10)}:
+            return (214, 170, 255)
+        return (30, 18, 52) if lit else (12, 14, 24)
+    return pixel
+
+
+front("induction_spire_front", induction(False))
+front("induction_spire_front_on", induction(True))
+
+
 def catcher(lit):
     """A rock in the beam, above the open jaws."""
     def pixel(x, y):

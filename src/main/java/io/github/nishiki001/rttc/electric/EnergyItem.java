@@ -3,6 +3,8 @@ package io.github.nishiki001.rttc.electric;
 import io.github.nishiki001.rttc.registry.ModDataComponents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
 /** An item with a battery inside. Accumulators and batteries charge it. */
@@ -34,6 +36,16 @@ public interface EnergyItem {
             set(stack, energy(stack) + added);
         }
         return Math.max(0, added);
+    }
+
+    /** Everything that somebody carries or wears, one after the other. Returns how much went in. */
+    static int chargeAll(Player player, int joules) {
+        Inventory inventory = player.getInventory();
+        int left = joules;
+        for (int slot = 0; slot < inventory.getContainerSize() && left > 0; slot++) {
+            left -= charge(inventory.getItem(slot), left);
+        }
+        return joules - left;
     }
 
     static int room(ItemStack stack) {

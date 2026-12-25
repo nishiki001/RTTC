@@ -16,7 +16,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -37,10 +36,7 @@ public class ChargingPadBlockEntity extends BlockEntity implements Panelled, Des
     boolean charge(List<Player> players) {
         int most = (int) Math.min(this.energy.energy(), WATTS_OUT / 20.0 * ChargingPadBlock.INTERVAL), left = most;
         for (Player player : players) {
-            Inventory inventory = player.getInventory();
-            for (int slot = 0; slot < inventory.getContainerSize() && left > 0; slot++) {
-                left -= EnergyItem.charge(inventory.getItem(slot), left);
-            }
+            left -= EnergyItem.chargeAll(player, left);
         }
         if (left == most) {
             return false;

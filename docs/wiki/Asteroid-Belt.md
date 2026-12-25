@@ -38,6 +38,16 @@ Between 6 and 24 blocks wide. You can't always see from outside what is in them.
 
 Asteroid Stone is a plain building block, with stairs, slabs and walls.
 
+## Ion Cloud
+
+![Violet haze between the rocks](images/ion_cloud.png)
+
+**About a quarter of the belt is a violet cloud**, some hundred blocks wide each time. There is nothing to breathe in it either, but it is full of charge.
+
+- **Everything electric that you carry or wear charges by itself** there, with 2 kW. So a drill, a jetpack and an Eclipse Suit last as long as you like.
+- **One rock in three is full of Ion Crystal Ore**, which glows violet and is found nowhere else. It needs an iron pickaxe, and Fortune helps. The others are as everywhere in the belt.
+- Nine **Ion Crystals** make a Block of Ion Crystal, which shines.
+
 ## Wrecks
 
 ![A freighter that flew too fast](images/wreck.png)
@@ -92,6 +102,26 @@ Hang one over each block of the doorway. The curtain reaches up to **8 blocks** 
 **Hold right-click** on a creature, a boat or something that lies around, up to **16 blocks** away. It floats in front of you and goes where you look, until you let go. **Let go while you turn, and it flies.**
 
 It takes 2 kW while it holds something, and a full one lasts for 100 seconds. It can't lift players, bosses or carts, nor anything behind a wall.
+
+## Induction Spire
+
+![Arcs from the crystal while it charges somebody](images/induction_spire.png)
+
+**Everything electric that you carry charges by itself within 64 blocks**, through walls and while you work. Build one in the middle of your base, on any world.
+
+| | | |
+|---|---|---|
+| Titanium Shell | Ion Crystal | Titanium Shell |
+| Circuit | Charging Pad | Circuit |
+| Titanium Shell | Ion Crystal | Titanium Shell |
+
+![Induction Spire](images/structures/induction_spire.png)
+
+A coil of 24 Copper Blocks around iron, with a ring of Titanium Shell and a **Block of Ion Crystal** on top. In all 16 Blocks of Iron, 28 Titanium Shells and 11 Machine Casings. Put a **Bank Terminal** in place of a Machine Casing.
+
+- It takes up to **100 kW**, but only until it is full: it keeps 1.5 MJ in reserve.
+- A **quarter gets lost** on the way through the air. A [Charging Pad](Electricity.md) loses nothing, but you have to stand on it.
+- It gives up to 75 kW, for all players around it together.
 
 ## Asteroid Catcher
 

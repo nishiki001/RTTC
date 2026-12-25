@@ -7,6 +7,7 @@ import com.mojang.blaze3d.vertex.VertexFormat;
 import net.minecraft.client.renderer.RenderStateShard;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.Direction;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
@@ -34,6 +35,24 @@ final class Glow extends RenderStateShard {
         Vec3 along = to.subtract(from), side = along.cross(Math.abs(along.y) > Math.abs(along.x) ? new Vec3(1, 0, 0) : new Vec3(0, 1, 0)).normalize().scale(width);
         strip(from, to, side, color, pose, light);
         strip(from, to, side.cross(along.normalize()), color, pose, light);
+    }
+
+    /** An electric arc with so many bends, each up to wild away from the straight line. */
+    static void arc(Vec3 from, Vec3 to, int bends, double wild, int core, int around, RandomSource random, PoseStack pose, VertexConsumer light) {
+        Vec3 at = from;
+        for (int i = 1; i <= bends; i++) {
+            Vec3 next = from.lerp(to, i / (double) bends);
+            if (i < bends) {
+                next = next.add(spread(random, wild), 0, spread(random, wild));
+            }
+            line(at, next, 0.025, core, pose, light);
+            line(at, next, 0.08, around, pose, light);
+            at = next;
+        }
+    }
+
+    static double spread(RandomSource random, double most) {
+        return (random.nextDouble() * 2 - 1) * most;
     }
 
     /** Four sides from the origin that get wider and paler. way is level and 1 long. Each side is seen from both. */

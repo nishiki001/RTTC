@@ -202,6 +202,8 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.LIGHT_BRIDGE.get());
         dropSelf(ModBlocks.AIR_CURTAIN.get());
         add(ModBlocks.STAR_CRYSTAL_ORE.get(), block -> createOreDrop(block, ModItems.STAR_CRYSTAL.get()));
+        add(ModBlocks.ION_CRYSTAL_ORE.get(), block -> createOreDrop(block, ModItems.ION_CRYSTAL.get()));
+        dropSelf(ModBlocks.ION_CRYSTAL_BLOCK.get());
         add(ModBlocks.MOON_CHEESE_ORE.get(), block -> createOreDrop(block, ModItems.MOON_CHEESE.get()));
         add(ModBlocks.MOON_CRYSTAL_ORE.get(), block -> createOreDrop(block, ModItems.MOON_CRYSTAL.get()));
         dropSelf(ModBlocks.MARE_STONE.get());
@@ -378,6 +380,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.ELECTROLYSIS_HALL.get());
         dropSelf(ModBlocks.LEACHING_PLANT.get());
         dropSelf(ModBlocks.ATMOSPHERE_SPIRE.get());
+        dropSelf(ModBlocks.INDUCTION_SPIRE.get());
         dropSelf(ModBlocks.ASTEROID_CATCHER.get());
         dropSelf(ModBlocks.RADIO_TELESCOPE.get());
         dropSelf(ModBlocks.PARTICLE_COLLIDER.get());

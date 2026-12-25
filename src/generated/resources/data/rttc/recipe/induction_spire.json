@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "rttc:circuit"
+    },
+    "P": {
+      "item": "rttc:charging_pad"
+    },
+    "S": {
+      "item": "rttc:titanium_shell"
+    },
+    "X": {
+      "item": "rttc:ion_crystal"
+    }
+  },
+  "pattern": [
+    "SXS",
+    "CPC",
+    "SXS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:induction_spire"
+  }
+}

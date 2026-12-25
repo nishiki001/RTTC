@@ -1,0 +1,30 @@
+{
+  "parent": "rttc:ion_crystal",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "controller": "rttc:induction_spire"
+      },
+      "trigger": "rttc:multiblock_finished"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.induction_spire.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "rttc:induction_spire"
+    },
+    "title": {
+      "translate": "advancements.rttc.induction_spire.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

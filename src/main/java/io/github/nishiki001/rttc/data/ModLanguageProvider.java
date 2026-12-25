@@ -835,6 +835,16 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.star_crystal_ore", "Star Crystal Ore");
         add("item.rttc.star_crystal", "Star Crystal");
         add("jei.rttc.star_crystal", "Only in the Asteroid Belt, where the large rocket goes. The ore glows green: look for it from rock to rock. One rock in ten is full of it. Needs an iron pickaxe.");
+        add("block.rttc.ion_crystal_ore", "Ion Crystal Ore");
+        add("block.rttc.ion_crystal_block", "Block of Ion Crystal");
+        add("item.rttc.ion_crystal", "Ion Crystal");
+        add("jei.rttc.ion_crystal", "Only in the Ion Cloud, the violet part of the Asteroid Belt. The ore glows violet, and one rock in three there is full of it. Needs an iron pickaxe.");
+        add("biome.rttc.ion_cloud", "Ion Cloud");
+        add("block.rttc.induction_spire", "Induction Spire");
+        add("message.rttc.induction_spire.ready", "Full. Charges what you carry, for %s blocks around");
+        add("message.rttc.induction_spire.running", "Fills up with %s kW");
+        add("gui.rttc.induction_spire.charge", "Charge: %s of %s kJ");
+        add("jei.rttc.induction_spire", "Charges everything that players carry or wear within 64 blocks, through walls. 100 kW through a Bank Terminal, but only while it isn't full. A quarter gets lost on the way.");
         add("block.rttc.mars_stone", "Mars Stone");
         add("block.rttc.banded_mars_stone", "Banded Mars Stone");
         add("block.rttc.volcanic_stone", "Volcanic Stone");

@@ -558,7 +558,7 @@ The next round of functional things. Six ideas from Gemini's advice, four taken;
 - [→] B. Portal power link: dropped. An Ender Tank with fuel and a generator do the same already.
 - [x] C. **Brazier:** no monsters appear in halls and caves around it.
 - [x] D. **Restock (Supply Link):** an empty hand is filled again from the Quantum Storage.
-- [ ] E. **A region in the Asteroid Belt** with a crystal of its own, for charging what you wear without a cable.
+- [x] E. **Ion Cloud and Induction Spire:** a region in the Asteroid Belt with a crystal of its own, for charging what you wear without a cable.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

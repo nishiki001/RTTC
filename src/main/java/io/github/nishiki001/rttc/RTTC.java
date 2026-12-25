@@ -27,6 +27,7 @@ import io.github.nishiki001.rttc.content.gear.JetpackItem;
 import io.github.nishiki001.rttc.content.gear.NightVision;
 import io.github.nishiki001.rttc.content.gear.PoweredSuit;
 import io.github.nishiki001.rttc.content.gear.ZeroGItem;
+import io.github.nishiki001.rttc.content.ion.IonCloud;
 import io.github.nishiki001.rttc.content.jammer.TeleportJammerBlockEntity;
 import io.github.nishiki001.rttc.content.lift.LiftCage;
 import io.github.nishiki001.rttc.content.mischief.Explosives;
@@ -171,6 +172,7 @@ public final class RTTC {
         NeoForge.EVENT_BUS.addListener(TeleportJammerBlockEntity::onTeleport);
         NeoForge.EVENT_BUS.addListener(SaunaStoveBlock::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(CaveGas::onPlayerTick);
+        NeoForge.EVENT_BUS.addListener(IonCloud::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(CaveGas::onUse);
         NeoForge.EVENT_BUS.addListener(StasisCapsuleItem::onInteract);
         NeoForge.EVENT_BUS.addListener(LevelTickEvent.Post.class, SettlingNetworks::onLevelTick);

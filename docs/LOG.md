@@ -1022,3 +1022,9 @@ Since Anton asked for machines, biomes, materials and mechanics instead of vehic
 - **Also:** right-click the terminal once to link it. 5 kJ each time, 100 times per charge. Not while a chest is open.
 - **How to get it:** titanium plates, a circuit, a battery and an Ender Pearl, after the storage.
 - **Tried in the game:** linked by a real click, 40 blocks away with 34 planks, three laid by hand, and the stack was at 64 again. Not yet: the offhand, and an evening of building with it.
+
+### Ion Cloud and Induction Spire
+- **What:** about a quarter of the Asteroid Belt is a violet cloud now, with a crystal of its own. The Induction Spire made out of it charges everything electric that players carry within 64 blocks, through walls.
+- **Also:** inside the cloud your gear charges by itself. The spire takes 100 kW, but only until it is full.
+- **How to get it:** the large rocket to the belt, then look for violet. The spire: ion crystals, titanium shells, circuits and a Charging Pad, and a tower of copper, iron and titanium.
+- **Tried in the game:** flown to the cloud and through it: the haze, the crystals and the rocks. The spire charged a magnet and a drill in the pocket. Not yet: flying there by rocket, the slow charging inside the cloud in survival, and the spire on real cables.
