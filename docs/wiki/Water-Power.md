@@ -202,6 +202,27 @@ At 1 rad/s it empties a bucket every **4 seconds**, and a windmill makes it twic
 
 So a dredge by the river has the clay for [fire bricks](Coke-and-Steel.md#fire-bricks), and one at the coast saves you the fight for a sponge.
 
+## Lava Wheel
+
+![A lava wheel on the shore of the lava sea](images/lava_wheel.png)
+
+| | | |
+|---|---|---|
+| Steel Plate | Magma Block | Steel Plate |
+| Fire Bricks | Machine Casing | Fire Bricks |
+| Steel Plate | Steel Shaft | Steel Plate |
+
+**Power on shafts in the Nether**, where there is neither water nor wind. The lava sea turns it for ever, without fuel: **8000 Nm at 2 rad/s**, as much as 40 water wheels. With an [alternator](Electricity.md#alternator) that is 12 kW.
+
+![Lava Wheel](images/structures/lava_wheel.png)
+
+1. Build it on the shore of the lava sea, with its **back to the lava**: 9 [Machine Casings](Electricity.md#machines), 8 blocks of Nether Bricks, and the Lava Wheel in the middle of the front. The back of the bearing stands **right at the edge**, and the wheel comes by itself behind it, over the lava, 11 blocks across.
+2. The Lava Wheel must be **2 blocks above the lava**, so that the paddles dip into it. The sea ends at y = 31, so put it at **y = 33**.
+3. Below the wheel it needs lava 11 blocks wide, 5 long and 4 deep, and not more than a quarter of it may be missing. No rock may be in the way of the paddles. Right-click it, and it tells you what is wrong.
+4. The shaft comes out at the front. Take steel: bronze is at its limit there.
+
+Anywhere else, lava is as thick as honey, and the wheel stands still.
+
 ## Weight Drum
 
 ![A weight of iron on its rope, and an Escapement beside the drum](images/weight_drum.png)

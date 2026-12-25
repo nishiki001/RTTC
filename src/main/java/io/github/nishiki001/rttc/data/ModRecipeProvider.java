@@ -731,6 +731,9 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.WIND_TURBINE)
                 .pattern("SCS").pattern("RMR").pattern("SWS").define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT).define('R', ModBlocks.WINDMILL).define('M', ModItems.MACHINE_CASING)
                 .define('W', ModBlocks.SHAFTS.get(KineticMaterial.STEEL)).unlockedBy("has_winding", has(ModBlocks.WINDING)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.LAVA_WHEEL)
+                .pattern("SGS").pattern("FMF").pattern("SWS").define('S', ModTags.STEEL_PLATES).define('G', Items.MAGMA_BLOCK).define('F', ModBlocks.FIRE_BRICKS).define('M', ModItems.MACHINE_CASING)
+                .define('W', ModBlocks.SHAFTS.get(KineticMaterial.STEEL)).unlockedBy("has_fire_bricks", has(ModBlocks.FIRE_BRICKS)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.VOID_WHEEL)
                 .pattern("SHS").pattern("PMP").pattern("SWS").define('S', ModTags.STEEL_PLATES).define('H', Items.CHAIN).define('P', Items.POPPED_CHORUS_FRUIT).define('M', ModItems.MACHINE_CASING)
                 .define('W', ModBlocks.SHAFTS.get(KineticMaterial.STEEL)).unlockedBy("has_chorus", has(Items.POPPED_CHORUS_FRUIT)).save(output);

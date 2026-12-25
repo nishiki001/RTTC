@@ -235,6 +235,7 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.STEAM_TURBINE.get(), NuclearRenderers.Turbine::new);
             e.registerBlockEntityRenderer(ModBlockEntities.WATER_TURBINE.get(), context -> new WaterTurbineRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.VOID_WHEEL.get(), context -> new VoidWheelRenderer());
+            e.registerBlockEntityRenderer(ModBlockEntities.LAVA_WHEEL.get(), context -> new LavaWheelRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.CRYSTAL_VAT.get(), context -> new CrystalVatRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.DREDGE.get(), context -> new DredgeRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.WIND_TURBINE.get(), context -> new WindTurbineRenderer());
@@ -317,7 +318,7 @@ public final class RTTCClient {
             e.register(RotorRenderer.Windmill.SAIL);
             e.register(WindTurbineRenderer.HUB);
             WaterTurbineRenderer.WHEEL.forEach(e::register);
-            Stream.of(VoidWheelRenderer.RIM, VoidWheelRenderer.SPOKE, VoidWheelRenderer.LOAD, BucketChain.LINK, BucketChain.BUCKET, DredgeRenderer.LADDER, DredgeRenderer.ROLLER, DredgeRenderer.LOAD, CrystalVatRenderer.CRYSTAL).forEach(e::register);
+            Stream.of(VoidWheelRenderer.RIM, VoidWheelRenderer.SPOKE, VoidWheelRenderer.LOAD, BucketChain.LINK, BucketChain.BUCKET, DredgeRenderer.LADDER, DredgeRenderer.ROLLER, DredgeRenderer.LOAD, CrystalVatRenderer.CRYSTAL, LavaWheelRenderer.RIM, LavaWheelRenderer.SPOKE).forEach(e::register);
             e.register(SkySignRenderer.ROPE);
             OrreryRenderer.PARTS.forEach(e::register);
             WindTurbineRenderer.BLADE.forEach(e::register);

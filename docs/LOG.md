@@ -1092,3 +1092,9 @@ Since Anton asked for machines, biomes, materials and mechanics instead of vehic
 - **Also:** wool muffles it, sneaking fools it, a comparator tells what it was, bone meal makes more.
 - **How to get it:** look for pink tips in a jungle.
 - **Tried in the game:** a snowball that lands next to them folds two ferns, and the redstone lights up; a group as it grows in the wild. Not yet: a real walk through a jungle.
+
+### Lava Wheel
+- **What:** a wheel 11 blocks across that the lava sea of the Nether turns for ever: 8000 Nm on a shaft, or 12 kW with an alternator.
+- **Also:** elsewhere lava is too thick, so it stands still.
+- **How to get it:** fire bricks, steel, a magma block; then machine casings and nether bricks.
+- **Tried in the game:** on the shore of the real lava sea with a millstone on its shaft, 8000 Nm. One block too far inland it stood still and said why.

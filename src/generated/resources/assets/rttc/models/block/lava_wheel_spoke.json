@@ -1,0 +1,6 @@
+{
+  "parent": "rttc:block/void_wheel_spoke",
+  "textures": {
+    "metal": "minecraft:block/nether_bricks"
+  }
+}

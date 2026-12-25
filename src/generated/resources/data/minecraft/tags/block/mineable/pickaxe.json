@@ -3,6 +3,7 @@
     "rttc:fluid_spout",
     "rttc:dredge",
     "rttc:void_wheel",
+    "rttc:lava_wheel",
     "rttc:maglev_feeder",
     "rttc:teleport_jammer",
     "rttc:trading_post",

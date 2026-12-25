@@ -595,6 +595,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
         horizontalBlock(ModBlocks.WATER_TURBINE.get(), state -> waterTurbine);
         ModelFile voidWheel = electricMachine("void_wheel", "void_wheel_front");
         horizontalBlock(ModBlocks.VOID_WHEEL.get(), state -> voidWheel);
+        ModelFile lavaWheel = electricMachine("lava_wheel", "lava_wheel_front");
+        horizontalBlock(ModBlocks.LAVA_WHEEL.get(), state -> lavaWheel);
         voidWheelParts();
         BlockModelBuilder crystal = part("crystal_vat_crystal", "crystal"); // eight sides and a point, in the colour of what grows
         for (int turn = 0; turn <= 45; turn += 45) {
@@ -3384,11 +3386,17 @@ public class ModBlockStateProvider extends BlockStateProvider {
     /** One that reaches out of the block, where a texture has nothing: it starts at the texture's corner. */
     /** They lie on the right of the axle, where the wheel's edge goes up. */
     private void voidWheelParts() {
+        BlockModelBuilder hotRim = part("lava_wheel_rim", "steel_block").texture("brick", mcLoc("block/nether_bricks")); // with a paddle
+        for (int z : new int[] {-14, 27}) {
+            largeBox(hotRim, "#metal", 4, -7.5F, z, 12, 23.5F, z + 3);
+        }
+        largeBox(hotRim, "#brick", 2, 6, -11, 23, 10, 27);
         BlockModelBuilder rim = part("void_wheel_rim", "steel_block"), spoke = part("void_wheel_spoke", "steel_block"), link = part("bucket_chain_link", "steel_block").texture("chain", mcLoc("block/iron_block"));
         for (int z : new int[] {-14, 27}) { // on both sides
             largeBox(rim, "#metal", 4, -7.5F, z, 12, 23.5F, z + 3);
             largeBox(spoke, "#metal", -16, 5, z + 0.5F, 32, 11, z + 2.5F);
         }
+        models().withExistingParent("lava_wheel_spoke", modLoc("block/void_wheel_spoke")).texture("metal", mcLoc("block/nether_bricks"));
         for (int z : new int[] {-10, 24}) {
             largeBox(link, "#chain", 6.5F, -4, z, 9.5F, 7, z + 2);
             largeBox(link, "#chain", 7, 7, z + 0.5F, 9, 28, z + 1.5F);

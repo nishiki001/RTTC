@@ -117,6 +117,7 @@ import io.github.nishiki001.rttc.content.kinetic.TreadwheelBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.WaterWheelBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.WindmillBlockEntity;
 import io.github.nishiki001.rttc.content.laser.CoreLaserBlockEntity;
+import io.github.nishiki001.rttc.content.lavawheel.LavaWheelBlockEntity;
 import io.github.nishiki001.rttc.content.leaching.LeachingPlantBlockEntity;
 import io.github.nishiki001.rttc.content.leather.AgitatedVatBlockEntity;
 import io.github.nishiki001.rttc.content.lift.WinchBlockEntity;
@@ -747,6 +748,8 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(HeliostatBlockEntity::new, ModBlocks.HELIOSTAT.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WaterTurbineBlockEntity>> WATER_TURBINE = ModRegistries.BLOCK_ENTITY_TYPES.register("water_turbine",
             () -> BlockEntityType.Builder.of(WaterTurbineBlockEntity::new, ModBlocks.WATER_TURBINE.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LavaWheelBlockEntity>> LAVA_WHEEL = ModRegistries.BLOCK_ENTITY_TYPES.register("lava_wheel",
+            () -> BlockEntityType.Builder.of(LavaWheelBlockEntity::new, ModBlocks.LAVA_WHEEL.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<VoidWheelBlockEntity>> VOID_WHEEL = ModRegistries.BLOCK_ENTITY_TYPES.register("void_wheel",
             () -> BlockEntityType.Builder.of(VoidWheelBlockEntity::new, ModBlocks.VOID_WHEEL.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WindTurbineBlockEntity>> WIND_TURBINE = ModRegistries.BLOCK_ENTITY_TYPES.register("wind_turbine",

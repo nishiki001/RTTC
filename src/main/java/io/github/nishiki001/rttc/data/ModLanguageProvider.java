@@ -368,6 +368,11 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.steam_turbine", "Steam Turbine");
         add("block.rttc.water_turbine", "Water Turbine");
         add("block.rttc.void_wheel", "Void Wheel");
+        add("block.rttc.lava_wheel", "Lava Wheel");
+        add("message.rttc.lava_wheel.cold", "Lava is too thick here. Only in the Nether it runs like water");
+        add("message.rttc.lava_wheel.no_lava", "Needs more lava below the wheel: %s of %s blocks");
+        add("message.rttc.lava_wheel.blocked", "Something is in the way of its paddles");
+        add("jei.rttc.lava_wheel", "The lava sea of the Nether turns it for ever, with 8000 Nm at 2 rad/s, without fuel. Its axle must be 2 blocks above the lava. Too thick anywhere else.");
         add("block.rttc.dredge", "Dredge");
         add("message.rttc.dredge.water", "Needs more open water behind it: %s of %s blocks");
         add("jei.rttc.dredge", "Its buckets bring up clay, sand and gravel from the bottom of a river, with gold nuggets now and then, or from the sea, with prismarine, nautilus shells and sponges. The bottom stays as it is. It needs 800 Nm on top, a bucket in 4 seconds at 1 rad/s, and open water 7 blocks wide and long and 3 deep behind it. Things come out at the front.");
