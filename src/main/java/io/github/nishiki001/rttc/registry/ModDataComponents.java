@@ -104,6 +104,10 @@ public final class ModDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Block>> EXCHANGES = ModRegistries.DATA_COMPONENTS
             .registerComponentType("exchanges", b -> b.persistent(BuiltInRegistries.BLOCK.byNameCodec()).networkSynchronized(ByteBufCodecs.registry(Registries.BLOCK)));
 
+    /** The contents of the quantum storage device that a supply link takes from. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<UUID>> STORE = ModRegistries.DATA_COMPONENTS
+            .registerComponentType("store", b -> b.persistent(UUIDUtil.CODEC).networkSynchronized(UUIDUtil.STREAM_CODEC));
+
     private ModDataComponents() {}
 
     static void init() {}

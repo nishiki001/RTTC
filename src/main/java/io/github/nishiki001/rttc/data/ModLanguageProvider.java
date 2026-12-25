@@ -1537,6 +1537,14 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.redstone_cable.too_long", "Too long: only %s cables can be connected");
         add("jei.rttc.redstone_cable", "Carries a redstone signal up walls, over ceilings and around corners, without getting weaker. It gives the signal to every block it touches. Colours don't mix.");
         add("item.rttc.magnet", "Magnet");
+        add("item.rttc.supply_link", "Supply Link");
+        add("message.rttc.supply_link.first", "Right-click the terminal of a Quantum Storage Device first");
+        add("message.rttc.supply_link.linked", "Linked, and switched on");
+        add("message.rttc.supply_link.on", "Switched on");
+        add("message.rttc.supply_link.off", "Switched off");
+        add("message.rttc.supply_link.gone", "The terminal isn't placed anywhere");
+        add("message.rttc.supply_link.other_world", "The storage is in another world");
+        add("jei.rttc.supply_link", "Right-click the terminal of a Quantum Storage Device with it, and carry it. When less than half a stack of blocks, food or things to throw is left in your hand, it fills up from the storage, however far away in the same world. Right-click to switch it off.");
         add("item.rttc.magnet.on", "Switched on");
         add("item.rttc.magnet.off", "Switched off");
         add("item.rttc.ender_pouch", "Ender Pouch");

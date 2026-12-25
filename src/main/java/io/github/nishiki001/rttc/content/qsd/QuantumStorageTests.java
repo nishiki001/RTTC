@@ -11,9 +11,11 @@ import io.github.nishiki001.rttc.content.pipe.ItemPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.PipeMaterial;
 import io.github.nishiki001.rttc.content.workbench.WorkbenchBlockEntity;
 import io.github.nishiki001.rttc.electric.EnergyHatchBlockEntity;
+import io.github.nishiki001.rttc.electric.EnergyItem;
 import io.github.nishiki001.rttc.kinetic.FacingMachineBlock;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModDataComponents;
+import io.github.nishiki001.rttc.registry.ModItems;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -24,13 +26,20 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -372,5 +381,44 @@ public final class QuantumStorageTests {
             storage.stock(h.getLevel()).keep(block, 0);
             h.assertTrue(storage.stock(h.getLevel()).orderable().getInt(block) == 0, "0 ends it");
         }).thenSucceed();
+    }
+
+    /** A supply link fills up the hand from it: only what is used by hand, only from a whole device in the same world, and also when that isn't loaded. */
+    @GameTest(template = "empty", batch = "supply_link")
+    public static void supplyLinkFillsTheHand(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        QuantumStorageBlockEntity storage = build(h);
+        Stock stock = storage.stock(level);
+        stock.put(new ItemStack(Items.TORCH, 64));
+        stock.put(new ItemStack(Items.TORCH, 20));
+        stock.put(new ItemStack(Items.DIAMOND, 9));
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        ItemStack link = ModItems.SUPPLY_LINK.toStack(), torches = new ItemStack(Items.TORCH, 31), diamond = new ItemStack(Items.DIAMOND);
+        link.set(ModDataComponents.ENERGY, 3 * SupplyLinkItem.JOULES);
+        h.assertTrue(SupplyLinkItem.problem(level, link) != null, "not linked yet");
+        player.setItemInHand(InteractionHand.MAIN_HAND, link);
+        link.onItemUseFirst(new UseOnContext(player, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(h.absolutePos(AT)), Direction.NORTH, h.absolutePos(AT), false)));
+        SupplyLinkItem.fill(level, link, torches);
+        h.assertTrue(torches.getCount() == 64 && stock.counts().getInt(torches) == 51 && EnergyItem.energy(link) == 2 * SupplyLinkItem.JOULES, "33 torches came");
+        SupplyLinkItem.fill(level, link, torches);
+        SupplyLinkItem.fill(level, link, diamond);
+        h.assertTrue(diamond.getCount() == 1 && EnergyItem.energy(link) == 2 * SupplyLinkItem.JOULES, "nothing to do for a full stack, nor for a diamond");
+        torches.setCount(5);
+        h.setBlock(AT.above(3), Blocks.AIR); // an edge
+        h.runAfterDelay(100, () -> {
+            SupplyLinkItem.fill(level, link, torches);
+            h.assertTrue(torches.getCount() == 5, "not whole");
+            QuantumStore store = QuantumStore.of(level.getServer(), storage.id(level));
+            BlockPos far = h.absolutePos(AT).north(18_000);
+            store.setOwner(GlobalPos.of(level.dimension(), far));
+            SupplyLinkItem.fill(level, link, torches);
+            h.assertTrue(torches.getCount() == 56 && store.count(torches) == 0 && !level.isLoaded(far), "the last 51, and nothing loads");
+            store.setOwner(GlobalPos.of(Level.NETHER, far));
+            h.assertTrue(SupplyLinkItem.problem(level, link) != null, "not between worlds");
+            store.setOwner(null);
+            h.assertTrue(SupplyLinkItem.problem(level, link) != null, "nor when it is packed up");
+            store.setOwner(GlobalPos.of(level.dimension(), h.absolutePos(AT)));
+            h.succeed();
+        });
     }
 }

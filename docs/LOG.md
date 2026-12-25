@@ -1016,3 +1016,9 @@ Since Anton asked for machines, biomes, materials and mechanics instead of vehic
 - **Also:** redstone puts it out, so a lever turns a monster farm on and off.
 - **How to get it:** iron plates, iron bars and a sulphur.
 - **Tried in the game:** a dark hall of 27x27 blocks at night, with the brazier outside behind the wall. 39 monsters came without it, and none with it. Not yet: a real cave, and a monster farm with a lever.
+
+### Supply Link
+- **What:** carry it, and the stack in your hand fills up from the Quantum Storage Device when it is half empty, however far away in the same world.
+- **Also:** right-click the terminal once to link it. 5 kJ each time, 100 times per charge. Not while a chest is open.
+- **How to get it:** titanium plates, a circuit, a battery and an Ender Pearl, after the storage.
+- **Tried in the game:** linked by a real click, 40 blocks away with 34 planks, three laid by hand, and the stack was at 64 again. Not yet: the offhand, and an evening of building with it.

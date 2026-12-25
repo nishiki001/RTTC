@@ -163,7 +163,13 @@ public class QuantumStorageBlockEntity extends BlockEntity implements HatchedMul
         });
     }
 
-    private boolean isWhole(ServerLevel level) {
+    /** Of its contents, or null if it can't open them. */
+    @Nullable
+    UUID id(ServerLevel level) {
+        return store(level) == null ? null : this.id;
+    }
+
+    boolean isWhole(ServerLevel level) {
         if (this.status == null) {
             look(level);
         }

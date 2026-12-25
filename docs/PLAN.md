@@ -557,7 +557,7 @@ The next round of functional things. Six ideas from Gemini's advice, four taken;
 - [x] A. **Dust storms on Mars:** solar panels fade, wind turbines turn, and a weather station warns.
 - [→] B. Portal power link: dropped. An Ender Tank with fuel and a generator do the same already.
 - [x] C. **Brazier:** no monsters appear in halls and caves around it.
-- [ ] D. **Restock:** an empty hand is filled again from the Quantum Storage.
+- [x] D. **Restock (Supply Link):** an empty hand is filled again from the Quantum Storage.
 - [ ] E. **A region in the Asteroid Belt** with a crystal of its own, for charging what you wear without a cable.
 
 ## Milestones

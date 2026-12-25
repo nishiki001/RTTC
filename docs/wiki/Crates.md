@@ -110,6 +110,8 @@ The **QSD** is the big store for late in the game: a cube of glass with racks of
 ![A Builder puts up an Electrolysis Hall out of the storage](images/qsd_builder.png)
 
 
+With a [Supply Link](Gear.md#supply-link) in your pocket, the stack in your hand **fills up from the storage by itself**, wherever you build.
+
 **Having things made**
 
 ![31 planks are on order](images/qsd_order.png)

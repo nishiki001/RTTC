@@ -209,6 +209,21 @@ Right-click to learn **how much of each ore** there is in the 3×3 chunks around
 - It doesn't pull what doesn't fit into your inventory.
 - What you have just thrown away gets 2 seconds to escape.
 
+## Supply Link
+
+| | | |
+|---|---|---|
+| | Ender Pearl | |
+| Titanium Plate | Circuit | Titanium Plate |
+| Titanium Plate | Battery | Titanium Plate |
+
+**What you hold never runs out**, as long as there is some in your [Quantum Storage Device](Crates.md#quantum-storage-device). Right-click its terminal with the link once, then just carry it. When less than half a stack is left in either hand, it fills up again.
+
+- Works **anywhere in the same world**, however far away, and after you have moved the storage as well. Not from the Moon to your base.
+- It fills up **blocks, food, seeds, redstone and what you throw**, also bone meal, Ender Pearls and Honeycomb. Diamonds and the like stay as they are.
+- Each time takes **5 kJ**. It holds 500 kJ, so that is 100 stacks. The storage itself needs no power for it, but must be complete.
+- Right-click to switch it off and on. While a chest is open, it waits.
+
 ## Ender Pouch
 
 **Your ender chest in your pocket.** Right-click to open it. It holds nothing itself, so nothing is lost with it. For whole loads, a [train](Trains.md) is still better.

@@ -143,6 +143,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.REMOTE.get());
         basicItem(ModItems.LINE_TESTER.get());
         basicItem(ModItems.MAGNET.get());
+        basicItem(ModItems.SUPPLY_LINK.get());
         ModelFile full = withExistingParent("stasis_capsule_full", mcLoc("item/generated")).texture("layer0", modLoc("item/stasis_capsule_full"));
         basicItem(ModItems.STASIS_CAPSULE.get()).override().predicate(RTTC.id("full"), 1).model(full).end();
         ModelFile blue = withExistingParent("safety_lamp_blue", mcLoc("item/generated")).texture("layer0", modLoc("item/safety_lamp_blue"));

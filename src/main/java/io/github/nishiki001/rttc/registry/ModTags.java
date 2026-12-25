@@ -113,6 +113,9 @@ public final class ModTags {
     /** What a monster truck drives through. */
     public static final TagKey<Block> FLATTENED = TagKey.create(Registries.BLOCK, RTTC.id("flattened_by_monster_truck"));
 
+    /** What a supply link fills up as well, besides blocks, food and what one throws. */
+    public static final TagKey<Item> RESTOCKED = TagKey.create(Registries.ITEM, RTTC.id("restocked"));
+
     /** So cold that a superconducting cable needs only a third of the nitrogen. */
     public static final TagKey<Biome> FRIGID = TagKey.create(Registries.BIOME, RTTC.id("is_frigid"));
 
