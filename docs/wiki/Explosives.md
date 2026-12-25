@@ -11,6 +11,25 @@ Right-click to throw it. It goes off after 3 seconds and makes a hole about 5 bl
 - 4 Dynamite: 4 Paper, 2 Gunpowder and a String on top
 - Sticky Dynamite: Dynamite and a Slimeball
 
+## Thermite Charge
+
+![A shaft that a Thermite Charge has melted](images/thermite.png)
+
+**2 Thermite Charges**
+
+| | | |
+|---|---|---|
+| Iron Ingot | Aluminium Ingot | Iron Ingot |
+| Aluminium Ingot | Gunpowder | Aluminium Ingot |
+| Iron Ingot | Aluminium Ingot | Iron Ingot |
+
+It doesn't explode. Two seconds after you light it, it starts to melt the ground under it and sinks into it: a **straight shaft, 3 blocks wide and about 25 deep**, in 10 seconds.
+
+- **The ores that it meets are smelted**, and lie at the bottom as ingots. Stone and everything else is gone.
+- It goes through **obsidian** as well. Bedrock and [reinforced stone and glass](Gear.md#reinforced-stone-and-glass) hold.
+- Don't stand near it: it sets you on fire. Shears only help before it burns.
+- Good for a way down to the diamonds, a lift shaft, or a look at what is below. For [aluminium](Electricity.md#aluminium) you need an Electrolyzer.
+
 ## Industrial TNT
 
 Looks like yellow TNT and works like it, but makes a hole about 9 blocks wide in stone, and everything it breaks drops. 8 TNT around a [Creosote](Coke-and-Steel.md) Bucket make 8.

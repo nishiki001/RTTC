@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "A": {
+      "tag": "c:ingots/aluminium"
+    },
+    "G": {
+      "tag": "c:gunpowders"
+    },
+    "I": {
+      "tag": "c:ingots/iron"
+    }
+  },
+  "pattern": [
+    "IAI",
+    "AGA",
+    "IAI"
+  ],
+  "result": {
+    "count": 2,
+    "id": "rttc:thermite"
+  }
+}

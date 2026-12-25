@@ -476,7 +476,7 @@ public final class ModItems {
     public static final DeferredItem<DynamiteItem> DYNAMITE = ModRegistries.ITEMS.registerItem("dynamite", p -> new DynamiteItem(p, false));
     public static final DeferredItem<DynamiteItem> STICKY_DYNAMITE = ModRegistries.ITEMS.registerItem("sticky_dynamite", p -> new DynamiteItem(p, true));
     public static final List<DeferredItem<DynamiteItem>> DYNAMITES = List.of(DYNAMITE, STICKY_DYNAMITE);
-    public static final List<DeferredItem<BlockItem>> CHARGES = Stream.of(ModBlocks.INDUSTRIAL_TNT, ModBlocks.NUKE).map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
+    public static final List<DeferredItem<BlockItem>> CHARGES = Stream.of(ModBlocks.THERMITE, ModBlocks.INDUSTRIAL_TNT, ModBlocks.NUKE).map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
     public static final DeferredItem<WrenchItem> WRENCH = ModRegistries.ITEMS.registerItem("wrench", WrenchItem::new);
     public static final DeferredItem<LinkingToolItem> LINKING_TOOL = ModRegistries.ITEMS.registerItem("linking_tool", LinkingToolItem::new);
     /** Found by the macerator in other ores. */

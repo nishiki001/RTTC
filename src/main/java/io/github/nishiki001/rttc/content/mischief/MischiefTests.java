@@ -16,6 +16,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.item.PrimedTnt;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -95,6 +96,62 @@ public final class MischiefTests {
             h.assertTrue(gone > 350 && gone < 1200, "two of them should dig a big hole in stone, but broke " + gone);
             h.succeed();
         });
+    }
+
+    /** A straight shaft through stone and obsidian, down to reinforced stone. What was ore lies at the bottom as ingots. */
+    @GameTest(template = EMPTY, batch = "thermite", timeoutTicks = 400)
+    public static void thermiteMeltsAShaft(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        BlockPos top = h.absolutePos(new BlockPos(3, 0, 3)).atY(HIGH);
+        Iterable<BlockPos> area = BlockPos.betweenClosed(top.offset(-3, -34, -3), top.offset(3, -1, 3));
+        area.forEach(pos -> level.setBlock(pos, Blocks.STONE.defaultBlockState(), Block.UPDATE_CLIENTS));
+        layer(level, top.below(3), Blocks.IRON_ORE);
+        layer(level, top.below(8), Blocks.OBSIDIAN);
+        level.setBlockAndUpdate(top, ModBlocks.THERMITE.get().defaultBlockState());
+        level.setBlockAndUpdate(top.east(), Blocks.REDSTONE_BLOCK.defaultBlockState());
+        h.runAfterDelay(ThermiteBlock.FUSE + 20, () -> {
+            PrimedCharge charge = level.getEntitiesOfClass(PrimedCharge.class, new AABB(top).inflate(12)).getFirst();
+            Player player = h.makeMockPlayer(GameType.SURVIVAL);
+            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.SHEARS));
+            charge.interact(player, InteractionHand.MAIN_HAND);
+            h.assertFalse(charge.isRemoved(), "too late for shears");
+        });
+        h.runAfterDelay(ThermiteBlock.FUSE + ThermiteBlock.BURNING + 20, () -> {
+            int depth = 0;
+            while (level.getBlockState(top.below(depth + 1)).isAir()) {
+                depth++;
+                for (BlockPos pos : BlockPos.betweenClosed(top.offset(-2, -depth, -2), top.offset(2, -depth, 2))) {
+                    boolean inside = Math.max(Math.abs(pos.getX() - top.getX()), Math.abs(pos.getZ() - top.getZ())) < 2;
+                    h.assertTrue(level.getBlockState(pos).isAir() == inside, "a straight shaft, at " + depth);
+                }
+            }
+            int ingots = level.getEntitiesOfClass(ItemEntity.class, new AABB(top.below(depth)).inflate(2)).stream().filter(e -> e.getItem().is(Items.IRON_INGOT)).mapToInt(e -> e.getItem().getCount()).sum();
+            area.forEach(pos -> level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS));
+            level.setBlockAndUpdate(top.east(), Blocks.AIR.defaultBlockState());
+            level.getEntities(null, new AABB(top).inflate(40)).stream().filter(e -> e instanceof ItemEntity).forEach(e -> e.discard());
+            h.assertTrue(depth >= 22 && depth <= 28 && ingots == 9, "melted " + depth + " blocks and " + ingots + " ingots");
+            h.succeed();
+        });
+    }
+
+    /** Reinforced stone holds, whoever lives below it. */
+    @GameTest(template = EMPTY, timeoutTicks = 300)
+    public static void reinforcedStoneHoldsThermite(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 2, 3);
+        for (BlockPos pos : BlockPos.betweenClosed(at.offset(-1, -1, -1), at.offset(1, -1, 1))) {
+            h.setBlock(pos, ModBlocks.REINFORCED_STONE.get());
+        }
+        h.setBlock(at, ModBlocks.THERMITE.get());
+        h.setBlock(at.east(), Blocks.REDSTONE_BLOCK);
+        h.runAfterDelay(ThermiteBlock.FUSE + ThermiteBlock.BURNING + 10, () -> {
+            h.assertBlockPresent(ModBlocks.REINFORCED_STONE.get(), at.below());
+            h.assertTrue(h.getEntities(ModEntities.PRIMED_CHARGE.get()).isEmpty(), "burnt out");
+            h.succeed();
+        });
+    }
+
+    private static void layer(ServerLevel level, BlockPos middle, Block block) {
+        BlockPos.betweenClosed(middle.offset(-1, 0, -1), middle.offset(1, 0, 1)).forEach(pos -> level.setBlock(pos, block.defaultBlockState(), Block.UPDATE_CLIENTS));
     }
 
     /** A small one: round, stopped by obsidian, without items, and water at the rim starts to flow. */

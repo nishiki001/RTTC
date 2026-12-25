@@ -273,6 +273,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 goal("moon_landing", "moon", ModItems.MOON_DUST, PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inDimension(Planet.MOON.level)), "The Dish Ran Away with the Spoon", "Fly to the moon yourself"),
                 task("electrolyzer", "macerator", ModBlocks.ELECTROLYZER, placed(ModBlocks.ELECTROLYZER.get()), "Splitting Hairs", "Put up an electrolyzer: oxygen, lithium, and later titanium"),
                 task("aluminium", "electrolyzer", ModItems.ALUMINIUM_INGOT, has(ModTags.ALUMINIUM_INGOTS), "Canned Electricity", "Make aluminium out of bauxite"),
+                task("thermite", "aluminium", ModBlocks.THERMITE, has(ModBlocks.THERMITE), "Hot Stuff, Coming Through", "Make a thermite charge"),
                 task("sulphur", "macerator", ModItems.SULPHUR, has(ModItems.SULPHUR), "Smells Like Success", "Dig for sulphur in the Nether"),
                 goal("leaching_plant", "sulphur", ModBlocks.LEACHING_PLANT, MultiblockTrigger.finished(ModBlocks.LEACHING_PLANT.get()), "Three for One", "Build a whole leaching plant"),
                 task("evaporator", "electrolyzer", ModBlocks.EVAPORATOR, MultiblockTrigger.finished(ModBlocks.EVAPORATOR.get()), "Worth Its Salt", "Build a whole evaporator, for sodium"),

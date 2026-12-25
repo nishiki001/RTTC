@@ -866,3 +866,9 @@ Since Anton asked for machines, biomes, materials and mechanics instead of vehic
 - **Also:** plates, a block and an advancement. Long wires are now drawn from further away.
 - **How to get it:** dig red earth in a desert or a jungle and put it into an Electrolyzer.
 - **Tried in the game:** hung a copper and an aluminium line by hand, and found bauxite in a fresh desert, where it shows as red patches. Not yet: a whole line of 128 blocks seen from its far end, and jungles.
+
+### Thermite Charge
+- **What:** a charge out of iron and aluminium that melts a shaft, 3 wide and about 25 deep, and leaves ores as ingots at the bottom.
+- **Also:** it goes through obsidian, but not through reinforced stone.
+- **How to get it:** four iron, four aluminium and a gunpowder make two.
+- **Tried in the game:** one burnt through dirt, stone, two ores and obsidian behind glass. Not yet: into a cave, a lake or lava, and with several at once.

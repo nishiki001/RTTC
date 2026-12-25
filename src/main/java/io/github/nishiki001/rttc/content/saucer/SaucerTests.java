@@ -15,6 +15,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -42,6 +43,8 @@ public final class SaucerTests {
         h.assertTrue(hatch.insertItem(0, new ItemStack(Items.GOLD_INGOT), false).getCount() == 1, "takes only records");
         h.assertTrue(hatch.insertItem(0, new ItemStack(ModItems.GOLDEN_RECORD.get()), false).isEmpty(), "takes a record");
         BlockPos landing = h.absolutePos(AT.north(RadioTelescopeBlockEntity.AHEAD));
+        ChunkPos there = new ChunkPos(landing); // not always one that the test has loaded
+        h.getLevel().setChunkForced(there.x, there.z, true);
         h.startSequence().thenExecuteAfter(3, () -> {
             h.assertTrue(telescope.energy.wanted() == 0 && telescope.describe().equals(Component.translatable("message.rttc.radio_telescope.no_sky")), "there is a roof");
             h.setBlock(roof, Blocks.AIR);
@@ -50,6 +53,7 @@ public final class SaucerTests {
         }).thenWaitUntil(() -> h.assertTrue(Saucer.isAt(h.getLevel(), landing), "somebody should come")).thenExecute(() -> {
             h.assertTrue(telescope.items.getStackInSlot(0).isEmpty(), "the record is gone");
             h.getLevel().getEntitiesOfClass(Saucer.class, new AABB(landing).inflate(1, 400, 1)).forEach(Saucer::discard);
+            h.getLevel().setChunkForced(there.x, there.z, false);
             RadioTelescopeBlock.PATTERN.forEach(AT, Direction.NORTH, (pos, part) -> h.setBlock(pos, Blocks.AIR));
             h.setBlock(AT, Blocks.AIR);
         }).thenSucceed();

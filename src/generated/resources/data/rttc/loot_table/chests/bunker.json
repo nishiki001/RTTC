@@ -203,7 +203,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "rttc:industrial_tnt",
+          "name": "rttc:thermite",
           "weight": 2
         },
         {

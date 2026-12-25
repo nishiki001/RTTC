@@ -551,6 +551,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_gunpowder", has(Tags.Items.GUNPOWDERS)).save(output);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.TOOLS, ModItems.STICKY_DYNAMITE).requires(ModItems.DYNAMITE).requires(Tags.Items.SLIMEBALLS)
                 .unlockedBy("has_dynamite", has(ModItems.DYNAMITE)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModBlocks.THERMITE, 2).pattern("IAI").pattern("AGA").pattern("IAI").define('A', ModTags.ALUMINIUM_INGOTS).define('I', Tags.Items.INGOTS_IRON).define('G', Tags.Items.GUNPOWDERS)
+                .unlockedBy("has_aluminium", has(ModTags.ALUMINIUM_INGOTS)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModBlocks.INDUSTRIAL_TNT, 8)
                 .pattern("TTT").pattern("TCT").pattern("TTT").define('T', Items.TNT).define('C', ModFluids.CREOSOTE.bucket).unlockedBy("has_creosote", has(ModFluids.CREOSOTE.bucket)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModBlocks.NUKE)

@@ -28,6 +28,11 @@ public abstract class ChargeBlock extends TntBlock {
     /** On the server, every tick until then. */
     protected void countDown(ServerLevel level, PrimedCharge charge) {}
 
+    /** With shears. */
+    protected boolean canBeDisarmed(PrimedCharge charge) {
+        return true;
+    }
+
     /** How long it burns when another explosion lights it. */
     protected int shortFuse(Level level) {
         return level.random.nextInt(this.fuse / 4) + this.fuse / 8;

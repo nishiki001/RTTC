@@ -61,7 +61,7 @@ public class PrimedCharge extends PrimedTnt {
     @Override
     public InteractionResult interact(Player player, InteractionHand hand) {
         ItemStack shears = player.getItemInHand(hand);
-        if (!shears.canPerformAction(ItemAbilities.SHEARS_DISARM)) {
+        if (!shears.canPerformAction(ItemAbilities.SHEARS_DISARM) || getBlockState().getBlock() instanceof ChargeBlock block && !block.canBeDisarmed(this)) {
             return super.interact(player, hand);
         }
         if (!this.level().isClientSide && isAlive()) {
