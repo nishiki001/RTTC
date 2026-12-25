@@ -21,6 +21,7 @@ import io.github.nishiki001.rttc.content.gear.BackpackItem;
 import io.github.nishiki001.rttc.content.manual.ManualItem;
 import io.github.nishiki001.rttc.content.radio.RadioBlockEntity;
 import io.github.nishiki001.rttc.content.rail.RoutingRailBlock;
+import io.github.nishiki001.rttc.content.stasis.StasisCapsuleItem;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModEntities;
@@ -62,7 +63,10 @@ public final class RTTCClient {
     private static final int WATER = 0xFF3F76E4;
 
     public RTTCClient(IEventBus modBus, ModContainer container) {
-        modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(() -> ItemProperties.register(ModItems.SAFETY_LAMP.get(), RTTC.id("gas"), (lamp, level, holder, seed) -> SafetyLampItem.isBlue(lamp) ? 1 : 0)));
+        modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(() -> {
+            ItemProperties.register(ModItems.SAFETY_LAMP.get(), RTTC.id("gas"), (lamp, level, holder, seed) -> SafetyLampItem.isBlue(lamp) ? 1 : 0);
+            ItemProperties.register(ModItems.STASIS_CAPSULE.get(), RTTC.id("full"), (capsule, level, holder, seed) -> StasisCapsuleItem.isFull(capsule) ? 1 : 0);
+        }));
         modBus.addListener(ForcedProgrammerArt::onAddPackFinders);
         modBus.addListener(RegisterSpriteSourceTypesEvent.class, e -> e.register(RTTC.id("brighten"), BrightenedTextures.TYPE));
         modBus.addListener(RegisterMenuScreensEvent.class, e -> {

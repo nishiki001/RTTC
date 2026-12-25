@@ -196,6 +196,22 @@ Right-click to learn **how much of each ore** there is in the 3×3 chunks around
 
 **Your ender chest in your pocket.** Right-click to open it. It holds nothing itself, so nothing is lost with it. For whole loads, a [train](Trains.md) is still better.
 
+## Stasis Capsule
+
+| | | |
+|---|---|---|
+| Popped Chorus Fruit | Glass | Popped Chorus Fruit |
+| Glass | Ender Pearl | Glass |
+| Steel Plate | Circuit | Steel Plate |
+
+**Takes one creature along, wherever you go.** Right-click an animal or a villager and it is in the capsule. Right-click a block and it stands there again. You can use it as often as you like.
+
+- It keeps its name, its saddle, all it carries, and a **villager its trades**. It doesn't get older or hungry inside.
+- It comes through portals, [rockets](Moon.md), [warp gates](Warp-Gate.md) and into a [pocket room](Pocket-Room.md): cows for Mars, a librarian for your base.
+- A **monster** only goes in after it has lost half its health. Afterwards it doesn't vanish any more, as with a name tag.
+- A villager gives up its bed and workplace. One that you have traded with keeps its profession, others look for a new one.
+- Not for bosses, players and other people's pets. A capsule doesn't fit into a shulker box.
+
 ## Mining Laser
 
 **Right-click to shoot**, up to 32 blocks far. **Sneak and right-click** for another mode:

@@ -271,6 +271,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("vaporizer", "brewing_vat", ModItems.VAPORIZER, placed(ModBlocks.VAPORIZER.get()), "Something in the Air", "Put down a vaporizer, for a potion that hangs in the air"),
                 task("teleport_jammer", "monster_machine", ModItems.TELEPORT_JAMMER, placed(ModBlocks.TELEPORT_JAMMER.get()), "You Shall Not Blink", "Put down a teleport jammer"),
                 task("pocket_room", "transformer", ModItems.POCKET_ROOM, placed(ModBlocks.POCKET_ROOM.get()), "Bigger on the Inside", "Put down a pocket room"),
+                task("stasis_capsule", "pocket_room", ModItems.STASIS_CAPSULE, has(ModItems.STASIS_CAPSULE), "Are You Being Served?", "Make a stasis capsule"),
                 task("neon_sign", "accumulator", ModItems.NEON_SIGN, placed(ModBlocks.NEON_SIGN.get()), "Open All Night", "Hang up a neon sign"),
                 task("sky_sign", "neon_sign", ModItems.SKY_SIGN, placed(ModBlocks.SKY_SIGN.get()), "Your Name Up in the Sky", "Let up a sky sign and write something on it"),
                 task("collector", "accumulator", ModItems.COLLECTOR, placed(ModBlocks.COLLECTOR.get()), "It Sucks", "Put down an item collector"),

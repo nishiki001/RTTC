@@ -980,3 +980,9 @@ Since Anton asked for machines, biomes, materials and mechanics instead of vehic
 - **Also:** it keeps a minute of air in reserve, so that nobody dies because a cable broke.
 - **How to get it:** Star Crystals from the Asteroid Belt, titanium shells and fusion coils; 200 kW and 100 mB of oxygen a second.
 - **Tried in the game:** a garden with trees and a house below a dome on the Moon. Not yet: living there in survival, with real cables and pipes, on the floor of the sea.
+
+### Stasis Capsule
+- **What:** takes one animal, villager or weakened monster along, with its name, trades and saddle, also to the Moon or into a pocket room.
+- **Also:** villagers give their workplace back, and a villager's click doesn't open its trades.
+- **How to get it:** popped chorus fruit from the End, glass, an ender pearl, steel plates and a circuit.
+- **Tried in the game:** took a librarian called Anna from the overworld to the Moon with two clicks. Not yet: a donkey with a full chest, a rocket flight with a capsule in the hold.

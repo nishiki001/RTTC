@@ -49,6 +49,7 @@ import io.github.nishiki001.rttc.content.rail.Trains;
 import io.github.nishiki001.rttc.content.road.Caravan;
 import io.github.nishiki001.rttc.content.scrap.ScrapBoxItem;
 import io.github.nishiki001.rttc.content.snow.SkatesItem;
+import io.github.nishiki001.rttc.content.stasis.StasisCapsuleItem;
 import io.github.nishiki001.rttc.content.stoneage.CharcoalPit;
 import io.github.nishiki001.rttc.content.storage.CrateBlock;
 import io.github.nishiki001.rttc.content.storm.LightningTowers;
@@ -171,6 +172,7 @@ public final class RTTC {
         NeoForge.EVENT_BUS.addListener(SaunaStoveBlock::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(CaveGas::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(CaveGas::onUse);
+        NeoForge.EVENT_BUS.addListener(StasisCapsuleItem::onInteract);
         NeoForge.EVENT_BUS.addListener(LevelTickEvent.Post.class, SettlingNetworks::onLevelTick);
         NeoForge.EVENT_BUS.addListener(ChunkEvent.Load.class, BlockNetworks::onChunkLoad);
         NeoForge.EVENT_BUS.addListener(ChunkEvent.Unload.class, BlockNetworks::onChunkUnload);

@@ -563,6 +563,15 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.steam_hood", "Steam Hood");
         add("block.rttc.gas_seam", "Gas Seam");
         add("item.rttc.safety_lamp", "Safety Lamp");
+        add("item.rttc.stasis_capsule", "Stasis Capsule");
+        add("item.rttc.stasis_capsule.with", "Stasis Capsule (%s)");
+        add("message.rttc.stasis_capsule.full", "Somebody is in it already");
+        add("message.rttc.stasis_capsule.never", "That can't go into a capsule");
+        add("message.rttc.stasis_capsule.not_yours", "That belongs to somebody else");
+        add("message.rttc.stasis_capsule.riding", "Not while it rides or is ridden");
+        add("message.rttc.stasis_capsule.too_strong", "Too strong: a monster must have lost half its health");
+        add("message.rttc.stasis_capsule.no_room", "Not enough room here");
+        add("jei.rttc.stasis_capsule", "Right-click an animal, a villager or a weak monster to take it along, and a block to let it out again. It keeps its name, trades, saddle and all it carries, and doesn't get older inside. Also through portals, rockets and warp gates. No bosses, and nobody else's pets.");
         add("message.rttc.safety_lamp.gas", "Gas, %s blocks away");
         add("jei.rttc.safety_lamp", "Hold it in deep caves: its flame turns blue within 16 blocks of a Gas Seam. A torch in the hand sets the gas off, this lamp and lanterns don't. Cover a seam with any block, or put a Steam Hood on it to catch the gas.");
         add("block.rttc.sinter", "Sinter");
