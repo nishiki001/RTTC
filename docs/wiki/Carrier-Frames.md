@@ -1,0 +1,53 @@
+# Carrier Frames
+
+![A harvester on frames goes over a field](images/carrier.png)
+
+**Whatever you build on frames moves as one**: walls, doors, whole rows of machines, with everything that is inside them. For it you need steel and a little [electricity](Electricity.md).
+
+**8 Carrier Frames**
+
+| | | |
+|---|---|---|
+| Treated Planks | Steel Plate | Treated Planks |
+| Steel Plate | | Steel Plate |
+| Treated Planks | Steel Plate | Treated Planks |
+
+**Carrier Motor**
+
+| | | |
+|---|---|---|
+| Steel Plate | Carrier Frame | Steel Plate |
+| Carrier Frame | Electric Motor | Carrier Frame |
+| Steel Plate | Circuit | Steel Plate |
+
+## How It Works
+
+1. Build a skeleton out of **frames**. They hold on to each other.
+2. Put your machines against it. **Every block that touches a frame comes along.** What only touches another block stays behind, so each one needs a frame next to it.
+3. Put a **Carrier Motor** against a frame. The arrow shows where it goes: away from you when you place it, also up and down. A button on its screen turns it around.
+4. Give the motor power and a **redstone signal**. Everything moves **one block a second** while the signal lasts. A lever on the motor goes along with it.
+
+- A step takes **10 J for each block**, so 100 blocks need 1 kW. The motor stores 20 kJ, runs on 100 V, and moves up to **512 blocks**. An [accumulator](Electricity.md#accumulator) with a cable to the motor can come along, too.
+- Frames **don't hold on to natural ground**: dirt, stone, sand, ores, logs and leaves. So you can build on the ground, and nothing gets torn out.
+- Who stands on it rides along. Plants and water in front give way.
+- **Two motors** that point in opposite directions go there and back, each with its own signal.
+
+## When It Doesn't Move
+
+Right-click the motor. It says which block is the reason, and where, and that block sparks.
+
+- **Something solid is in the way.** It never breaks anything by itself. [Block Breakers](Water-Power.md#block-breaker-and-block-placer) in front can do that.
+- **It can't be moved:** large machines of many blocks and their hatches, [power lines](Electricity.md#power-lines) and other ropes, and what is linked to a place, such as a [quarry](Electricity.md#quarry), a [teleporter](Electricity.md#teleporter), a [relay](Electricity.md#relay) or a [World Anchor](Gear.md#world-anchor). A piston that is out can't, either.
+- **The land there isn't loaded.** It waits until somebody comes near.
+
+Cables, pipes and shafts let go of their neighbours when they leave, and connect to whatever they come to. So a machine on frames can go from one [pipe](Pipes.md) to the next.
+
+## Ideas
+
+- **A gate:** iron blocks **in front of** the wall, frames behind them, and one motor for each direction. Keep the frames one block away from the wall, or they take the wall along.
+
+![The gate from behind](images/carrier_gate.png)
+
+- **A lift for a whole room**, up and down.
+- **A harvester:** a row of frames mows a field by itself, because plants give way and drop what they have. An [Item Collector](Electricity.md#item-collector) on the frames picks it up. You have to sow again.
+- **A bridge** that comes out of the bank when you need it.

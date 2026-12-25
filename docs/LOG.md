@@ -1126,3 +1126,9 @@ Since Anton asked for machines, biomes, materials and mechanics instead of vehic
 ### Steady wind on windswept hills
 - **What:** windmills and wind turbines have no gusts there: always 100% instead of 70 to 100%.
 - **Tried in the game:** only in the automatic tests.
+
+### Carrier Frames
+- **What:** whatever you build on frames moves as one, a block a second: gates, bridges, lifts for a whole room, rows of machines with everything inside them. A Carrier Motor among the frames does it, while it has a redstone signal.
+- **Also:** you ride along when you stand on it. If it is stuck, the motor names the block that is the reason. Frames mow a field on their way.
+- **How to get it:** Treated Planks and Steel Plates for 8 frames; an Electric Motor, a Circuit, frames and Steel Plates for the motor.
+- **Tried in the game:** a gate of 42 blocks, a harvester with an accumulator that rides along and feeds the motor, and riding to the side, up and down. Not yet: two players at once, a slow connection, and Iris shaders during the slide.

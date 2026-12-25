@@ -467,6 +467,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
         horizontalBlock(ModBlocks.FREEZER.get(), state -> freezer);
         ModelFile melter = electricMachine("melter", "melter_front");
         horizontalBlock(ModBlocks.MELTER.get(), state -> melter);
+        simpleBlock(ModBlocks.CARRIER_FRAME.get(), models().cubeAll("carrier_frame", modLoc("block/carrier_frame")).renderType("cutout"));
+        directionalBlock(ModBlocks.CARRIER_MOTOR.get(), models().cubeBottomTop("carrier_motor", modLoc("block/carrier_motor_side"), modLoc("block/carrier_motor_back"), modLoc("block/carrier_motor_front")));
         horizontalBlock(ModBlocks.MONSTER_MACHINE.get(), state -> monsters);
         ModelFile engraver = electricMachine("engraver", "engraver_front");
         horizontalBlock(ModBlocks.ENGRAVER.get(), state -> engraver);

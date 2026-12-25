@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "rttc:block/carrier_motor_back",
+    "side": "rttc:block/carrier_motor_side",
+    "top": "rttc:block/carrier_motor_front"
+  }
+}

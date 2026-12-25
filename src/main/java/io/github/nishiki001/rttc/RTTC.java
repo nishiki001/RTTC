@@ -5,6 +5,7 @@ import io.github.nishiki001.rttc.content.anchor.WorldAnchorBlockEntity;
 import io.github.nishiki001.rttc.content.arcade.ArcadePayloads;
 import io.github.nishiki001.rttc.content.biofuel.PlantOil;
 import io.github.nishiki001.rttc.content.cablecar.CableCar;
+import io.github.nishiki001.rttc.content.carrier.SlidePayload;
 import io.github.nishiki001.rttc.content.cavegas.CaveGas;
 import io.github.nishiki001.rttc.content.comfort.Graves;
 import io.github.nishiki001.rttc.content.comfort.HammockBlock;
@@ -109,6 +110,7 @@ public final class RTTC {
         modBus.addListener(ScheduleMenu::register);
         modBus.addListener(NightVision::register);
         modBus.addListener(FlashPayload::register);
+        modBus.addListener(SlidePayload::register);
         modBus.addListener(LinePayload::register);
         modBus.addListener(PanelPayload::register);
         modBus.addListener(PlainCopper::hideFromCreative);

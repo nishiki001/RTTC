@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "rttc:circuit"
+    },
+    "F": {
+      "item": "rttc:carrier_frame"
+    },
+    "M": {
+      "item": "rttc:electric_motor"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "pattern": [
+    "SFS",
+    "FMF",
+    "SCS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:carrier_motor"
+  }
+}

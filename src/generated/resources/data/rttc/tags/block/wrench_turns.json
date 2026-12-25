@@ -38,6 +38,7 @@
     "rttc:popcorn_machine",
     "rttc:freezer",
     "rttc:melter",
+    "rttc:carrier_motor",
     "rttc:monster_machine",
     "rttc:engraver",
     "rttc:brewing_vat",

@@ -233,6 +233,8 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.TELEPORT_JAMMER.get());
         dropSelf(ModBlocks.FREEZER.get());
         dropSelf(ModBlocks.MELTER.get());
+        dropSelf(ModBlocks.CARRIER_FRAME.get());
+        dropSelf(ModBlocks.CARRIER_MOTOR.get());
         dropSelf(ModBlocks.PASSENGER_TUBE.get());
         dropSelf(ModBlocks.COFFEE_MACHINE.get());
         dropSelf(ModBlocks.POPCORN_MACHINE.get());

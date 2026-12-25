@@ -595,6 +595,10 @@ Ideas talked over with Gemini. Dropped: Moon Stone as insulation, which only mak
 - C. Pollination: dropped. A busy hive helps the field of a Cultivator already.
 - [x] D. **Steady wind on the ridges:** no gusts on windswept hills. (Cliffs that carry a hang glider: dropped, campfires do that.)
 
+### R36 Carrier Frames (2026-12-25)
+- [x] A. Carrier Frame and Carrier Motor: what is built on frames moves as one, one block a second, with what is inside
+- [x] B. It slides on the screen, and players ride along
+
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs
 - [x] M0.5 Gemini wired up and smoke-tested (`agy`, lang-key smoke test passed and reverted)

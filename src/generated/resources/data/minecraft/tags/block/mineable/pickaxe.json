@@ -1,6 +1,8 @@
 {
   "values": [
     "rttc:fluid_spout",
+    "rttc:carrier_frame",
+    "rttc:carrier_motor",
     "rttc:dredge",
     "rttc:void_wheel",
     "rttc:lava_wheel",

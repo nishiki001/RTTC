@@ -66,6 +66,7 @@
     "rttc:passenger_tube",
     "rttc:freezer",
     "rttc:melter",
+    "rttc:carrier_motor",
     "rttc:monster_machine",
     "rttc:experience_drain",
     "rttc:engraver",

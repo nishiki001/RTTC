@@ -275,6 +275,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("passenger_tube", "bronze", ModItems.PASSENGER_TUBE, placed(ModBlocks.PASSENGER_TUBE.get()), "Good News, Everyone", "Build a tube for people"),
                 task("freezer", "accumulator", ModItems.FREEZER, placed(ModBlocks.FREEZER.get()), "Ice, Ice", "Put up a freezer"),
                 task("melter", "freezer", ModItems.MELTER, placed(ModBlocks.MELTER.get()), "Meltdown", "Put up a melter, the good kind of meltdown"),
+                task("carrier_motor", "quarry", ModItems.CARRIER_MOTOR, placed(ModBlocks.CARRIER_MOTOR.get()), "Moving House", "Put a carrier motor on something that should go somewhere else"),
                 task("monster_machine", "transformer", ModItems.MONSTER_MACHINE, placed(ModBlocks.MONSTER_MACHINE.get()), "What Could Go Wrong?", "Put up a monster machine"),
                 task("experience_drain", "bronze", ModItems.EXPERIENCE_DRAIN, placed(ModBlocks.EXPERIENCE_DRAIN.get()), "Brain Drain", "Put down an experience drain"),
                 task("engraver", "experience_drain", ModItems.ENGRAVER, placed(ModBlocks.ENGRAVER.get()), "Read between the Lines", "Put down an engraver"),

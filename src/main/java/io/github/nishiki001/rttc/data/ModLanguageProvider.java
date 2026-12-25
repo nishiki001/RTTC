@@ -1138,6 +1138,17 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.freezer.empty", "Needs water, lava or compressed air");
         add("message.rttc.freezer.no_power", "Needs 800 W with 100 V. Buckets: %s of %s");
         add("block.rttc.melter", "Melter");
+        add("block.rttc.carrier_frame", "Carrier Frame");
+        add("block.rttc.carrier_motor", "Carrier Motor");
+        add("message.rttc.carrier_motor.ready", "Carries %s blocks. Each step takes %s J");
+        add("message.rttc.carrier_motor.no_power", "Carries %s blocks, and needs %s J for a step, with 100 V");
+        add("message.rttc.carrier_motor.too_many", "More than %s blocks hang on it");
+        add("message.rttc.carrier_motor.stuck", "%s at %s, %s, %s can't be moved");
+        add("message.rttc.carrier_motor.in_the_way", "%s at %s, %s, %s is in the way");
+        add("message.rttc.carrier_motor.not_loaded", "It can't go on: nobody is near the land there");
+        add("message.rttc.carrier_motor.turn", "Turn around");
+        add("jei.rttc.carrier_frame", "Frames hold on to each other and to every block that touches them, but not to natural ground. A Carrier Motor among them moves everything together, up to 512 blocks, with what is inside.");
+        add("jei.rttc.carrier_motor", "Moves its frames and all that hangs on them where its arrow points, one block a second, while it has a redstone signal. It goes along itself. Needs 10 J for each block and step, with 100 V. Large machines, ropes and what is linked to a place can't be moved.");
         add("message.rttc.melter.running", "Melts %s");
         add("message.rttc.melter.empty", "Needs ice, snow or stone");
         add("message.rttc.melter.full", "The tank must be emptied first");

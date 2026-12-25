@@ -29,6 +29,7 @@ import io.github.nishiki001.rttc.content.builder.BuilderBlockEntity;
 import io.github.nishiki001.rttc.content.cablecar.CablePostBlockEntity;
 import io.github.nishiki001.rttc.content.cannon.SupplyCannonBlockEntity;
 import io.github.nishiki001.rttc.content.cannon.SupplyPodBlockEntity;
+import io.github.nishiki001.rttc.content.carrier.CarrierMotorBlockEntity;
 import io.github.nishiki001.rttc.content.climate.TerraformerBlockEntity;
 import io.github.nishiki001.rttc.content.coffee.CoffeeMachineBlockEntity;
 import io.github.nishiki001.rttc.content.comfort.AquariumBlockEntity;
@@ -440,6 +441,8 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(FreezerBlockEntity::new, ModBlocks.FREEZER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MelterBlockEntity>> MELTER = ModRegistries.BLOCK_ENTITY_TYPES.register("melter",
             () -> BlockEntityType.Builder.of(MelterBlockEntity::new, ModBlocks.MELTER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CarrierMotorBlockEntity>> CARRIER_MOTOR = ModRegistries.BLOCK_ENTITY_TYPES.register("carrier_motor",
+            () -> BlockEntityType.Builder.of(CarrierMotorBlockEntity::new, ModBlocks.CARRIER_MOTOR.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MonsterMachineBlockEntity>> MONSTER_MACHINE = ModRegistries.BLOCK_ENTITY_TYPES.register("monster_machine",
             () -> BlockEntityType.Builder.of(MonsterMachineBlockEntity::new, ModBlocks.MONSTER_MACHINE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ExperienceDrainBlockEntity>> EXPERIENCE_DRAIN = ModRegistries.BLOCK_ENTITY_TYPES.register("experience_drain",
@@ -820,6 +823,7 @@ public final class ModBlockEntities {
         event.registerBlockEntity(ElectricPort.CAPABILITY, RADAR.get(), (radar, side) -> radar.port);
         event.registerBlockEntity(ElectricPort.CAPABILITY, FREEZER.get(), (freezer, side) -> freezer.port);
         event.registerBlockEntity(ElectricPort.CAPABILITY, MELTER.get(), (melter, side) -> melter.port);
+        event.registerBlockEntity(ElectricPort.CAPABILITY, CARRIER_MOTOR.get(), (motor, side) -> motor.port);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, BRAZIER.get(), (brazier, side) -> brazier.fuel);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, FLUID_SPOUT.get(), (spout, side) -> spout.items);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, FLUID_SPOUT.get(), (spout, side) -> spout.tank());

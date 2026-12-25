@@ -1,0 +1,24 @@
+{
+  "values": [
+    "rttc:world_anchor",
+    "rttc:quarry",
+    "rttc:filler",
+    "rttc:relay",
+    "rttc:pocket_room",
+    "rttc:teleporter",
+    "rttc:winch",
+    "rttc:gallery",
+    "rttc:heliostat",
+    "rttc:race_post",
+    "rttc:return_capsule",
+    "rttc:crafting_port",
+    "rttc:mission_control",
+    "rttc:drawbridge",
+    "rttc:light_bridge",
+    "rttc:air_curtain",
+    "rttc:landmark",
+    "rttc:energy_hatch",
+    "rttc:fluid_hatch",
+    "rttc:item_hatch"
+  ]
+}

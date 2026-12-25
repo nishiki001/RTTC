@@ -225,6 +225,8 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.MONSTER_MACHINE.get());
                         out.accept(ModItems.FREEZER.get());
                         out.accept(ModItems.MELTER.get());
+                        out.accept(ModItems.CARRIER_FRAME.get());
+                        out.accept(ModItems.CARRIER_MOTOR.get());
                         out.accept(ModItems.PASSENGER_TUBE.get());
                         out.accept(ModItems.COFFEE_MACHINE.get());
                         out.accept(ModItems.POPCORN_MACHINE.get());

@@ -53,6 +53,8 @@ public final class ModTags {
     public static final TagKey<Item> BORE_FILLING = TagKey.create(Registries.ITEM, RTTC.id("bore_filling"));
     /** Ground and what grows on it. Nothing that players make. */
     public static final TagKey<Block> BULLDOZED = TagKey.create(Registries.BLOCK, RTTC.id("bulldozed"));
+    /** Natural ground, which a carrier frame doesn't take along. */
+    public static final TagKey<Block> CARRIERS_LET_GO = TagKey.create(Registries.BLOCK, RTTC.id("carriers_let_go"));
     /** What a mower cuts. */
     public static final TagKey<Block> MOWN = TagKey.create(Registries.BLOCK, RTTC.id("mown"));
 

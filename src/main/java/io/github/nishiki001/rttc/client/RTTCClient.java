@@ -15,6 +15,7 @@ import io.github.nishiki001.rttc.content.paint.PaintSprayerItem;
 import java.util.stream.Stream;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.client.dev.DevShots;
+import io.github.nishiki001.rttc.content.carrier.SlidePayload;
 import io.github.nishiki001.rttc.content.cavegas.SafetyLampItem;
 import io.github.nishiki001.rttc.content.electric.FlashPayload;
 import io.github.nishiki001.rttc.content.gear.BackpackItem;
@@ -448,6 +449,7 @@ public final class RTTCClient {
         NeoForge.EVENT_BUS.addListener(WornGear::onInput);
         NeoForge.EVENT_BUS.addListener(PogoBounce::onPlayerTick);
         FlashPayload.clientHandler = FlashRenderer::add;
+        SlidePayload.clientHandler = CarrierSlide::add;
         NeoForge.EVENT_BUS.addListener(FlashRenderer::render);
         NeoForge.EVENT_BUS.addListener(FountainJetRenderer::afterWater);
         LinePayload.clientHandler = LineRenderer::show;
@@ -506,10 +508,12 @@ public final class RTTCClient {
         NeoForge.EVENT_BUS.addListener(PeriscopeScreen::onHand);
         NeoForge.EVENT_BUS.addListener(PeriscopeScreen::onFov);
         NeoForge.EVENT_BUS.addListener(Aurora::onTick);
+        NeoForge.EVENT_BUS.addListener(CarrierSlide::onTick);
         NeoForge.EVENT_BUS.addListener(DustStormView::onTick);
         NeoForge.EVENT_BUS.addListener(DustStormView::onFog);
         NeoForge.EVENT_BUS.addListener(DustStormView::onFogColour);
         NeoForge.EVENT_BUS.addListener(Aurora::render);
+        NeoForge.EVENT_BUS.addListener(CarrierSlide::render);
         NeoForge.EVENT_BUS.addListener(ManualScreen::onKey);
         DevShots.registerIfRequested(); // dev only, inactive without -Drttc.devshots
     }
