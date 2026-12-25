@@ -367,6 +367,12 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.nuclear_reactor", "Nuclear Reactor");
         add("block.rttc.steam_turbine", "Steam Turbine");
         add("block.rttc.water_turbine", "Water Turbine");
+        add("block.rttc.void_wheel", "Void Wheel");
+        add("message.rttc.void_wheel.light", "Things weigh too little here");
+        add("message.rttc.void_wheel.ground", "There is something below it. Stones have to fall into the void");
+        add("message.rttc.void_wheel.empty", "Needs stones");
+        add("message.rttc.void_wheel.running", "%s Nm, and %s more stones");
+        add("jei.rttc.void_wheel", "A wheel over the edge of an island in the End. Stones fall into the void in its buckets and turn it with 16000 Nm at 2 rad/s, enough for 24 kW from an alternator. A stone is worth 16 kJ, so it takes up to 2 in a second, and only as many as its machines need. There must be nothing at all below the wheel.");
         add("block.rttc.wind_turbine", "Wind Turbine");
         add("message.rttc.wind_turbine.storm", "Its brakes are on until the storm is over");
         add("jei.rttc.wind_turbine", "Up to 10000 Nm at 2 rad/s, and a third more in the rain. In a thunderstorm it stands still. The mast can be 12, 18 or 24 blocks high, and the same wind blows for it as for a windmill: best at a height of 137, with free air around it and far away from others. A steel shaft leads from its front to an Alternator.");

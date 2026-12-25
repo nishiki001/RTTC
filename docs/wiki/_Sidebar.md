@@ -92,4 +92,5 @@
 
 - [Classic World](Classic-World.md)
 - [Ruins](Ruins.md)
+- [The End](The-End.md)
 - [Server Settings](Server-Settings.md)

@@ -1,6 +1,7 @@
 {
   "values": [
     "rttc:fluid_spout",
+    "rttc:void_wheel",
     "rttc:maglev_feeder",
     "rttc:teleport_jammer",
     "rttc:trading_post",

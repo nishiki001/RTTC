@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "H": {
+      "item": "minecraft:chain"
+    },
+    "M": {
+      "item": "rttc:machine_casing"
+    },
+    "P": {
+      "item": "minecraft:popped_chorus_fruit"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "W": {
+      "item": "rttc:steel_shaft"
+    }
+  },
+  "pattern": [
+    "SHS",
+    "PMP",
+    "SWS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:void_wheel"
+  }
+}

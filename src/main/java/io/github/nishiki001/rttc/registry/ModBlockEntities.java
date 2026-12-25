@@ -207,6 +207,7 @@ import io.github.nishiki001.rttc.content.telescope.OrreryBlockEntity;
 import io.github.nishiki001.rttc.content.thermal.ThermopileBlockEntity;
 import io.github.nishiki001.rttc.content.toy.ToyTrainBlockEntity;
 import io.github.nishiki001.rttc.content.trade.TradingPostBlockEntity;
+import io.github.nishiki001.rttc.content.voidwheel.VoidWheelBlockEntity;
 import io.github.nishiki001.rttc.content.volcano.VolcanicVentBlockEntity;
 import io.github.nishiki001.rttc.content.ward.BrazierBlockEntity;
 import io.github.nishiki001.rttc.content.weather.WeatherStationBlockEntity;
@@ -737,6 +738,8 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(HeliostatBlockEntity::new, ModBlocks.HELIOSTAT.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WaterTurbineBlockEntity>> WATER_TURBINE = ModRegistries.BLOCK_ENTITY_TYPES.register("water_turbine",
             () -> BlockEntityType.Builder.of(WaterTurbineBlockEntity::new, ModBlocks.WATER_TURBINE.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<VoidWheelBlockEntity>> VOID_WHEEL = ModRegistries.BLOCK_ENTITY_TYPES.register("void_wheel",
+            () -> BlockEntityType.Builder.of(VoidWheelBlockEntity::new, ModBlocks.VOID_WHEEL.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WindTurbineBlockEntity>> WIND_TURBINE = ModRegistries.BLOCK_ENTITY_TYPES.register("wind_turbine",
             () -> BlockEntityType.Builder.of(WindTurbineBlockEntity::new, ModBlocks.WIND_TURBINE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<OrreryBlockEntity>> ORRERY = ModRegistries.BLOCK_ENTITY_TYPES.register("orrery",

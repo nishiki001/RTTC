@@ -1062,3 +1062,9 @@ Since Anton asked for machines, biomes, materials and mechanics instead of vehic
 - **Also:** pours tar over gravel and creosote over planks. Every crafting recipe with a bucket and 8 of the same works in it.
 - **How to get it:** copper and iron plates, a fluid pipe and a bucket. No power.
 - **Tried in the game:** three buckets of tar poured in by hand, 32 gravel from a hopper: 24 asphalt in the chest below, 8 gravel left over. Not yet: potions and suits in the game (tests cover bottles of water and the Flamethrower).
+
+### Void Wheel
+- **What:** a power station for the End. Stones fall into the void in buckets on a chain and turn a wheel 11 blocks across: 16000 Nm, 24 kW with an alternator.
+- **Also:** a wiki page about the End. End stone, netherrack and obsidian now count as weights in the Weight Drum, too.
+- **How to get it:** chorus fruit from the End, steel, casings and End Stone Bricks. Feed it with the cobblestone of a quarry by Ender Crate.
+- **Tried in the game:** on an outer island of the End, with an alternator behind it: it turned at full power and used 22 stones in about 13 seconds. Not yet: fed by an Ender Crate, and with an island of bare nature under it.

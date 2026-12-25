@@ -173,6 +173,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("cooling_tower", "steam_turbine", ModBlocks.COOLING_TOWER, MultiblockTrigger.finished(ModBlocks.COOLING_TOWER.get()), "It's Only Steam", "Build a whole cooling tower"),
                 goal("water_turbine", "alternator", ModBlocks.WATER_TURBINE, MultiblockTrigger.finished(ModBlocks.WATER_TURBINE.get()), "Dam Good", "Build a whole water turbine"),
                 task("wind_turbine", "alternator", ModBlocks.WIND_TURBINE, MultiblockTrigger.finished(ModBlocks.WIND_TURBINE.get()), "Winds of Change", "Build a whole wind turbine"),
+                goal("void_wheel", "alternator", ModBlocks.VOID_WHEEL, MultiblockTrigger.finished(ModBlocks.VOID_WHEEL.get()), "Stare into the Void", "Build a whole void wheel in the End"),
                 task("uranium", "alternator", ModItems.RAW_URANIUM, has(ModItems.RAW_URANIUM), "Glow in the Dark", "Find uranium deep down"),
                 goal("reactor", "uranium", ModBlocks.REACTOR, MultiblockTrigger.finished(ModBlocks.REACTOR.get()), "What Could Go Wrong", "Build a whole nuclear reactor, and keep it below 100%"),
                 goal("matter_fabricator", "steam_turbine", ModBlocks.MATTER_FABRICATOR, MultiblockTrigger.finished(ModBlocks.MATTER_FABRICATOR.get()), "Something out of Nothing", "Build a matter fabricator"),

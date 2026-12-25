@@ -425,7 +425,8 @@ public final class BuilderTests {
         BoundingBox area = builder.area();
         BlockPos front = BlockPos.betweenClosedStream(area).filter(pos -> level.getBlockState(pos).is(controller)).findFirst().map(BlockPos::immutable).orElse(null);
         String problem = !builder.isDone() ? builder.describe().getString() : !stores.stream().allMatch(BaseContainerBlockEntity::isEmpty) ? "something is left over"
-                : front == null ? "no controller" : pattern.status(level, front, facing) != MultiblockPattern.Status.FORMED ? "not whole" : null;
+                : front == null ? "no controller" : pattern.problems(level, front, facing).stream().anyMatch(p -> area.isInside(p.pos())) ? "not whole" // around it, the ground may be in the way
+                : null;
         BlockPos.betweenClosedStream(area).forEach(pos -> level.setBlock(pos, Blocks.AIR.defaultBlockState(), STILL | Block.UPDATE_SUPPRESS_DROPS));
         stores.forEach(BaseContainerBlockEntity::clearContent);
         BlockPos.betweenClosed(at.offset(-1, 0, -1), at.offset(1, 1, 1)).forEach(pos -> level.setBlock(pos, Blocks.AIR.defaultBlockState(), STILL | Block.UPDATE_SUPPRESS_DROPS));

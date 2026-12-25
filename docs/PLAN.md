@@ -572,7 +572,7 @@ Space got a lot lately, so this round is for steam, steel, the first electricity
 ### R32 Fire and water (2026-12-25)
 - [x] A. **Volcano** in the Overworld, with eruptions, sulphur and Volcanic Soil. Everybody remembers those of Tekkit Classic.
 - [x] B. **Fluid Spout:** fills and empties buckets, bottles and tools from a pipe, and pours tar on gravel and creosote on planks.
-- [ ] C. **A reason to live in the End.**
+- [x] C. **A reason to live in the End:** the Void Wheel, a power station that throws stones into the void.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

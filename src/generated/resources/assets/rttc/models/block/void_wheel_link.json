@@ -1,0 +1,282 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#chain",
+          "uv": [
+            0.0,
+            0.0,
+            3.0,
+            2.0
+          ]
+        },
+        "east": {
+          "texture": "#chain",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            11.0
+          ]
+        },
+        "north": {
+          "texture": "#chain",
+          "uv": [
+            0.0,
+            0.0,
+            3.0,
+            11.0
+          ]
+        },
+        "south": {
+          "texture": "#chain",
+          "uv": [
+            0.0,
+            0.0,
+            3.0,
+            11.0
+          ]
+        },
+        "up": {
+          "texture": "#chain",
+          "uv": [
+            0.0,
+            0.0,
+            3.0,
+            2.0
+          ]
+        },
+        "west": {
+          "texture": "#chain",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            11.0
+          ]
+        }
+      },
+      "from": [
+        6.5,
+        -4,
+        -10
+      ],
+      "to": [
+        9.5,
+        7,
+        -8
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#chain",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            1.0
+          ]
+        },
+        "east": {
+          "texture": "#chain",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            16.0
+          ]
+        },
+        "north": {
+          "texture": "#chain",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#chain",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#chain",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            1.0
+          ]
+        },
+        "west": {
+          "texture": "#chain",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        7,
+        7,
+        -9.5
+      ],
+      "to": [
+        9,
+        28,
+        -8.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#chain",
+          "uv": [
+            0.0,
+            0.0,
+            3.0,
+            2.0
+          ]
+        },
+        "east": {
+          "texture": "#chain",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            11.0
+          ]
+        },
+        "north": {
+          "texture": "#chain",
+          "uv": [
+            0.0,
+            0.0,
+            3.0,
+            11.0
+          ]
+        },
+        "south": {
+          "texture": "#chain",
+          "uv": [
+            0.0,
+            0.0,
+            3.0,
+            11.0
+          ]
+        },
+        "up": {
+          "texture": "#chain",
+          "uv": [
+            0.0,
+            0.0,
+            3.0,
+            2.0
+          ]
+        },
+        "west": {
+          "texture": "#chain",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            11.0
+          ]
+        }
+      },
+      "from": [
+        6.5,
+        -4,
+        24
+      ],
+      "to": [
+        9.5,
+        7,
+        26
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#chain",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            1.0
+          ]
+        },
+        "east": {
+          "texture": "#chain",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            16.0
+          ]
+        },
+        "north": {
+          "texture": "#chain",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#chain",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#chain",
+          "uv": [
+            0.0,
+            0.0,
+            2.0,
+            1.0
+          ]
+        },
+        "west": {
+          "texture": "#chain",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        7,
+        7,
+        24.5
+      ],
+      "to": [
+        9,
+        28,
+        25.5
+      ]
+    }
+  ],
+  "textures": {
+    "chain": "minecraft:block/iron_block",
+    "metal": "rttc:block/steel_block",
+    "particle": "#metal"
+  }
+}

@@ -587,6 +587,9 @@ public class ModBlockStateProvider extends BlockStateProvider {
         horizontalBlock(ModBlocks.STEAM_TURBINE.get(), state -> turbine);
         ModelFile waterTurbine = electricMachine("water_turbine", "water_turbine_front");
         horizontalBlock(ModBlocks.WATER_TURBINE.get(), state -> waterTurbine);
+        ModelFile voidWheel = electricMachine("void_wheel", "void_wheel_front");
+        horizontalBlock(ModBlocks.VOID_WHEEL.get(), state -> voidWheel);
+        voidWheelParts();
         BlockModelBuilder bucket = part("water_turbine_bucket", "steel_block").texture("blade", mcLoc("block/iron_block")); // one of 16, with its piece of the wheel
         for (int z : new int[] {-14, 28}) {
             largeBox(bucket, "#metal", -3, -2, z, 19, 9, z + 2);
@@ -3355,6 +3358,29 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     /** One that reaches out of the block, where a texture has nothing: it starts at the texture's corner. */
+    /** They lie on the right of the axle, where the wheel's edge goes up. */
+    private void voidWheelParts() {
+        BlockModelBuilder rim = part("void_wheel_rim", "steel_block"), spoke = part("void_wheel_spoke", "steel_block"), link = part("void_wheel_link", "steel_block").texture("chain", mcLoc("block/iron_block"));
+        for (int z : new int[] {-14, 27}) { // on both sides
+            largeBox(rim, "#metal", 4, -7.5F, z, 12, 23.5F, z + 3);
+            largeBox(spoke, "#metal", -16, 5, z + 0.5F, 32, 11, z + 2.5F);
+        }
+        for (int z : new int[] {-10, 24}) {
+            largeBox(link, "#chain", 6.5F, -4, z, 9.5F, 7, z + 2);
+            largeBox(link, "#chain", 7, 7, z + 0.5F, 9, 28, z + 1.5F);
+        }
+        BlockModelBuilder bucket = part("void_wheel_bucket", "bronze_casing"); // its opening is below, because it is full on the other side
+        largeBox(bucket, "#metal", 0, 14, -8, 15, 16, 24);
+        largeBox(bucket, "#metal", 0, 1, -8, 2, 14, 24);
+        largeBox(bucket, "#metal", 13, 1, -8, 15, 14, 24);
+        largeBox(bucket, "#metal", 2, 1, -8, 13, 14, -6);
+        largeBox(bucket, "#metal", 2, 1, 22, 13, 14, 24);
+        BlockModelBuilder load = models().withExistingParent("void_wheel_load", mcLoc("block/block")).texture("particle", "#stone").texture("stone", mcLoc("block/end_stone"));
+        largeBox(load, "#stone", 2, 3, -6, 13, 14, 22);
+        largeBox(load, "#stone", 4, -1, -3, 11, 3, 6);
+        largeBox(load, "#stone", 3, 0, 9, 10, 3, 18);
+    }
+
     private static void largeBox(BlockModelBuilder model, String texture, float x1, float y1, float z1, float x2, float y2, float z2) {
         float dx = Math.min(16, x2 - x1), dy = Math.min(16, y2 - y1), dz = Math.min(16, z2 - z1);
         model.element().from(x1, y1, z1).to(x2, y2, z2).allFaces((face, builder) -> {

@@ -18,7 +18,8 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /** Looks at its shape once a second and at what drives it less often. In between it only holds the shafts to what it found. */
 public abstract class LargeRotorBlockEntity extends BlockEntity implements Panelled, KineticMachine {
-    private static final int SHAPE_INTERVAL = 20, UPDATE_INTERVAL = 10;
+    protected static final int UPDATE_INTERVAL = 10;
+    private static final int SHAPE_INTERVAL = 20;
 
     private final MultiblockSizes sizes;
     private final int speed, lookInterval;
@@ -42,7 +43,10 @@ public abstract class LargeRotorBlockEntity extends BlockEntity implements Panel
     /** After its shape changed, and after loading. */
     protected void shapeChanged(ServerLevel level) {}
 
-    /** While it turns. */
+    /** Every {@link #UPDATE_INTERVAL} ticks, on the server. */
+    protected void onShafts(ServerLevel level, KineticNetwork network) {}
+
+    /** While it turns, on the client. */
     protected void turning() {}
 
     protected Direction facing() {
@@ -85,6 +89,7 @@ public abstract class LargeRotorBlockEntity extends BlockEntity implements Panel
             KineticNetwork network = KineticNetworks.at(level, this.worldPosition);
             if (network != null) {
                 network.update();
+                onShafts(level, network);
             }
         }
     }

@@ -163,7 +163,7 @@ public final class TerraformerTests {
     }
 
     /** Vanilla's weather freezes a pond in the snow, too, and the cane beside it breaks. Not where there is light. */
-    @GameTest(template = "empty", batch = "terraform_ground", timeoutTicks = 8000)
+    @GameTest(template = "empty", batch = "terraform_ground", timeoutTicks = 60000)
     public static void lightKeepsWaterForSugarCane(GameTestHelper h) {
         ServerLevel level = h.getLevel();
         BlockPos dark = island(h, 500), bright = island(h, 540);

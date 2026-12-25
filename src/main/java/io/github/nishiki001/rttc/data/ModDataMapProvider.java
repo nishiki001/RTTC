@@ -132,6 +132,7 @@ public class ModDataMapProvider extends DataMapProvider {
                 .add(Items.NETHERRACK.builtInRegistryHolder(), lava, false).add(ModItems.MOON_ROCK, lava, false);
         builder(Heaviness.MAP)
                 .add(Tags.Items.STONES, new Heaviness(1), false).add(Tags.Items.COBBLESTONES, new Heaviness(1), false).add(Items.STONE_BRICKS.builtInRegistryHolder(), new Heaviness(1), false)
+                .add(Tags.Items.END_STONES, new Heaviness(1), false).add(Tags.Items.NETHERRACKS, new Heaviness(1), false).add(Tags.Items.OBSIDIANS, new Heaviness(2), false)
                 .add(Tags.Items.STORAGE_BLOCKS_IRON, new Heaviness(3), false).add(Tags.Items.STORAGE_BLOCKS_COPPER, new Heaviness(3), false).add(ModBlocks.STEEL_BLOCK.asItem().builtInRegistryHolder(), new Heaviness(3), false)
                 .add(Tags.Items.STORAGE_BLOCKS_GOLD, new Heaviness(7), false);
         builder(PlantOil.MAP)

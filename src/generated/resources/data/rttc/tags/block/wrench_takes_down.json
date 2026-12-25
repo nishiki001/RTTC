@@ -159,6 +159,7 @@
     "rttc:solar_tower",
     "rttc:heliostat",
     "rttc:water_turbine",
+    "rttc:void_wheel",
     "rttc:wind_turbine",
     "rttc:distillation_tower",
     "rttc:mixing_tank",

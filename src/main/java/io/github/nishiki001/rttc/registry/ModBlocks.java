@@ -295,6 +295,7 @@ import io.github.nishiki001.rttc.content.toy.ToyRailsBlock;
 import io.github.nishiki001.rttc.content.trade.TradingPostBlock;
 import io.github.nishiki001.rttc.content.tube.PassengerTubeBlock;
 import io.github.nishiki001.rttc.content.village.DraftingTableBlock;
+import io.github.nishiki001.rttc.content.voidwheel.VoidWheelBlock;
 import io.github.nishiki001.rttc.content.volcano.VolcanicSoilBlock;
 import io.github.nishiki001.rttc.content.volcano.VolcanicVentBlock;
 import io.github.nishiki001.rttc.content.ward.BrazierBlock;
@@ -710,6 +711,7 @@ public final class ModBlocks {
     public static final DeferredBlock<HeliostatBlock> HELIOSTAT = ModRegistries.BLOCKS.register("heliostat", () -> new HeliostatBlock(electricMachine().noOcclusion()));
     public static final DeferredBlock<Block> MIRROR = ModRegistries.BLOCKS.register("mirror", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.DIAMOND).strength(1.5F).sound(SoundType.GLASS)));
     public static final DeferredBlock<WaterTurbineBlock> WATER_TURBINE = ModRegistries.BLOCKS.register("water_turbine", () -> new WaterTurbineBlock(electricMachine()));
+    public static final DeferredBlock<VoidWheelBlock> VOID_WHEEL = ModRegistries.BLOCKS.register("void_wheel", () -> new VoidWheelBlock(electricMachine()));
     public static final DeferredBlock<WindTurbineBlock> WIND_TURBINE = ModRegistries.BLOCKS.register("wind_turbine", () -> new WindTurbineBlock(electricMachine()));
     public static final DeferredBlock<DistillationTowerBlock> DISTILLATION_TOWER = ModRegistries.BLOCKS.register("distillation_tower", () -> new DistillationTowerBlock(electricMachine()));
     public static final DeferredBlock<MixingTankBlock> MIXING_TANK = ModRegistries.BLOCKS.register("mixing_tank", () -> new MixingTankBlock(electricMachine()));
