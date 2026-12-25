@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.kinetic;
 
+import io.github.nishiki001.rttc.content.moon.DustStorm;
 import io.github.nishiki001.rttc.content.moon.Planet;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
@@ -16,14 +17,14 @@ public final class Wind {
 
     private Wind() {}
 
-    /** Not in the Nether, nor where there is no air. */
+    /** Not in the Nether, nor where there is no air. On Mars only in a dust storm. */
     public static boolean blows(Level level) {
-        return level.dimensionType().hasSkyLight() && Planet.of(level) == null;
+        return level.dimensionType().hasSkyLight() && (Planet.of(level) == null || DustStorm.now(level) > 0);
     }
 
     /** Without anything that depends on the place: from 0.7 to 1 in clear weather, up to 2 in a storm. */
     public static double now(Level level) {
-        return blows(level) ? weather(level.isRaining(), level.isThundering()) * gusts(level.getGameTime()) : 0;
+        return blows(level) ? weather(level) * gusts(level.getGameTime()) : 0;
     }
 
     /** The most that a windmill at this height makes in clear weather, in Nm. */
@@ -49,6 +50,10 @@ public final class Wind {
 
     static double neighbours(double stolen) {
         return 1 / (1 + stolen);
+    }
+
+    static double weather(Level level) {
+        return Planet.of(level) == null ? weather(level.isRaining(), level.isThundering()) : DustStorm.wind(DustStorm.now(level));
     }
 
     /** One windmill at its best breaks wooden shafts in a thunderstorm, but not in rain. */

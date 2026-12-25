@@ -62,7 +62,8 @@ final class MarsSky extends DimensionSpecialEffects {
     public boolean renderSky(ClientLevel level, int ticks, float partialTick, Matrix4f view, Camera camera, Matrix4f projection, boolean isFoggy, Runnable setupFog) {
         PoseStack pose = new PoseStack();
         pose.mulPose(view);
-        Vec3 sky = level.getSkyColor(camera.getPosition(), partialTick);
+        float storm = DustStormView.strength(level);
+        Vec3 sky = level.getSkyColor(camera.getPosition(), partialTick).lerp(DustStormView.colour(level, partialTick), storm);
         FogRenderer.levelFogColor();
         RenderSystem.depthMask(false);
         dome(pose.last().pose(), sky);
@@ -70,7 +71,8 @@ final class MarsSky extends DimensionSpecialEffects {
         RenderSystem.defaultBlendFunc();
         float time = level.getTimeOfDay(partialTick);
         float[] glow = getSunriseColor(time, partialTick);
-        if (glow != null) {
+        if (glow != null && storm < 1) {
+            glow[3] *= 1 - storm;
             pose.pushPose();
             pose.mulPose(Axis.XP.rotationDegrees(90));
             pose.mulPose(Axis.ZP.rotationDegrees(Mth.sin(level.getSunAngle(partialTick)) < 0 ? 180 : 0));
@@ -81,8 +83,10 @@ final class MarsSky extends DimensionSpecialEffects {
         RenderSystem.blendFuncSeparate(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE, GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ZERO);
         pose.mulPose(Axis.YP.rotationDegrees(-90));
         pose.mulPose(Axis.XP.rotationDegrees(time * 360));
+        RenderSystem.setShaderColor(1, 1, 1, 1 - storm * storm);
         sun(pose.last().pose(), SUN_SIZE);
-        float stars = level.getStarBrightness(partialTick) * 2 * STAR; // vanilla's goes up to a half
+        RenderSystem.setShaderColor(1, 1, 1, 1);
+        float stars = level.getStarBrightness(partialTick) * 2 * STAR * (1 - storm); // vanilla's goes up to a half
         if (stars > 0) {
             FogRenderer.setupNoFog();
             Stars.draw(pose.last().pose(), projection, stars);

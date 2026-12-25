@@ -10,7 +10,7 @@ import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.structure.Structure;
 
-/** Where rockets go: no air, no wind, no weather, and everybody is lighter. */
+/** Where rockets go: no air, no weather apart from the {@link DustStorm}, and everybody is lighter. */
 public enum Planet implements StringRepresentable {
     MOON(-0.6, 8, 1, 6000), MARS(-0.4, 4, 0.5, 12_000), BELT(-0.9, 40, 0.25, 18_000);
 
@@ -47,6 +47,12 @@ public enum Planet implements StringRepresentable {
     /** With an article where it has one. */
     public Component title() {
         return Component.translatable("planet.rttc." + id());
+    }
+
+    /** All worlds share the weather of the first one, but it never gets here. On Mars, the dust has lightning of its own. */
+    public static boolean hasLightning(Level level) {
+        Planet planet = of(level);
+        return planet == null ? level.isThundering() : planet == MARS && DustStorm.now(level) == 1;
     }
 
     /** Null at home. */

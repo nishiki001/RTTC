@@ -20,7 +20,7 @@ The rocket itself is back **after about 10 minutes**, twice as long as from the 
 
 - **There is nothing to breathe**, just as [on the Moon](Moon.md#on-the-moon). Crops and trees need air, too.
 - **You are light**, but not as light as on the Moon: a good half of your weight, and you may fall 4 blocks further.
-- There are days and nights. The sun is small, so a Solar Panel gives **at most 100 W**, half as much as at home, and a Moon Panel nothing. There is no wind and no weather, and beds explode.
+- There are days and nights. The sun is small, so a Solar Panel gives **at most 100 W**, half as much as at home, and a Moon Panel nothing. There is no wind and no rain, only a [dust storm](#dust-storms) now and then, and beds explode.
 - No monsters.
 
 Most of it is a **desert**, wide and flat, with craters, table mountains and long, winding **canyons**. At the bottom of the canyons lies **ice**. Break it and you have water, and an [Electrolyzer](Electricity.md#machines) makes oxygen out of that.
@@ -50,6 +50,17 @@ Walk far enough, 300 to 900 blocks as a rule, and the desert ends. You see it fr
 ![The ice cap](images/mars_ice.png)
 
 **Ice Cap.** Snow, bare ice and cracks of Blue Ice, and wherever you dig about ten blocks of ice: more water than any base can use, for oxygen, for a farm, or for the heavy water that Mars has so much of. It is also so cold that a superconducting cable warms up **only a third as fast**. A [Cryostat](Lightning.md#how-cold-it-is) that stands here needs a third of the nitrogen, and without any the cable lasts for about 45 seconds instead of 15.
+
+## Dust Storms
+
+![The same place before and in a storm](images/dust_storm.png)
+
+**About every half hour the wind gets up and the sky turns to rust.** For 4 minutes you see hardly 40 blocks far. It does no harm, but it changes what your base lives on:
+
+- **Solar Panels** and a [Solar Tower](Nuclear.md#solar-tower) get only **a fifth** of the sun. Have [batteries](Lightning.md#battery-cells), a reactor or a Geothermal Well to get through it.
+- **[Windmills and wind turbines](Wind-Power.md) turn**, the only time they do on Mars, and as well as in rain at home. No storm on Mars breaks their shafts.
+- **A [Lightning Tower](Lightning.md)** gets its strikes from the dust, as in a thunderstorm at home.
+- A **[Weather Station](Weather-Rockets.md#weather-station)** says when the next storm comes, and warns with redstone 2 minutes before. Let it switch over your power, or ring an [alarm](Control-Room.md#alarm) for whoever is out in the desert.
 
 ## Niobium
 

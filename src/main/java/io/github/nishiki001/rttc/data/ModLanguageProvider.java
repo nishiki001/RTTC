@@ -865,10 +865,12 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.moon_panel", "Moon Panel");
         add("jei.rttc.moon_panel", "Makes up to 400 W out of moonlight. Best under a full moon, still 160 W at new moon, and nothing by day. Like a Solar Panel it needs an Inverter.");
         add("block.rttc.weather_station", "Weather Station");
-        add("jei.rttc.weather_station", "Knows the weather and when it will change. Redstone: 7 for rain, 15 for a thunderstorm.");
+        add("jei.rttc.weather_station", "Knows the weather and when it will change. Redstone: 7 for rain, 15 for a thunderstorm. On Mars: 7 when a dust storm begins within 2 minutes, 15 while it blows.");
         add("message.rttc.weather_station.clear", "Clear for at least %s minutes");
         add("message.rttc.weather_station.rain", "Rain for another %s minutes");
         add("message.rttc.weather_station.thunder", "Thunderstorm for another %s minutes");
+        add("message.rttc.weather_station.dust_soon", "A dust storm in %s minutes");
+        add("message.rttc.weather_station.dust", "Dust storm for another %s minutes");
         add("message.rttc.weather_station.clear.forever", "Clear, and it stays that way");
         add("message.rttc.weather_station.rain.forever", "Rain, and it stays that way");
         add("message.rttc.weather_station.thunder.forever", "Thunderstorm, and it stays that way");
@@ -2437,7 +2439,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.kinetic.too_long", "Too many connected parts, the limit is %s");
         add("message.rttc.kinetic.blocked", "The output is blocked");
         add("message.rttc.windmill.factors", "%s Nm: height %s%%, space %s%%, neighbours %s%%, weather %s%%, gusts %s%%");
-        add("message.rttc.windmill.no_wind", "There is no wind in this dimension");
+        add("message.rttc.windmill.no_wind", "There is no wind here. On Mars it only blows in dust storms");
         add("message.rttc.windmill.blocked", "Something is in the way of the sails");
         add("message.rttc.windmill.too_close", "The sails would hit another windmill");
         add("message.rttc.water_wheel.no_water", "Needs flowing water along its paddles");

@@ -34,4 +34,4 @@ Brings a **thunderstorm** for ten minutes: twice the wind for your [windmills](W
 
 **Knows the weather, and when it will change.** Right-click it, or link a [display board](Control-Room.md#display-board): that says for example RAIN 5m.
 
-It gives **redstone**: nothing when it is clear, 7 in rain and 15 in a thunderstorm. That can stop your windmills before the shafts break, or ring an [alarm](Control-Room.md#alarm).
+It gives **redstone**: nothing when it is clear, 7 in rain and 15 in a thunderstorm. On Mars it is 7 when a [dust storm](Mars.md#dust-storms) begins within 2 minutes, and 15 while it blows. That can stop your windmills before the shafts break, or ring an [alarm](Control-Room.md#alarm).

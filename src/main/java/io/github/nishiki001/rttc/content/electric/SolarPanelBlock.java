@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.electric;
 
+import io.github.nishiki001.rttc.content.moon.DustStorm;
 import io.github.nishiki001.rttc.content.moon.Planet;
 import io.github.nishiki001.rttc.machine.Described;
 import io.github.nishiki001.rttc.registry.ModAttachments;
@@ -47,7 +48,7 @@ public class SolarPanelBlock extends Block implements Described.ByPlace {
 
     static double light(Level level, BlockPos pos, @Nullable Planet planet) {
         double height = sky(level, pos, 1);
-        return planet != null ? height * planet.sun : height * clouds(level);
+        return planet != null ? height * planet.sun * DustStorm.sun(DustStorm.now(level)) : height * clouds(level);
     }
 
     /** From 0 by day to 1 at midnight under a full moon; less with each night until the new moon. Other planets have no such moon. */

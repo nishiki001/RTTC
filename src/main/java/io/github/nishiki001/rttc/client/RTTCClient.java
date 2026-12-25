@@ -497,6 +497,9 @@ public final class RTTCClient {
         NeoForge.EVENT_BUS.addListener(PeriscopeScreen::onHand);
         NeoForge.EVENT_BUS.addListener(PeriscopeScreen::onFov);
         NeoForge.EVENT_BUS.addListener(Aurora::onTick);
+        NeoForge.EVENT_BUS.addListener(DustStormView::onTick);
+        NeoForge.EVENT_BUS.addListener(DustStormView::onFog);
+        NeoForge.EVENT_BUS.addListener(DustStormView::onFogColour);
         NeoForge.EVENT_BUS.addListener(Aurora::render);
         NeoForge.EVENT_BUS.addListener(ManualScreen::onKey);
         DevShots.registerIfRequested(); // dev only, inactive without -Drttc.devshots

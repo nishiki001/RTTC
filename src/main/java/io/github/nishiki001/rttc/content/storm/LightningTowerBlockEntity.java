@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.content.storm;
 
 import io.github.nishiki001.rttc.content.electric.FlashPayload;
 import io.github.nishiki001.rttc.content.electric.WindingBlock;
+import io.github.nishiki001.rttc.content.moon.Planet;
 import io.github.nishiki001.rttc.electric.ElectricBlockEntity;
 import io.github.nishiki001.rttc.electric.ElectricPort;
 import io.github.nishiki001.rttc.electric.EnergyStore;
@@ -123,7 +124,7 @@ public class LightningTowerBlockEntity extends ElectricBlockEntity implements De
             }
             level.blockEntityChanged(this.worldPosition);
         }
-        if (level.isThundering() && Math.floorMod(level.getGameTime() + this.worldPosition.hashCode(), SECOND) == 0 && problem() == null && level.random.nextDouble() < 1 / interval()) {
+        if (Planet.hasLightning(level) && Math.floorMod(level.getGameTime() + this.worldPosition.hashCode(), SECOND) == 0 && problem() == null && level.random.nextDouble() < 1 / interval()) {
             LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level);
             bolt.moveTo(Vec3.atBottomCenterOf(tip().above()));
             bolt.setVisualOnly(true); // the rod takes it, nothing burns
@@ -150,7 +151,7 @@ public class LightningTowerBlockEntity extends ElectricBlockEntity implements De
     public Component describe() {
         String problem = problem();
         return problem != null ? Component.translatable("message.rttc.lightning_tower." + problem, LightningTowers.SHADOW)
-                : Component.translatable("message.rttc.lightning_tower." + (this.level.isThundering() ? "storm" : "calm"), Math.round(interval()),
+                : Component.translatable("message.rttc.lightning_tower." + (Planet.hasLightning(this.level) ? "storm" : "calm"), Math.round(interval()),
                         String.format(Locale.ROOT, "%.1f", STRIKE[size()] * this.coils / 1_000_000));
     }
 

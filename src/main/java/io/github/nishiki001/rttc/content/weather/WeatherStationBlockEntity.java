@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.content.weather;
 
 import io.github.nishiki001.rttc.content.moon.Planet;
 import io.github.nishiki001.rttc.content.gauge.Reading;
+import io.github.nishiki001.rttc.content.moon.DustStorm;
 import io.github.nishiki001.rttc.machine.Described;
 import io.github.nishiki001.rttc.machine.Panel;
 import io.github.nishiki001.rttc.machine.Panelled;
@@ -15,17 +16,21 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ServerLevelData;
 
-/** Vanilla knows in advance when the weather will change. So does this. */
+/** Vanilla knows in advance when the weather will change. So does this, and it knows the dust storms of Mars. */
 public class WeatherStationBlockEntity extends BlockEntity implements Panelled, Described, Reading.Source {
     private static final int INTERVAL = 40, MINUTE = 1200;
 
     enum Weather {
-        CLEAR(0), RAIN(7), THUNDER(15);
+        CLEAR(0, "SUN"), RAIN(7, "RAIN"), THUNDER(15, "STORM"),
+        /** On Mars: when it will begin, and while it blows. */
+        DUST_SOON(7, "DUST IN"), DUST(15, "DUST");
 
         final int signal;
+        final String sign;
 
-        Weather(int signal) {
+        Weather(int signal, String sign) {
             this.signal = signal;
+            this.sign = sign;
         }
     }
 
@@ -52,6 +57,9 @@ public class WeatherStationBlockEntity extends BlockEntity implements Panelled, 
     }
 
     private Weather weather() {
+        if (Planet.of(this.level) == Planet.MARS) {
+            return DustStorm.now(this.level) > 0 ? Weather.DUST : DustStorm.untilChange(this.level) <= DustStorm.WARNING ? Weather.DUST_SOON : Weather.CLEAR;
+        }
         if (!hasWeather() || !this.level.getLevelData().isRaining()) {
             return Weather.CLEAR;
         }
@@ -60,6 +68,9 @@ public class WeatherStationBlockEntity extends BlockEntity implements Panelled, 
 
     /** Minutes until it changes, or -1 if it never does. For clear weather it may take longer. */
     private int minutes(Weather weather) {
+        if (Planet.of(this.level) == Planet.MARS) {
+            return Mth.positiveCeilDiv((int) DustStorm.untilChange(this.level), MINUTE);
+        }
         if (!hasWeather() || !(this.level.getLevelData() instanceof ServerLevelData data) || !this.level.getGameRules().getBoolean(GameRules.RULE_WEATHER_CYCLE)) {
             return -1;
         }
@@ -78,7 +89,7 @@ public class WeatherStationBlockEntity extends BlockEntity implements Panelled, 
     public Reading reading() {
         Weather weather = weather();
         int minutes = minutes(weather);
-        return new Reading(weather.signal / 15.0, (weather == Weather.CLEAR ? "SUN" : weather == Weather.RAIN ? "RAIN" : "STORM") + (minutes < 0 ? "" : " " + minutes + "m"), describe());
+        return new Reading(weather.signal / 15.0, weather.sign + (minutes < 0 ? "" : " " + minutes + "m"), describe());
     }
 
     @Override

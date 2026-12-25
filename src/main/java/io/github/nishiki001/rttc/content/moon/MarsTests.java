@@ -12,9 +12,11 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import java.io.IOException;
 import java.util.HashMap;
+import java.util.HashSet;
 import net.minecraft.tags.BlockTags;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.QuartPos;
@@ -342,5 +344,29 @@ public final class MarsTests {
             MoonTests.clearPad(h);
             h.succeed();
         });
+    }
+
+    /** One in every half hour, announced in time, as long as it should be; nothing jumps, and at home there is none. */
+    @GameTest(template = "empty")
+    public static void dustStormsComeAndGo(GameTestHelper h) {
+        Set<Long> starts = new HashSet<>();
+        for (long cycle = 0; cycle < 50; cycle++) {
+            int windy = 0, full = 0;
+            for (long time = cycle * DustStorm.CYCLE; time < (cycle + 1) * DustStorm.CYCLE; time++) {
+                double now = DustStorm.strength(time);
+                long left = DustStorm.untilChange(time);
+                h.assertTrue(left > 0 && DustStorm.untilChange(time + 1) == (left == 1 ? DustStorm.untilChange(time + 1) : left - 1), "counts down at " + time);
+                h.assertTrue(Math.abs(DustStorm.strength(time + 1) - now) < 0.01, "comes slowly at " + time);
+                windy += now > 0 ? 1 : 0;
+                full += now == 1 ? 1 : 0;
+                if (now == 0 && left == DustStorm.WARNING) {
+                    starts.add(time % DustStorm.CYCLE);
+                }
+            }
+            h.assertTrue(Math.abs(windy - DustStorm.LENGTH) < 3 && full > DustStorm.LENGTH / 2, "one storm in half hour " + cycle + ": " + windy);
+        }
+        h.assertTrue(starts.size() > 40, "not at the same minute each time: " + starts.size());
+        h.assertTrue(DustStorm.now(h.getLevel()) == 0 && DustStorm.sun(0) == 1 && DustStorm.sun(1) < 0.25 && DustStorm.wind(0) == 0, "only on Mars");
+        h.succeed();
     }
 }

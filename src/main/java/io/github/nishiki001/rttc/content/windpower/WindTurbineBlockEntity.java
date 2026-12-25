@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.content.windpower;
 
 import io.github.nishiki001.rttc.content.kinetic.WindRotor;
 import io.github.nishiki001.rttc.content.kinetic.WindmillBlockEntity;
+import io.github.nishiki001.rttc.content.moon.Planet;
 import io.github.nishiki001.rttc.kinetic.LargeRotorBlockEntity;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import javax.annotation.Nullable;
@@ -52,7 +53,7 @@ public class WindTurbineBlockEntity extends LargeRotorBlockEntity {
         }
         this.state = found.state();
         this.factors = found.factors();
-        this.storm = level.isThundering();
+        this.storm = Planet.of(level) == null && level.isThundering();
         return this.factors == null || this.storm ? 0 : (int) Math.round(POWER * this.factors.all() / 10) * 10;
     }
 

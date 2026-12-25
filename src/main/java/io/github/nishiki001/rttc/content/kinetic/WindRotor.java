@@ -114,7 +114,7 @@ public record WindRotor(Direction.Axis axis, int radius, int viewFrom, boolean m
         }
         int space = space(level, hub, pos);
         return space < 0 ? null : new Found(State.RUNNING, new Factors(Wind.height(hub.getY()), Wind.space(space, allSpace()), Wind.neighbours(stolen),
-                Wind.weather(level.isRaining(), level.isThundering()), Wind.gusts(level.getGameTime())));
+                Wind.weather(level), Wind.gusts(level.getGameTime())));
     }
 
     /** Free blocks along the lines of sight, or -1 if one leaves the loaded chunks. */
