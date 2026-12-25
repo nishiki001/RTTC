@@ -316,6 +316,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> EXPERIENCE_DRAIN = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.EXPERIENCE_DRAIN);
     public static final DeferredItem<BlockItem> ENGRAVER = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ENGRAVER);
     public static final DeferredItem<BlockItem> BREWING_VAT = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BREWING_VAT);
+    public static final DeferredItem<BlockItem> POCKET_ROOM = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.POCKET_ROOM, new Item.Properties().stacksTo(1).fireResistant());
     public static final DeferredItem<BlockItem> VAPORIZER = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.VAPORIZER);
     public static final DeferredItem<BlockItem> NEON_SIGN = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.NEON_SIGN);
     public static final DeferredItem<BlockItem> SKY_SIGN = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SKY_SIGN);

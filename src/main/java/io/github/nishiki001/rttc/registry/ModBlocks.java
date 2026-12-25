@@ -215,6 +215,9 @@ import io.github.nishiki001.rttc.content.pipe.OneWayPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.PipeMaterial;
 import io.github.nishiki001.rttc.content.pipe.PipeShapeBlock;
 import io.github.nishiki001.rttc.content.pipe.SortingPipeBlock;
+import io.github.nishiki001.rttc.content.pocket.PocketRoomBlock;
+import io.github.nishiki001.rttc.content.pocket.RoomExitBlock;
+import io.github.nishiki001.rttc.content.pocket.RoomPortBlock;
 import io.github.nishiki001.rttc.content.potion.BrewingVatBlock;
 import io.github.nishiki001.rttc.content.potion.VaporizerBlockEntity;
 import io.github.nishiki001.rttc.content.qsd.CraftingPortBlockEntity;
@@ -468,6 +471,10 @@ public final class ModBlocks {
     public static final DeferredBlock<ExperienceDrainBlock> EXPERIENCE_DRAIN = ModRegistries.BLOCKS.register("experience_drain", () -> new ExperienceDrainBlock(steamMachine()));
     public static final DeferredBlock<EngraverBlock> ENGRAVER = ModRegistries.BLOCKS.register("engraver", () -> new EngraverBlock(electricMachine()));
     public static final DeferredBlock<BrewingVatBlock> BREWING_VAT = ModRegistries.BLOCKS.register("brewing_vat", () -> new BrewingVatBlock(electricMachine()));
+    public static final DeferredBlock<PocketRoomBlock> POCKET_ROOM = ModRegistries.BLOCKS.register("pocket_room", () -> new PocketRoomBlock(electricMachine().explosionResistance(1200).lightLevel(state -> 7)));
+    public static final DeferredBlock<Block> POCKET_WALL = ModRegistries.BLOCKS.register("pocket_wall", () -> new Block(pocketWall()));
+    public static final DeferredBlock<RoomPortBlock> ROOM_PORT = ModRegistries.BLOCKS.register("room_port", () -> new RoomPortBlock(pocketWall()));
+    public static final DeferredBlock<RoomExitBlock> ROOM_EXIT = ModRegistries.BLOCKS.register("room_exit", () -> new RoomExitBlock(pocketWall()));
     public static final DeferredBlock<AuraBlock> VAPORIZER = ModRegistries.BLOCKS.register("vaporizer", () -> new AuraBlock(VaporizerBlockEntity::new, () -> ParticleTypes.EFFECT, electricMachine()));
     public static final DeferredBlock<NeonSignBlock> NEON_SIGN = ModRegistries.BLOCKS.register("neon_sign", () -> new NeonSignBlock(BlockBehaviour.Properties.of().strength(0.5F).sound(SoundType.GLASS).noCollission().lightLevel(s -> s.getValue(NeonSignBlock.LIT) ? 12 : 0)));
     public static final DeferredBlock<SkySignBlock> SKY_SIGN = ModRegistries.BLOCKS.register("sky_sign", () -> new SkySignBlock(treatedWood().noOcclusion()));
@@ -992,6 +999,11 @@ public final class ModBlocks {
 
     private static BlockBehaviour.Properties cable() {
         return BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(0.3F).noOcclusion().pushReaction(PushReaction.BLOCK);
+    }
+
+    /** Nobody breaks out of a pocket room. */
+    private static BlockBehaviour.Properties pocketWall() {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(-1, 3_600_000).sound(SoundType.STONE).lightLevel(state -> 14).noLootTable().isValidSpawn(Blocks::never).pushReaction(PushReaction.BLOCK);
     }
 
     private static BlockBehaviour.Properties electricMachine() {

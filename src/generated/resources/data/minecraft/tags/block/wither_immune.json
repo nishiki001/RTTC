@@ -1,5 +1,8 @@
 {
   "values": [
-    "rttc:return_capsule"
+    "rttc:return_capsule",
+    "rttc:pocket_wall",
+    "rttc:room_port",
+    "rttc:room_exit"
   ]
 }

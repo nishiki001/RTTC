@@ -35,6 +35,7 @@ import io.github.nishiki001.rttc.content.moon.Moon;
 import io.github.nishiki001.rttc.content.orchard.Timber;
 import io.github.nishiki001.rttc.content.parcel.ParcelOrder;
 import io.github.nishiki001.rttc.content.party.ConfettiItem;
+import io.github.nishiki001.rttc.content.pocket.PocketRooms;
 import io.github.nishiki001.rttc.content.radio.PagerItem;
 import io.github.nishiki001.rttc.content.raid.Raider;
 import io.github.nishiki001.rttc.content.rail.Horn;
@@ -160,6 +161,7 @@ public final class RTTC {
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, News::onDeath);
         NeoForge.EVENT_BUS.addListener(News::onAdvancement);
         NeoForge.EVENT_BUS.addListener(ForceFields::onExplosion);
+        NeoForge.EVENT_BUS.addListener(PocketRooms::onTeleport);
         NeoForge.EVENT_BUS.addListener(SaunaStoveBlock::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(LevelTickEvent.Post.class, SettlingNetworks::onLevelTick);
         NeoForge.EVENT_BUS.addListener(ChunkEvent.Load.class, BlockNetworks::onChunkLoad);

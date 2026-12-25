@@ -53,6 +53,10 @@ public final class ModDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<UUID>> QUANTUM_STORE = ModRegistries.DATA_COMPONENTS
             .registerComponentType("quantum_store", b -> b.persistent(UUIDUtil.CODEC).networkSynchronized(UUIDUtil.STREAM_CODEC));
 
+    /** Which room is inside a pocket room's block. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> POCKET_ROOM = ModRegistries.DATA_COMPONENTS
+            .registerComponentType("pocket_room", b -> b.persistent(ExtraCodecs.NON_NEGATIVE_INT).networkSynchronized(ByteBufCodecs.VAR_INT));
+
     /** The first of two things that a linking tool was used on. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<GlobalPos>> LINK = ModRegistries.DATA_COMPONENTS
             .registerComponentType("link", b -> b.persistent(GlobalPos.CODEC).networkSynchronized(GlobalPos.STREAM_CODEC));

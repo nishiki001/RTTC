@@ -153,6 +153,8 @@ import io.github.nishiki001.rttc.content.pipe.ItemPipeBlockEntity;
 import io.github.nishiki001.rttc.content.pipe.PipeMaterial;
 import io.github.nishiki001.rttc.content.pipe.SortingPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.SortingPipeBlockEntity;
+import io.github.nishiki001.rttc.content.pocket.PocketRoomBlockEntity;
+import io.github.nishiki001.rttc.content.pocket.RoomPortBlockEntity;
 import io.github.nishiki001.rttc.content.potion.BrewingVatBlockEntity;
 import io.github.nishiki001.rttc.content.potion.VaporizerBlockEntity;
 import io.github.nishiki001.rttc.content.qsd.CraftingPortBlockEntity;
@@ -406,6 +408,10 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(BrewingVatBlockEntity::new, ModBlocks.BREWING_VAT.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<VaporizerBlockEntity>> VAPORIZER = ModRegistries.BLOCK_ENTITY_TYPES.register("vaporizer",
             () -> BlockEntityType.Builder.of(VaporizerBlockEntity::new, ModBlocks.VAPORIZER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PocketRoomBlockEntity>> POCKET_ROOM = ModRegistries.BLOCK_ENTITY_TYPES.register("pocket_room",
+            () -> BlockEntityType.Builder.of(PocketRoomBlockEntity::new, ModBlocks.POCKET_ROOM.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RoomPortBlockEntity>> ROOM_PORT = ModRegistries.BLOCK_ENTITY_TYPES.register("room_port",
+            () -> BlockEntityType.Builder.of(RoomPortBlockEntity::new, ModBlocks.ROOM_PORT.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<NeonSignBlockEntity>> NEON_SIGN = ModRegistries.BLOCK_ENTITY_TYPES.register("neon_sign",
             () -> BlockEntityType.Builder.of(NeonSignBlockEntity::new, ModBlocks.NEON_SIGN.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SkySignBlockEntity>> SKY_SIGN = ModRegistries.BLOCK_ENTITY_TYPES.register("sky_sign",
@@ -767,6 +773,12 @@ public final class ModBlockEntities {
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, BREWING_VAT.get(), BrewingVatBlockEntity::tank);
         event.registerBlockEntity(ElectricPort.CAPABILITY, VAPORIZER.get(), (machine, side) -> machine.port);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, VAPORIZER.get(), (machine, side) -> machine.inlet);
+        event.registerBlockEntity(ElectricPort.CAPABILITY, POCKET_ROOM.get(), (block, side) -> block.port);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, POCKET_ROOM.get(), PocketRoomBlockEntity::items);
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, POCKET_ROOM.get(), PocketRoomBlockEntity::tank);
+        event.registerBlockEntity(ElectricPort.CAPABILITY, ROOM_PORT.get(), (block, side) -> block.port);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ROOM_PORT.get(), (block, side) -> block.items());
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, ROOM_PORT.get(), (block, side) -> block.tank());
         event.registerBlockEntity(ElectricPort.CAPABILITY, COLLECTOR.get(), (collector, side) -> collector.port);
         event.registerBlockEntity(ElectricPort.CAPABILITY, ROBOT_ARM.get(), (arm, side) -> arm.port);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, PARCEL_OFFICE.get(), (office, side) -> office.items);

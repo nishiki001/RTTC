@@ -1195,6 +1195,9 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.VAPORIZER).pattern("BBB").pattern("CMC").pattern("PFP")
                 .define('B', Items.IRON_BARS).define('C', ModItems.CIRCUIT).define('M', ModBlocks.MACHINE_CASING).define('P', ModTags.IRON_PLATES).define('F', ModBlocks.FLUID_PIPE)
                 .unlockedBy("has_vat", has(ModItems.BREWING_VAT)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.POCKET_ROOM).pattern("PSP").pattern("CMC").pattern("PSP")
+                .define('P', Items.POPPED_CHORUS_FRUIT).define('S', Items.SHULKER_SHELL).define('C', ModItems.CIRCUIT).define('M', ModBlocks.MACHINE_CASING)
+                .unlockedBy("has_shell", has(Items.SHULKER_SHELL)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.MONSTER_MACHINE).pattern("SCS").pattern("DMD").pattern("SES")
                 .define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT).define('M', ModBlocks.MACHINE_CASING).define('D', Tags.Items.STORAGE_BLOCKS_DIAMOND).define('E', Items.ENDER_EYE)
                 .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);

@@ -1091,6 +1091,16 @@ public class ModLanguageProvider extends LanguageProvider {
         add("gui.rttc.vaporizer.everybody", "For Everybody");
         add("gui.rttc.vaporizer.players", "Only for Players");
         add("gui.rttc.vaporizer.monsters", "Only for Monsters");
+        add("block.rttc.pocket_room", "Pocket Room");
+        add("block.rttc.pocket_wall", "Pocket Room Wall");
+        add("block.rttc.room_port", "Room Port");
+        add("block.rttc.room_exit", "Way Out");
+        add("jei.rttc.pocket_room", "A block with a room of 9 by 9 by 9 blocks inside. Right-click to go in. Its six sides are the ports in the middle of the six walls: items and liquids go in and out there, and up to 8 kW with 100 V go in. Break the block and take it along with everything in it.");
+        add("message.rttc.pocket_room.leads", "Leads into room %s. Power: %s%%");
+        add("message.rttc.pocket_room.elsewhere", "Another block leads into this room already");
+        add("message.rttc.pocket_room.nested", "Not inside another pocket room");
+        add("message.rttc.pocket_room.number", "Room %s");
+        add("message.rttc.room_port", "The side of the block outside that faces: %s");
         add("message.rttc.gauge.pipe", "%s items a minute");
         add("block.rttc.passenger_tube", "Passenger Tube");
         add("message.rttc.passenger_tube.too_far", "The air is only enough for 64 tubes, and one that goes up counts as 4");

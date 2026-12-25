@@ -262,6 +262,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("engraver", "experience_drain", ModItems.ENGRAVER, placed(ModBlocks.ENGRAVER.get()), "Read between the Lines", "Put down an engraver"),
                 task("brewing_vat", "transformer", ModItems.BREWING_VAT, placed(ModBlocks.BREWING_VAT.get()), "By the Bucket", "Put down a brewing vat"),
                 task("vaporizer", "brewing_vat", ModItems.VAPORIZER, placed(ModBlocks.VAPORIZER.get()), "Something in the Air", "Put down a vaporizer, for a potion that hangs in the air"),
+                task("pocket_room", "transformer", ModItems.POCKET_ROOM, placed(ModBlocks.POCKET_ROOM.get()), "Bigger on the Inside", "Put down a pocket room"),
                 task("neon_sign", "accumulator", ModItems.NEON_SIGN, placed(ModBlocks.NEON_SIGN.get()), "Open All Night", "Hang up a neon sign"),
                 task("sky_sign", "neon_sign", ModItems.SKY_SIGN, placed(ModBlocks.SKY_SIGN.get()), "Your Name Up in the Sky", "Let up a sky sign and write something on it"),
                 task("collector", "accumulator", ModItems.COLLECTOR, placed(ModBlocks.COLLECTOR.get()), "It Sucks", "Put down an item collector"),

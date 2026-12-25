@@ -42,6 +42,7 @@
 - [Trains](Trains.md)
 - [Storage Crates](Crates.md)
 - [Tanks](Tanks.md)
+- [Pocket Room](Pocket-Room.md)
 
 ## Control
 

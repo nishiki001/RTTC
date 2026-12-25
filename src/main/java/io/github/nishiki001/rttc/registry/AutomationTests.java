@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.registry;
 
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.pipe.ItemPipeBlock;
+import io.github.nishiki001.rttc.content.pocket.PocketRoomBlock;
 import io.github.nishiki001.rttc.content.storage.CrateBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -60,10 +61,11 @@ public final class AutomationTests {
         return count;
     }
 
-    private static boolean saved(LevelChunk chunk) {
+    /** A pocket room saves for itself, and its own test looks at that. */
+    private static boolean saved(LevelChunk chunk, Block block) {
         boolean marked = chunk.isUnsaved();
         chunk.setUnsaved(false);
-        return marked;
+        return marked || block instanceof PocketRoomBlock;
     }
 
     @GameTest(template = "empty", batch = "automation_items", timeoutTicks = 400)
@@ -107,7 +109,7 @@ public final class AutomationTests {
                             if (tells && count(items) != before + given - left) {
                                 wrong.add(name + "has " + count(items) + " after " + before + " and " + (given - left) + " of " + thing);
                             }
-                            if (left < given && !saved(chunk)) {
+                            if (left < given && !saved(chunk, block)) {
                                 wrong.add(name + "isn't saved after something went in");
                             }
                         }
@@ -125,7 +127,7 @@ public final class AutomationTests {
                             if (tells && count(items) != before - taken.getCount()) {
                                 wrong.add(name + "has " + count(items) + " after " + before + " without " + taken);
                             }
-                            if (!taken.isEmpty() && !saved(chunk)) {
+                            if (!taken.isEmpty() && !saved(chunk, block)) {
                                 wrong.add(name + "isn't saved after something was taken");
                             }
                         }
@@ -184,7 +186,7 @@ public final class AutomationTests {
                             if (went != promised || stack.getAmount() != given || amount(tanks) != before + went) {
                                 wrong.add(name + "promises " + promised + ", takes " + went + ", has " + amount(tanks) + " after " + before + " of " + stack);
                             }
-                            if (went > 0 && !saved(chunk)) {
+                            if (went > 0 && !saved(chunk, block)) {
                                 wrong.add(name + "isn't saved after something went in");
                             }
                         }
@@ -198,7 +200,7 @@ public final class AutomationTests {
                         if (!FluidStack.matches(promised, taken) || amount(tanks) != before - taken.getAmount()) {
                             wrong.add(name + "promises " + promised + ", gives " + taken + ", has " + amount(tanks) + " after " + before);
                         }
-                        if (!taken.isEmpty() && !saved(chunk)) {
+                        if (!taken.isEmpty() && !saved(chunk, block)) {
                             wrong.add(name + "isn't saved after something was taken");
                         }
                         tanks.drain(Integer.MAX_VALUE, FluidAction.EXECUTE);

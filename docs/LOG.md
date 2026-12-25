@@ -919,3 +919,9 @@ Since Anton asked for machines, biomes, materials and mechanics instead of vehic
 - **Also:** potions flow through pipes and stand in tanks with their own colour; bottles and tipped arrows are filled in the vat; the Vaporizer can be for everybody, only for players or only for monsters.
 - **How to get it:** a brewing stand, circuits and iron plates.
 - **Tried in the game:** a vat with a pipe to a Vaporizer: swiftness on the player and three zombies, potions in glass tanks, both screens. Not yet: a whole brewing round by hand with cables, potions of other mods.
+
+### Pocket Room
+- **What:** a block with a room inside. Build a workshop in it, connect it from the outside like one machine, and carry it away with everything in it.
+- **Also:** the End is good for something now: it takes shulker shells and chorus fruit.
+- **How to get it:** right-click to go in; the door in the wall leads out again.
+- **Tried in the game:** in, out again, and raw iron from a hopper outside at the port inside. Not yet: a whole workshop on real cables, moving the block with somebody inside, two players, saving and loading a world.
