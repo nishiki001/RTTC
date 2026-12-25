@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "rttc:block/trading_post",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "rttc:block/trading_post"
+    },
+    "facing=south": {
+      "model": "rttc:block/trading_post",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "rttc:block/trading_post",
+      "y": 270
+    }
+  }
+}

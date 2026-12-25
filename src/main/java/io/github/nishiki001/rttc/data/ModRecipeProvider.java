@@ -1191,6 +1191,8 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.ENGRAVER).pattern("SDS").pattern("CTC").pattern("SMS")
                 .define('S', ModTags.STEEL_PLATES).define('D', Tags.Items.GEMS_DIAMOND).define('C', ModItems.CIRCUIT).define('T', Items.ENCHANTING_TABLE).define('M', ModBlocks.MACHINE_CASING)
                 .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.TRADING_POST).pattern("PEP").pattern("CMC").pattern("PBP").define('P', ItemTags.PLANKS).define('E', Items.EMERALD).define('C', ModItems.CIRCUIT)
+                .define('M', ModBlocks.MACHINE_CASING).define('B', Items.CHEST).unlockedBy("has_emerald", has(Items.EMERALD)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.BREWING_VAT).pattern("GBG").pattern("CMC").pattern("PPP")
                 .define('G', Tags.Items.GLASS_BLOCKS).define('B', Items.BREWING_STAND).define('C', ModItems.CIRCUIT).define('M', ModBlocks.MACHINE_CASING).define('P', ModTags.IRON_PLATES)
                 .unlockedBy("has_stand", has(Items.BREWING_STAND)).save(output);

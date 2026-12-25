@@ -50,7 +50,7 @@ public final class SavingTests {
     private static final BlockPos AT = new BlockPos(3, 2, 3);
     private static final int COUNT = 3;
     /** Only pictures of what it should send or fetch, and the second of light that a lamp begins with anew. */
-    private static final Set<String> NOT_REALLY_THERE = Set.of("export_port.items", "loading_station.wanted", "robot_arm.wanted", "brewing_vat.wanted", "electric_lamp.energy");
+    private static final Set<String> NOT_REALLY_THERE = Set.of("export_port.items", "loading_station.wanted", "robot_arm.wanted", "brewing_vat.wanted", "trading_post.wanted", "electric_lamp.energy");
 
     private SavingTests() {}
 

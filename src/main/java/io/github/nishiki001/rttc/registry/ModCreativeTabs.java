@@ -212,6 +212,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.EXPERIENCE_DRAIN.get());
                         out.accept(ModItems.ENGRAVER.get());
                         out.accept(ModItems.BREWING_VAT.get());
+                        out.accept(ModItems.TRADING_POST.get());
                         out.accept(ModItems.VAPORIZER.get());
                         out.accept(ModItems.TELEPORT_JAMMER.get());
                         out.accept(ModItems.POCKET_ROOM.get());

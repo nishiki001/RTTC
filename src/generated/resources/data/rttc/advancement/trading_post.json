@@ -1,0 +1,34 @@
+{
+  "parent": "rttc:transformer",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "location": [
+          {
+            "block": "rttc:trading_post",
+            "condition": "minecraft:block_state_property"
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.trading_post.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:trading_post"
+    },
+    "title": {
+      "translate": "advancements.rttc.trading_post.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

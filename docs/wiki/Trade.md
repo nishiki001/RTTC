@@ -131,6 +131,10 @@ At least one of the goods is always from your own rank, the others may be from a
 | 5 | Lithium | 128 | 220 |
 | 5 | Rocket Fuel | 256 buckets | 240 |
 
+## Trading Post
+
+Trades with villagers by itself: it sells your harvest and buys what you show it. See [Trading Post](Trading-Post.md).
+
 ## Engineer
 
 | | | |

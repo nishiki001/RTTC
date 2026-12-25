@@ -938,3 +938,9 @@ Since Anton asked for machines, biomes, materials and mechanics instead of vehic
 - **Also:** makes a pearl farm out of a Monster Machine.
 - **How to get it:** an Eye of Ender, circuits, steel plates and a machine casing.
 - **Tried in the game:** five endermen in the rain vanished at once without it, and all stood still and got hurt with it. Not yet: a whole pearl farm on cables, shulkers.
+
+### Trading Post
+- **What:** trades with the villagers within 8 blocks: click a blue slot with what you want and pipe in what they ask. An emerald as a picture sells your harvest.
+- **Also:** villagers level up from it, run out, restock and sleep as always.
+- **How to get it:** an emerald, a chest, planks, circuits and a machine casing.
+- **Tried in the game:** a farmer bought wheat out of a chest and hopper, and the emeralds came out below. Not yet: a whole village over several days, enchanted books from a real librarian, wandering traders.

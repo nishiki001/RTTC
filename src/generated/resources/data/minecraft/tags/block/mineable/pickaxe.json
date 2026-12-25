@@ -2,6 +2,7 @@
   "values": [
     "rttc:maglev_feeder",
     "rttc:teleport_jammer",
+    "rttc:trading_post",
     "rttc:electricity_meter",
     "rttc:wind_turbine",
     "rttc:cooling_tower",

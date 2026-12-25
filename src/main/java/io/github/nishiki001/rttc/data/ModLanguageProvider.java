@@ -1092,6 +1092,17 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.brewing_vat.full", "%s: the tank for potions must be emptied first");
         add("message.rttc.brewing_vat.no_power", "Needs 1 kW with 100 V");
         add("message.rttc.brewing_vat.stopped", "Stopped by redstone");
+        add("block.rttc.trading_post", "Trading Post");
+        add("gui.rttc.trading_post.wanted", "What to buy: click with it. An emerald means: sell what they take");
+        add("message.rttc.trading_post.trading", "Trades for %s");
+        add("message.rttc.trading_post.no_goods", "Click the blue slots with what it should buy");
+        add("message.rttc.trading_post.nobody", "No villager within %s blocks sells that, or they are asleep");
+        add("message.rttc.trading_post.no_payment", "They ask %s for %s");
+        add("message.rttc.trading_post.sold_out", "Sold out. Villagers restock at their workplace, twice a day");
+        add("message.rttc.trading_post.full", "No room for what it buys");
+        add("message.rttc.trading_post.no_power", "Needs 200 W with 100 V");
+        add("message.rttc.trading_post.stopped", "Stopped by redstone");
+        add("jei.rttc.trading_post", "Trades with the villagers within 8 blocks, once a second. Show it what you want, and pipe in what they ask for it. An emerald as a picture sells your goods. 200 W at 100 V.");
         add("fluid_type.rttc.potion", "Potion");
         add("block.rttc.vaporizer", "Vaporizer");
         add("jei.rttc.vaporizer", "Fills the air within 8 blocks with a potion out of a pipe: whoever is there has its effects, for as long as they stay. It uses as much as if everybody drank it. For everybody, only for players, or only for monsters. 200 W at 100 V, only while somebody is near.");

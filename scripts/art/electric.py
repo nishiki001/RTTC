@@ -1262,6 +1262,24 @@ def vat(x, y):
 front("brewing_vat_front", vat)
 
 
+def post(x, y):
+    """An emerald between an arrow to the right and one to the left."""
+    if min(x, y, 15 - x, 15 - y) < 2:
+        return None
+    green = [(6, 72, 30), (16, 140, 62), (40, 206, 104), (164, 250, 196)]
+    across = abs(x - 7.5)
+    if y in range(5, 11) and across < (1.6 if y in (5, 10) else 2.6):
+        return shade(green, 0.95 if x + y < 13 else 0.65 if x < 8 else 0.35)
+    if y == 3 and 3 <= x <= 12 or (x, y) in ((11, 2), (11, 4), (10, 4)):
+        return (236, 190, 70)
+    if y == 12 and 3 <= x <= 12 or (x, y) in ((4, 11), (4, 13), (5, 11)):
+        return (120, 176, 220)
+    return (62, 42, 26) if y % 4 == 1 else (92, 64, 38)
+
+
+front("trading_post_front", post)
+
+
 def vaporizer(on):
     """Slots, and out of them comes what is inside."""
     def pixel(x, y):

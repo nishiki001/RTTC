@@ -277,6 +277,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         simpleBlockItem(ModBlocks.MONSTER_MACHINE.get());
         simpleBlockItem(ModBlocks.ENGRAVER.get());
         simpleBlockItem(ModBlocks.BREWING_VAT.get());
+        simpleBlockItem(ModBlocks.TRADING_POST.get());
         simpleBlockItem(ModBlocks.POCKET_ROOM.get());
         simpleBlockItem(ModBlocks.VAPORIZER.get());
         simpleBlockItem(ModBlocks.TELEPORT_JAMMER.get());

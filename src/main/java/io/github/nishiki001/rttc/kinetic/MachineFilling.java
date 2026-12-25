@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.kinetic;
 
+import javax.annotation.Nullable;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -15,8 +16,8 @@ public final class MachineFilling {
     private MachineFilling() {}
 
     /** For useItemOn. */
-    public static ItemInteractionResult use(ItemStack stack, Level level, Player player, InteractionHand hand, IFluidHandler tank, IItemHandler items) {
-        if (FluidUtil.getFluidHandler(stack.copyWithCount(1)).isPresent()) {
+    public static ItemInteractionResult use(ItemStack stack, Level level, Player player, InteractionHand hand, @Nullable IFluidHandler tank, IItemHandler items) {
+        if (tank != null && FluidUtil.getFluidHandler(stack.copyWithCount(1)).isPresent()) {
             if (!level.isClientSide) {
                 FluidUtil.interactWithFluidHandler(player, hand, tank);
             }

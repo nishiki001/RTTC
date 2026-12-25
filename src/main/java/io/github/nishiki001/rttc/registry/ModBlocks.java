@@ -282,6 +282,7 @@ import io.github.nishiki001.rttc.content.telescope.PeriscopeBlock;
 import io.github.nishiki001.rttc.content.telescope.PeriscopeTubeBlock;
 import io.github.nishiki001.rttc.content.toy.DominoBlock;
 import io.github.nishiki001.rttc.content.toy.ToyRailsBlock;
+import io.github.nishiki001.rttc.content.trade.TradingPostBlock;
 import io.github.nishiki001.rttc.content.tube.PassengerTubeBlock;
 import io.github.nishiki001.rttc.content.village.DraftingTableBlock;
 import io.github.nishiki001.rttc.content.weather.WeatherStationBlock;
@@ -479,6 +480,7 @@ public final class ModBlocks {
     public static final DeferredBlock<ExperienceDrainBlock> EXPERIENCE_DRAIN = ModRegistries.BLOCKS.register("experience_drain", () -> new ExperienceDrainBlock(steamMachine()));
     public static final DeferredBlock<EngraverBlock> ENGRAVER = ModRegistries.BLOCKS.register("engraver", () -> new EngraverBlock(electricMachine()));
     public static final DeferredBlock<BrewingVatBlock> BREWING_VAT = ModRegistries.BLOCKS.register("brewing_vat", () -> new BrewingVatBlock(electricMachine()));
+    public static final DeferredBlock<TradingPostBlock> TRADING_POST = ModRegistries.BLOCKS.register("trading_post", () -> new TradingPostBlock(electricMachine()));
     public static final DeferredBlock<PocketRoomBlock> POCKET_ROOM = ModRegistries.BLOCKS.register("pocket_room", () -> new PocketRoomBlock(electricMachine().explosionResistance(1200).lightLevel(state -> 7)));
     public static final DeferredBlock<Block> POCKET_WALL = ModRegistries.BLOCKS.register("pocket_wall", () -> new Block(pocketWall()));
     public static final DeferredBlock<RoomPortBlock> ROOM_PORT = ModRegistries.BLOCKS.register("room_port", () -> new RoomPortBlock(pocketWall()));

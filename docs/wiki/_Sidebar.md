@@ -83,6 +83,7 @@
 - [Defence](Defence.md)
 - [Explosives](Explosives.md)
 - [Factory Blocks](Factory.md)
+- [Trading Post](Trading-Post.md)
 - [Lightning](Lightning.md)
 - [Weather Rockets](Weather-Rockets.md)
 
