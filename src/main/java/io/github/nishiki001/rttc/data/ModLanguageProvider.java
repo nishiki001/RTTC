@@ -192,6 +192,13 @@ public class ModLanguageProvider extends LanguageProvider {
         add("item.rttc.titanium_ingot", "Titanium Ingot");
         add("item.rttc.titanium_plate", "Titanium Plate");
         add("block.rttc.titanium_block", "Block of Titanium");
+        add("block.rttc.bauxite", "Bauxite");
+        add("item.rttc.aluminium_ingot", "Aluminium Ingot");
+        add("item.rttc.aluminium_plate", "Aluminium Plate");
+        add("block.rttc.aluminium_block", "Block of Aluminium");
+        add("item.rttc.aluminium_line", "Aluminium Line");
+        add("jei.rttc.aluminium_line", "A power line for spans of up to 128 blocks instead of 48. It goes on the same insulators, and both kinds may meet there.");
+        add("jei.rttc.bauxite", "Red earth in deserts, jungles and other hot lands, near the surface. An Electrolyzer or an Electrolysis Hall makes aluminium out of it.");
         add("jei.rttc.titanium_pile", "Comes out of an Electrolyzer with Lunar Solution. Four make Titanium Dust.");
         add("jei.rttc.neodymium_pile", "Sometimes comes out of an Electrolyzer with Lunar Solution. Four make Neodymium Dust.");
         add("jei.rttc.titanium_dust", "Made from four Small Piles of Titanium Dust. Smelt it into a Titanium Ingot.");

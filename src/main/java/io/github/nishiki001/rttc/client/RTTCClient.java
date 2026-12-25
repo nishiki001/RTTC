@@ -153,7 +153,7 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.TOWER_BELL.get(), context -> new TowerBellRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.LIGHTHOUSE.get(), context -> new LighthouseRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.GARLAND_HOOK.get(), context -> new GarlandRenderer());
-            e.registerBlockEntityRenderer(ModBlockEntities.POWER_POLE.get(), context -> new RopeRenderer<>(RopeRenderer.WIRE));
+            e.registerBlockEntityRenderer(ModBlockEntities.POWER_POLE.get(), context -> new PowerLineRenderer());
             e.registerEntityRenderer(ModEntities.HOT_AIR_BALLOON.get(), HotAirBalloonRenderer::new);
             e.registerEntityRenderer(ModEntities.STEAMBOAT.get(), SteamboatRenderer::new);
             e.registerEntityRenderer(ModEntities.ROAD_CAR.get(), RoadCarRenderer::new);
@@ -382,6 +382,7 @@ public final class RTTCClient {
             e.register(CablePostRenderer.WHEEL);
             e.register(LiftCageRenderer.ROPE);
             e.register(RopeRenderer.WIRE);
+            e.register(PowerLineRenderer.ALUMINIUM);
             e.register(RopeRenderer.TELEGRAPH_WIRE);
             e.register(GarlandRenderer.STRING);
             e.register(GarlandRenderer.BULB);

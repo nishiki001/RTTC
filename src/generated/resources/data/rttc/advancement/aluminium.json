@@ -1,0 +1,33 @@
+{
+  "parent": "rttc:electrolyzer",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:ingots/aluminium"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.aluminium.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:aluminium_ingot"
+    },
+    "title": {
+      "translate": "advancements.rttc.aluminium.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

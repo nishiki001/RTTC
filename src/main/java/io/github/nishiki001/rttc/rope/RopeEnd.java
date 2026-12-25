@@ -55,7 +55,8 @@ public abstract class RopeEnd extends BlockEntity {
     /** Called for both ends, on the server. */
     protected void ropesChanged() {}
 
-    int longest() {
+    /** How long this one can be here, in blocks. */
+    protected int longest(ItemStack rope) {
         return this.longest;
     }
 

@@ -860,3 +860,9 @@ Since Anton asked for machines, biomes, materials and mechanics instead of vehic
 - **Also:** the plume can be seen from a distance; Sinter is a new pale stone around the pool; an advancement.
 - **How to get it:** five bronze plates and a Bronze Casing make a hood. Put it on the vent under the middle of the pool.
 - **Tried in the game:** an engine on a hood, the plume, and springs in freshly made land (4 in 1900 chunks of mostly sea and hills, then made half as common again). Not yet: how often they come on real plains.
+
+### Aluminium
+- **What:** Bauxite in hot lands, which an Electrolyzer turns into aluminium, and Aluminium Lines that span 128 blocks instead of 48.
+- **Also:** plates, a block and an advancement. Long wires are now drawn from further away.
+- **How to get it:** dig red earth in a desert or a jungle and put it into an Electrolyzer.
+- **Tried in the game:** hung a copper and an aluminium line by hand, and found bauxite in a fresh desert, where it shows as red patches. Not yet: a whole line of 128 blocks seen from its far end, and jungles.

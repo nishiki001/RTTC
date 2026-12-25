@@ -1,0 +1,10 @@
+{
+  "type": "rttc:pressing",
+  "ingredient": {
+    "tag": "c:ingots/aluminium"
+  },
+  "result": {
+    "count": 1,
+    "id": "rttc:aluminium_plate"
+  }
+}

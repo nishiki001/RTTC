@@ -481,6 +481,9 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> MARS_DUST = ModRegistries.BLOCKS.registerSimpleBlock("mars_dust", BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_ORANGE).strength(0.5F).sound(SoundType.SAND));
     public static final DeferredBlock<Block> NIOBIUM_ORE = ModRegistries.BLOCKS.registerSimpleBlock("niobium_ore", marsStone(3));
     public static final DeferredBlock<Block> NIOBIUM_BLOCK = ModRegistries.BLOCKS.registerSimpleBlock("niobium_block", BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).mapColor(MapColor.COLOR_BLUE));
+    /** Red earth of hot countries, with aluminium in it. */
+    public static final DeferredBlock<Block> BAUXITE = ModRegistries.BLOCKS.registerSimpleBlock("bauxite", BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_RED).strength(1.5F, 3).requiresCorrectToolForDrops().sound(SoundType.STONE));
+    public static final DeferredBlock<Block> ALUMINIUM_BLOCK = ModRegistries.BLOCKS.registerSimpleBlock("aluminium_block", BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).mapColor(MapColor.METAL));
     public static final DeferredBlock<MissionControlBlock> MISSION_CONTROL = ModRegistries.BLOCKS.register("mission_control", () -> new MissionControlBlock(electricMachine()));
     public static final DeferredBlock<SolarPanelBlock> MOON_PANEL = ModRegistries.BLOCKS.register("moon_panel", () -> new SolarPanelBlock(true, electricMachine().noOcclusion()));
     public static final DeferredBlock<WeatherStationBlock> WEATHER_STATION = ModRegistries.BLOCKS.register("weather_station", () -> new WeatherStationBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3, 6).requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion()));

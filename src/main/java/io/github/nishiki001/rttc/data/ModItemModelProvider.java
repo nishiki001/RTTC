@@ -37,6 +37,11 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.TITANIUM_DUST.get());
         basicItem(ModItems.TITANIUM_INGOT.get());
         basicItem(ModItems.TITANIUM_PLATE.get());
+        basicItem(ModItems.ALUMINIUM_INGOT.get());
+        basicItem(ModItems.ALUMINIUM_PLATE.get());
+        basicItem(ModItems.ALUMINIUM_LINE.get());
+        simpleBlockItem(ModBlocks.BAUXITE.get());
+        simpleBlockItem(ModBlocks.ALUMINIUM_BLOCK.get());
         basicItem(ModItems.FIRE_STARTER.get());
         basicItem(ModItems.ADOBE.get());
         basicItem(ModItems.ADOBE_BRICK.get());

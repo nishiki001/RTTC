@@ -90,6 +90,10 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.TITANIUM_INGOT.get());
                         out.accept(ModItems.TITANIUM_PLATE.get());
                         out.accept(ModItems.TITANIUM_BLOCK.get());
+                        out.accept(ModItems.BAUXITE.get());
+                        out.accept(ModItems.ALUMINIUM_INGOT.get());
+                        out.accept(ModItems.ALUMINIUM_PLATE.get());
+                        out.accept(ModItems.ALUMINIUM_BLOCK.get());
                         out.accept(ModItems.STEEL_PICKAXE.get());
                         out.accept(ModItems.STEEL_AXE.get());
                         out.accept(ModItems.STEEL_SHOVEL.get());
@@ -276,6 +280,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.SUPERCONDUCTING_CABLE.get());
                         out.accept(ModItems.POWER_POLE.get());
                         out.accept(ModItems.POWER_LINE.get());
+                        out.accept(ModItems.ALUMINIUM_LINE.get());
                         out.accept(ModItems.ACCUMULATOR.get());
                         ModItems.REINFORCED.forEach(out::accept);
                         ModItems.DYNAMITES.forEach(out::accept);

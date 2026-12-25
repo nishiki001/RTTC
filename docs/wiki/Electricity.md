@@ -60,12 +60,21 @@ One Copper Plate makes 3 **Copper Cables**. Cables connect to each other and to 
 | Copper Cable | Steel Plate | Copper Cable |
 | Copper Cable | Copper Cable | Copper Cable |
 
+**2 Aluminium Lines**
+
+| | | |
+|---|---|---|
+| | Aluminium Plate | |
+| Aluminium Plate | Steel Plate | Aluminium Plate |
+| | Aluminium Plate | |
+
 **Wires through the air**, for very long ways, with **10,000 V**. For short ones cables are enough.
 
 1. Build a [Line Transformer](#line-transformer) at each end, and put an insulator on top of it. Cables with 1000 V go to its front or back.
 2. In between, put insulators on fences, walls or [steel beams](Factory.md#steel-beam). Click one with a Power Line, then the next one, up to **48 blocks** away. Up to 6 wires fit on each.
 3. Give the transformer that **sends** a redstone signal, such as a lever. The one at the other end gets none.
 
+- **Aluminium Lines** are light enough for **128 blocks** at once, over a valley or a bay. They go on the same insulators and lose just as little, and copper and [aluminium](#aluminium) may meet on one insulator.
 - 100 blocks of wire lose only **1%**, a cable with 1000 V 10%. The two transformers lose some, too, so with copper coils a line is worth it **from about 100 blocks on**.
 - **Insulators don't connect to cables or machines**, only to each other and to line transformers.
 - Nothing may be in the way of the wire. It is safe to touch, however much flows through it.
@@ -428,6 +437,16 @@ The controller:
 **Sulphur Ore** is in the **Nether**, below height 56 and mostly around the lava. Any pickaxe will do. Each gives 2 or 3 Sulphur, and more with Fortune.
 
 A Sulphur, a [Saltpetre](Bees.md) and a coal or charcoal make **4 Gunpowder**.
+
+### Aluminium
+
+![Bauxite in a desert](images/bauxite.png)
+
+**Bauxite** is red earth with pale grains. It lies in big lumps in hot lands: deserts, jungles and savannas, between height 50 and 95. Many of them show as red patches in the sand, in the grass or on a cliff. You need any pickaxe.
+
+An [Electrolyzer](#machines) or an [Electrolysis Hall](#electrolysis-hall) turns a Bauxite into an **Aluminium Ingot**. That takes 20 kJ, seven times as much as an [Electric Furnace](#machines) needs for an iron ingot. Ingots become plates and blocks as usual.
+
+It is light, so it makes [power lines](#power-lines) that hang over **128 blocks** instead of 48.
 
 ## Matter Fabricator
 

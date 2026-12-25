@@ -487,6 +487,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(ModBlocks.URANIUM_ORE.get());
         simpleBlock(ModBlocks.SULPHUR_ORE.get());
         simpleBlock(ModBlocks.SINTER.get());
+        simpleBlock(ModBlocks.BAUXITE.get());
+        simpleBlock(ModBlocks.ALUMINIUM_BLOCK.get());
         simpleBlock(ModBlocks.STEAM_VENT.get());
         steamHood();
         simpleBlock(ModBlocks.DEEPSLATE_URANIUM_ORE.get());
@@ -2815,6 +2817,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         box(model, "#iron", 7, 14, 7, 9, 16, 9);
         arms(getMultipartBuilder(ModBlocks.POWER_POLE.get()).part().modelFile(model).addModel().end(), models().getExistingFile(modLoc("block/insulated_copper_cable_arm")));
         box(part("power_wire", "copper_cable"), "#metal", 7, 0, 7, 9, 16, 9);
+        box(part("aluminium_wire", "aluminium_block"), "#metal", 7, 0, 7, 9, 16, 9);
     }
 
     private static void arms(MultiPartBlockStateBuilder cable, ModelFile arm) {

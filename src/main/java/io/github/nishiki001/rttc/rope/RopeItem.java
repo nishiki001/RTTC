@@ -31,9 +31,10 @@ public class RopeItem extends Item {
         }
         if (context.getLevel() instanceof ServerLevel level) {
             Player player = context.getPlayer();
+            int longest = post.longest(context.getItemInHand()); // before the last one is used up
             String message = tie(level, context.getItemInHand(), post, player != null && player.hasInfiniteMaterials());
             if (player != null) {
-                player.displayClientMessage(Component.translatable("message.rttc." + this.messages + "." + message, post.longest()), true);
+                player.displayClientMessage(Component.translatable("message.rttc." + this.messages + "." + message, longest), true);
             }
             level.playSound(null, context.getClickedPos(), SoundEvents.LEASH_KNOT_PLACE, SoundSource.BLOCKS, 1, 1);
         }
@@ -58,7 +59,7 @@ public class RopeItem extends Item {
             return "tied_already";
         }
         RopeLine line = other.line(here);
-        if (line.length() > post.longest()) {
+        if (line.length() > post.longest(rope)) {
             return "too_long";
         }
         if (!line.isFree(level)) {

@@ -356,6 +356,10 @@ public final class ModItems {
     public static final DeferredItem<Item> CRUSHED_NIOBIUM = ModRegistries.ITEMS.registerSimpleItem("crushed_niobium");
     public static final DeferredItem<Item> NIOBIUM_INGOT = ModRegistries.ITEMS.registerSimpleItem("niobium_ingot");
     public static final DeferredItem<Item> NIOBIUM_PLATE = ModRegistries.ITEMS.registerSimpleItem("niobium_plate");
+    public static final DeferredItem<BlockItem> BAUXITE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BAUXITE);
+    public static final DeferredItem<Item> ALUMINIUM_INGOT = ModRegistries.ITEMS.registerSimpleItem("aluminium_ingot");
+    public static final DeferredItem<Item> ALUMINIUM_PLATE = ModRegistries.ITEMS.registerSimpleItem("aluminium_plate");
+    public static final DeferredItem<BlockItem> ALUMINIUM_BLOCK = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ALUMINIUM_BLOCK);
     public static final DeferredItem<BlockItem> ASTEROID_STONE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ASTEROID_STONE);
     public static final DeferredItem<BlockItem> STAR_CRYSTAL_ORE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STAR_CRYSTAL_ORE);
     public static final DeferredItem<BlockItem> LIGHT_BRIDGE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.LIGHT_BRIDGE);
@@ -538,6 +542,8 @@ public final class ModItems {
     public static final DeferredItem<RopeBridgeItem> ROPE_BRIDGE = ModRegistries.ITEMS.registerItem("rope_bridge", RopeBridgeItem::new);
     public static final DeferredItem<BlockItem> POWER_POLE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.POWER_POLE);
     public static final DeferredItem<RopeItem> POWER_LINE = ModRegistries.ITEMS.registerItem("power_line", p -> new RopeItem("power_line", p));
+    /** Light enough to hang over much longer spans. */
+    public static final DeferredItem<RopeItem> ALUMINIUM_LINE = ModRegistries.ITEMS.registerItem("aluminium_line", p -> new RopeItem("power_line", p));
     public static final DeferredItem<VehicleItem<Steamboat>> STEAMBOAT = ModRegistries.ITEMS.registerItem("steamboat", p -> new VehicleItem<>(ModEntities.STEAMBOAT, ClipContext.Fluid.ANY, p));
     public static final DeferredItem<VehicleItem<Bicycle>> BICYCLE = ModRegistries.ITEMS.registerItem("bicycle", p -> new VehicleItem<>(ModEntities.BICYCLE, ClipContext.Fluid.NONE, p));
     public static final DeferredItem<VehicleItem<RoadCar>> ROAD_CAR = ModRegistries.ITEMS.registerItem("road_car", p -> new VehicleItem<>(ModEntities.ROAD_CAR, ClipContext.Fluid.NONE, p));

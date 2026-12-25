@@ -56,7 +56,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         }
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.THEREMIN.get(), ModBlocks.WATER_WHEEL.get(), ModBlocks.HORSE_MILL.get(), ModBlocks.TREADWHEEL.get(), ModBlocks.CAROUSEL.get(), ModBlocks.CUCKOO_CLOCK.get(), ModBlocks.WINDMILL.get(), ModBlocks.SAW.get(), ModBlocks.WORKBENCH.get(), ModBlocks.BELLOWS.get(),
                 ModBlocks.AGITATED_VAT.get());
-        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.MILLSTONE.get(), ModBlocks.STEAM_HOOD.get(), ModBlocks.SINTER.get(), ModBlocks.BOILER.get(), ModBlocks.LARGE_BOILER.get(), ModBlocks.STEEL_BOILER.get(), ModBlocks.STEAM_ENGINE.get(),
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.MILLSTONE.get(), ModBlocks.BAUXITE.get(), ModBlocks.ALUMINIUM_BLOCK.get(), ModBlocks.STEAM_HOOD.get(), ModBlocks.SINTER.get(), ModBlocks.BOILER.get(), ModBlocks.LARGE_BOILER.get(), ModBlocks.STEEL_BOILER.get(), ModBlocks.STEAM_ENGINE.get(),
                 ModBlocks.TRIP_HAMMER.get(), ModBlocks.VAULT_DOOR.get(), ModBlocks.SAUNA_STOVE.get(), ModBlocks.PERISCOPE.get(), ModBlocks.PERISCOPE_TUBE.get(), ModBlocks.CLAW_MACHINE.get(), ModBlocks.POPCORN_MACHINE.get(), ModBlocks.WATER_SLIDE.get(), ModBlocks.TOWER_BELL.get(), ModBlocks.SMOKESTACK.get(), ModBlocks.SEARCHLIGHT.get(), ModBlocks.ROBOT_ARM.get(), ModBlocks.HOLOGRAM_TABLE.get(), ModBlocks.STAR_PROJECTOR.get(), ModBlocks.FOUNTAIN_JET.get(), ModBlocks.BLOCK_BREAKER.get(), ModBlocks.BLOCK_PLACER.get(), ModBlocks.WHISTLE.get(), ModBlocks.CALLIOPE.get(), ModBlocks.SMOKE_MACHINE.get(), ModBlocks.LASER_PROJECTOR.get(), ModBlocks.ARCADE_MACHINE.get(), ModBlocks.LAVA_GENERATOR.get(), ModBlocks.LIGHTNING_TOWER.get(), ModBlocks.ENDER_CRATE.get(), ModBlocks.ENDER_TANK.get(), ModBlocks.MOON_FIELD.get(), ModBlocks.MOON_CRYSTAL_ORE.get(), ModBlocks.MOON_CHEESE_ORE.get(), ModBlocks.LIFE_SUPPORT.get(), ModBlocks.OXYGEN_VENT.get(), ModBlocks.FUEL_PUMP.get(), ModBlocks.WEATHER_STATION.get(), ModBlocks.MOON_PANEL.get(), ModBlocks.MOON_BRICKS.get(), ModBlocks.MOON_STONE.get(), ModBlocks.MISSION_CONTROL.get(), ModBlocks.COLLECTOR.get(), ModBlocks.EXPERIENCE_DRAIN.get(), ModBlocks.MONSTER_MACHINE.get(), ModBlocks.FREEZER.get(), ModBlocks.PASSENGER_TUBE.get(), ModBlocks.COFFEE_MACHINE.get(), ModBlocks.RADAR.get(), ModBlocks.SPRINKLER.get(), ModBlocks.FLOOD_GATE.get(), ModBlocks.LEVEL_CROSSING.get(), ModBlocks.LAUNCH_PAD.get(), ModBlocks.STATION_RAIL.get(), ModBlocks.SIGNAL_RAIL.get(), ModBlocks.ROUTING_RAIL.get(), ModBlocks.STEEL_RAIL.get(), ModBlocks.STAMP_MILL.get(), ModBlocks.BEAM_ENGINE.get(), ModBlocks.PUMP.get(), ModBlocks.DRILL.get(), ModBlocks.BRONZE_CASING.get(), ModBlocks.ENCASED_ADOBE_BRICKS.get(),
                 ModBlocks.FLUID_HATCH.get(), ModBlocks.STEAM_BLOOMERY.get(), ModBlocks.STEAM_CRUCIBLE.get(),
                 ModBlocks.ACTUATOR.get(), ModBlocks.FLUID_PIPE.get(), ModBlocks.FLUID_EXTRACTOR_PIPE.get());
@@ -95,12 +95,13 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.NEEDS_IRON_TOOL).add(ModBlocks.REINFORCED_STONE.get(), ModBlocks.WORLD_ANCHOR.get());
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.NUKE.get());
         tag(BlockTags.IMPERMEABLE).add(ModBlocks.REINFORCED_GLASS.get(), ModBlocks.HARDENED_GLASS.get());
-        tag(BlockTags.NEEDS_STONE_TOOL).add(ModBlocks.STEEL_BLOCK.get(), ModBlocks.TITANIUM_BLOCK.get(), ModBlocks.NIOBIUM_BLOCK.get());
+        tag(BlockTags.NEEDS_STONE_TOOL).add(ModBlocks.ALUMINIUM_BLOCK.get(), ModBlocks.STEEL_BLOCK.get(), ModBlocks.TITANIUM_BLOCK.get(), ModBlocks.NIOBIUM_BLOCK.get());
         tag(BlockTags.BEACON_BASE_BLOCKS).add(ModBlocks.STEEL_BLOCK.get(), ModBlocks.TITANIUM_BLOCK.get(), ModBlocks.NIOBIUM_BLOCK.get());
         tag(ModTags.STEEL_BLOCKS).add(ModBlocks.STEEL_BLOCK.get());
         tag(ModTags.TITANIUM_BLOCKS).add(ModBlocks.TITANIUM_BLOCK.get());
+        tag(ModTags.ALUMINIUM_BLOCKS).add(ModBlocks.ALUMINIUM_BLOCK.get());
         tag(ModTags.NIOBIUM_BLOCKS).add(ModBlocks.NIOBIUM_BLOCK.get());
-        tag(Tags.Blocks.STORAGE_BLOCKS).addTag(ModTags.STEEL_BLOCKS).addTag(ModTags.TITANIUM_BLOCKS).addTag(ModTags.NIOBIUM_BLOCKS);
+        tag(Tags.Blocks.STORAGE_BLOCKS).addTag(ModTags.ALUMINIUM_BLOCKS).addTag(ModTags.STEEL_BLOCKS).addTag(ModTags.TITANIUM_BLOCKS).addTag(ModTags.NIOBIUM_BLOCKS);
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.PRINTING_PRESS.get(), ModBlocks.CONVEYOR_BELT.get(), ModBlocks.INCLINED_BELT.get(), ModBlocks.NOTICE_BOARD.get(), ModBlocks.TOY_RAILS.get(), ModBlocks.SEQUENCER.get(), ModBlocks.FAN.get(), ModBlocks.WINCH.get(), ModBlocks.SHOWCASE.get(), ModBlocks.DRAFTING_TABLE.get(), ModBlocks.PARCEL_OFFICE.get(), ModBlocks.PHONOGRAPH.get(), ModBlocks.SHEARER.get(), ModBlocks.FEEDING_TROUGH.get(), ModBlocks.WILD_NEST.get(), ModBlocks.BEEHOUSE.get(), ModBlocks.APIARY.get(), ModBlocks.BEE_TOWER.get(), ModBlocks.CENTRIFUGE.get());
         tag(ModTags.BEE_FLOWERS).addTag(BlockTags.FLOWERS).add(ModBlocks.FLAX.get(), ModBlocks.RAPESEED.get(), ModBlocks.COFFEE_PLANT.get());
         tag(ModTags.WARMS_HOT_TUBS).addTag(BlockTags.FIRE).addTag(BlockTags.CAMPFIRES).add(Blocks.LAVA, Blocks.MAGMA_BLOCK, Blocks.FURNACE, ModBlocks.BOILER.get());
@@ -179,7 +180,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(Tags.Blocks.ORES).addTag(ModTags.URANIUM_ORES);
         tag(Tags.Blocks.ORES).add(ModBlocks.MOON_CHEESE_ORE.get(), ModBlocks.MOON_CRYSTAL_ORE.get(), ModBlocks.STAR_CRYSTAL_ORE.get());
         tag(BlockTags.NEEDS_IRON_TOOL).add(ModBlocks.MOON_CRYSTAL_ORE.get(), ModBlocks.STAR_CRYSTAL_ORE.get());
-        tag(Tags.Blocks.ORES).add(ModBlocks.SULPHUR_ORE.get());
+        tag(Tags.Blocks.ORES).add(ModBlocks.BAUXITE.get(), ModBlocks.SULPHUR_ORE.get());
         tag(Tags.Blocks.ORES_IN_GROUND_NETHERRACK).add(ModBlocks.SULPHUR_ORE.get());
         tag(ModTags.NIOBIUM_ORES).add(ModBlocks.NIOBIUM_ORE.get());
         tag(Tags.Blocks.ORES).addTag(ModTags.NIOBIUM_ORES);

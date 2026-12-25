@@ -1,0 +1,10 @@
+{
+  "type": "rttc:electrolyzing",
+  "ingredient": {
+    "item": "rttc:bauxite"
+  },
+  "result": {
+    "count": 1,
+    "id": "rttc:aluminium_ingot"
+  }
+}

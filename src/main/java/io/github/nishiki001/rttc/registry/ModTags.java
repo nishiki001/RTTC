@@ -86,6 +86,10 @@ public final class ModTags {
     public static final TagKey<Item> TITANIUM_PLATES = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "plates/titanium"));
     public static final TagKey<Block> TITANIUM_BLOCKS = TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("c", "storage_blocks/titanium"));
     public static final TagKey<Item> TITANIUM_BLOCK_ITEMS = TagKey.create(Registries.ITEM, TITANIUM_BLOCKS.location());
+    public static final TagKey<Item> ALUMINIUM_INGOTS = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "ingots/aluminium"));
+    public static final TagKey<Item> ALUMINIUM_PLATES = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "plates/aluminium"));
+    public static final TagKey<Block> ALUMINIUM_BLOCKS = TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("c", "storage_blocks/aluminium"));
+    public static final TagKey<Item> ALUMINIUM_BLOCK_ITEMS = TagKey.create(Registries.ITEM, ALUMINIUM_BLOCKS.location());
     public static final TagKey<Block> NIOBIUM_ORES = TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("c", "ores/niobium"));
     public static final TagKey<Item> NIOBIUM_ORE_ITEMS = TagKey.create(Registries.ITEM, NIOBIUM_ORES.location());
     public static final TagKey<Item> RAW_NIOBIUM = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "raw_materials/niobium"));

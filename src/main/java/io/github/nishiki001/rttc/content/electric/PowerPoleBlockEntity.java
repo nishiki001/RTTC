@@ -10,7 +10,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class PowerPoleBlockEntity extends RopeEnd {
-    static final int MOST = 6, LONGEST = 48;
+    static final int MOST = 6, LONGEST = 48, LONGEST_ALUMINIUM = 128;
 
     public PowerPoleBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.POWER_POLE.get(), pos, state, MOST, LONGEST);
@@ -18,7 +18,12 @@ public class PowerPoleBlockEntity extends RopeEnd {
 
     @Override
     protected boolean takes(ItemStack rope) {
-        return rope.is(ModItems.POWER_LINE);
+        return rope.is(ModItems.POWER_LINE) || rope.is(ModItems.ALUMINIUM_LINE);
+    }
+
+    @Override
+    protected int longest(ItemStack rope) {
+        return rope.is(ModItems.ALUMINIUM_LINE) ? LONGEST_ALUMINIUM : super.longest(rope);
     }
 
     @Override

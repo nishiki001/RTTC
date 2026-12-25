@@ -47,6 +47,7 @@ import java.util.List;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.GameType;
 import io.github.nishiki001.rttc.electric.ElectricMenu;
+import io.github.nishiki001.rttc.rope.RopeEnd;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -1285,6 +1286,34 @@ public final class ElectricTests {
             h.assertTrue(transformer.kept() == 0 && line.wanted() == 0, "not whole, takes nothing");
             h.succeed();
         });
+    }
+
+    /** 100 blocks: too far for copper, and one wire of aluminium. */
+    @GameTest(template = EMPTY, batch = "aluminiumLine")
+    public static void aluminiumSpansFurther(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        BlockPos from = h.absolutePos(new BlockPos(0, 0, 13_000)).atY(100), to = from.east(100), beyond = from.west(30);
+        List<ChunkPos> chunks = ChunkPos.rangeClosed(new ChunkPos(beyond), new ChunkPos(to)).toList();
+        chunks.forEach(c -> level.setChunkForced(c.x, c.z, true));
+        for (BlockPos pole : List.of(from, to, beyond)) {
+            level.setBlockAndUpdate(pole, ModBlocks.POWER_POLE.get().defaultBlockState());
+        }
+        RopeEnd first = (RopeEnd) level.getBlockEntity(from), second = (RopeEnd) level.getBlockEntity(to), third = (RopeEnd) level.getBlockEntity(beyond);
+        ItemStack copper = ModItems.POWER_LINE.toStack(), aluminium = ModItems.ALUMINIUM_LINE.toStack(2);
+        RopeItem.tie(level, copper, first, false);
+        h.assertTrue(RopeItem.tie(level, copper, second, false).equals("too_long"), "copper is too heavy");
+        RopeItem.tie(level, aluminium, third, false);
+        h.assertTrue(RopeItem.tie(level, aluminium, second, false).equals("too_long"), "130 blocks are too many");
+        RopeItem.tie(level, aluminium, first, false);
+        h.assertTrue(RopeItem.tie(level, aluminium, second, false).equals("tied") && aluminium.getCount() == 1, "one is enough");
+        RopeItem.tie(level, copper, first, false);
+        h.assertTrue(RopeItem.tie(level, copper, third, false).equals("tied"), "both kinds on one insulator");
+        h.assertTrue(ElectricNetworks.at(level, beyond) == ElectricNetworks.at(level, to) && ElectricNetworks.at(level, to).size() == 3, "one line");
+        for (BlockPos pole : List.of(from, to, beyond)) {
+            level.setBlockAndUpdate(pole, Blocks.AIR.defaultBlockState());
+        }
+        chunks.forEach(c -> level.setChunkForced(c.x, c.z, false));
+        h.succeed();
     }
 
     /** Insulators and cables have nothing to do with each other, and a cable doesn't connect to the side for the line. */

@@ -528,7 +528,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] B. **Leaching Plant:** a large machine that gets three ingots out of an ore with acid, instead of two.
 - [x] C. **Mars has regions:** volcanic highlands and polar ice beside the desert, each with a reason to go there.
 - [x] D. **Hot springs:** a little steam without fuel, long before the Geothermal Well.
-- [ ] E. **Aluminium:** light metal that needs a lot of power, for power lines with a much longer span.
+- [x] E. **Aluminium:** light metal that needs a lot of power, for power lines with a much longer span.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

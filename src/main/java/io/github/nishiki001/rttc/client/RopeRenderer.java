@@ -45,15 +45,21 @@ class RopeRenderer<T extends RopeEnd> implements BlockEntityRenderer<T> {
             if (post.getLevel().isLoaded(other) && (!(post.getLevel().getBlockEntity(other) instanceof RopeEnd end) || !end.leadsTo(here) || here.compareTo(other) > 0)) {
                 continue; // it has gone, or draws the rope itself
             }
+            ModelResourceLocation model = model(rope);
             for (RopeLine line : post.lines(other)) {
                 int pieces = Mth.ceil(line.length() / this.piece);
                 for (int i = 0; i < pieces; i++) {
                     Vec3 from = line.at((double) i / pieces), start = Vec3.atLowerCornerOf(here);
-                    piece(this.model, post.getLevel(), start, from.subtract(start), line.at((i + 1.0) / pieces).subtract(from), pose, buffers);
+                    piece(model, post.getLevel(), start, from.subtract(start), line.at((i + 1.0) / pieces).subtract(from), pose, buffers);
                 }
             }
             decorate(post, rope, post.line(other), partialTick, pose, buffers);
         }
+    }
+
+    /** What it looks like. */
+    protected ModelResourceLocation model(RopeEnd.Rope rope) {
+        return this.model;
     }
 
     /** What hangs on it. The origin of the pose is the corner of the post's block. */
