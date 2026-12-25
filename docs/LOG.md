@@ -986,3 +986,9 @@ Since Anton asked for machines, biomes, materials and mechanics instead of vehic
 - **Also:** villagers give their workplace back, and a villager's click doesn't open its trades.
 - **How to get it:** popped chorus fruit from the End, glass, an ender pearl, steel plates and a circuit.
 - **Tried in the game:** took a librarian called Anna from the overworld to the Moon with two clicks. Not yet: a donkey with a full chest, a rocket flight with a capsule in the hold.
+
+### Exchanger
+- **What:** swaps up to 16 blocks of a wall for others from the inventory with one click, and gives the old ones back. There is never a hole, so rooms keep their air or stay dry.
+- **Also:** it shares its way over a wall with the Builder's Wand.
+- **How to get it:** a battery, diamonds, an ender pearl, steel plates and a circuit.
+- **Tried in the game:** in survival, two clicks turned 32 cobblestone of a wall into bricks, and no water came through from the basin behind it. Not yet: the wall of a room on the Moon, choosing a block by sneaking with a real key.

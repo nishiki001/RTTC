@@ -720,6 +720,12 @@ public class ModLanguageProvider extends LanguageProvider {
         add("tooltip.rttc.builders_wand", "Adds a layer of up to %s blocks");
         add("jei.rttc.pocket_workbench", "Right-click with it to open a crafting table anywhere.");
         add("jei.rttc.builders_wand", "Right-click a wall or floor, and up to 16 of the same blocks from your inventory go on top of it.");
+        add("item.rttc.exchanger", "Exchanger");
+        add("message.rttc.exchanger.choose", "Sneak and right-click the block that it should put in");
+        add("message.rttc.exchanger.chosen", "Puts in: %s");
+        add("message.rttc.exchanger.not_this", "It can't put that in");
+        add("message.rttc.exchanger.none_left", "You have no %s");
+        add("jei.rttc.exchanger", "Swaps up to 16 blocks of a wall or floor at once for others from your inventory, and gives you the old ones. There is never a hole, so rooms on the Moon keep their air. Sneak and right-click a block to choose it, then right-click the wall.");
         add("jei.rttc.smoke_machine", "Makes fog while it has a redstone signal. Dye changes its colour.");
         add("message.rttc.moon_field.moon", "No use: everything is light here already");
         add("message.rttc.moon_field.stopped", "Stopped by redstone");

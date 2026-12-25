@@ -153,6 +153,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.CIRCUIT.get());
         handheldItem(ModItems.LINKING_TOOL.get());
         handheldItem(ModItems.BUILDERS_WAND.get());
+        handheldItem(ModItems.EXCHANGER.get());
         handheldItem(ModItems.GRAPPLING_HOOK.get());
         handheldItem(ModItems.WRENCH.get());
         ModItems.NUCLEAR.forEach(item -> basicItem(item.get()));

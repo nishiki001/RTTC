@@ -26,6 +26,7 @@ import io.github.nishiki001.rttc.content.belt.InclinedBeltItem;
 import io.github.nishiki001.rttc.content.boat.Steamboat;
 import io.github.nishiki001.rttc.content.builder.BlueprintItem;
 import io.github.nishiki001.rttc.content.builder.BuildersWandItem;
+import io.github.nishiki001.rttc.content.builder.ExchangerItem;
 import io.github.nishiki001.rttc.content.cannon.SupplyFlareItem;
 import io.github.nishiki001.rttc.content.cavegas.SafetyLampItem;
 import io.github.nishiki001.rttc.content.coffee.CoffeeItem;
@@ -410,6 +411,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> SMOKE_MACHINE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SMOKE_MACHINE, DyedBlock.item());
     public static final DeferredItem<PocketWorkbenchItem> POCKET_WORKBENCH = ModRegistries.ITEMS.registerItem("pocket_workbench", PocketWorkbenchItem::new, new Item.Properties().stacksTo(1));
     public static final DeferredItem<BuildersWandItem> BUILDERS_WAND = ModRegistries.ITEMS.registerItem("builders_wand", BuildersWandItem::new, new Item.Properties().stacksTo(1));
+    public static final DeferredItem<ExchangerItem> EXCHANGER = ModRegistries.ITEMS.registerItem("exchanger", ExchangerItem::new);
     public static final DeferredItem<BlockItem> SPRINKLER = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SPRINKLER);
     public static final DeferredItem<BlockItem> WHISTLE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.WHISTLE);
 

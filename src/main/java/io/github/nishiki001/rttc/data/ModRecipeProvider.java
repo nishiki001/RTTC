@@ -823,6 +823,9 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("SSK").pattern("SSC").pattern("  B")
                 .define('S', ModTags.STEEL_PLATES).define('K', ModItems.COPPER_COIL).define('C', ModItems.CIRCUIT).define('B', ModItems.BATTERY)
                 .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.EXCHANGER)
+                .pattern(" DE").pattern("SBD").pattern("CS ").define('D', Tags.Items.GEMS_DIAMOND).define('E', Tags.Items.ENDER_PEARLS).define('S', ModTags.STEEL_PLATES)
+                .define('B', ModItems.BATTERY).define('C', ModItems.CIRCUIT).unlockedBy("has_battery", has(ModItems.BATTERY)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.STASIS_CAPSULE)
                 .pattern("PGP").pattern("GEG").pattern("SCS").define('P', Items.POPPED_CHORUS_FRUIT).define('G', Tags.Items.GLASS_BLOCKS).define('E', Tags.Items.ENDER_PEARLS)
                 .define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT).unlockedBy("has_chorus", has(Items.POPPED_CHORUS_FRUIT)).save(output);

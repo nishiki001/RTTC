@@ -1,0 +1,33 @@
+{
+  "parent": "rttc:accumulator",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:exchanger"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.exchanger.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:exchanger"
+    },
+    "title": {
+      "translate": "advancements.rttc.exchanger.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

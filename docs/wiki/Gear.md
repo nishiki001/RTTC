@@ -100,6 +100,23 @@ A Crafting Table, a Leather and a String. **Right-click with it, and a crafting 
 
 **Right-click a wall or floor, and it gets another layer** out of the same blocks from your inventory: up to 16 at once, beginning where you clicked and only over blocks of the same kind that touch each other. It never wears out. It doesn't do machines and chests.
 
+## Exchanger
+
+| | | |
+|---|---|---|
+| | Diamond | Ender Pearl |
+| Steel Plate | Battery | Diamond |
+| Circuit | Steel Plate | |
+
+**Swaps a wall for another without tearing it down.** Never is there a hole, so a room on the Moon keeps its air and one under water stays dry.
+
+1. **Sneak and right-click** a block of the kind that you want.
+2. **Right-click the wall or floor.** Up to **16 blocks** of the same kind that touch each other are swapped for those in your inventory, and you get the old ones, glass as well.
+
+- Stairs, slabs and logs keep the way they stand when you swap them for others of their kind.
+- It leaves out machines, chests, doors, sand and gravel, and whatever has a full block in front of it.
+- Each block takes **0.25 kJ**, and it holds 100 kJ, so 400 blocks. Charge it like a [battery](#battery).
+
 ## Grappling Hook
 
 | | | |
