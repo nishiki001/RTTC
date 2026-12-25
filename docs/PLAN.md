@@ -586,7 +586,7 @@ Ideas talked over with Gemini. Dropped: frozen gas in the snow (gas in caves doe
 - [x] A. **Tremor Fern** in the jungle: feels footsteps and gives a redstone signal. Classic worlds have no sculk.
 - [x] B. **Lava Wheel** in the lava sea of the Nether: power on shafts where there is neither water nor wind.
 - [x] C. **Rising air:** campfires, lava and the volcano carry a hang glider up. Better than fixed places in the hills, because players can build them.
-- [ ] D. **Helium for the Force Field Projector:** holds even the Wither.
+- [x] D. **A cage of force:** the Force Field Projector can keep monsters in instead of out, and with helium it holds even the Wither.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

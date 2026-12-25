@@ -12,11 +12,11 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.phys.AABB;
 
-/** A ball of thin blue lines around the projector, which one can see through. */
+/** A ball of thin blue lines around the projector, which one can see through. Red ones for a cage. */
 final class ForceFieldRenderer implements BlockEntityRenderer<ProjectorBlockEntity> {
     private static final ResourceLocation TEXTURE = RTTC.id("textures/block/force_field.png");
     private static final int ROWS = 16, TILES = 2;
-    private static final int COLOR = 0x70FFFFFF;
+    private static final int COLOR = 0x70FFFFFF, CAGE = 0x90FF7030;
 
     ForceFieldRenderer(BlockEntityRendererProvider.Context context) {}
 
@@ -30,7 +30,7 @@ final class ForceFieldRenderer implements BlockEntityRenderer<ProjectorBlockEnti
         VertexConsumer buffer = buffers.getBuffer(RenderType.entityTranslucent(TEXTURE));
         pose.pushPose();
         pose.translate(0.5, 0.5, 0.5);
-        Ball.draw(buffer, pose.last(), radius, ROWS, TILES, shift, COLOR);
+        Ball.draw(buffer, pose.last(), radius, ROWS, TILES, shift, projector.isCage() ? CAGE : COLOR);
         pose.popPose();
     }
 

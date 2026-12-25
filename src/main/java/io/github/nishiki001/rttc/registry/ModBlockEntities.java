@@ -785,6 +785,7 @@ public final class ModBlockEntities {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, WORLD_ANCHOR.get(), (anchor, side) -> anchor.pearls);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, WORKBENCH.get(), (workbench, side) -> workbench.grid);
         event.registerBlockEntity(ElectricPort.CAPABILITY, PROJECTOR.get(), (projector, side) -> projector.port);
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, PROJECTOR.get(), (projector, side) -> projector.inlet);
         event.registerBlockEntity(ElectricPort.CAPABILITY, MAGLEV_FEEDER.get(), (feeder, side) -> feeder.port);
         event.registerBlockEntity(ElectricPort.CAPABILITY, ENERGY_HATCH.get(), (hatch, side) -> hatch.port);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ITEM_HATCH.get(), (hatch, side) -> hatch.items);

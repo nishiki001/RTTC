@@ -1104,3 +1104,9 @@ Since Anton asked for machines, biomes, materials and mechanics instead of vehic
 - **Also:** with hay under a campfire twice as high, so a row of them is a way through the air.
 - **How to get it:** a hang glider and a campfire.
 - **Tried in the game:** circles over a campfire on hay, from 4 to 20 blocks up in about 10 seconds. Not yet: with the mouse, over a volcano, and how it looks to a second player (the wing may vanish for them while one rises).
+
+### Force field as a cage
+- **What:** the Force Field Projector has a screen now, with a button that turns it around: it keeps monsters in instead of out.
+- **Also:** with helium from the fusion reactor it holds the Wither, which then breaks no blocks inside.
+- **How to get it:** the projector as before; helium by pipe.
+- **Tried in the game:** husks in a cage, the screen, and a Wither shoved at the edge again and again: with helium it stayed within 13 blocks, without it flew out. A stone wall inside stayed whole. Not yet: a real fight with it, and helium through a pipe.

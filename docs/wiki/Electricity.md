@@ -405,7 +405,18 @@ Makes 2. **A machine's six sides once more, up to 16 blocks away.** For when a m
 
 - **Explosions outside don't break blocks inside.** Against one inside, a creeper at your feet or your own reactor, it doesn't help.
 - It takes **40 kW with 1000 V** all the time. A redstone signal turns it off.
-- Monsters with a name tag may stay, and bosses don't care. Zombie villagers are monsters too: name one that you want to cure.
+- Monsters with a name tag may stay, and bosses don't care, unless there is [helium](#a-cage) in it. Zombie villagers are monsters too: name one that you want to cure.
+
+#### A Cage
+
+![A cage of force with zombies in it](images/force_cage.png)
+
+**Turn it around on its screen, and it keeps monsters in.** The lines become red. Whoever comes to the edge is pushed back, and what they shoot vanishes there. You walk in and out as you like.
+
+- Monsters may appear inside, and a creeper that blows up breaks nothing outside. So it is an **arena without walls**, or a safe place for a spawner.
+- **Helium** makes it strong enough for **the Wither**, in both directions. Lead it in through a [pipe](Pipes.md#fluid-pipes) from the [fusion reactor](Fusion.md). It takes 10 mB a second, and only while a boss is near, so 8 buckets last for 13 minutes of fighting.
+- With helium, the Wither **breaks no blocks** inside the field, neither when it appears nor with its skulls. The nether star is yours, and your base still stands.
+- Only the Ender Dragon goes where it likes.
 
 ## Water Turbine
 

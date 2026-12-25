@@ -169,6 +169,7 @@ public final class RTTC {
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, News::onDeath);
         NeoForge.EVENT_BUS.addListener(News::onAdvancement);
         NeoForge.EVENT_BUS.addListener(ForceFields::onExplosion);
+        NeoForge.EVENT_BUS.addListener(ForceFields::onDestroy);
         NeoForge.EVENT_BUS.addListener(PocketRooms::onTeleport);
         NeoForge.EVENT_BUS.addListener(TeleportJammerBlockEntity::onTeleport);
         NeoForge.EVENT_BUS.addListener(SaunaStoveBlock::onPlayerTick);
