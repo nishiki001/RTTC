@@ -14,8 +14,12 @@ import net.neoforged.neoforge.registries.datamaps.builtin.Compostable;
 import net.neoforged.neoforge.registries.datamaps.builtin.FurnaceFuel;
 import net.neoforged.neoforge.registries.datamaps.builtin.NeoForgeDataMaps;
 import io.github.nishiki001.rttc.content.monster.MonsterBait;
+import io.github.nishiki001.rttc.content.thermal.Warmth;
+import java.util.Map;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.registries.datamaps.builtin.Strippable;
 
 /** NeoForge's data maps: what our crops are worth in the composter, as much as vanilla's, and how long things burn. */
@@ -108,6 +112,11 @@ public class ModDataMapProvider extends DataMapProvider {
                 .add(Items.PAPER.builtInRegistryHolder(), new ParcelOrder(64, 4), false)
                 .add(Items.LEATHER.builtInRegistryHolder(), new ParcelOrder(16, 4), false)
                 .add(Items.REDSTONE_LAMP.builtInRegistryHolder(), new ParcelOrder(8, 5), false);
+        Builder<Warmth, Block> warmth = builder(Warmth.MAP);
+        Map.of(Blocks.LAVA, 4, ModBlocks.SMOKER_VENT.get(), 4, ModBlocks.STEAM_VENT.get(), 3, Blocks.SOUL_FIRE, 3, Blocks.SOUL_CAMPFIRE, 3, Blocks.MAGMA_BLOCK, 2, Blocks.FIRE, 2, Blocks.CAMPFIRE, 2)
+                .forEach((block, value) -> warmth.add(block.builtInRegistryHolder(), new Warmth(value), false));
+        Map.of(Blocks.WATER, -1, Blocks.ICE, -2, Blocks.SNOW_BLOCK, -2, Blocks.POWDER_SNOW, -2, Blocks.PACKED_ICE, -3, Blocks.BLUE_ICE, -4)
+                .forEach((block, value) -> warmth.add(block.builtInRegistryHolder(), new Warmth(value), false));
         builder(PlantOil.MAP)
                 .add(ModItems.RAPESEED, 50, false)
                 .add(ModItems.FLAX_SEEDS, 30, false)

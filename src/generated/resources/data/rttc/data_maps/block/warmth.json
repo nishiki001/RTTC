@@ -1,0 +1,18 @@
+{
+  "values": {
+    "minecraft:blue_ice": -4,
+    "minecraft:campfire": 2,
+    "minecraft:fire": 2,
+    "minecraft:ice": -2,
+    "minecraft:lava": 4,
+    "minecraft:magma_block": 2,
+    "minecraft:packed_ice": -3,
+    "minecraft:powder_snow": -2,
+    "minecraft:snow_block": -2,
+    "minecraft:soul_campfire": 3,
+    "minecraft:soul_fire": 3,
+    "minecraft:water": -1,
+    "rttc:smoker_vent": 4,
+    "rttc:steam_vent": 3
+  }
+}

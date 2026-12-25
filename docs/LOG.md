@@ -944,3 +944,9 @@ Since Anton asked for machines, biomes, materials and mechanics instead of vehic
 - **Also:** villagers level up from it, run out, restock and sleep as always.
 - **How to get it:** an emerald, a chest, planks, circuits and a machine casing.
 - **Tried in the game:** a farmer bought wheat out of a chest and hopper, and the emeralds came out below. Not yet: a whole village over several days, enchanted books from a real librarian, wandering traders.
+
+### Thermopile
+- **What:** power for ever between something hot on one side and something cold on the opposite one, for example lava and packed ice: 96 W.
+- **Also:** lava and ice serve all thermopiles around them, so a good pattern makes much more out of the same blocks.
+- **How to get it:** 4 copper plates, 4 iron plates and a copper coil.
+- **Tried in the game:** four of them between lava and packed ice light three lamps. Not yet: a large pattern in the Nether, on a steam or smoker vent.

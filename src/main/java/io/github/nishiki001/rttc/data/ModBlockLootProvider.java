@@ -132,6 +132,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         add(ModBlocks.PIZZA.get(), pizza -> LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(pizza).when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(pizza)
                 .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(PizzaBlock.SLICES, PizzaBlock.WHOLE))))));
         dropSelf(ModBlocks.LAVA_GENERATOR.get());
+        dropSelf(ModBlocks.THERMOPILE.get());
         dropSelf(ModBlocks.LIGHTNING_TOWER.get());
         dropSelf(ModBlocks.DISCO_FLOOR.get());
         dyed(ModBlocks.ENDER_CRATE.get());

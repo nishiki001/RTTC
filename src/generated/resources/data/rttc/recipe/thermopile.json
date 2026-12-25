@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "tag": "c:plates/copper"
+    },
+    "I": {
+      "tag": "c:plates/iron"
+    },
+    "O": {
+      "item": "rttc:copper_coil"
+    }
+  },
+  "pattern": [
+    "CIC",
+    "IOI",
+    "CIC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:thermopile"
+  }
+}

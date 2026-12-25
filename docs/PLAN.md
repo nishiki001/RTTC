@@ -541,6 +541,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] O. **Black smokers:** chimneys on the floor of the deep sea, and a Mineral Trap that catches metal out of them for ever.
 - [x] P. **Teleport Jammer:** holds endermen and shulkers, and stops pearls and chorus fruit.
 - [x] Q. **Trading Post:** trades with the villagers around it, by pipe: sells the harvest and buys what you show it.
+- [x] R. **Thermopile:** a little power for ever between something hot and something cold.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

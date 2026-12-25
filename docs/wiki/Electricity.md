@@ -118,6 +118,33 @@ There must be no other cable around it. If the same cable is on both sides, it l
 
 **1 kW with 100 V out of lava**, almost as much as a dynamo at full speed. A bucket lasts 100 seconds, 8 fit in. Right-click it with a bucket, or connect a [fluid pipe](Pipes.md): a pump in the Nether and an [ender tank](Crates.md#ender-tank) keep it going for a very long time. It rests while nobody needs power.
 
+## Thermopile
+
+| | | |
+|---|---|---|
+| Copper Plate | Iron Plate | Copper Plate |
+| Iron Plate | Copper Coil | Iron Plate |
+| Copper Plate | Iron Plate | Copper Plate |
+
+![Thermopiles between lava and packed ice](images/thermopile.png)
+
+**A little power for ever, out of something hot on one side and something cold on the opposite side.** It uses neither up, and makes 100 V.
+
+| Hot | | Cold | |
+|---|---|---|---|
+| Lava, [Smoker Vent](Deep-Sea.md) | 4 | Blue Ice | 4 |
+| [Steam Vent](Steam.md#hot-springs), Soul Fire, Soul Campfire | 3 | Packed Ice | 3 |
+| Magma Block, Fire, Campfire | 2 | Ice, Snow Block, Powder Snow | 2 |
+| | | Water | 1 |
+
+**8 W × hot × cold.** Lava and water make 32 W, lava and packed ice 96 W, lava and blue ice 128 W.
+
+- **All three pairs of sides count:** left and right, front and back, top and bottom. Only one of them has to stay free for the cable, so 256 W is the most that you get out of one.
+- **A block of lava or ice serves every thermopile that touches it.** So build a pattern: ice, thermopile, lava, thermopile, ice.
+- Only a **source** counts of lava or water, and a campfire must burn.
+- Plain ice **melts** beside lava. Packed ice doesn't.
+- Two of them keep a few [lamps](#machines) burning day and night, where the sun doesn't reach: in the Nether, in a cave, under the sea.
+
 ## Machines
 
 All of them only use power while they work. Right-click for the screen; the gauge at the left shows how much of the power they want arrives. Hoppers, pipes and [actuators](Pipes.md) can fill and empty

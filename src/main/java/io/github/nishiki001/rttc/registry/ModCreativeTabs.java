@@ -150,6 +150,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.CHEESE.get());
                         out.accept(ModItems.PIZZA.get());
                         out.accept(ModItems.LAVA_GENERATOR.get());
+                        out.accept(ModItems.THERMOPILE.get());
                         ModItems.BIOFUEL.forEach(out::accept);
                         ModItems.FUSION.forEach(out::accept);
                         out.accept(ModItems.SUPPLY_FLARE.get());

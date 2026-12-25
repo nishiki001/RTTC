@@ -198,6 +198,7 @@ import io.github.nishiki001.rttc.content.storage.MetalChestBlockEntity;
 import io.github.nishiki001.rttc.content.storm.LightningTowerBlockEntity;
 import io.github.nishiki001.rttc.content.teleport.TeleporterBlockEntity;
 import io.github.nishiki001.rttc.content.telescope.OrreryBlockEntity;
+import io.github.nishiki001.rttc.content.thermal.ThermopileBlockEntity;
 import io.github.nishiki001.rttc.content.toy.ToyTrainBlockEntity;
 import io.github.nishiki001.rttc.content.trade.TradingPostBlockEntity;
 import io.github.nishiki001.rttc.content.weather.WeatherStationBlockEntity;
@@ -413,6 +414,8 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(BrewingVatBlockEntity::new, ModBlocks.BREWING_VAT.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TradingPostBlockEntity>> TRADING_POST = ModRegistries.BLOCK_ENTITY_TYPES.register("trading_post",
             () -> BlockEntityType.Builder.of(TradingPostBlockEntity::new, ModBlocks.TRADING_POST.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ThermopileBlockEntity>> THERMOPILE = ModRegistries.BLOCK_ENTITY_TYPES.register("thermopile",
+            () -> BlockEntityType.Builder.of(ThermopileBlockEntity::new, ModBlocks.THERMOPILE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<VaporizerBlockEntity>> VAPORIZER = ModRegistries.BLOCK_ENTITY_TYPES.register("vaporizer",
             () -> BlockEntityType.Builder.of(VaporizerBlockEntity::new, ModBlocks.VAPORIZER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TeleportJammerBlockEntity>> TELEPORT_JAMMER = ModRegistries.BLOCK_ENTITY_TYPES.register("teleport_jammer",
@@ -779,6 +782,7 @@ public final class ModBlockEntities {
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, ENGRAVER.get(), (machine, side) -> machine.tank);
         event.registerBlockEntity(ElectricPort.CAPABILITY, BREWING_VAT.get(), (machine, side) -> machine.port);
         event.registerBlockEntity(ElectricPort.CAPABILITY, TRADING_POST.get(), (machine, side) -> machine.port);
+        event.registerBlockEntity(ElectricPort.CAPABILITY, THERMOPILE.get(), (machine, side) -> machine.port);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, TRADING_POST.get(), (machine, side) -> machine.items);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, BREWING_VAT.get(), (machine, side) -> machine.items);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, BREWING_VAT.get(), BrewingVatBlockEntity::tank);

@@ -1103,6 +1103,10 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.trading_post.no_power", "Needs 200 W with 100 V");
         add("message.rttc.trading_post.stopped", "Stopped by redstone");
         add("jei.rttc.trading_post", "Trades with the villagers within 8 blocks, once a second. Show it what you want, and pipe in what they ask for it. An emerald as a picture sells your goods. 200 W at 100 V.");
+        add("block.rttc.thermopile", "Thermopile");
+        add("message.rttc.thermopile.running", "Makes %s W");
+        add("message.rttc.thermopile.nothing", "Needs something hot on one side and something cold on the opposite one");
+        add("jei.rttc.thermopile", "Makes power for nothing out of something hot on one side and something cold on the opposite side: 8 W times how hot and how cold. Lava 4, magma 2; blue ice 4, packed ice 3, ice and snow 2, water 1. All three pairs of sides count.");
         add("fluid_type.rttc.potion", "Potion");
         add("block.rttc.vaporizer", "Vaporizer");
         add("jei.rttc.vaporizer", "Fills the air within 8 blocks with a potion out of a pipe: whoever is there has its effects, for as long as they stay. It uses as much as if everybody drank it. For everybody, only for players, or only for monsters. 200 W at 100 V, only while somebody is near.");

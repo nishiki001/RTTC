@@ -280,6 +280,7 @@ import io.github.nishiki001.rttc.content.telescope.TelescopeBlock;
 import io.github.nishiki001.rttc.content.swing.SwingBlock;
 import io.github.nishiki001.rttc.content.telescope.PeriscopeBlock;
 import io.github.nishiki001.rttc.content.telescope.PeriscopeTubeBlock;
+import io.github.nishiki001.rttc.content.thermal.ThermopileBlock;
 import io.github.nishiki001.rttc.content.toy.DominoBlock;
 import io.github.nishiki001.rttc.content.toy.ToyRailsBlock;
 import io.github.nishiki001.rttc.content.trade.TradingPostBlock;
@@ -540,6 +541,7 @@ public final class ModBlocks {
     public static final DeferredBlock<DiscoFloorBlock> DISCO_FLOOR = ModRegistries.BLOCKS.register("disco_floor", () -> new DiscoFloorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_MAGENTA).strength(0.5F).sound(SoundType.GLASS).lightLevel(state -> state.getValue(DiscoFloorBlock.LIT) ? 12 : 0)));
     public static final DeferredBlock<LightningTowerBlock> LIGHTNING_TOWER = ModRegistries.BLOCKS.register("lightning_tower", () -> new LightningTowerBlock(electricMachine()));
     public static final DeferredBlock<FluidGeneratorBlock> LAVA_GENERATOR = ModRegistries.BLOCKS.register("lava_generator", () -> new FluidGeneratorBlock(FluidGeneratorBlock.Kind.LAVA, electricMachine().lightLevel(state -> state.getValue(FluidGeneratorBlock.LIT) ? 13 : 0)));
+    public static final DeferredBlock<ThermopileBlock> THERMOPILE = ModRegistries.BLOCKS.register("thermopile", () -> new ThermopileBlock(electricMachine()));
     public static final DeferredBlock<PizzaBlock> PIZZA = ModRegistries.BLOCKS.register("pizza", () -> new PizzaBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(0.5F).sound(SoundType.WOOL).pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<WaterSlideBlock> WATER_SLIDE = ModRegistries.BLOCKS.register("water_slide", () -> new WaterSlideBlock(BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).strength(0.8F).sound(SoundType.METAL).noOcclusion()));
     public static final DeferredBlock<SwingBlock> SWING = ModRegistries.BLOCKS.register("swing",

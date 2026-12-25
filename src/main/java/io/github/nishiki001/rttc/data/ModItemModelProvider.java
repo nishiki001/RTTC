@@ -230,6 +230,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.RAW_PIZZA.get());
         basicItem(ModItems.CHEESE.get());
         simpleBlockItem(ModBlocks.LAVA_GENERATOR.get());
+        simpleBlockItem(ModBlocks.THERMOPILE.get());
         simpleBlockItem(ModBlocks.LIGHTNING_TOWER.get());
         withExistingParent("disco_floor", modLoc("block/disco_floor_0"));
         simpleBlockItem(ModBlocks.ENDER_TANK.get());
