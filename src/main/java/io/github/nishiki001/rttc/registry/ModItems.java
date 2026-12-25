@@ -27,6 +27,7 @@ import io.github.nishiki001.rttc.content.boat.Steamboat;
 import io.github.nishiki001.rttc.content.builder.BlueprintItem;
 import io.github.nishiki001.rttc.content.builder.BuildersWandItem;
 import io.github.nishiki001.rttc.content.cannon.SupplyFlareItem;
+import io.github.nishiki001.rttc.content.cavegas.SafetyLampItem;
 import io.github.nishiki001.rttc.content.coffee.CoffeeItem;
 import io.github.nishiki001.rttc.content.coffee.TeaItem;
 import io.github.nishiki001.rttc.content.drinks.Brew;
@@ -428,6 +429,7 @@ public final class ModItems {
     public static final DeferredItem<ElectricToolItem> ELECTRIC_DRILL = ModRegistries.ITEMS.registerItem("electric_drill", ElectricToolItem::drill);
     public static final DeferredItem<BlueprintItem> BLUEPRINT = ModRegistries.ITEMS.registerItem("blueprint", BlueprintItem::new);
     public static final DeferredItem<MagnetItem> MAGNET = ModRegistries.ITEMS.registerItem("magnet", MagnetItem::new);
+    public static final DeferredItem<SafetyLampItem> SAFETY_LAMP = ModRegistries.ITEMS.registerItem("safety_lamp", SafetyLampItem::new, new Item.Properties().stacksTo(1));
     public static final DeferredItem<EnderPouchItem> ENDER_POUCH = ModRegistries.ITEMS.registerItem("ender_pouch", EnderPouchItem::new);
     public static final DeferredItem<OreScannerItem> ORE_SCANNER = ModRegistries.ITEMS.registerItem("ore_scanner", OreScannerItem::new);
     public static final DeferredItem<TractorBeamItem> TRACTOR_BEAM = ModRegistries.ITEMS.registerItem("tractor_beam", TractorBeamItem::new);

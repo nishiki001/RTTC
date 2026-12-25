@@ -15,6 +15,7 @@ import io.github.nishiki001.rttc.content.paint.PaintSprayerItem;
 import java.util.stream.Stream;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.client.dev.DevShots;
+import io.github.nishiki001.rttc.content.cavegas.SafetyLampItem;
 import io.github.nishiki001.rttc.content.electric.FlashPayload;
 import io.github.nishiki001.rttc.content.gear.BackpackItem;
 import io.github.nishiki001.rttc.content.manual.ManualItem;
@@ -33,12 +34,14 @@ import net.minecraft.client.gui.screens.inventory.ContainerScreen;
 import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.client.renderer.entity.TntRenderer;
+import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.component.DyedItemColor;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
@@ -59,6 +62,7 @@ public final class RTTCClient {
     private static final int WATER = 0xFF3F76E4;
 
     public RTTCClient(IEventBus modBus, ModContainer container) {
+        modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(() -> ItemProperties.register(ModItems.SAFETY_LAMP.get(), RTTC.id("gas"), (lamp, level, holder, seed) -> SafetyLampItem.isBlue(lamp) ? 1 : 0)));
         modBus.addListener(ForcedProgrammerArt::onAddPackFinders);
         modBus.addListener(RegisterSpriteSourceTypesEvent.class, e -> e.register(RTTC.id("brighten"), BrightenedTextures.TYPE));
         modBus.addListener(RegisterMenuScreensEvent.class, e -> {

@@ -37,6 +37,7 @@ Put it on the vent. It gives **200 mB of steam a second, as much as a Boiler, wi
 
 - What uses the steam **touches the hood**, or gets it through [fluid pipes](Pipes.md#fluid-pipes). Pipes may start at the top or at any side.
 - Machines that touch it come first. Pipes and [tanks](Tanks.md) get what is above half pressure, as with a boiler.
+- The hood also catches [gas in caves](Oil.md#gas-in-caves).
 - Nobody can carry a vent home. So either you build your workshop at the spring, or you lead the steam to it. For more steam in one place you need boilers, or much later a [Geothermal Well](Nuclear.md#geothermal-well).
 
 ## Large Boilers

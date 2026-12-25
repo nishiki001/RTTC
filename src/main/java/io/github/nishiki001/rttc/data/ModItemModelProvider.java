@@ -16,6 +16,7 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.client.model.generators.ItemModelBuilder;
 import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
+import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
 /** Item models (tools handheld, block items point at their block model). */
@@ -142,6 +143,8 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.REMOTE.get());
         basicItem(ModItems.LINE_TESTER.get());
         basicItem(ModItems.MAGNET.get());
+        ModelFile blue = withExistingParent("safety_lamp_blue", mcLoc("item/generated")).texture("layer0", modLoc("item/safety_lamp_blue"));
+        basicItem(ModItems.SAFETY_LAMP.get()).override().predicate(RTTC.id("gas"), 1).model(blue).end();
         basicItem(ModItems.BLUEPRINT.get());
         basicItem(ModItems.ENDER_POUCH.get());
         basicItem(ModItems.BULLET.get());

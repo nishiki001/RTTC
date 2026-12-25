@@ -10,6 +10,7 @@ import io.github.nishiki001.rttc.content.anchor.WorldAnchorBlockEntity;
 import io.github.nishiki001.rttc.content.arcade.ArcadePayloads;
 import io.github.nishiki001.rttc.content.biofuel.PlantOil;
 import io.github.nishiki001.rttc.content.cablecar.CableCar;
+import io.github.nishiki001.rttc.content.cavegas.CaveGas;
 import io.github.nishiki001.rttc.content.comfort.Graves;
 import io.github.nishiki001.rttc.content.comfort.SaunaStoveBlock;
 import io.github.nishiki001.rttc.content.comfort.SleepingBagBlock;
@@ -168,6 +169,8 @@ public final class RTTC {
         NeoForge.EVENT_BUS.addListener(PocketRooms::onTeleport);
         NeoForge.EVENT_BUS.addListener(TeleportJammerBlockEntity::onTeleport);
         NeoForge.EVENT_BUS.addListener(SaunaStoveBlock::onPlayerTick);
+        NeoForge.EVENT_BUS.addListener(CaveGas::onPlayerTick);
+        NeoForge.EVENT_BUS.addListener(CaveGas::onUse);
         NeoForge.EVENT_BUS.addListener(LevelTickEvent.Post.class, SettlingNetworks::onLevelTick);
         NeoForge.EVENT_BUS.addListener(ChunkEvent.Load.class, BlockNetworks::onChunkLoad);
         NeoForge.EVENT_BUS.addListener(ChunkEvent.Unload.class, BlockNetworks::onChunkUnload);

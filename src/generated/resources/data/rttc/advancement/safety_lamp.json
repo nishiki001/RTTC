@@ -1,0 +1,33 @@
+{
+  "parent": "rttc:hot_spring",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:safety_lamp"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.safety_lamp.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:safety_lamp"
+    },
+    "title": {
+      "translate": "advancements.rttc.safety_lamp.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

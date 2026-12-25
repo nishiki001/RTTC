@@ -561,10 +561,14 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.whistle", "Steam Whistle");
         add("block.rttc.steam_vent", "Steam Vent");
         add("block.rttc.steam_hood", "Steam Hood");
+        add("block.rttc.gas_seam", "Gas Seam");
+        add("item.rttc.safety_lamp", "Safety Lamp");
+        add("message.rttc.safety_lamp.gas", "Gas, %s blocks away");
+        add("jei.rttc.safety_lamp", "Hold it in deep caves: its flame turns blue within 16 blocks of a Gas Seam. A torch in the hand sets the gas off, this lamp and lanterns don't. Cover a seam with any block, or put a Steam Hood on it to catch the gas.");
         add("block.rttc.sinter", "Sinter");
-        add("message.rttc.steam_hood.running", "Catches %s mB of steam a second");
-        add("message.rttc.steam_hood.full", "Full of steam");
-        add("message.rttc.steam_hood.no_vent", "Put it on the vent of a hot spring");
+        add("message.rttc.steam_hood.running", "Catches %s mB of %s a second");
+        add("message.rttc.steam_hood.full", "Full");
+        add("message.rttc.steam_hood.no_vent", "Put it on the vent of a hot spring or on a gas seam");
         add("block.rttc.smoker_vent", "Smoker Vent");
         add("block.rttc.smoker_stone", "Smoker Stone");
         add("block.rttc.mineral_trap", "Mineral Trap");

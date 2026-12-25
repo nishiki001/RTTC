@@ -6,6 +6,7 @@ import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.entity.ai.village.poi.PoiType;
 import com.mojang.serialization.MapCodec;
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.content.cavegas.CaveGas;
 import net.minecraft.advancements.CriterionTrigger;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.registries.Registries;
@@ -80,6 +81,7 @@ public final class ModRegistries {
         ModWorldgen.init();
         ModMobEffects.init();
         Engineer.init();
+        CaveGas.init();
         BLOCKS.register(modBus);
         FEATURES.register(modBus);
         PARTICLE_TYPES.register(modBus);

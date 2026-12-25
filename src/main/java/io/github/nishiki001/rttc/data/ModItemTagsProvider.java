@@ -78,6 +78,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         copy(Tags.Blocks.FENCE_GATES_WOODEN, Tags.Items.FENCE_GATES_WOODEN);
         tag(ItemTags.LEAVES).add(ModItems.MAPLE_LEAVES.get());
         tag(ItemTags.SAPLINGS).add(ModItems.MAPLE_SAPLING.get());
+        tag(ModTags.HELD_FLAMES).add(Items.TORCH, Items.SOUL_TORCH);
         tag(ModTags.FIRE_LIGHTERS).add(ModItems.FIRE_STARTER.get(), Items.FLINT_AND_STEEL);
         tag(ModTags.COMBS).add(Items.HONEYCOMB);
         ModItems.COMBS.values().forEach(comb -> tag(ModTags.COMBS).add(comb.get()));

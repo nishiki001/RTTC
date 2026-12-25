@@ -543,7 +543,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] Q. **Trading Post:** trades with the villagers around it, by pipe: sells the harvest and buys what you show it.
 - [x] R. **Thermopile:** a little power for ever between something hot and something cold.
 - [x] S. **Weight Drum and Escapement:** storage for shafts, a heavy weight in a deep shaft.
-- [ ] T. **Gas in caves:** vents deep in caves that can be capped, a safety lamp that warns of them, and a flash for who carries a torch (idea; Gemini agrees).
+- [x] T. **Gas in caves:** seams deep in caves that can be capped, a safety lamp that warns of them, and a flash for who carries a torch.
 - [ ] U. **Void Siphon:** in the outer End, for Dragon's Breath.
 - [x] V. **Melter:** ice to water, stone to lava, by pipe. The opposite of the Freezer.
 - [ ] W. **Thumper:** shows on the Hologram Table what is below the ground: oil, bunkers, caves.

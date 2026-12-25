@@ -16,6 +16,9 @@ public final class ModTags {
     public static final TagKey<Item> COMBS = TagKey.create(Registries.ITEM, RTTC.id("combs"));
     /** Where bees fly to. */
     public static final TagKey<Block> BEE_FLOWERS = TagKey.create(Registries.BLOCK, RTTC.id("bee_flowers"));
+
+    /** What burns off cave gas as long as it stands near. */
+    public static final TagKey<Block> OPEN_FLAMES = TagKey.create(Registries.BLOCK, RTTC.id("open_flames"));
     /** What a sledge slides on. */
     public static final TagKey<Block> SLEDGE_RUNS = TagKey.create(Registries.BLOCK, RTTC.id("sledge_runs"));
     /** Under a hot tub. What can be lit has to be. */
@@ -55,6 +58,9 @@ public final class ModTags {
 
     /** What lights a charcoal pit or bloomery (fire starter, flint and steel). */
     public static final TagKey<Item> FIRE_LIGHTERS = TagKey.create(Registries.ITEM, RTTC.id("fire_lighters"));
+
+    /** What sets cave gas off when somebody carries it in a hand. */
+    public static final TagKey<Item> HELD_FLAMES = TagKey.create(Registries.ITEM, RTTC.id("held_flames"));
 
     /** What goes into the water of an agitated vat, one for each bucket. */
     public static final TagKey<Item> TANNING_AGENTS = TagKey.create(Registries.ITEM, RTTC.id("tanning_agents"));

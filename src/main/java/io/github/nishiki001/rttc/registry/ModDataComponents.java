@@ -41,6 +41,10 @@ public final class ModDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Unit>> NIGHT_VISION_OFF = ModRegistries.DATA_COMPONENTS
             .registerComponentType("night_vision_off", b -> b.persistent(Unit.CODEC).networkSynchronized(StreamCodec.unit(Unit.INSTANCE)));
 
+    /** On a safety lamp whose flame is blue. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Unit>> GAS_NEAR = ModRegistries.DATA_COMPONENTS
+            .registerComponentType("gas_near", b -> b.persistent(Unit.CODEC).networkSynchronized(StreamCodec.unit(Unit.INSTANCE)));
+
     /** Which mode a tool is in, counted from 0. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> MODE = ModRegistries.DATA_COMPONENTS
             .registerComponentType("mode", b -> b.persistent(ExtraCodecs.NON_NEGATIVE_INT).networkSynchronized(ByteBufCodecs.VAR_INT));

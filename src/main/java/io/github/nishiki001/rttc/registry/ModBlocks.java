@@ -46,6 +46,7 @@ import io.github.nishiki001.rttc.content.cablecar.CableCarStationBlock;
 import io.github.nishiki001.rttc.content.cablecar.CablePylonBlock;
 import io.github.nishiki001.rttc.content.cannon.SupplyCannonBlock;
 import io.github.nishiki001.rttc.content.cannon.SupplyPodBlock;
+import io.github.nishiki001.rttc.content.cavegas.GasSeamBlock;
 import io.github.nishiki001.rttc.content.climate.TerraformerBlock;
 import io.github.nishiki001.rttc.content.coffee.CoffeeBlock;
 import io.github.nishiki001.rttc.content.coffee.CoffeeMachineBlock;
@@ -424,6 +425,9 @@ public final class ModBlocks {
     public static final DeferredBlock<SteamVentBlock> STEAM_VENT = ModRegistries.BLOCKS.register("steam_vent",
             () -> new SteamVentBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BEDROCK).mapColor(MapColor.SAND).noLootTable()));
     public static final DeferredBlock<Block> SINTER = ModRegistries.BLOCKS.registerSimpleBlock("sinter", BlockBehaviour.Properties.ofFullCopy(Blocks.SANDSTONE));
+    /** In the floor of deep caves. */
+    public static final DeferredBlock<GasSeamBlock> GAS_SEAM = ModRegistries.BLOCKS.register("gas_seam",
+            () -> new GasSeamBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BEDROCK).mapColor(MapColor.COLOR_BLACK).noLootTable()));
     public static final DeferredBlock<Block> SALT_CRUST = ModRegistries.BLOCKS.registerSimpleBlock("salt_crust", BlockBehaviour.Properties.of().mapColor(MapColor.QUARTZ).strength(0.6F).sound(SoundType.SAND));
     public static final DeferredBlock<SteamHoodBlock> STEAM_HOOD = ModRegistries.BLOCKS.register("steam_hood", () -> new SteamHoodBlock(steamMachine().noOcclusion()));
     /** Black smokers on the floor of the deep sea. The vent glows, so that one finds it in the dark. */

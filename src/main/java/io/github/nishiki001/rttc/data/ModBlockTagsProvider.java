@@ -114,6 +114,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         ModBlocks.TANKS.values().forEach(tank -> tag(ModTags.FORKLIFT).add(tank.get()));
         tag(ModTags.FORKLIFT).add(ModBlocks.KEG.get(), ModBlocks.BOILER.get(), ModBlocks.SAW.get(), ModBlocks.MILLSTONE.get(), ModBlocks.PRINTING_PRESS.get(), ModBlocks.CENTRIFUGE.get(), ModBlocks.MACERATOR.get(),
                 ModBlocks.PLATE_PRESS.get(), ModBlocks.ELECTRIC_FURNACE.get(), ModBlocks.ELECTROLYZER.get(), ModBlocks.SEED_PRESS.get(), ModBlocks.WORKBENCH.get());
+        tag(ModTags.OPEN_FLAMES).addTag(BlockTags.FIRE).addTag(BlockTags.CAMPFIRES).add(Blocks.TORCH, Blocks.WALL_TORCH, Blocks.SOUL_TORCH, Blocks.SOUL_WALL_TORCH);
         tag(ModTags.SMOKES).add(Blocks.FURNACE, Blocks.BLAST_FURNACE, Blocks.SMOKER, ModBlocks.BOILER.get(), ModBlocks.LARGE_BOILER.get(), ModBlocks.STEEL_BOILER.get(), ModBlocks.BLOOMERY.get(), ModBlocks.CRUCIBLE.get(), ModBlocks.STEAM_BLOOMERY.get(),
                 ModBlocks.STEAM_CRUCIBLE.get(), ModBlocks.COKE_OVEN.get(), ModBlocks.BLAST_FURNACE.get(), ModBlocks.COMBUSTION_GENERATOR.get(), ModBlocks.ARC_FURNACE.get());
         tag(ModTags.SLEDGE_RUNS).addTag(BlockTags.SNOW).addTag(BlockTags.ICE).add(ModBlocks.MOON_DUST.get(), ModBlocks.MARS_DUST.get());

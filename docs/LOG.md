@@ -962,3 +962,9 @@ Since Anton asked for machines, biomes, materials and mechanics instead of vehic
 - **Also:** water by pipe on the Moon and Mars, and lava out of a quarry's cobblestone. It costs twice the power that lava gives.
 - **How to get it:** a machine casing, steel plates, windings, a circuit and a magma block.
 - **Tried in the game:** packed ice filled a tank with 9 buckets of water, cobblestone gave a bucket of lava. Not yet: with a real cable, and ice by pipe on the Moon.
+
+### Gas in caves, and a Safety Lamp
+- **What:** black seams in the floors of deep caves leak gas. A torch in the hand sets it off; a safety lamp turns blue and warns; any block shuts a seam.
+- **Also:** a Steam Hood on a seam gives petroleum gas for ever, enough of them heat a large boiler without coal.
+- **How to get it:** the lamp is a lantern, two bronze plates and glass panes. The seams are in the lowest 50 blocks, in new chunks.
+- **Tried in the game:** lamp, flash with a cow beside it, and a hood that fills a tank. A new Classic world had 28 seams in 625 chunks; after that I doubled their number, which I did not count again. Not yet: a walk through real caves in survival, a boiler on three seams.
