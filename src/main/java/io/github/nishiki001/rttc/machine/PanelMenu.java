@@ -27,6 +27,8 @@ public final class PanelMenu extends MachineMenu {
     /** How often it looks for changes, in ticks. */
     private static final int INTERVAL = 4;
 
+    /** Wider than WIDTH if it shows a lot. */
+    public final int imageWidth;
     public final int gauges, graphs, buttons, gaugesX, arrowX, firstPicture, ownSlots, imageHeight;
     private final BlockEntity machine;
     private final Player player;
@@ -49,7 +51,9 @@ public final class PanelMenu extends MachineMenu {
         this.buttons = this.panel.buttons.size();
         int in = columns(this.panel.inputs), out = columns(this.panel.outputs), pictures = columns(this.panel.pictures), arrow = this.panel.progress == null ? 0 : ARROW_W + GAP;
         int slots = 18 * (in + out) + arrow + (in > 0 && out > 0 ? GAP : 0) + (pictures > 0 ? 18 * pictures + GAP : 0);
-        int shown = this.gauges * GAUGE_PITCH + this.graphs * GRAPH_PITCH + (this.gauges > 0 && slots > 0 ? GAP : 0), x = (WIDTH - shown - slots) / 2;
+        int shown = this.gauges * GAUGE_PITCH + this.graphs * GRAPH_PITCH + (this.gauges > 0 && slots > 0 ? GAP : 0);
+        this.imageWidth = Math.max(WIDTH, shown + slots + 2 * GAP);
+        int x = (this.imageWidth - shown - slots) / 2;
         this.gaugesX = x + (GAUGE_PITCH - GAUGE_W) / 2;
         x += shown;
         boolean client = inventory.player.level().isClientSide;
@@ -62,7 +66,7 @@ public final class PanelMenu extends MachineMenu {
         addPlaces(this.panel.pictures, copies, client, false, x + arrow + 18 * out + (out > 0 ? GAP : 0));
         this.ownSlots = this.slots.size();
         this.imageHeight = TOP + HEIGHT + TEXT + BUTTONS * buttonRows() + PLAYER;
-        addPlayerSlots(inventory, this.panel.inputs.size(), 8, this.imageHeight - 82);
+        addPlayerSlots(inventory, this.panel.inputs.size(), 8 + (this.imageWidth - WIDTH) / 2, this.imageHeight - 82);
     }
 
     /** Where a graph begins, right of the gauges. */

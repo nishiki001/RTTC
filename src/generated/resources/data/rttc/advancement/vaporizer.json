@@ -1,0 +1,34 @@
+{
+  "parent": "rttc:brewing_vat",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "location": [
+          {
+            "block": "rttc:vaporizer",
+            "condition": "minecraft:block_state_property"
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.vaporizer.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:vaporizer"
+    },
+    "title": {
+      "translate": "advancements.rttc.vaporizer.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

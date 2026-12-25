@@ -215,6 +215,8 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropWith(ModBlocks.EXPERIENCE_DRAIN.get(), ModDataComponents.FLUID.get());
         dropSelf(ModBlocks.MONSTER_MACHINE.get());
         dropSelf(ModBlocks.ENGRAVER.get());
+        dropSelf(ModBlocks.BREWING_VAT.get());
+        dropSelf(ModBlocks.VAPORIZER.get());
         dropSelf(ModBlocks.FREEZER.get());
         dropSelf(ModBlocks.PASSENGER_TUBE.get());
         dropSelf(ModBlocks.COFFEE_MACHINE.get());

@@ -58,6 +58,7 @@
 - [Terraformer](Terraformer.md)
 - [Trade](Trade.md)
 - [Liquid Experience](Experience.md)
+- [Potions](Potions.md)
 
 ## Getting around
 

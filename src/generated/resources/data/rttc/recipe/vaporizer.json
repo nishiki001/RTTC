@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:iron_bars"
+    },
+    "C": {
+      "item": "rttc:circuit"
+    },
+    "F": {
+      "item": "rttc:fluid_pipe"
+    },
+    "M": {
+      "item": "rttc:machine_casing"
+    },
+    "P": {
+      "tag": "c:plates/iron"
+    }
+  },
+  "pattern": [
+    "BBB",
+    "CMC",
+    "PFP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:vaporizer"
+  }
+}

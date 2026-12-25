@@ -215,6 +215,8 @@ import io.github.nishiki001.rttc.content.pipe.OneWayPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.PipeMaterial;
 import io.github.nishiki001.rttc.content.pipe.PipeShapeBlock;
 import io.github.nishiki001.rttc.content.pipe.SortingPipeBlock;
+import io.github.nishiki001.rttc.content.potion.BrewingVatBlock;
+import io.github.nishiki001.rttc.content.potion.VaporizerBlockEntity;
 import io.github.nishiki001.rttc.content.qsd.CraftingPortBlockEntity;
 import io.github.nishiki001.rttc.content.qsd.ExportPortBlockEntity;
 import io.github.nishiki001.rttc.content.qsd.PortBlock;
@@ -465,6 +467,8 @@ public final class ModBlocks {
     public static final DeferredBlock<MonsterMachineBlock> MONSTER_MACHINE = ModRegistries.BLOCKS.register("monster_machine", () -> new MonsterMachineBlock(electricMachine()));
     public static final DeferredBlock<ExperienceDrainBlock> EXPERIENCE_DRAIN = ModRegistries.BLOCKS.register("experience_drain", () -> new ExperienceDrainBlock(steamMachine()));
     public static final DeferredBlock<EngraverBlock> ENGRAVER = ModRegistries.BLOCKS.register("engraver", () -> new EngraverBlock(electricMachine()));
+    public static final DeferredBlock<BrewingVatBlock> BREWING_VAT = ModRegistries.BLOCKS.register("brewing_vat", () -> new BrewingVatBlock(electricMachine()));
+    public static final DeferredBlock<AuraBlock> VAPORIZER = ModRegistries.BLOCKS.register("vaporizer", () -> new AuraBlock(VaporizerBlockEntity::new, () -> ParticleTypes.EFFECT, electricMachine()));
     public static final DeferredBlock<NeonSignBlock> NEON_SIGN = ModRegistries.BLOCKS.register("neon_sign", () -> new NeonSignBlock(BlockBehaviour.Properties.of().strength(0.5F).sound(SoundType.GLASS).noCollission().lightLevel(s -> s.getValue(NeonSignBlock.LIT) ? 12 : 0)));
     public static final DeferredBlock<SkySignBlock> SKY_SIGN = ModRegistries.BLOCKS.register("sky_sign", () -> new SkySignBlock(treatedWood().noOcclusion()));
     public static final DeferredBlock<RobotArmBlock> ROBOT_ARM = ModRegistries.BLOCKS.register("robot_arm", () -> new RobotArmBlock(electricMachine().noOcclusion()));

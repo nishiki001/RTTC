@@ -21,7 +21,7 @@ public class MoonFieldBlockEntity extends AuraBlockEntity {
     }
 
     @Override
-    void second(ServerLevel level, boolean needed) {
+    protected void second(ServerLevel level, boolean needed) {
         super.second(level, needed && Planet.of(level) != Planet.MOON && !level.hasNeighborSignal(this.worldPosition));
     }
 

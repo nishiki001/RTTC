@@ -536,6 +536,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] J. **Draining:** the pump empties flooded caves and rooms under water, but only water that is closed in.
 - [x] K. **Asteroid Catcher:** a huge funnel in the Asteroid Belt that pulls rocks in with a beam and grinds them up, for metal, ice or star crystals without end.
 - [x] L. **Salt flats:** white plains in dry lands with pools of brine. Salt keeps the heat in a Solar Tower for the night, and an evaporator works twice as fast on it.
+- [x] M. **Potions:** a Brewing Vat that does whole recipes by the bucket, potions in pipes and tanks, tipped arrows, and a Vaporizer that keeps an effect in the air.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

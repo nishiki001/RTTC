@@ -3,6 +3,8 @@ package io.github.nishiki001.rttc.machine;
 import io.github.nishiki001.rttc.RTTC;
 import io.netty.buffer.ByteBuf;
 import java.util.List;
+import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
@@ -11,14 +13,24 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.world.level.material.Fluid;
+import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 /** What a {@link PanelMenu} shows at the moment. Levels are in pixels. */
 public record PanelPayload(int containerId, Component status, List<Gauge> gauges, List<Graph> graphs, int progress, List<Component> buttons) implements CustomPacketPayload {
-    public record Gauge(Panel.Look look, Fluid fluid, int level, Component text) {
+    /** data colours a potion. Not a FluidStack, because two of the same aren't equal, and then it would be sent all the time. */
+    public record Gauge(Panel.Look look, Holder<Fluid> fluid, DataComponentPatch data, int level, Component text) {
         private static final StreamCodec<RegistryFriendlyByteBuf, Gauge> CODEC = StreamCodec.composite(NeoForgeStreamCodecs.enumCodec(Panel.Look.class), Gauge::look,
-                ByteBufCodecs.registry(Registries.FLUID), Gauge::fluid, ByteBufCodecs.VAR_INT, Gauge::level, ComponentSerialization.TRUSTED_STREAM_CODEC, Gauge::text, Gauge::new);
+                ByteBufCodecs.holderRegistry(Registries.FLUID), Gauge::fluid, DataComponentPatch.STREAM_CODEC, Gauge::data, ByteBufCodecs.VAR_INT, Gauge::level, ComponentSerialization.TRUSTED_STREAM_CODEC, Gauge::text, Gauge::new);
+
+        Gauge(Panel.Look look, FluidStack fluid, int level, Component text) {
+            this(look, fluid.getFluidHolder(), fluid.getComponentsPatch(), level, text);
+        }
+
+        public FluidStack stack() {
+            return new FluidStack(this.fluid, 1, this.data);
+        }
     }
 
     /** mark is -1 without a red line. */

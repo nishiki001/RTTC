@@ -1236,6 +1236,50 @@ def engraver(x, y):
 
 front("engraver_front", engraver)
 
+VAT = """
+....kkkkkk....
+...kCCccccd...
+..kgggggggggk.
+.kgwggggggggk.
+.kgwgggggbggk.
+.kgwppppppppk.
+.kgPppbpppppk.
+.kgpppppPbppk.
+.kgpbppppppDk.
+..kpppPpppDk..
+...kccccccd...
+....kkkkkk...."""
+
+
+def vat(x, y):
+    """A round glass with a potion that bubbles."""
+    lines = VAT.strip("\n").split("\n")
+    c = lines[y - 2][x - 1] if 2 <= y <= 13 and 1 <= x <= 14 else "."
+    return {"k": (30, 30, 36), "C": shade(COPPER, 0.9), "c": shade(COPPER, 0.55), "d": shade(COPPER, 0.2), "g": (96, 116, 128), "w": (214, 232, 238), "b": (250, 196, 240), "P": (226, 104, 206), "p": (178, 52, 160),
+            "D": (120, 26, 112)}.get(c)
+
+
+front("brewing_vat_front", vat)
+
+
+def vaporizer(on):
+    """Slots, and out of them comes what is inside."""
+    def pixel(x, y):
+        if not 2 <= x <= 13 or not 3 <= y <= 12:
+            return None
+        if x in (2, 13) or y in (3, 12):
+            return (30, 30, 36)
+        if y % 3 == 0:
+            return shade(STEEL, 0.85)
+        if y % 3 == 1:
+            return shade(STEEL, 0.45)
+        return ((250, 196, 240) if (x * 5 + y) % 4 == 0 else (178, 52, 160)) if on else (44, 40, 52)
+    return pixel
+
+
+front("vaporizer", vaporizer(False))
+front("vaporizer_on", vaporizer(True))
+
 
 def funnel(x, y):
     """Into the dark."""

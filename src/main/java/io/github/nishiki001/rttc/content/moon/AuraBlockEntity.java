@@ -43,7 +43,7 @@ public abstract class AuraBlockEntity extends ElectricBlockEntity implements Des
         }
     }
 
-    void second(ServerLevel level, boolean needed) {
+    protected void second(ServerLevel level, boolean needed) {
         boolean works = needed && this.energy.energy() >= this.watts;
         if (works) {
             this.energy.use(this.watts);

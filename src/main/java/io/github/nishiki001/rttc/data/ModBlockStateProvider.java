@@ -455,6 +455,9 @@ public class ModBlockStateProvider extends BlockStateProvider {
         horizontalBlock(ModBlocks.MONSTER_MACHINE.get(), state -> monsters);
         ModelFile engraver = electricMachine("engraver", "engraver_front");
         horizontalBlock(ModBlocks.ENGRAVER.get(), state -> engraver);
+        ModelFile vat = electricMachine("brewing_vat", "brewing_vat_front");
+        horizontalBlock(ModBlocks.BREWING_VAT.get(), state -> vat);
+        auraBlock(ModBlocks.VAPORIZER);
         phonograph();
         livestock();
         bees();

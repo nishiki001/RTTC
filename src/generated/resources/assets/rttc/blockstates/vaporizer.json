@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "rttc:block/vaporizer"
+    },
+    "lit=true": {
+      "model": "rttc:block/vaporizer_on"
+    }
+  }
+}

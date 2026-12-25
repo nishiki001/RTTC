@@ -33,7 +33,7 @@ public final class PanelTests {
     private static final String EMPTY = "empty";
     private static final BlockPos AT = new BlockPos(3, 2, 3);
     /** What the smallest window that Minecraft allows can show. */
-    private static final int HIGHEST = 240;
+    private static final int HIGHEST = 240, WIDEST = 320;
 
     private PanelTests() {}
 
@@ -56,8 +56,8 @@ public final class PanelTests {
             found++;
             h.setBlock(AT, block);
             PanelMenu menu = open(player, h.getBlockEntity(AT));
-            h.assertTrue(menu.gauges + menu.graphs + menu.ownSlots > 0 && menu.gaugesX >= 4 && (menu.graphs == 0 || menu.graphX(menu.graphs - 1) + PanelMenu.GRAPH_W + 4 <= PanelMenu.WIDTH) && menu.imageHeight <= HIGHEST, block + " doesn't fit: " + menu.gaugesX + ", " + menu.imageHeight);
-            menu.slots.forEach(slot -> h.assertTrue(slot.x >= 4 && slot.x + 20 <= PanelMenu.WIDTH, block + " has a slot outside"));
+            h.assertTrue(menu.gauges + menu.graphs + menu.ownSlots > 0 && menu.gaugesX >= 4 && (menu.graphs == 0 || menu.graphX(menu.graphs - 1) + PanelMenu.GRAPH_W + 4 <= menu.imageWidth) && menu.imageWidth <= WIDEST && menu.imageHeight <= HIGHEST, block + " doesn't fit: " + menu.gaugesX + ", " + menu.imageHeight);
+            menu.slots.forEach(slot -> h.assertTrue(slot.x >= 4 && slot.x + 20 <= menu.imageWidth, block + " has a slot outside"));
             PanelPayload now = menu.read();
             RegistryFriendlyByteBuf buffer = new RegistryFriendlyByteBuf(Unpooled.buffer(), h.getLevel().registryAccess(), ConnectionType.NEOFORGE);
             PanelPayload.CODEC.encode(buffer, now);

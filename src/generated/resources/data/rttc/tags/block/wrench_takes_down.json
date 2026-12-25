@@ -65,6 +65,8 @@
     "rttc:monster_machine",
     "rttc:experience_drain",
     "rttc:engraver",
+    "rttc:brewing_vat",
+    "rttc:vaporizer",
     "rttc:neon_sign",
     "rttc:sky_sign",
     "rttc:robot_arm",

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:brewing_stand"
+    },
+    "C": {
+      "item": "rttc:circuit"
+    },
+    "G": {
+      "tag": "c:glass_blocks"
+    },
+    "M": {
+      "item": "rttc:machine_casing"
+    },
+    "P": {
+      "tag": "c:plates/iron"
+    }
+  },
+  "pattern": [
+    "GBG",
+    "CMC",
+    "PPP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:brewing_vat"
+  }
+}

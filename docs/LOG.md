@@ -913,3 +913,9 @@ Since Anton asked for machines, biomes, materials and mechanics instead of vehic
 - **What:** a third job: worn tools, weapons and armour become as good as new with liquid experience. Nothing in the mod could repair gear before.
 - **How to get it:** the button on the Engraver's screen.
 - **Tried in the game:** a diamond pickaxe on its screen. Not yet: armour from other mods.
+
+### Potions by the bucket
+- **What:** the Brewing Vat does a whole recipe by itself, up to four ingredients in a row, and makes four bottles out of one of each. The Vaporizer puts a potion in the air of a room.
+- **Also:** potions flow through pipes and stand in tanks with their own colour; bottles and tipped arrows are filled in the vat; the Vaporizer can be for everybody, only for players or only for monsters.
+- **How to get it:** a brewing stand, circuits and iron plates.
+- **Tried in the game:** a vat with a pipe to a Vaporizer: swiftness on the player and three zombies, potions in glass tanks, both screens. Not yet: a whole brewing round by hand with cables, potions of other mods.

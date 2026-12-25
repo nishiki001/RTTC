@@ -17,9 +17,8 @@ import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.inventory.Slot;
-import net.minecraft.world.level.material.Fluid;
-import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
+import net.neoforged.neoforge.fluids.FluidStack;
 
 /** Of every {@link io.github.nishiki001.rttc.machine.Panelled} machine. Drawn from parts, by scripts/art/electric.py. */
 public class PanelScreen extends MachineScreen<PanelMenu> {
@@ -36,7 +35,7 @@ public class PanelScreen extends MachineScreen<PanelMenu> {
 
     public PanelScreen(PanelMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title, BACKGROUND);
-        this.imageWidth = PanelMenu.WIDTH;
+        this.imageWidth = menu.imageWidth;
         this.imageHeight = menu.imageHeight;
     }
 
@@ -122,7 +121,7 @@ public class PanelScreen extends MachineScreen<PanelMenu> {
             if (shown != null) {
                 PanelPayload.Gauge gauge = shown.gauges().get(i);
                 if (gauge.look() == Panel.Look.FLUID) {
-                    fluid(g, gauge.fluid(), left, top + PanelMenu.GAUGE_H, gauge.level());
+                    fluid(g, gauge.stack(), left, top + PanelMenu.GAUGE_H, gauge.level());
                 } else {
                     gauge(g, gauge.look() == Panel.Look.ENERGY ? ENERGY : gauge.look() == Panel.Look.HEAT ? HEAT : SHAFT, gaugeX(i), GAUGE_Y, PanelMenu.GAUGE_W, PanelMenu.GAUGE_H,
                             (float) gauge.level() / PanelMenu.GAUGE_H);
@@ -146,13 +145,13 @@ public class PanelScreen extends MachineScreen<PanelMenu> {
     }
 
     /** Its own texture, stacked up from the bottom. */
-    private void fluid(GuiGraphics g, Fluid fluid, int x, int bottom, int height) {
-        if (fluid == Fluids.EMPTY || height <= 0) {
+    private void fluid(GuiGraphics g, FluidStack fluid, int x, int bottom, int height) {
+        if (fluid.isEmpty() || height <= 0) {
             return;
         }
-        IClientFluidTypeExtensions look = IClientFluidTypeExtensions.of(fluid);
-        TextureAtlasSprite sprite = this.minecraft.getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(look.getStillTexture());
-        int tint = look.getTintColor();
+        IClientFluidTypeExtensions look = IClientFluidTypeExtensions.of(fluid.getFluid());
+        TextureAtlasSprite sprite = this.minecraft.getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(look.getStillTexture(fluid));
+        int tint = look.getTintColor(fluid);
         g.enableScissor(x, bottom - height, x + PanelMenu.GAUGE_W, bottom);
         for (int up = 16; up < height + 16; up += 16) {
             g.blit(x, bottom - up, 0, 16, 16, sprite, FastColor.ARGB32.red(tint) / 255F, FastColor.ARGB32.green(tint) / 255F, FastColor.ARGB32.blue(tint) / 255F, 1);

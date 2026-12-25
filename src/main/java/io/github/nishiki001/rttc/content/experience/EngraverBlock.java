@@ -16,7 +16,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 
-/** Makes monsters out of what they drop. A redstone signal stops it. */
+/** Works with liquid experience. A redstone signal stops it. */
 public class EngraverBlock extends FacingElectricBlock {
     public EngraverBlock(Properties properties) {
         super(properties);

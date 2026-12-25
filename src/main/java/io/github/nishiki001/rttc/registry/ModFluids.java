@@ -1,13 +1,16 @@
 package io.github.nishiki001.rttc.registry;
 
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.content.potion.PotionFluid;
 import java.util.function.Supplier;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.neoforge.fluids.BaseFlowingFluid;
+import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
@@ -27,6 +30,14 @@ public final class ModFluids {
     public static final DeferredHolder<Fluid, FlowingFluid> HELIUM = piped("helium", -800, 100, 300);
     /** Out of the cooling tower, for steam turbines. */
     public static final DeferredHolder<Fluid, FlowingFluid> COOLING_WATER = piped("cooling_water", 1000, 1000, 285);
+
+    /** Out of the brewing vat. What is in it is a component of the stack, as with a bottle. */
+    public static final DeferredHolder<Fluid, FlowingFluid> POTION = piped("potion", () -> new FluidType(properties(1000, 1000, 300)) {
+        @Override
+        public Component getDescription(FluidStack fluid) {
+            return PotionFluid.name(PotionFluid.contents(fluid));
+        }
+    });
 
     /** Out of the coke oven. Thick: it flows slowly and not far. */
     public static final Liquid CREOSOTE = new Liquid("creosote", 1100, 3000, 15, 2, MapColor.COLOR_BROWN);
@@ -52,8 +63,15 @@ public final class ModFluids {
 
     /** A flowing one is never used, but a fluid has to have it. */
     private static DeferredHolder<Fluid, FlowingFluid> piped(String name, int density, int viscosity, int kelvin) {
-        Holder<FluidType> type = ModRegistries.FLUID_TYPES.register(name,
-                () -> new FluidType(FluidType.Properties.create().density(density).viscosity(viscosity).temperature(kelvin).canSwim(false).canDrown(false).canPushEntity(false)));
+        return piped(name, () -> new FluidType(properties(density, viscosity, kelvin)));
+    }
+
+    private static FluidType.Properties properties(int density, int viscosity, int kelvin) {
+        return FluidType.Properties.create().density(density).viscosity(viscosity).temperature(kelvin).canSwim(false).canDrown(false).canPushEntity(false);
+    }
+
+    private static DeferredHolder<Fluid, FlowingFluid> piped(String name, Supplier<FluidType> kind) {
+        Holder<FluidType> type = ModRegistries.FLUID_TYPES.register(name, kind);
         Supplier<Fluid> still = DeferredHolder.create(Registries.FLUID, RTTC.id(name)), flowing = DeferredHolder.create(Registries.FLUID, RTTC.id("flowing_" + name));
         Supplier<BaseFlowingFluid.Properties> properties = () -> new BaseFlowingFluid.Properties(type::value, still, flowing);
         ModRegistries.FLUIDS.register("flowing_" + name, () -> new BaseFlowingFluid.Flowing(properties.get()));

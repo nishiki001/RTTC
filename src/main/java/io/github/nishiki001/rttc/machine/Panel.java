@@ -17,7 +17,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.material.Fluid;
-import net.minecraft.world.level.material.Fluids;
+import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import net.neoforged.neoforge.items.IItemHandlerModifiable;
@@ -27,7 +27,7 @@ import net.neoforged.neoforge.items.wrapper.InvWrapper;
 public final class Panel {
     public enum Look { ENERGY, HEAT, SHAFT, FLUID }
 
-    record Gauge(Look look, DoubleSupplier level, Supplier<? extends Fluid> fluid, Supplier<Component> text) {}
+    record Gauge(Look look, DoubleSupplier level, Supplier<FluidStack> fluid, Supplier<Component> text) {}
 
     /**
      * What a graph shows now: a few characters in its corner, a tooltip, a height for a red line or -1, and its lines. Heights go from 0 to 1.
@@ -57,17 +57,21 @@ public final class Panel {
 
     /** level goes from 0 to 1; text is for the tooltip. */
     public Panel gauge(Look look, DoubleSupplier level, Supplier<Component> text) {
-        this.gauges.add(new Gauge(look, level, () -> Fluids.EMPTY, text));
+        this.gauges.add(new Gauge(look, level, () -> FluidStack.EMPTY, text));
         return this;
     }
 
     public Panel fluid(Supplier<? extends Fluid> fluid, DoubleSupplier level, Supplier<Component> text) {
+        return stack(() -> new FluidStack(fluid.get(), 1), level, text);
+    }
+
+    private Panel stack(Supplier<FluidStack> fluid, DoubleSupplier level, Supplier<Component> text) {
         this.gauges.add(new Gauge(Look.FLUID, level, fluid, text));
         return this;
     }
 
     public Panel tank(FluidTank tank) {
-        return fluid(() -> tank.getFluid().getFluid(), () -> tank.getCapacity() == 0 ? 0 : tank.getFluidAmount() / (double) tank.getCapacity(),
+        return stack(() -> tank.isEmpty() ? FluidStack.EMPTY : tank.getFluid().copyWithAmount(1), () -> tank.getCapacity() == 0 ? 0 : tank.getFluidAmount() / (double) tank.getCapacity(),
                 () -> Component.translatable("gui.rttc.panel.tank", tank.isEmpty() ? Component.translatable("gui.rttc.panel.empty") : tank.getFluid().getHoverName(),
                         String.format(Locale.ROOT, "%.1f", tank.getFluidAmount() / (float) FluidType.BUCKET_VOLUME), tank.getCapacity() / FluidType.BUCKET_VOLUME));
     }

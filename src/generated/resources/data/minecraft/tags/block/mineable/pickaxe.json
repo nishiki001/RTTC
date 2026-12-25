@@ -6,6 +6,8 @@
     "rttc:cooling_tower",
     "rttc:evaporator",
     "rttc:engraver",
+    "rttc:brewing_vat",
+    "rttc:vaporizer",
     "rttc:solar_tower",
     "rttc:heliostat",
     "rttc:quantum_storage",
