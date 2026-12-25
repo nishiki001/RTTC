@@ -384,6 +384,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.ELECTROLYSIS_HALL.get());
         dropSelf(ModBlocks.LEACHING_PLANT.get());
         dropSelf(ModBlocks.CRYSTAL_VAT.get());
+        dropSelf(ModBlocks.TREMOR_FERN.get());
         dropSelf(ModBlocks.ATMOSPHERE_SPIRE.get());
         dropSelf(ModBlocks.INDUCTION_SPIRE.get());
         dropSelf(ModBlocks.ASTEROID_CATCHER.get());

@@ -125,6 +125,7 @@ import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.PipeBlock;
+import net.minecraft.world.level.block.SculkSensorBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -134,6 +135,7 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.block.state.properties.RailShape;
+import net.minecraft.world.level.block.state.properties.SculkSensorPhase;
 import net.neoforged.neoforge.client.model.generators.BlockModelBuilder;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
 import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
@@ -162,6 +164,9 @@ public class ModBlockStateProvider extends BlockStateProvider {
         crucible(ModBlocks.STEAM_CRUCIBLE.get(), "steam_crucible", "encased_adobe_bricks");
         crucibleLining();
         crop(ModBlocks.COFFEE_PLANT.get(), "coffee_plant", CoffeeBlock.AGE, 0, 0, 1, 1, 2, 2, 2, 3);
+        ModelFile fern = models().cross("tremor_fern", modLoc("block/tremor_fern")).renderType("cutout"), folded = models().cross("tremor_fern_folded", modLoc("block/tremor_fern_folded")).renderType("cutout");
+        getVariantBuilder(ModBlocks.TREMOR_FERN.get()).forAllStatesExcept(state -> ConfiguredModel.builder().modelFile(SculkSensorBlock.getPhase(state) == SculkSensorPhase.ACTIVE ? folded : fern).build(),
+                SculkSensorBlock.POWER, SculkSensorBlock.WATERLOGGED);
         getVariantBuilder(ModBlocks.TEA_BUSH.get()).forAllStates(state -> {
             String stage = "tea_bush_stage" + state.getValue(TeaBushBlock.AGE);
             return ConfiguredModel.builder().modelFile(models().cross(stage, modLoc("block/" + stage)).renderType("cutout")).build();

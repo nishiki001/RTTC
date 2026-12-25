@@ -62,6 +62,18 @@ count. Its answer comes after a tenth of a second.
 - If you turn it early, only the sand that has already run down runs back.
 - A **comparator** sees how much sand is still at the top. The sand also runs while you are far away.
 
+## Tremor Fern
+
+![Both have felt the snowball, and the redstone lights up](images/tremor_fern.png)
+
+**A plant that feels footsteps.** It grows in small groups in **jungles**, also in Classic worlds. When something stirs within **8 blocks**, it folds up for a moment and gives a **redstone signal**, stronger the closer it was. It needs no power.
+
+- It feels steps, doors, chests, broken and placed blocks, minecarts, arrows that hit, and much more. It is exactly what a sculk sensor feels.
+- **Whoever sneaks isn't felt**, and a block of **wool** in between swallows everything.
+- A **comparator** beside it tells what it was: 1 for a step, 10 for a door that opens, 12 for a broken block, 13 for a placed one.
+- Break it to take it along, and plant it on grass or dirt. **Bone meal** makes one more.
+- For a door that opens by itself, lamps that go on where you walk, or an [alarm](Control-Room.md) at the back door. A [Radar](Defence.md#radar) reaches further, but sees only monsters.
+
 ## Ideas
 
 - A clock set to 5 seconds before a [steam cannon](Steam.md#steam-cannon) keeps it firing.

@@ -579,7 +579,14 @@ Ideas talked over with Gemini. Dropped: gas vents in the Nether (gas in caves do
 - [x] A. **Dredge:** a ladder of buckets on shafts, for clay, sand and gravel out of a river, and small finds out of the sea.
 - [x] B. **Crystal Vat:** quartz, amethyst and Moon Crystals grow by themselves out of Moon Rock, so that Moon Rock is good for something.
 - [x] C. **A charge for under water** (Sealed Charge): out of tar and saltpetre. TNT does nothing there.
-- [ ] D. Maybe a Sun Tube that leads daylight down into caves, for crops and evaporators.
+- D. Sun Tube: dropped. A shaft with glass on top leads daylight down as far as one likes, without anything of ours. A Salvage Furnace: dropped, the Recycler is there.
+
+### R34 Places with a reason (2026-12-25)
+Ideas talked over with Gemini. Dropped: frozen gas in the snow (gas in caves does that already), a mycelium that turns waste into something useful (the Fermenter does).
+- [x] A. **Tremor Fern** in the jungle: feels footsteps and gives a redstone signal. Classic worlds have no sculk.
+- [ ] B. **A wheel in the lava sea** of the Nether: power on shafts where there is neither water nor wind.
+- [ ] C. **Updrafts** in the windswept hills: a hang glider climbs there, and wind turbines make more.
+- [ ] D. **Helium for the Force Field Projector:** holds even the Wither.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

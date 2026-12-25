@@ -1086,3 +1086,9 @@ Since Anton asked for machines, biomes, materials and mechanics instead of vehic
 - **Also:** lava doesn't light it. A use for tar and saltpetre.
 - **How to get it:** Industrial TNT, a tar bucket and saltpetre make 4.
 - **Tried in the game:** in a basin with 4 blocks of water over stone and ores: a hole 8 blocks wide and 3 deep, full of water. Not yet: in a lake of lava.
+
+### Tremor Fern
+- **What:** a jungle plant that folds up when something stirs within 8 blocks, and gives a redstone signal. No power needed.
+- **Also:** wool muffles it, sneaking fools it, a comparator tells what it was, bone meal makes more.
+- **How to get it:** look for pink tips in a jungle.
+- **Tried in the game:** a snowball that lands next to them folds two ferns, and the redstone lights up; a group as it grows in the wild. Not yet: a real walk through a jungle.

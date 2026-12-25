@@ -1220,6 +1220,8 @@ public class ModLanguageProvider extends LanguageProvider {
         add("item.rttc.cup", "Cup");
         add("item.rttc.coffee", "Coffee");
         add("block.rttc.tea_bush", "Tea Bush");
+        add("block.rttc.tremor_fern", "Tremor Fern");
+        add("jei.rttc.tremor_fern", "Grows in jungles. Folds up when it feels a footstep, a door or a broken block within 8 blocks, and gives a redstone signal, stronger the closer it was. Wool swallows it, and whoever sneaks isn't felt. Bone meal makes one more.");
         add("item.rttc.tea_leaves", "Tea Leaves");
         add("item.rttc.dried_tea", "Dried Tea");
         add("item.rttc.cider", "Cider");

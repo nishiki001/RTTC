@@ -180,6 +180,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         simpleBlockItem(ModBlocks.KEYPAD.get());
         basicItem(ModItems.STEEL_DOOR.get());
         withExistingParent("steel_trapdoor", modLoc("block/steel_trapdoor_bottom"));
+        withExistingParent("tremor_fern", "item/generated").texture("layer0", modLoc("block/tremor_fern"));
         withExistingParent("road_parking", "item/generated").texture("layer0", modLoc("block/road_parking"));
         withExistingParent("road_crossing", "item/generated").texture("layer0", modLoc("block/road_crossing"));
         withExistingParent("road_arrow", "item/generated").texture("layer0", modLoc("block/road_arrow"));

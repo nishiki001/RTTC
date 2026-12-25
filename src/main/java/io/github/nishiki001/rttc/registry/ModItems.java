@@ -294,6 +294,7 @@ public final class ModItems {
     public static final DeferredItem<Item> CUP = ModRegistries.ITEMS.registerSimpleItem("cup");
     public static final DeferredItem<CoffeeItem> COFFEE = ModRegistries.ITEMS.registerItem("coffee", p -> new CoffeeItem(p.stacksTo(16).food(new FoodProperties.Builder().nutrition(1).saturationModifier(0.1F).alwaysEdible().usingConvertsTo(CUP).build())));
     /** They are what the bush is planted from, too. */
+    public static final DeferredItem<BlockItem> TREMOR_FERN = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.TREMOR_FERN);
     public static final DeferredItem<ItemNameBlockItem> TEA_LEAVES = ModRegistries.ITEMS.register("tea_leaves", () -> new ItemNameBlockItem(ModBlocks.TEA_BUSH.get(), new Item.Properties()));
     public static final DeferredItem<Item> DRIED_TEA = ModRegistries.ITEMS.registerSimpleItem("dried_tea");
     public static final DeferredItem<TeaItem> TEA = tea("tea", 0xAC5C18);

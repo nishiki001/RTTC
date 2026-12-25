@@ -78,6 +78,7 @@ import io.github.nishiki001.rttc.content.factory.NeonSignBlockEntity;
 import io.github.nishiki001.rttc.content.factory.ShowcaseBlockEntity;
 import io.github.nishiki001.rttc.content.factory.SkySignBlockEntity;
 import io.github.nishiki001.rttc.content.farming.SprinklerBlockEntity;
+import io.github.nishiki001.rttc.content.fern.TremorFernBlockEntity;
 import io.github.nishiki001.rttc.content.field.ProjectorBlockEntity;
 import io.github.nishiki001.rttc.content.fluid.FloodGateBlockEntity;
 import io.github.nishiki001.rttc.content.fluid.TankBlockEntity;
@@ -404,6 +405,8 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(ParticleColliderBlockEntity::new, ModBlocks.PARTICLE_COLLIDER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RadioTelescopeBlockEntity>> RADIO_TELESCOPE = ModRegistries.BLOCK_ENTITY_TYPES.register("radio_telescope",
             () -> BlockEntityType.Builder.of(RadioTelescopeBlockEntity::new, ModBlocks.RADIO_TELESCOPE.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TremorFernBlockEntity>> TREMOR_FERN = ModRegistries.BLOCK_ENTITY_TYPES.register("tremor_fern",
+            () -> BlockEntityType.Builder.of(TremorFernBlockEntity::new, ModBlocks.TREMOR_FERN.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CrystalVatBlockEntity>> CRYSTAL_VAT = ModRegistries.BLOCK_ENTITY_TYPES.register("crystal_vat",
             () -> BlockEntityType.Builder.of(CrystalVatBlockEntity::new, ModBlocks.CRYSTAL_VAT.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LeachingPlantBlockEntity>> LEACHING_PLANT = ModRegistries.BLOCK_ENTITY_TYPES.register("leaching_plant",
