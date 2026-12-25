@@ -1446,6 +1446,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_iron_plate", has(ModTags.IRON_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.LIGHTNING_TOWER).pattern("SOS").pattern("OAO").pattern("SCS").define('S', ModTags.STEEL_PLATES).define('O', ModItems.COPPER_COIL).define('A', ModItems.ACCUMULATOR).define('C', ModBlocks.MACHINE_CASING)
                 .unlockedBy("has_accumulator", has(ModItems.ACCUMULATOR)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.BRAZIER).pattern("BSB").pattern("PPP").pattern(" P ").define('B', Items.IRON_BARS).define('S', ModItems.SULPHUR)
+                .define('P', ModTags.IRON_PLATES).unlockedBy("has_sulphur", has(ModItems.SULPHUR)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.RELAY, 2).pattern(" E ").pattern("CMC").pattern(" E ").define('E', Tags.Items.ENDER_PEARLS).define('C', ModItems.CIRCUIT)
                 .define('M', ModBlocks.MACHINE_CASING).unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.THERMOPILE).pattern("CIC").pattern("IOI").pattern("CIC").define('C', ModTags.COPPER_PLATES).define('I', ModTags.IRON_PLATES).define('O', ModItems.COPPER_COIL)

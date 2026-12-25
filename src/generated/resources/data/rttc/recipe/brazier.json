@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:iron_bars"
+    },
+    "P": {
+      "tag": "c:plates/iron"
+    },
+    "S": {
+      "item": "rttc:sulphur"
+    }
+  },
+  "pattern": [
+    "BSB",
+    "PPP",
+    " P "
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:brazier"
+  }
+}

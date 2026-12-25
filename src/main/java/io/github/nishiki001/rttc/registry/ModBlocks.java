@@ -292,6 +292,7 @@ import io.github.nishiki001.rttc.content.toy.ToyRailsBlock;
 import io.github.nishiki001.rttc.content.trade.TradingPostBlock;
 import io.github.nishiki001.rttc.content.tube.PassengerTubeBlock;
 import io.github.nishiki001.rttc.content.village.DraftingTableBlock;
+import io.github.nishiki001.rttc.content.ward.BrazierBlock;
 import io.github.nishiki001.rttc.content.weather.WeatherStationBlock;
 import io.github.nishiki001.rttc.content.weight.EscapementBlock;
 import io.github.nishiki001.rttc.content.weight.WeightDrumBlock;
@@ -574,6 +575,7 @@ public final class ModBlocks {
     public static final DeferredBlock<DartBoardBlock> DART_BOARD = ModRegistries.BLOCKS.register("dart_board", () -> new DartBoardBlock(treatedWood().strength(1).noOcclusion().pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<GalleryBlock> GALLERY = ModRegistries.BLOCKS.register("gallery", () -> new GalleryBlock(treatedWood().strength(1)));
     public static final DeferredBlock<LighthouseBlock> LIGHTHOUSE = ModRegistries.BLOCKS.register("lighthouse", () -> new LighthouseBlock(sheetMetal().noOcclusion().lightLevel(state -> state.getValue(LighthouseBlock.LIT) ? 15 : 0)));
+    public static final DeferredBlock<BrazierBlock> BRAZIER = ModRegistries.BLOCKS.register("brazier", () -> new BrazierBlock(sheetMetal().noOcclusion().lightLevel(state -> state.getValue(BrazierBlock.LIT) ? BrazierBlock.LIGHT : 0)));
     public static final DeferredBlock<StreetLampBlock> STREET_LAMP = ModRegistries.BLOCKS.register("street_lamp", () -> new StreetLampBlock(sheetMetal().noOcclusion().lightLevel(state -> state.getValue(StreetLampBlock.LIT) ? StreetLampBlock.LIGHT : 0)));
     public static final DeferredBlock<TelescopeBlock> TELESCOPE = ModRegistries.BLOCKS.register("telescope", () -> new TelescopeBlock(treatedWood().strength(1).noOcclusion()));
     public static final DeferredBlock<PeriscopeBlock> PERISCOPE = ModRegistries.BLOCKS.register("periscope", () -> new PeriscopeBlock(electricMachine().strength(1.5F).noOcclusion()));

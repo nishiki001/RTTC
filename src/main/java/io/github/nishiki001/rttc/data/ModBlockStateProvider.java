@@ -86,6 +86,7 @@ import io.github.nishiki001.rttc.content.steam.CalliopeBlock;
 import io.github.nishiki001.rttc.content.steam.SteamCannonBlock;
 import io.github.nishiki001.rttc.content.telescope.PeriscopeTubeBlock;
 import io.github.nishiki001.rttc.content.toy.ToyRailsBlock;
+import io.github.nishiki001.rttc.content.ward.BrazierBlock;
 import io.github.nishiki001.rttc.content.wood.ParquetPattern;
 import io.github.nishiki001.rttc.content.wood.TableBlock;
 import io.github.nishiki001.rttc.content.wood.TwoWoodsBlock;
@@ -4683,6 +4684,32 @@ public class ModBlockStateProvider extends BlockStateProvider {
         }
     }
 
+    /** A bowl on a foot, with a blue flame in it. */
+    private void brazier() {
+        ModelFile[] models = new ModelFile[2];
+        for (int lit = 0; lit < 2; lit++) {
+            BlockModelBuilder model = models().withExistingParent(lit == 1 ? "brazier_lit" : "brazier", mcLoc("block/block")).texture("particle", mcLoc("block/anvil")).texture("iron", mcLoc("block/anvil"))
+                    .texture("inside", mcLoc(lit == 1 ? "block/magma" : "block/coal_block")).renderType("cutout");
+            model.element().from(4, 0, 4).to(12, 2, 12).allFaces((side, face) -> face.texture("#iron")).end();
+            model.element().from(6.5F, 2, 6.5F).to(9.5F, 7, 9.5F).allFaces((side, face) -> face.texture("#iron")).end();
+            model.element().from(3, 7, 3).to(13, 9, 13).allFaces((side, face) -> face.texture("#iron")).end();
+            model.element().from(1, 9, 1).to(15, 12, 3).allFaces((side, face) -> face.texture("#iron")).end();
+            model.element().from(1, 9, 13).to(15, 12, 15).allFaces((side, face) -> face.texture("#iron")).end();
+            model.element().from(1, 9, 3).to(3, 12, 13).allFaces((side, face) -> face.texture("#iron")).end();
+            model.element().from(13, 9, 3).to(15, 12, 13).allFaces((side, face) -> face.texture("#iron")).end();
+            model.element().from(3, 9, 3).to(13, 11, 13).face(Direction.UP).texture("#inside").end().end();
+            if (lit == 1) {
+                model.texture("flame", mcLoc("block/soul_campfire_fire"));
+                for (int turn = -45; turn <= 45; turn += 90) {
+                    model.element().from(1.5F, 10, 8).to(14.5F, 24, 8).shade(false).rotation().origin(8, 8, 8).axis(Direction.Axis.Y).angle(turn).end()
+                            .face(Direction.NORTH).texture("#flame").uvs(0, 0, 16, 16).end().face(Direction.SOUTH).texture("#flame").uvs(0, 0, 16, 16).end().end();
+                }
+            }
+            models[lit] = model;
+        }
+        getVariantBuilder(ModBlocks.BRAZIER.get()).forAllStates(state -> ConfiguredModel.builder().modelFile(models[state.getValue(BrazierBlock.LIT) ? 1 : 0]).build());
+    }
+
     /** Panes as in the game, once for each kind of creature. */
     private void sortingGate() {
         MultiPartBlockStateBuilder builder = getMultipartBuilder(ModBlocks.SORTING_GATE.get());
@@ -4706,6 +4733,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
 
     private void factory() {
         sortingGate();
+        brazier();
         simpleBlock(ModBlocks.HAZARD_BLOCK.get());
         simpleBlock(ModBlocks.FACTORY_WINDOW.get(), models().cubeAll("factory_window", modLoc("block/factory_window")).renderType("cutout"));
         paneBlockWithRenderType(ModBlocks.CHAIN_LINK_FENCE.get(), modLoc("block/chain_link_fence"), modLoc("block/corrugated_iron"), "cutout_mipped");

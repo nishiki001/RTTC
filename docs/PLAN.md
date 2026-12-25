@@ -553,10 +553,10 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] AB. **Relay:** the six sides of a machine again, up to 16 blocks away.
 
 ### R30 Places and habits (2026-12-25)
-The next round of functional things. Six ideas from Gemini's advice, five taken; a sound damper is put aside.
+The next round of functional things. Six ideas from Gemini's advice, four taken; a sound damper is put aside.
 - [x] A. **Dust storms on Mars:** solar panels fade, wind turbines turn, and a weather station warns.
-- [ ] B. **Portal power link:** electricity into the Nether and the End.
-- [ ] C. **Ward Brazier:** no monsters appear in halls and caves around it.
+- [→] B. Portal power link: dropped. An Ender Tank with fuel and a generator do the same already.
+- [x] C. **Brazier:** no monsters appear in halls and caves around it.
 - [ ] D. **Restock:** an empty hand is filled again from the Quantum Storage.
 - [ ] E. **A region in the Asteroid Belt** with a crystal of its own, for charging what you wear without a cable.
 

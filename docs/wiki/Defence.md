@@ -2,6 +2,23 @@
 
 For everybody who doesn't want monsters in their factory. Later there is the [Tesla coil](Electricity.md#1000-volts), too.
 
+## Brazier
+
+| | | |
+|---|---|---|
+| Iron Bars | Sulphur | Iron Bars |
+| Iron Plate | Iron Plate | Iron Plate |
+| | Iron Plate | |
+
+![A brazier with its blue flame](images/brazier.png)
+
+**While it burns, no monster appears by itself within 32 blocks**, in every direction and through walls: in caves, in mines, in dark halls and at night outside. Smells terrible, though.
+
+- It burns **[Sulphur](Electricity.md#sulphur)**, one in **10 minutes**. Right-click it with a stack, or let a hopper or [pipe](Pipes.md) fill it. A full one lasts almost 11 hours.
+- **Redstone puts it out**, and it keeps what is left. So a lever turns your monster farm on and off.
+- Monsters from **spawners** and raids come anyway, and those that walk in from elsewhere aren't kept out. For that, there is the [force field](Electricity.md#force-field-projector).
+- For the land around your house at night, a [lighthouse](Steamboat.md#lighthouse) reaches twice as far, but not into caves.
+
 ## Barbed Wire
 
 **8 Barbed Wire**

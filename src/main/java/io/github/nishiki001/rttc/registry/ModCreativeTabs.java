@@ -152,6 +152,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.LAVA_GENERATOR.get());
                         out.accept(ModItems.THERMOPILE.get());
                         out.accept(ModItems.RELAY.get());
+                        out.accept(ModItems.BRAZIER.get());
                         ModItems.BIOFUEL.forEach(out::accept);
                         ModItems.FUSION.forEach(out::accept);
                         out.accept(ModItems.SUPPLY_FLARE.get());

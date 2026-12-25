@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.content.lighthouse;
 
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.content.ward.SpawnWards;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
@@ -41,17 +42,17 @@ public final class LighthouseTests {
         }).thenWaitUntil(() -> h.assertBlockProperty(AT, LighthouseBlock.LIT, true)).thenExecute(() -> {
             h.assertTrue(lamp.energy.energy() < lamp.energy.capacity(), "should use power");
             h.assertTrue(kept(h, EntityType.HUSK), "no monster in its light");
-            h.assertFalse(Lighthouses.isLit(h.getLevel(), h.absolutePos(AT).east(Lighthouses.RADIUS + 1)), "not that far");
+            h.assertFalse(SpawnWards.isSafe(h.getLevel(), h.absolutePos(AT).east(SpawnWards.LIGHT.radius + 1)), "not that far");
             h.setBlock(GROUND.above(3), Blocks.STONE);
-        }).thenWaitUntil(() -> h.assertFalse(Lighthouses.isLit(h.getLevel(), h.absolutePos(GROUND)), "not under a roof")).thenExecute(() -> {
+        }).thenWaitUntil(() -> h.assertFalse(SpawnWards.isSafe(h.getLevel(), h.absolutePos(GROUND)), "not under a roof")).thenExecute(() -> {
             h.setBlock(GROUND.above(3), Blocks.AIR);
             h.setDayTime(6000);
         }).thenWaitUntil(() -> h.assertBlockProperty(AT, LighthouseBlock.LIT, false)).thenExecute(() -> {
-            h.assertFalse(Lighthouses.isLit(h.getLevel(), h.absolutePos(GROUND)), "not by day");
+            h.assertFalse(SpawnWards.isSafe(h.getLevel(), h.absolutePos(GROUND)), "not by day");
             h.setDayTime(18000);
-        }).thenWaitUntil(() -> h.assertTrue(Lighthouses.isLit(h.getLevel(), h.absolutePos(GROUND)), "again at night")).thenExecute(() -> {
+        }).thenWaitUntil(() -> h.assertTrue(SpawnWards.isSafe(h.getLevel(), h.absolutePos(GROUND)), "again at night")).thenExecute(() -> {
             h.setBlock(AT, Blocks.AIR);
-            h.assertFalse(Lighthouses.isLit(h.getLevel(), h.absolutePos(GROUND)), "gone with the lamp");
+            h.assertFalse(SpawnWards.isSafe(h.getLevel(), h.absolutePos(GROUND)), "gone with the lamp");
             h.getLevel().setDayTime(before);
         }).thenSucceed();
     }

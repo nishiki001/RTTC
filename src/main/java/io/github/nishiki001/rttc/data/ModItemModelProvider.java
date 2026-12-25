@@ -238,6 +238,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         simpleBlockItem(ModBlocks.LAVA_GENERATOR.get());
         simpleBlockItem(ModBlocks.THERMOPILE.get());
         simpleBlockItem(ModBlocks.RELAY.get());
+        withExistingParent("brazier", modLoc("block/brazier_lit"));
         simpleBlockItem(ModBlocks.LIGHTNING_TOWER.get());
         withExistingParent("disco_floor", modLoc("block/disco_floor_0"));
         simpleBlockItem(ModBlocks.ENDER_TANK.get());

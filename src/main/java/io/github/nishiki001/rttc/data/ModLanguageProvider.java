@@ -453,6 +453,11 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.relay.leads", "Leads to: %s at %s, %s, %s");
         add("message.rttc.relay.gone", "Nothing to connect to at %s, %s, %s any more");
         add("jei.rttc.relay", "Has the same six sides as a machine, chest or tank up to 16 blocks away, for pipes, cables, belts and hoppers. Click it with a Linking Tool, then the machine. The top of the relay is the top of the machine, and so on.");
+        add("block.rttc.brazier", "Brazier");
+        add("message.rttc.brazier.on", "No monsters appear within %s blocks, for another %s minutes");
+        add("message.rttc.brazier.empty", "Burns sulphur, and has none");
+        add("message.rttc.brazier.stopped", "Put out by redstone. It has enough for %2$s minutes");
+        add("jei.rttc.brazier", "Burns sulphur, and no monster appears by itself within 32 blocks, in caves and dark halls as well. One sulphur lasts 10 minutes. Hoppers and pipes can fill it, and redstone puts it out.");
         add("block.rttc.force_field_projector", "Force Field Projector");
         add("message.rttc.projector.on", "The force field is up");
         add("message.rttc.projector.off", "Turned off by redstone");

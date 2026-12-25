@@ -7,6 +7,7 @@
     "rttc:melter",
     "rttc:sorting_gate",
     "rttc:relay",
+    "rttc:brazier",
     "rttc:electricity_meter",
     "rttc:wind_turbine",
     "rttc:cooling_tower",

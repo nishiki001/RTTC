@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "rttc:block/brazier"
+    },
+    "lit=true": {
+      "model": "rttc:block/brazier_lit"
+    }
+  }
+}

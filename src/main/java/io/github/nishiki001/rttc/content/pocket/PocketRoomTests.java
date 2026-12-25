@@ -119,8 +119,8 @@ public class PocketRoomTests {
         h.succeed();
     }
 
-    /** Power from a cable outside drives what stands inside, though nobody is there. */
-    @GameTest(template = "empty", batch = "pocket_rooms_run", timeoutTicks = 200)
+    /** Power from a cable outside drives what stands inside, though nobody is there. The chunk loads in real time, while ticks fly by. */
+    @GameTest(template = "empty", batch = "pocket_rooms_run", timeoutTicks = 4000)
     public static void roomRunsWithoutPlayer(GameTestHelper h) {
         PocketRoomBlockEntity block = place(h, AT, null);
         PocketRooms.Room room = block.room();
@@ -131,8 +131,10 @@ public class PocketRoomTests {
         level.setBlockAndUpdate(beside, ModBlocks.COPPER_CABLE.get().defaultBlockState());
         level.setBlockAndUpdate(beside.south(), ModBlocks.ACCUMULATOR.get().defaultBlockState());
         level.setBlockAndUpdate(beside, Block.updateFromNeighbourShapes(level.getBlockState(beside), level, beside));
-        room.keepLoaded(level);
         h.succeedWhen(() -> {
+            if (h.getTick() % 20 == 0) {
+                room.keepLoaded(level); // as the block does
+            }
             h.assertTrue(level.shouldTickBlocksAt(ChunkPos.asLong(beside)), "is loaded");
             h.assertTrue(level.getBlockEntity(beside.south()) instanceof AccumulatorBlockEntity battery && battery.port.available() >= 100, "charges a battery at the port");
         });

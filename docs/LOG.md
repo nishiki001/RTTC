@@ -1010,3 +1010,9 @@ Since Anton asked for machines, biomes, materials and mechanics instead of vehic
 - **Also:** the Lightning Tower gets strikes out of the dust, and the Weather Station warns 2 minutes ahead.
 - **Repaired:** a Lightning Tower on the Moon was struck whenever there was a thunderstorm at home.
 - **Tried in the game:** waited for the first storm on Mars; the weather station warned before it and gave the full signal in it. Not yet: a wind turbine, a Solar Tower and a Lightning Tower through a whole storm, and how the wind sounds.
+
+### Brazier
+- **What:** burns sulphur, and no monster appears by itself within 32 blocks, also in caves and dark halls. One sulphur lasts 10 minutes.
+- **Also:** redstone puts it out, so a lever turns a monster farm on and off.
+- **How to get it:** iron plates, iron bars and a sulphur.
+- **Tried in the game:** a dark hall of 27x27 blocks at night, with the brazier outside behind the wall. 39 monsters came without it, and none with it. Not yet: a real cave, and a monster farm with a lever.

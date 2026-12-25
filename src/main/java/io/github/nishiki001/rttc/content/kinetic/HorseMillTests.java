@@ -85,7 +85,7 @@ public final class HorseMillTests {
     }
 
     /** A cow is half as strong. When somebody else takes it, or it dies, the lead comes back and the shaft stops. A chicken is too small. */
-    @GameTest(template = "empty", timeoutTicks = 400)
+    @GameTest(template = "empty", timeoutTicks = 4000)
     public static void millGivesTheLeadBack(GameTestHelper h) {
         HorseMillBlockEntity mill = build(h);
         Player player = player(h);

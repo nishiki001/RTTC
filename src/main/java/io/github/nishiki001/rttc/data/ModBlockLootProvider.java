@@ -136,6 +136,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.LAVA_GENERATOR.get());
         dropSelf(ModBlocks.THERMOPILE.get());
         dropSelf(ModBlocks.RELAY.get());
+        dropSelf(ModBlocks.BRAZIER.get());
         dropSelf(ModBlocks.LIGHTNING_TOWER.get());
         dropSelf(ModBlocks.DISCO_FLOOR.get());
         dyed(ModBlocks.ENDER_CRATE.get());
