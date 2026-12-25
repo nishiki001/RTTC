@@ -144,6 +144,8 @@ import io.github.nishiki001.rttc.content.gauge.StationClockBlock;
 import io.github.nishiki001.rttc.content.gauge.TowerBellBlock;
 import io.github.nishiki001.rttc.content.geothermal.GeothermalWellBlock;
 import io.github.nishiki001.rttc.content.geothermal.HeatExchangerBlock;
+import io.github.nishiki001.rttc.content.geothermal.SteamHoodBlock;
+import io.github.nishiki001.rttc.content.geothermal.SteamVentBlock;
 import io.github.nishiki001.rttc.content.geothermal.WellPipeBlock;
 import io.github.nishiki001.rttc.content.hologram.HologramTableBlock;
 import io.github.nishiki001.rttc.content.hologram.StarProjectorBlock;
@@ -400,6 +402,11 @@ public final class ModBlocks {
             () -> new LargeBoilerBlock(BoilerTier.BRONZE, steamMachine().lightLevel(s -> s.getValue(LargeBoilerBlock.LIT) ? 13 : 0)));
     public static final DeferredBlock<LargeBoilerBlock> STEEL_BOILER = ModRegistries.BLOCKS.register("steel_boiler",
             () -> new LargeBoilerBlock(BoilerTier.STEEL, electricMachine().lightLevel(s -> s.getValue(LargeBoilerBlock.LIT) ? 13 : 0)));
+    /** Hot springs: the steam comes out of the one, and the other is what the water leaves around the pool. */
+    public static final DeferredBlock<SteamVentBlock> STEAM_VENT = ModRegistries.BLOCKS.register("steam_vent",
+            () -> new SteamVentBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BEDROCK).mapColor(MapColor.SAND).noLootTable()));
+    public static final DeferredBlock<Block> SINTER = ModRegistries.BLOCKS.registerSimpleBlock("sinter", BlockBehaviour.Properties.ofFullCopy(Blocks.SANDSTONE));
+    public static final DeferredBlock<SteamHoodBlock> STEAM_HOOD = ModRegistries.BLOCKS.register("steam_hood", () -> new SteamHoodBlock(steamMachine().noOcclusion()));
     public static final DeferredBlock<SmokestackBlock> SMOKESTACK = ModRegistries.BLOCKS.register("smokestack", () -> new SmokestackBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS).noOcclusion()));
     public static final DeferredBlock<SteamEngineBlock> STEAM_ENGINE = ModRegistries.BLOCKS.register("steam_engine",
             () -> new SteamEngineBlock(steamMachine().noOcclusion()));

@@ -327,7 +327,7 @@ public final class SteamTests {
         build(h, ModBlocks.LARGE_BOILER.get());
         LargeBoilerBlockEntity boiler = h.getBlockEntity(CONTROLLER);
         BlockPos top = CONTROLLER.south().above(3), wall = CONTROLLER.above();
-        h.assertTrue(BoilerBlockEntity.at(h.getLevel(), h.absolutePos(CONTROLLER)) == null, "gives steam only at the top");
+        h.assertTrue(SteamSource.at(h.getLevel(), h.absolutePos(CONTROLLER)) == null, "gives steam only at the top");
         IFluidHandler back = h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(HATCH), Direction.SOUTH);
         IFluidHandler above = h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(top), Direction.UP);
         h.assertTrue(above.fill(new FluidStack(Fluids.WATER, 1000), IFluidHandler.FluidAction.EXECUTE) == 0, "water goes in at the back");

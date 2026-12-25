@@ -486,6 +486,9 @@ public class ModBlockStateProvider extends BlockStateProvider {
         glowingTop(ModBlocks.PROJECTOR.get(), "force_field_projector");
         simpleBlock(ModBlocks.URANIUM_ORE.get());
         simpleBlock(ModBlocks.SULPHUR_ORE.get());
+        simpleBlock(ModBlocks.SINTER.get());
+        simpleBlock(ModBlocks.STEAM_VENT.get());
+        steamHood();
         simpleBlock(ModBlocks.DEEPSLATE_URANIUM_ORE.get());
         simpleBlock(ModBlocks.REACTOR_CASING.get());
         simpleBlock(ModBlocks.REINFORCED_STONE.get());
@@ -3102,6 +3105,15 @@ public class ModBlockStateProvider extends BlockStateProvider {
             flat[on] = model;
         }
         straightRail(ModBlocks.ROUTING_RAIL.get(), state -> "routing_rail", state -> flat[state.getValue(RoutingRailBlock.POWERED) ? 1 : 0]);
+    }
+
+    private void steamHood() {
+        BlockModelBuilder model = part("steam_hood", "bronze_casing");
+        box(model, "#metal", 0, 0, 0, 16, 4, 16);
+        box(model, "#metal", 2, 4, 2, 14, 9, 14);
+        box(model, "#metal", 5, 9, 5, 11, 14, 11);
+        box(model, "#metal", 4, 14, 4, 12, 16, 12);
+        simpleBlock(ModBlocks.STEAM_HOOD.get(), model);
     }
 
     private void whistle() {

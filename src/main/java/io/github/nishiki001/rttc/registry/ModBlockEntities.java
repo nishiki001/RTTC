@@ -94,6 +94,7 @@ import io.github.nishiki001.rttc.content.gauge.TowerBellBlockEntity;
 import io.github.nishiki001.rttc.content.gear.PoweredSuit;
 import io.github.nishiki001.rttc.content.gear.RockDrillItem;
 import io.github.nishiki001.rttc.content.geothermal.GeothermalWellBlockEntity;
+import io.github.nishiki001.rttc.content.geothermal.SteamHoodBlockEntity;
 import io.github.nishiki001.rttc.content.hologram.HologramTableBlockEntity;
 import io.github.nishiki001.rttc.content.hologram.StarProjectorBlockEntity;
 import io.github.nishiki001.rttc.content.swing.SwingBlockEntity;
@@ -262,6 +263,8 @@ public final class ModBlockEntities {
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SmokestackBlockEntity>> SMOKESTACK = ModRegistries.BLOCK_ENTITY_TYPES.register("smokestack",
             () -> BlockEntityType.Builder.of(SmokestackBlockEntity::new, ModBlocks.SMOKESTACK.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SteamHoodBlockEntity>> STEAM_HOOD = ModRegistries.BLOCK_ENTITY_TYPES.register("steam_hood",
+            () -> BlockEntityType.Builder.of(SteamHoodBlockEntity::new, ModBlocks.STEAM_HOOD.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BoilerBlockEntity>> BOILER =
             ModRegistries.BLOCK_ENTITY_TYPES.register("boiler",
                     () -> BlockEntityType.Builder.of(BoilerBlockEntity::new, ModBlocks.BOILER.get()).build(null));
@@ -814,6 +817,7 @@ public final class ModBlockEntities {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, LARGE_BOILER.get(), (boiler, side) -> boiler.fuel);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, BOILER.get(), (boiler, side) -> boiler.water);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, STEAM_ENGINE.get(), (engine, side) -> engine.steamInlet(side));
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, STEAM_HOOD.get(), (hood, side) -> side == Direction.DOWN ? null : hood.outlet);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, PUMP.get(), // holds nothing, but pipes connect to it
                 (pump, side) -> side == Direction.DOWN ? null : EmptyFluidHandler.INSTANCE);
         event.registerBlock(Capabilities.FluidHandler.BLOCK,

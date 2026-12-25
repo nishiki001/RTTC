@@ -854,3 +854,9 @@ Since Anton asked for machines, biomes, materials and mechanics instead of vehic
 - **Also:** ruins in all three, an advancement for the volcano.
 - **How to get it:** fly to Mars and walk 300 to 900 blocks.
 - **Tried in the game:** flew over both on a real Mars. On three seeds the nearest of each was 300 to 850 blocks from the middle. Not yet: walking there in survival, and a Geothermal Well on Mars.
+
+### Hot springs
+- **What:** pools with a steam vent, about one every 300 blocks, and a Steam Hood that turns one into a boiler without fuel.
+- **Also:** the plume can be seen from a distance; Sinter is a new pale stone around the pool; an advancement.
+- **How to get it:** five bronze plates and a Bronze Casing make a hood. Put it on the vent under the middle of the pool.
+- **Tried in the game:** an engine on a hood, the plume, and springs in freshly made land (4 in 1900 chunks of mostly sea and hills, then made half as common again). Not yet: how often they come on real plains.

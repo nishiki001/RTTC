@@ -552,6 +552,13 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.flamethrower.empty", "It needs diesel");
         add("jei.rttc.flamethrower", "Hold right-click for a stream of fire, 8 blocks far. It burns creatures, clears leaves, grass, cobwebs and snow, and melts ice, but never sets the world on fire. Right-click a tank of diesel or biodiesel to fill it.");
         add("block.rttc.whistle", "Steam Whistle");
+        add("block.rttc.steam_vent", "Steam Vent");
+        add("block.rttc.steam_hood", "Steam Hood");
+        add("block.rttc.sinter", "Sinter");
+        add("message.rttc.steam_hood.running", "Catches %s mB of steam a second");
+        add("message.rttc.steam_hood.full", "Full of steam");
+        add("message.rttc.steam_hood.no_vent", "Put it on the vent of a hot spring");
+        add("jei.rttc.steam_hood", "Put it on the Steam Vent under the middle of a hot spring. It gives 200 mB of steam a second, as much as a Boiler, without coal or water. What uses the steam touches the hood or gets it through fluid pipes.");
         add("tooltip.rttc.diving_helmet", "Air for %s:%s");
         add("tooltip.rttc.rock_drill", "%s of %s mB steam");
         add("message.rttc.whistle.no_steam", "It needs steam: put it on a boiler that is more than half full, or on a pipe");

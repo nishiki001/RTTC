@@ -3,14 +3,12 @@ package io.github.nishiki001.rttc.content.steam;
 import io.github.nishiki001.rttc.content.fluid.TankAccess;
 import io.github.nishiki001.rttc.content.gauge.Reading;
 import io.github.nishiki001.rttc.content.pipe.FluidPipeBlock;
-import io.github.nishiki001.rttc.kinetic.KineticNetworks;
 import io.github.nishiki001.rttc.machine.Panel;
 import io.github.nishiki001.rttc.machine.Panelled;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import it.unimi.dsi.fastutil.HashCommon;
 import java.util.Locale;
-import io.github.nishiki001.rttc.machine.Described;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -23,7 +21,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.chunk.LevelChunk;
 import net.neoforged.neoforge.capabilities.BlockCapabilityCache;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -36,7 +33,7 @@ import org.jetbrains.annotations.Nullable;
  * Keeps steam under pressure. The fire only burns while there is room for more, so a boiler whose steam nobody uses costs nothing.
  * It makes enough for two users at once; more of them drain it. A {@link LargeBoilerBlockEntity} is as much as several of them.
  */
-public class BoilerBlockEntity extends BlockEntity implements Panelled, Reading.Source, Described {
+public class BoilerBlockEntity extends BlockEntity implements Panelled, SteamSource {
     /** For a boiler of size 1. Steam is counted in ticks of one user. */
     public static final int FULL = 2000, READY = FULL / 2, STEAM_PER_TICK = 2;
     /** One tick of one user as a fluid, in mB. */
@@ -99,20 +96,18 @@ public class BoilerBlockEntity extends BlockEntity implements Panelled, Reading.
         return this.worldPosition.above();
     }
 
-    /** The small boiler at this place, or null, also if it is so far away that it stands still; never loads anything. */
-    @Nullable
-    public static BoilerBlockEntity at(ServerLevel level, BlockPos pos) {
-        LevelChunk chunk = KineticNetworks.loadedChunk(level, pos);
-        return chunk != null && level.shouldTickBlocksAt(pos)
-                && chunk.getBlockEntity(pos) instanceof BoilerBlockEntity boiler && boiler.size == 1 ? boiler : null;
+    /** Only the small one: a large boiler gives its steam away at the top. */
+    @Override
+    public boolean servesNeighbours() {
+        return this.size == 1;
     }
 
-    /** Whether it has steam to give. Once empty, it first has to build up pressure again, or too many users would only make it stutter. */
+    @Override
     public boolean hasPressure() {
         return this.pressure;
     }
 
-    /** One tick's worth for one user. */
+    @Override
     public boolean takeSteam() {
         if (!this.pressure) {
             return false;

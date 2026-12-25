@@ -19,6 +19,26 @@ Give it water with a bucket (it holds 4) and **coal, charcoal or blocks of coal*
 ![The screen of a large boiler: water, heat, steam and coal](images/boiler_screen.png)
 
 
+## Hot Springs
+
+![A hot spring with a Steam Hood and an engine](images/hot_spring.png)
+
+A round pool with a pale rim of **Sinter**, and a white plume that shoots up now and then. There is about one every 300 blocks, more often on plains than in the hills, and none where it snows. Classic worlds have them as well. Under the middle of the pool is a **Steam Vent**, which nobody can break.
+
+**Steam Hood**
+
+| | | |
+|---|---|---|
+| | Bronze Plate | |
+| Bronze Plate | | Bronze Plate |
+| Bronze Plate | Bronze Casing | Bronze Plate |
+
+Put it on the vent. It gives **200 mB of steam a second, as much as a Boiler, without coal or water**: enough for two steam users, for ever.
+
+- What uses the steam **touches the hood**, or gets it through [fluid pipes](Pipes.md#fluid-pipes). Pipes may start at the top or at any side.
+- Machines that touch it come first. Pipes and [tanks](Tanks.md) get what is above half pressure, as with a boiler.
+- Nobody can carry a vent home. So either you build your workshop at the spring, or you lead the steam to it. For more steam in one place you need boilers, or much later a [Geothermal Well](Nuclear.md#geothermal-well).
+
 ## Large Boilers
 
 ![Large Bronze Boiler](images/structures/large_boiler.png)

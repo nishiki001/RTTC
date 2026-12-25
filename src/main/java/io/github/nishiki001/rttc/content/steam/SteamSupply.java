@@ -24,7 +24,7 @@ public final class SteamSupply {
     /** For pipes. */
     public final IFluidHandler inlet;
     @Nullable
-    private BoilerBlockEntity boiler; // only good for the tick it was found in
+    private SteamSource boiler; // only good for the tick it was found in
     private boolean running;
 
     public SteamSupply(BlockEntity machine) {
@@ -40,7 +40,7 @@ public final class SteamSupply {
 
     /** Every tick, before anything else. */
     public void look(ServerLevel level, BlockPos pos) {
-        this.boiler = this.users == 1 ? BoilerBlockEntity.at(level, pos) : null;
+        this.boiler = this.users == 1 ? SteamSource.at(level, pos) : null;
         this.running = this.boiler != null ? this.boiler.hasPressure()
                 : this.buffer.getFluidAmount() >= (this.running ? this.users * BoilerBlockEntity.MB : this.buffer.getCapacity() / 2); // or too little of it would make it stutter
     }

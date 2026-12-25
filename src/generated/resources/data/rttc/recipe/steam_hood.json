@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "tag": "c:plates/bronze"
+    },
+    "C": {
+      "item": "rttc:bronze_casing"
+    }
+  },
+  "pattern": [
+    " B ",
+    "B B",
+    "BCB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:steam_hood"
+  }
+}

@@ -3,21 +3,32 @@ package io.github.nishiki001.rttc.content.geothermal;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.electric.ElectricTests;
 import io.github.nishiki001.rttc.content.electric.PowerTerminalBlockEntity;
+import io.github.nishiki001.rttc.content.fluid.TankMaterial;
 import io.github.nishiki001.rttc.content.nuclear.SteamTurbineBlock;
 import io.github.nishiki001.rttc.content.nuclear.SteamTurbineBlockEntity;
 import io.github.nishiki001.rttc.content.nuclear.TurbineRotor;
 import io.github.nishiki001.rttc.content.steam.BoilerBlockEntity;
+import io.github.nishiki001.rttc.content.steam.SteamEngineBlockEntity;
+import io.github.nishiki001.rttc.content.steam.SteamSource;
 import io.github.nishiki001.rttc.electric.EnergyHatchBlockEntity;
+import io.github.nishiki001.rttc.kinetic.FacingMachineBlock;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModItems;
+import io.github.nishiki001.rttc.registry.ModWorldgen;
+import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
@@ -140,5 +151,77 @@ public final class GeothermalTests {
             }
             h.getLevel().setChunkForced(chunk.x, chunk.z, false);
         }).thenSucceed();
+    }
+
+    /** As much as a boiler for ever: into a pipe's end, a tank here. Without a vent it gives nothing, and it stops when it is full. */
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void hoodCatchesSteam(GameTestHelper h) {
+        BlockPos on = new BlockPos(2, 2, 2), off = new BlockPos(5, 2, 2);
+        h.setBlock(on.below(), ModBlocks.STEAM_VENT.get());
+        h.setBlock(off.below(), Blocks.STONE);
+        for (BlockPos hood : List.of(on, off)) {
+            h.setBlock(hood, ModBlocks.STEAM_HOOD.get());
+        }
+        SteamHoodBlockEntity hood = h.getBlockEntity(on), idle = h.getBlockEntity(off);
+        h.runAfterDelay(100, () -> {
+            int made = hood.steam.getFluidAmount();
+            h.assertTrue(made == 100 * SteamHoodBlockEntity.STEAM / SteamHoodBlockEntity.INTERVAL && idle.steam.isEmpty(), "made " + made + ", without a vent " + idle.steam.getFluidAmount());
+            h.assertTrue(hood.outlet.fill(new FluidStack(ModFluids.STEAM, 100), IFluidHandler.FluidAction.EXECUTE) == 0, "nobody fills it");
+            h.assertFalse(hood.hasPressure(), "builds up pressure first");
+            hood.steam.fill(new FluidStack(ModFluids.STEAM, 100_000), IFluidHandler.FluidAction.EXECUTE);
+            h.setBlock(on.above(), ModBlocks.TANKS.get(TankMaterial.BRONZE).get());
+            h.runAfterDelay(30, () -> {
+                h.assertTrue(hood.hasPressure() && hood.steam.getFluidAmount() == hood.steam.getCapacity() / 2, "a tank gets what is above half, left " + hood.steam.getFluidAmount());
+                h.assertTrue(SteamSource.at(h.getLevel(), h.absolutePos(on)) == hood, "a machine that touches it finds it");
+                int taken = 0;
+                while (hood.takeSteam()) {
+                    taken++;
+                }
+                h.assertTrue(taken == hood.steam.getCapacity() / 2 / BoilerBlockEntity.MB && !hood.hasPressure(), "gave steam for " + taken + " ticks");
+                h.setBlock(on.above(), Blocks.AIR);
+                hood.steam.fill(new FluidStack(ModFluids.STEAM, 100_000), IFluidHandler.FluidAction.EXECUTE);
+                h.runAfterDelay(20, () -> {
+                    h.assertTrue(hood.steam.getSpace() == 0 && hood.hasPressure(), "full, and no more than that");
+                    h.succeed();
+                });
+            });
+        });
+    }
+
+    /** An engine with its back to it runs, as beside a boiler. */
+    @GameTest(template = "empty", timeoutTicks = 500)
+    public static void engineRunsOnASpring(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 2, 3);
+        h.setBlock(at.below(), ModBlocks.STEAM_VENT.get());
+        h.setBlock(at, ModBlocks.STEAM_HOOD.get());
+        for (Direction side : Direction.Plane.HORIZONTAL) {
+            h.setBlock(at.relative(side).below(), Blocks.STONE);
+        }
+        h.setBlock(at.east(), ModBlocks.STEAM_ENGINE.get().defaultBlockState().setValue(FacingMachineBlock.FACING, Direction.EAST));
+        SteamEngineBlockEntity engine = h.getBlockEntity(at.east());
+        h.succeedWhen(() -> h.assertTrue(engine.supply() == SteamEngineBlockEntity.POWER, "should run"));
+    }
+
+    @GameTest(template = "empty", batch = "hotSpring")
+    public static void springHasItsVent(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        BlockPos far = h.absolutePos(new BlockPos(0, 0, 12_000));
+        ChunkPos.rangeClosed(new ChunkPos(far), 1).forEach(c -> level.setChunkForced(c.x, c.z, true));
+        BlockPos middle = level.getHeightmapPos(Heightmap.Types.OCEAN_FLOOR, far).below();
+        var generator = level.getChunkSource().getGenerator();
+        h.assertTrue(ModWorldgen.HOT_SPRING.get().place(NoneFeatureConfiguration.INSTANCE, level, generator, RandomSource.create(5), far), "flat ground");
+        h.assertTrue(level.getBlockState(middle.below()).is(ModBlocks.STEAM_VENT) && level.getFluidState(middle).isSource(), "a vent under water");
+        for (Direction side : Direction.Plane.HORIZONTAL) {
+            h.assertTrue(level.getFluidState(middle.relative(side, 2)).isSource() && level.getBlockState(middle.relative(side, 4)).is(ModBlocks.SINTER), "a pool with a rim");
+        }
+        h.assertTrue(level.getBlockState(middle.below()).getDestroySpeed(level, middle.below()) < 0, "nobody can break it");
+        for (int x = -16; x <= 16; x += 4) {
+            for (int z = -16; z <= 16; z += 4) {
+                level.setBlockAndUpdate(middle.offset(x, 4, z), Blocks.STONE.defaultBlockState());
+            }
+        }
+        h.assertTrue(!ModWorldgen.HOT_SPRING.get().place(NoneFeatureConfiguration.INSTANCE, level, generator, RandomSource.create(5), far), "only on flat ground");
+        ChunkPos.rangeClosed(new ChunkPos(far), 1).forEach(c -> level.setChunkForced(c.x, c.z, false));
+        h.succeed();
     }
 }

@@ -104,6 +104,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("crucible", "windmill", ModItems.CRUCIBLE, MultiblockTrigger.finished(ModBlocks.CRUCIBLE.get()), "Melting Pot", "Build a whole crucible and look inside"),
                 goal("bronze", "crucible", ModItems.BRONZE_INGOT, has(ModTags.BRONZE_INGOTS), "Better Together", "Melt 3 copper and 1 tin into bronze"),
                 task("boiler", "bronze", ModBlocks.BOILER, placed(ModBlocks.BOILER.get()), "Under Pressure", "Set up a boiler"),
+                task("hot_spring", "boiler", ModBlocks.STEAM_HOOD, placed(ModBlocks.STEAM_HOOD.get()), "Old Faithful", "Put a steam hood over the vent of a hot spring"),
                 task("smokestack", "boiler", ModBlocks.SMOKESTACK, placed(ModBlocks.SMOKESTACK.get()), "Industrial Skyline", "Put up a smokestack"),
                 goal("steam_engine", "boiler", ModBlocks.STEAM_ENGINE, placed(ModBlocks.STEAM_ENGINE.get()), "Full Steam Ahead", "Set up a steam engine next to a boiler"),
                 task("trip_hammer", "steam_engine", ModBlocks.TRIP_HAMMER, MultiblockTrigger.finished(ModBlocks.TRIP_HAMMER.get()), "Stop! Hammer Time", "Build a whole trip hammer and look how it is doing. It makes 2 plates from 3 ingots"),

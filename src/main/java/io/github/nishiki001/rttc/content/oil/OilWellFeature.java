@@ -82,7 +82,8 @@ public class OilWellFeature extends Feature<NoneFeatureConfiguration> {
         }
     }
 
-    private static boolean isSolid(WorldGenLevel level, BlockPos pos) {
+    /** Ground, not a tree. */
+    public static boolean isSolid(WorldGenLevel level, BlockPos pos) {
         BlockState state = level.getBlockState(pos);
         return state.isSolid() && !state.is(BlockTags.LOGS) && !state.is(BlockTags.LEAVES);
     }
