@@ -827,3 +827,9 @@ What was added since Christmas 2026, newest last, to review: what it does, how t
 - **Also:** it stops at obsidian, chests and force fields.
 - **How to get it:** a bulldozer, a diesel engine, steel beams, chains and a block of iron.
 - **Tried in the game:** knocked holes into a house. Not yet: the sound with real ears, several players, and a slow connection.
+
+### Monster Truck
+- **What:** a pickup on huge wheels that needs no road. It climbs two blocks at once and flattens plants, wooden fences and monsters.
+- **Also:** jump to make it hop, and drive over parked cars.
+- **How to get it:** a road car, a diesel engine, steel plates and blocks of coal.
+- **Tried in the game:** drove over four parked cars and through a hedge and a fence, and hopped. Not yet: two people in it, real hills, and a slow connection.

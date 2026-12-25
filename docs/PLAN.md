@@ -519,6 +519,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] BBB. **Tractor:** ploughs, sows and harvests 5 blocks wide, between the hoe and the Cultivator.
 - [x] CCC. **Caravan:** a trailer with two beds and a cupboard.
 - [x] DDD. **Wrecking Crane:** an iron ball on a rope that swings through walls.
+- [x] EEE. **Monster Truck:** no road needed; climbs two blocks and flattens plants, fences and monsters.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

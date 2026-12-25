@@ -1076,4 +1076,45 @@ public final class RoadTests {
             h.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(h.absolutePos(low)).inflate(70)).forEach(ItemEntity::discard);
         }).thenSucceed();
     }
+
+    /** It drives up two blocks at once. */
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void monsterTruckClimbs(GameTestHelper h) {
+        floor(h, Blocks.STONE);
+        BlockPos.betweenClosed(4, 2, 1, 7, 3, 7).forEach(pos -> h.setBlock(pos, Blocks.STONE));
+        MonsterTruck truck = VehicleItem.at(ModEntities.MONSTER_TRUCK.get(), h.getLevel(), h.absoluteVec(new Vec3(1.7, 2, 4)), h.getTestRotation().rotate(Direction.EAST).toYRot());
+        h.getLevel().addFreshEntity(truck);
+        truck.setOnGround(true);
+        truck.setDeltaMovement(Vec3.directionFromRotation(0, truck.getYRot()).scale(0.4));
+        double top = h.absolutePos(new BlockPos(0, 4, 0)).getY();
+        h.succeedWhen(() -> h.assertTrue(truck.getY() > top - 0.01 && truck.onGround(), "should be up there, is at " + (truck.getY() - top)));
+    }
+
+    /** Fences, leaves and monsters are in its way; walls and cows are not for flattening. */
+    @GameTest(template = "empty", batch = "monster_truck")
+    public static void monsterTruckFlattens(GameTestHelper h) {
+        floor(h, Blocks.STONE);
+        BlockPos fence = new BlockPos(4, 2, 3), leaves = new BlockPos(4, 3, 4), wall = new BlockPos(4, 2, 5), far = new BlockPos(7, 2, 4);
+        h.setBlock(fence, Blocks.OAK_FENCE);
+        h.setBlock(leaves, Blocks.OAK_LEAVES);
+        h.setBlock(wall, Blocks.COBBLESTONE);
+        h.setBlock(far, Blocks.OAK_FENCE);
+        MonsterTruck truck = VehicleItem.at(ModEntities.MONSTER_TRUCK.get(), h.getLevel(), h.absoluteVec(new Vec3(2, 2, 4.5)), h.getTestRotation().rotate(Direction.EAST).toYRot());
+        h.getLevel().addFreshEntity(truck);
+        ServerPlayer driver = h.makeMockServerPlayerInLevel();
+        driver.startRiding(truck, true);
+        LivingEntity zombie = h.spawnWithNoFreeWill(EntityType.HUSK, new Vec3(3.8, 2, 4.5)), cow = h.spawnWithNoFreeWill(EntityType.COW, new Vec3(3.8, 2, 3.8));
+        truck.flatten(h.getLevel(), driver, Vec3.directionFromRotation(0, truck.getYRot()));
+        h.assertBlockPresent(Blocks.AIR, fence);
+        h.assertBlockPresent(Blocks.AIR, leaves);
+        h.assertBlockPresent(Blocks.COBBLESTONE, wall);
+        h.assertBlockPresent(Blocks.OAK_FENCE, far);
+        h.assertTrue(zombie.getHealth() < zombie.getMaxHealth(), "the husk is hit");
+        h.assertTrue(cow.getHealth() == cow.getMaxHealth(), "the cow isn't");
+        driver.stopRiding();
+        driver.disconnect();
+        h.getLevel().getServer().getPlayerList().remove(driver);
+        truck.discard();
+        h.succeed();
+    }
 }

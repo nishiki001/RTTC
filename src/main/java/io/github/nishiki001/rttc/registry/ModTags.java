@@ -99,6 +99,8 @@ public final class ModTags {
     public static final TagKey<Block> GREENHOUSE_GLASS = TagKey.create(Registries.BLOCK, RTTC.id("greenhouse_glass"));
     /** What a greenhouse makes grow faster, as far as it grows by random ticks. */
     public static final TagKey<Block> GREENHOUSE_PLANTS = TagKey.create(Registries.BLOCK, RTTC.id("greenhouse_plants"));
+    /** What a monster truck drives through. */
+    public static final TagKey<Block> FLATTENED = TagKey.create(Registries.BLOCK, RTTC.id("flattened_by_monster_truck"));
 
     private ModTags() {}
 }

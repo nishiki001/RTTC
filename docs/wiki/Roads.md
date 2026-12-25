@@ -36,6 +36,22 @@ What [asphalt](Oil.md#what-else) is really for.
 - **Right-click with any dye** to paint it.
 - Hit it a few times to pick it up. It keeps its colour and its diesel.
 
+## Monster Truck
+
+![A monster truck on parked cars](images/monster_truck.png)
+
+| | | |
+|---|---|---|
+| Steel Plate | Diesel Engine | Steel Plate |
+| Block of Coal | Road Car | Block of Coal |
+| Block of Coal | Steel Plate | Block of Coal |
+
+**It needs no road.** It drives **14 blocks a second on any ground** and climbs **two blocks at once**, parked cars too.
+
+- It **flattens** what is in its way: leaves, plants, crops, wooden fences, pumpkins and hay. Keep it away from your farm. Monsters are hit hard, and animals are only pushed aside.
+- **Jump** to make it hop, about two blocks high. Its springs are good for a fall of 12 blocks.
+- It seats two, and burns three times as much diesel as the [road car](#road-car). Everything else works as with the car.
+
 ## Motorbike
 
 ![A motorbike jumps off a ramp](images/motorbike.png)

@@ -1223,6 +1223,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('E', Items.PISTON).define('L', Items.LEATHER).unlockedBy("has_diesel", has(ModFluids.DIESEL.bucket)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.HELICOPTER).pattern(" F ").pattern("GDF").pattern("SCS").define('F', ModBlocks.FAN).define('G', Tags.Items.GLASS_BLOCKS_COLORLESS).define('D', ModBlocks.DIESEL_ENGINE)
                 .define('S', ModTags.STEEL_PLATES).define('C', Items.CHAIN).unlockedBy("has_engine", has(ModBlocks.DIESEL_ENGINE)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.MONSTER_TRUCK).pattern("SES").pattern("CRC").pattern("CSC").define('S', ModTags.STEEL_PLATES).define('E', ModBlocks.DIESEL_ENGINE).define('C', Items.COAL_BLOCK)
+                .define('R', ModItems.ROAD_CAR).unlockedBy("has_road_car", has(ModItems.ROAD_CAR)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.MOTORBIKE).pattern(" L ").pattern("SPS").pattern("CBC").define('L', Items.LEATHER).define('S', ModTags.STEEL_PLATES).define('P', Items.PISTON)
                 .define('C', Items.COAL_BLOCK).define('B', ModItems.BICYCLE).unlockedBy("has_bicycle", has(ModItems.BICYCLE)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.FIRE_ENGINE).pattern(" L ").pattern("PCT").pattern(" S ").define('L', Items.REDSTONE_LAMP).define('P', ModBlocks.PUMP).define('C', ModItems.ROAD_CAR)

@@ -207,6 +207,8 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
     /** All our machines, pipes, cables and shafts. What hangs on something, is part of something bigger or watches one isn't turned. */
     private void wrench() {
         tag(ModTags.WRENCH_TURNS).add(Blocks.DISPENSER, Blocks.DROPPER, Blocks.OBSERVER, Blocks.FURNACE, Blocks.BLAST_FURNACE, Blocks.SMOKER, Blocks.REPEATER, Blocks.COMPARATOR);
+        tag(ModTags.FLATTENED).addTags(BlockTags.LEAVES, BlockTags.FLOWERS, BlockTags.SAPLINGS, BlockTags.CROPS, BlockTags.WOODEN_FENCES, BlockTags.FENCE_GATES).add(Blocks.SHORT_GRASS, Blocks.TALL_GRASS, Blocks.FERN, Blocks.LARGE_FERN, Blocks.DEAD_BUSH,
+                Blocks.SWEET_BERRY_BUSH, Blocks.SUGAR_CANE, Blocks.CACTUS, Blocks.BAMBOO, Blocks.PUMPKIN, Blocks.MELON, Blocks.COBWEB, Blocks.SNOW, Blocks.HAY_BLOCK);
         tag(ModTags.WRENCH_TAKES_DOWN).add(Blocks.DISPENSER, Blocks.DROPPER, Blocks.OBSERVER, Blocks.FURNACE, Blocks.BLAST_FURNACE, Blocks.SMOKER, Blocks.HOPPER);
         for (var entry : ModRegistries.BLOCKS.getEntries()) {
             Block block = entry.get();
