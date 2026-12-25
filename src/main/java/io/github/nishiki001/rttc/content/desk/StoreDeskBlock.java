@@ -10,7 +10,6 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
@@ -51,6 +50,6 @@ public class StoreDeskBlock extends TurnableBlock implements Stock.Keeper {
     @Nullable
     @Override
     protected MenuProvider getMenuProvider(BlockState state, Level level, BlockPos pos) {
-        return new SimpleMenuProvider((id, inventory, player) -> new DeskMenu(id, inventory, ContainerLevelAccess.create(level, pos)), getName());
+        return new SimpleMenuProvider((id, inventory, player) -> new DeskMenu(id, inventory, Stock.Source.at(level, pos)), getName());
     }
 }

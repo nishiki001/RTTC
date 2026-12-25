@@ -566,7 +566,7 @@ Space got a lot lately, so this round is for steam, steel, the first electricity
 - [x] B. **Tin Pipe:** shares items out evenly.
 - [x] C. **Bartering:** the Trading Post gives gold to piglins, so that a factory in the Nether makes sense.
 - D. Coupling Rail: dropped. Loading stations empty a train where it stands, and there is enough about trains.
-- [ ] E. **The storage from afar:** its screen where you build, with something from the End.
+- [x] E. **Storage Tablet:** the storage's screen in your hand, with something from the End.
 - [ ] F. A use for what has only one: helium, tar, creosote, Moon Rock.
 
 ## Milestones

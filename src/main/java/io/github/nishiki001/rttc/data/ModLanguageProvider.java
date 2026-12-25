@@ -1556,6 +1556,9 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.redstone_cable", "Carries a redstone signal up walls, over ceilings and around corners, without getting weaker. It gives the signal to every block it touches. Colours don't mix.");
         add("item.rttc.magnet", "Magnet");
         add("item.rttc.supply_link", "Supply Link");
+        add("item.rttc.storage_tablet", "Storage Tablet");
+        add("message.rttc.storage_tablet.empty", "Needs 10 kJ to open. Charge it");
+        add("jei.rttc.storage_tablet", "Opens the screen of your Quantum Storage Device from anywhere in the same world, for 10 kJ each time. It is a Supply Link as well: right-click the terminal once, and sneak and right-click to switch the refilling off.");
         add("message.rttc.supply_link.first", "Right-click the terminal of a Quantum Storage Device first");
         add("message.rttc.supply_link.linked", "Linked, and switched on");
         add("message.rttc.supply_link.on", "Switched on");

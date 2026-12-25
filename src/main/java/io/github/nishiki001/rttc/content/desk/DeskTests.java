@@ -12,7 +12,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.inventory.ClickType;
-import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
@@ -41,7 +40,7 @@ public final class DeskTests {
         h.setBlock(DESK.above(), ModBlocks.STORAGE_INTERFACE.get());
         h.setBlock(LONELY, Blocks.CHEST);
         player.setPos(h.absoluteVec(DESK.above().getCenter()));
-        DeskMenu menu = new DeskMenu(1, player.getInventory(), ContainerLevelAccess.create(h.getLevel(), h.absolutePos(DESK)));
+        DeskMenu menu = new DeskMenu(1, player.getInventory(), Stock.Source.at(h.getLevel(), h.absolutePos(DESK)));
         player.containerMenu = menu;
         return menu;
     }
@@ -255,7 +254,7 @@ public final class DeskTests {
         chest(h).setItem(0, iron.copyWithCount(10));
         chest(h).setItem(1, log.copyWithCount(1));
         two.setPos(one.position());
-        DeskMenu second = new DeskMenu(1, two.getInventory(), ContainerLevelAccess.create(h.getLevel(), h.absolutePos(DESK)));
+        DeskMenu second = new DeskMenu(1, two.getInventory(), Stock.Source.at(h.getLevel(), h.absolutePos(DESK)));
         two.containerMenu = second;
         h.assertTrue(count(first, iron) == 10 && count(second, iron) == 10, "both see the same");
         first.click(id(first, iron), DeskPayloads.Action.TAKE_STACK);

@@ -17,7 +17,6 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
@@ -116,7 +115,7 @@ public class QuantumStorageBlock extends FacingElectricBlock implements Multiblo
     @Nullable
     @Override
     protected MenuProvider getMenuProvider(BlockState state, Level level, BlockPos pos) {
-        return new SimpleMenuProvider((id, inventory, player) -> new DeskMenu(id, inventory, ContainerLevelAccess.create(level, pos)), getName());
+        return new SimpleMenuProvider((id, inventory, player) -> new DeskMenu(id, inventory, Stock.Source.at(level, pos)), getName());
     }
 
     /** In creative mode it drops nothing by itself, and with it everything inside would be gone. As with vanilla's shulker boxes. */

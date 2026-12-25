@@ -20,7 +20,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.inventory.ResultContainer;
 import net.minecraft.world.inventory.ResultSlot;
@@ -45,10 +44,10 @@ public class DeskMenu extends MachineMenu {
     /** Ticks from one look at the stores to the next. */
     private static final int LOOKS = 10;
     private static final int IN_ONE_MESSAGE = 200;
-    /** As in vanilla, blocks further than one can click. */
-    private static final double REACH = 4;
 
-    private final ContainerLevelAccess access;
+    /** Null on the client. */
+    @Nullable
+    private final Stock.Source source;
     private final Player player;
     private final CraftingContainer grid = new TransientCraftingContainer(this, WIDTH, WIDTH);
     private final ResultContainer result = new ResultContainer();
@@ -69,12 +68,12 @@ public class DeskMenu extends MachineMenu {
     private int updates;
 
     public DeskMenu(int containerId, Inventory inventory) {
-        this(containerId, inventory, ContainerLevelAccess.NULL);
+        this(containerId, inventory, null);
     }
 
-    public DeskMenu(int containerId, Inventory inventory, ContainerLevelAccess access) {
+    public DeskMenu(int containerId, Inventory inventory, @Nullable Stock.Source source) {
         super(ModMenus.STORE_DESK.get(), containerId);
-        this.access = access;
+        this.source = source;
         this.player = inventory.player;
         for (int i = 0; i < GRID; i++) {
             addSlot(new Slot(this.grid, i, GRID_X + i % WIDTH * 18, GRID_Y + i / WIDTH * 18));
@@ -125,40 +124,34 @@ public class DeskMenu extends MachineMenu {
 
     /** On the server, and only if somebody may use them. What is done to them is shown at once. */
     private void withStores(Consumer<Stock> use) {
-        this.access.execute((level, pos) -> {
-            if (level instanceof ServerLevel server && level.getBlockState(pos).getBlock() instanceof Stock.Keeper keeper) {
-                use.accept(keeper.stock(server, pos));
-                this.untilLook = 0;
-            }
-        });
+        Stock stock = this.source != null && this.player.level() instanceof ServerLevel level ? this.source.stock(level) : null;
+        if (stock != null) {
+            use.accept(stock);
+            this.untilLook = 0;
+        }
     }
 
     /** As in vanilla's crafting table. */
     @Override
     public void slotsChanged(Container container) {
-        if (this.busy) {
+        if (this.busy || this.source == null || !(this.player instanceof ServerPlayer user)) {
             return;
         }
-        this.access.execute((level, pos) -> {
-            if (!(level instanceof ServerLevel server) || !(this.player instanceof ServerPlayer user)) {
-                return;
-            }
-            CraftingInput input = this.grid.asCraftInput();
-            this.recipe = server.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, input, level, this.recipe).orElse(null);
-            ItemStack made = this.recipe != null && this.result.setRecipeUsed(level, user, this.recipe) ? this.recipe.value().assemble(input, level.registryAccess()) : ItemStack.EMPTY;
-            this.result.setItem(0, made.isItemEnabled(level.enabledFeatures()) ? made : ItemStack.EMPTY);
-        });
+        ServerLevel level = user.serverLevel();
+        CraftingInput input = this.grid.asCraftInput();
+        this.recipe = level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, input, level, this.recipe).orElse(null);
+        ItemStack made = this.recipe != null && this.result.setRecipeUsed(level, user, this.recipe) ? this.recipe.value().assemble(input, level.registryAccess()) : ItemStack.EMPTY;
+        this.result.setItem(0, made.isItemEnabled(level.enabledFeatures()) ? made : ItemStack.EMPTY);
     }
 
     @Override
     public void broadcastChanges() {
         super.broadcastChanges();
         if (--this.untilLook < 0) {
-            this.access.execute((level, pos) -> {
-                if (level instanceof ServerLevel server && level.getBlockState(pos).getBlock() instanceof Stock.Keeper keeper && this.player instanceof ServerPlayer user) {
-                    show(keeper.stock(server, pos), user);
-                }
-            });
+            Stock stock = this.source != null && this.player instanceof ServerPlayer user ? this.source.stock(user.serverLevel()) : null;
+            if (stock != null) {
+                show(stock, (ServerPlayer) this.player);
+            }
             this.untilLook = LOOKS;
         }
     }
@@ -425,11 +418,13 @@ public class DeskMenu extends MachineMenu {
                 this.grid.setItem(i, stores.put(this.grid.getItem(i)));
             }
         });
-        this.access.execute((level, pos) -> clearContainer(player, this.grid));
+        if (this.source != null) {
+            clearContainer(player, this.grid);
+        }
     }
 
     @Override
     public boolean stillValid(Player player) {
-        return this.access.evaluate((level, pos) -> level.getBlockState(pos).getBlock() instanceof Stock.Keeper && player.canInteractWithBlock(pos, REACH), true);
+        return this.source == null || this.source.isOpenTo(player);
     }
 }

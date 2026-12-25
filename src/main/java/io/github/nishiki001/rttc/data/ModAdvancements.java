@@ -167,6 +167,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 goal("solar_tower", "steam_turbine", ModBlocks.SOLAR_TOWER, MultiblockTrigger.finished(ModBlocks.SOLAR_TOWER.get()), "Place in the Sun", "Build a whole solar tower"),
                 goal("quantum_storage", "store_desk", ModBlocks.QUANTUM_STORAGE, MultiblockTrigger.finished(ModBlocks.QUANTUM_STORAGE.get()), "Both Here and There", "Build a quantum storage device"),
                 task("supply_link", "quantum_storage", ModItems.SUPPLY_LINK, has(ModItems.SUPPLY_LINK), "Bottomless Pockets", "Make a supply link"),
+                task("storage_tablet", "supply_link", ModItems.STORAGE_TABLET, has(ModItems.STORAGE_TABLET), "Everything, Everywhere", "Make a storage tablet"),
                 task("cooling_tower", "steam_turbine", ModBlocks.COOLING_TOWER, MultiblockTrigger.finished(ModBlocks.COOLING_TOWER.get()), "It's Only Steam", "Build a whole cooling tower"),
                 goal("water_turbine", "alternator", ModBlocks.WATER_TURBINE, MultiblockTrigger.finished(ModBlocks.WATER_TURBINE.get()), "Dam Good", "Build a whole water turbine"),
                 task("wind_turbine", "alternator", ModBlocks.WIND_TURBINE, MultiblockTrigger.finished(ModBlocks.WIND_TURBINE.get()), "Winds of Change", "Build a whole wind turbine"),

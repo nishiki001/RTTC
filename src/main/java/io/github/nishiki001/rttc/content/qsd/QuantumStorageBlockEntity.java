@@ -191,6 +191,9 @@ public class QuantumStorageBlockEntity extends BlockEntity implements HatchedMul
             look(level);
         }
         QuantumStore store = isWhole(level) ? store(level) : null;
+        if (store != null) {
+            store.setUnits(this.units);
+        }
         boolean powered = store != null && draw(level);
         if (powered) {
             for (BlockPos pos : this.exports) {
@@ -330,17 +333,28 @@ public class QuantumStorageBlockEntity extends BlockEntity implements HatchedMul
         return store == null ? NOTHING : new Contents(level, store);
     }
 
+    /** From anywhere in the same world. While its chunk isn't loaded, one can put in and take out, but it makes nothing. Null if it stands nowhere, or in another world. */
+    @Nullable
+    static Stock stock(ServerLevel level, UUID id) {
+        QuantumStore store = QuantumStore.of(level.getServer(), id);
+        GlobalPos owner = store.owner();
+        if (owner == null || owner.dimension() != level.dimension()) {
+            return null;
+        }
+        LevelChunk chunk = BlockNetworks.loadedChunk(level, owner.pos());
+        return chunk == null ? new Shelves(store) : chunk.getBlockEntity(owner.pos()) instanceof QuantumStorageBlockEntity storage ? storage.stock(level) : null;
+    }
+
     @Nullable
     CraftingJob job() {
         return this.job;
     }
 
-    private final class Contents implements Stock {
-        private final ServerLevel level;
-        private final QuantumStore store;
+    /** Only what is in it. */
+    private static class Shelves implements Stock {
+        final QuantumStore store;
 
-        Contents(ServerLevel level, QuantumStore store) {
-            this.level = level;
+        Shelves(QuantumStore store) {
             this.store = store;
         }
 
@@ -357,7 +371,18 @@ public class QuantumStorageBlockEntity extends BlockEntity implements HatchedMul
 
         @Override
         public ItemStack put(ItemStack stack) {
-            return stack.isEmpty() ? ItemStack.EMPTY : stack.copyWithCount(stack.getCount() - QuantumStorageBlockEntity.this.put(this.store, stack));
+            return stack.isEmpty() ? ItemStack.EMPTY : stack.copyWithCount(stack.getCount() - this.store.put(stack, this.store.units() * ITEMS, this.store.units() * KINDS));
+        }
+    }
+
+    /** And what can be made. */
+    private final class Contents extends Shelves {
+        private final ServerLevel level;
+
+        Contents(ServerLevel level, QuantumStore store) {
+            super(store);
+            store.setUnits(QuantumStorageBlockEntity.this.units);
+            this.level = level;
         }
 
         @Override

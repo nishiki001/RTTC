@@ -1,8 +1,8 @@
 package io.github.nishiki001.rttc.content.qsd;
 
+import io.github.nishiki001.rttc.content.desk.Stock;
 import io.github.nishiki001.rttc.content.gear.ChargedItem;
 import io.github.nishiki001.rttc.electric.EnergyItem;
-import io.github.nishiki001.rttc.network.BlockNetworks;
 import io.github.nishiki001.rttc.registry.ModDataComponents;
 import io.github.nishiki001.rttc.registry.ModTags;
 import java.util.List;
@@ -26,7 +26,6 @@ import net.minecraft.world.item.ProjectileItem;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.chunk.LevelChunk;
 
 /**
  * Fills up what its carrier holds out of a quantum storage device, however far away in the same world. It knows the {@link QuantumStore}, not the place, so it still
@@ -85,7 +84,7 @@ public class SupplyLinkItem extends ChargedItem {
 
     /** Why it can't reach the storage, or null. */
     @Nullable
-    static String problem(ServerLevel level, ItemStack link) {
+    protected static String problem(ServerLevel level, ItemStack link) {
         UUID id = link.get(ModDataComponents.STORE);
         GlobalPos owner = id == null ? null : QuantumStore.of(level.getServer(), id).owner();
         return id == null ? "message.rttc.supply_link.first" : owner == null ? "message.rttc.supply_link.gone"
@@ -113,14 +112,10 @@ public class SupplyLinkItem extends ChargedItem {
         if (!wants(held) || EnergyItem.energy(link) < JOULES || problem(level, link) != null) {
             return;
         }
-        QuantumStore store = QuantumStore.of(level.getServer(), link.get(ModDataComponents.STORE));
-        LevelChunk chunk = BlockNetworks.loadedChunk(level, store.owner().pos());
-        if (chunk != null && !(chunk.getBlockEntity(store.owner().pos()) instanceof QuantumStorageBlockEntity storage && storage.isWhole(level))) {
-            return; // out of sight it counts as whole
-        }
-        int taken = store.take(held, held.getMaxStackSize() - held.getCount());
-        if (taken > 0) {
-            held.grow(taken);
+        Stock stock = QuantumStorageBlockEntity.stock(level, link.get(ModDataComponents.STORE));
+        ItemStack taken = stock == null ? ItemStack.EMPTY : stock.take(held.copyWithCount(1), held.getMaxStackSize() - held.getCount());
+        if (!taken.isEmpty()) {
+            held.grow(taken.getCount());
             EnergyItem.drain(link, JOULES);
         }
     }

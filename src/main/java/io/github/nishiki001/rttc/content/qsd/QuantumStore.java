@@ -24,6 +24,8 @@ final class QuantumStore extends SavedData {
 
     private final Object2IntMap<ItemStack> counts = new Object2IntOpenCustomHashMap<>(ItemStackLinkedSet.TYPE_AND_TAG);
     private int total;
+    /** Storage units in its cube, as last seen. */
+    private int units;
     /** The one terminal that may open it, or null while that is an item. */
     @Nullable
     private GlobalPos owner;
@@ -46,6 +48,17 @@ final class QuantumStore extends SavedData {
 
     Object2IntMap<ItemStack> counts() {
         return Object2IntMaps.unmodifiable(this.counts);
+    }
+
+    int units() {
+        return this.units;
+    }
+
+    void setUnits(int units) {
+        if (this.units != units) {
+            this.units = units;
+            setDirty();
+        }
     }
 
     int total() {
@@ -98,6 +111,7 @@ final class QuantumStore extends SavedData {
         QuantumStore store = new QuantumStore();
         ItemCounts.load(tag.getList("items", Tag.TAG_COMPOUND), registries, store::add);
         store.owner = GlobalPos.CODEC.parse(NbtOps.INSTANCE, tag.get("owner") == null ? new CompoundTag() : tag.get("owner")).result().orElse(null);
+        store.units = tag.getInt("units");
         store.setDirty(false);
         return store;
     }
@@ -105,6 +119,7 @@ final class QuantumStore extends SavedData {
     @Override
     public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
         tag.put("items", ItemCounts.save(this.counts, registries));
+        tag.putInt("units", this.units);
         if (this.owner != null) {
             tag.put("owner", GlobalPos.CODEC.encodeStart(NbtOps.INSTANCE, this.owner).getOrThrow());
         }

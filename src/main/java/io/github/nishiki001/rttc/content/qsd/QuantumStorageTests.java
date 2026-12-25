@@ -4,6 +4,7 @@ import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.builder.BuilderBlock;
 import io.github.nishiki001.rttc.content.builder.BuilderBlockEntity;
 import io.github.nishiki001.rttc.content.builder.BuilderTests;
+import io.github.nishiki001.rttc.content.desk.DeskMenu;
 import io.github.nishiki001.rttc.content.desk.Stock;
 import io.github.nishiki001.rttc.content.electric.ElectricTests;
 import io.github.nishiki001.rttc.content.electric.MotorBlockEntity;
@@ -19,6 +20,7 @@ import io.github.nishiki001.rttc.registry.ModItems;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.GlobalPos;
@@ -26,12 +28,16 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -420,5 +426,59 @@ public final class QuantumStorageTests {
             store.setOwner(GlobalPos.of(level.dimension(), h.absolutePos(AT)));
             h.succeed();
         });
+    }
+
+    /** The same screen in the hand: also while nobody is at the storage, but only as long as one holds it, in the same world. */
+    @GameTest(template = "empty", batch = "supply_link")
+    public static void tabletOpensTheStorage(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        QuantumStorageBlockEntity storage = build(h);
+        storage.stock(level).put(new ItemStack(Items.DIAMOND, 9));
+        ServerPlayer player = h.makeMockServerPlayerInLevel();
+        player.setGameMode(GameType.SURVIVAL);
+        ItemStack tablet = ModItems.STORAGE_TABLET.toStack();
+        player.setItemInHand(InteractionHand.MAIN_HAND, tablet);
+        tablet.set(ModDataComponents.ENERGY, 2 * StorageTabletItem.OPENING);
+        tablet.use(level, player, InteractionHand.MAIN_HAND);
+        h.assertTrue(player.containerMenu == player.inventoryMenu, "not linked yet");
+        UUID id = storage.id(level);
+        tablet.set(ModDataComponents.STORE, id);
+        tablet.use(level, player, InteractionHand.MAIN_HAND);
+        h.assertTrue(player.containerMenu instanceof DeskMenu && EnergyItem.energy(tablet) == StorageTabletItem.OPENING, "opens");
+        AbstractContainerMenu menu = player.containerMenu;
+        menu.getSlot(0).set(new ItemStack(Items.EMERALD, 3));
+        QuantumStore store = QuantumStore.of(level.getServer(), id);
+        BlockPos far = h.absolutePos(AT).north(18_000);
+        store.setOwner(GlobalPos.of(level.dimension(), far));
+        Stock stock = QuantumStorageBlockEntity.stock(level, id);
+        h.assertTrue(menu.stillValid(player) && stock.take(new ItemStack(Items.DIAMOND), 4).getCount() == 4 && stock.put(new ItemStack(Items.APPLE, 5)).isEmpty(), "from far away");
+        h.assertTrue(store.count(new ItemStack(Items.APPLE)) == 5 && !level.isLoaded(far) && stock.orderable().isEmpty(), "nothing loads, and nothing is made");
+        player.closeContainer();
+        h.assertTrue(store.count(new ItemStack(Items.EMERALD)) == 3, "what lay in the grid goes back");
+        tablet.use(level, player, InteractionHand.MAIN_HAND);
+        player.getInventory().setItem(player.getInventory().selected, ItemStack.EMPTY);
+        h.assertFalse(player.containerMenu.stillValid(player), "not without the tablet");
+        player.setItemInHand(InteractionHand.MAIN_HAND, tablet);
+        store.setOwner(GlobalPos.of(Level.NETHER, far));
+        h.assertTrue(!player.containerMenu.stillValid(player) && QuantumStorageBlockEntity.stock(level, id) == null, "not between worlds");
+        player.closeContainer();
+        store.setOwner(GlobalPos.of(level.dimension(), h.absolutePos(AT)));
+        tablet.use(level, player, InteractionHand.MAIN_HAND);
+        h.assertTrue(player.containerMenu == player.inventoryMenu, "empty");
+        level.getServer().getPlayerList().remove(player);
+        h.succeed();
+    }
+
+    /** It is made out of a link, and stays linked and charged. */
+    @GameTest(template = "empty")
+    public static void tabletKeepsTheLink(GameTestHelper h) {
+        ItemStack link = ModItems.SUPPLY_LINK.toStack(), shell = new ItemStack(Items.SHULKER_SHELL), plate = ModItems.TITANIUM_PLATE.toStack(), none = ItemStack.EMPTY;
+        UUID id = UUID.randomUUID();
+        link.set(ModDataComponents.STORE, id);
+        link.set(ModDataComponents.ENERGY, 1234);
+        CraftingInput input = CraftingInput.of(3, 3, List.of(none, shell, none, plate, link, plate, none, new ItemStack(ModBlocks.STORE_DESK), none));
+        ItemStack made = h.getLevel().getRecipeManager().getRecipeFor(RecipeType.CRAFTING, input, h.getLevel()).map(r -> r.value().assemble(input, h.getLevel().registryAccess())).orElse(none);
+        h.assertTrue(made.is(ModItems.STORAGE_TABLET) && id.equals(made.get(ModDataComponents.STORE)) && EnergyItem.energy(made) == 1234, "a linked tablet");
+        h.succeed();
     }
 }

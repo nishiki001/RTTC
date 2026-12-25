@@ -7,13 +7,44 @@ import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 
 /** What a {@link DeskMenu} shows and hands out, whatever it is kept in. Only for one tick. */
 public interface Stock {
+    /** As in vanilla, blocks further than one can click. */
+    double REACH = 4;
+
     /** A block with such a screen. */
     interface Keeper {
         Stock stock(ServerLevel level, BlockPos pos);
+    }
+
+    /** Where a menu finds its stock, each time anew. Only on the server. */
+    interface Source {
+        /** Asked every tick. */
+        boolean isOpenTo(Player player);
+
+        /** Or null if there is nothing any more. */
+        @Nullable
+        Stock stock(ServerLevel level);
+
+        /** A block, for whoever stands close to it. */
+        static Source at(Level level, BlockPos pos) {
+            return new Source() {
+                @Override
+                public boolean isOpenTo(Player player) {
+                    return level.getBlockState(pos).getBlock() instanceof Keeper && player.canInteractWithBlock(pos, REACH);
+                }
+
+                @Nullable
+                @Override
+                public Stock stock(ServerLevel server) {
+                    return server.getBlockState(pos).getBlock() instanceof Keeper keeper ? keeper.stock(server, pos) : null;
+                }
+            };
+        }
     }
 
     /** Of each kind that there is. A kind has a count of 1. */

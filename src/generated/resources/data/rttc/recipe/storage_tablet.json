@@ -1,0 +1,27 @@
+{
+  "type": "rttc:upgrade",
+  "category": "equipment",
+  "key": {
+    "D": {
+      "item": "rttc:store_desk"
+    },
+    "L": {
+      "item": "rttc:supply_link"
+    },
+    "P": {
+      "item": "rttc:titanium_plate"
+    },
+    "S": {
+      "item": "minecraft:shulker_shell"
+    }
+  },
+  "pattern": [
+    " S ",
+    "PLP",
+    " D "
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:storage_tablet"
+  }
+}

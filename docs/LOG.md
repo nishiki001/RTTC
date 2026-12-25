@@ -1044,3 +1044,9 @@ Since Anton asked for machines, biomes, materials and mechanics instead of vehic
 - **What:** a Trading Post in the Nether gives gold to the piglins around it and keeps what they give.
 - **How to get it:** the Trading Post as before. Click a blue slot with a Gold Ingot.
 - **Tried in the game:** five piglins, 10 ingots gone, 7 kinds of goods in the post. Not yet: in a real Nether with pipes.
+
+### Storage Tablet
+- **What:** the screen of the Quantum Storage Device in your hand, from anywhere in the same world.
+- **Also:** it is a Supply Link too, and keeps link and charge when it is made out of one.
+- **How to get it:** a Supply Link, a Store Desk, two titanium plates and a shulker shell from the End.
+- **Tried in the game:** 14 kinds put away from 400 blocks off, closed, opened again, all there. Not yet: ordering things with it.

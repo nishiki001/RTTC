@@ -224,6 +224,23 @@ Right-click to learn **how much of each ore** there is in the 3×3 chunks around
 - Each time takes **5 kJ**. It holds 500 kJ, so that is 100 stacks. The storage itself needs no power for it, but must be complete.
 - Right-click to switch it off and on. While a chest is open, it waits.
 
+## Storage Tablet
+
+![The storage's screen, far away from home](images/storage_tablet.png)
+
+| | | |
+|---|---|---|
+| | Shulker Shell | |
+| Titanium Plate | Supply Link | Titanium Plate |
+| | Store Desk | |
+
+**Your whole storage in your hand.** Right-click, and the screen of your [Quantum Storage Device](Crates.md#quantum-storage-device) opens wherever you are in the same world: put away what you mined, take what you need, and craft in its grid. Shulkers live in the cities of the End.
+
+- It is a [Supply Link](#supply-link) as well, and **stays linked and charged** when you make it out of one. **Sneak and right-click** switches the refilling off and on.
+- Each time you open it takes **10 kJ**. It holds 500 kJ.
+- **Having things made** only works while the storage's place is loaded: near it, or with a [World Anchor](#world-anchor) next to it.
+- From the Moon you don't reach your base.
+
 ## Ender Pouch
 
 **Your ender chest in your pocket.** Right-click to open it. It holds nothing itself, so nothing is lost with it. For whole loads, a [train](Trains.md) is still better.
