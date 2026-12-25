@@ -491,6 +491,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(ModBlocks.URANIUM_ORE.get());
         simpleBlock(ModBlocks.SULPHUR_ORE.get());
         simpleBlock(ModBlocks.SINTER.get());
+        simpleBlock(ModBlocks.SALT_CRUST.get());
         simpleBlock(ModBlocks.BAUXITE.get());
         simpleBlock(ModBlocks.ALUMINIUM_BLOCK.get());
         simpleBlock(ModBlocks.STEAM_VENT.get());

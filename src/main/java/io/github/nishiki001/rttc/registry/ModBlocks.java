@@ -411,6 +411,7 @@ public final class ModBlocks {
     public static final DeferredBlock<SteamVentBlock> STEAM_VENT = ModRegistries.BLOCKS.register("steam_vent",
             () -> new SteamVentBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BEDROCK).mapColor(MapColor.SAND).noLootTable()));
     public static final DeferredBlock<Block> SINTER = ModRegistries.BLOCKS.registerSimpleBlock("sinter", BlockBehaviour.Properties.ofFullCopy(Blocks.SANDSTONE));
+    public static final DeferredBlock<Block> SALT_CRUST = ModRegistries.BLOCKS.registerSimpleBlock("salt_crust", BlockBehaviour.Properties.of().mapColor(MapColor.QUARTZ).strength(0.6F).sound(SoundType.SAND));
     public static final DeferredBlock<SteamHoodBlock> STEAM_HOOD = ModRegistries.BLOCKS.register("steam_hood", () -> new SteamHoodBlock(steamMachine().noOcclusion()));
     public static final DeferredBlock<SmokestackBlock> SMOKESTACK = ModRegistries.BLOCKS.register("smokestack", () -> new SmokestackBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS).noOcclusion()));
     public static final DeferredBlock<SteamEngineBlock> STEAM_ENGINE = ModRegistries.BLOCKS.register("steam_engine",

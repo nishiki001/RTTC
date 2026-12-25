@@ -1,0 +1,33 @@
+{
+  "parent": "rttc:crucible",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:salt"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.salt.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:salt"
+    },
+    "title": {
+      "translate": "advancements.rttc.salt.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

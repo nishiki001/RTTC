@@ -7,6 +7,7 @@ import io.github.nishiki001.rttc.content.steam.BoilerBlockEntity;
 import io.github.nishiki001.rttc.registry.ModAttachments;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModFluids;
+import io.github.nishiki001.rttc.registry.ModItems;
 import java.util.List;
 import java.util.stream.Stream;
 import net.minecraft.core.BlockPos;
@@ -14,6 +15,8 @@ import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluids;
@@ -22,6 +25,7 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.items.IItemHandler;
 
 @GameTestHolder(RTTC.MODID)
 @PrefixGameTestTemplate(false)
@@ -81,7 +85,13 @@ public class SolarTests {
     public static void fullFieldRunsATurbineAllDay(GameTestHelper h) {
         int turbine = SteamTurbineBlockEntity.USERS * BoilerBlockEntity.MB * 20;
         h.assertTrue(SolarTowerBlockEntity.MOST_STEAM == 2 * turbine, "two turbines by day");
-        h.assertTrue(SolarTowerBlockEntity.MOST_HEAT == turbine * 600, "and one for the ten minutes when the sun is away");
+        BlockPos pos = new BlockPos(3, 2, 3);
+        h.setBlock(pos, ModBlocks.SOLAR_TOWER.get());
+        SolarTowerBlockEntity tower = h.getBlockEntity(pos);
+        h.assertTrue(tower.mostHeat() == turbine * 120, "two minutes for one without salt");
+        IItemHandler items = h.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, h.absolutePos(pos), Direction.UP);
+        h.assertTrue(items.insertItem(0, new ItemStack(Items.SUGAR), false).getCount() == 1 && items.insertItem(0, new ItemStack(ModItems.SALT.get(), 64), false).isEmpty(), "takes salt, not sugar");
+        h.assertTrue(tower.mostHeat() == turbine * 600, "and ten with it, when the sun is away");
         h.succeed();
     }
 

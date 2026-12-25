@@ -752,6 +752,7 @@ public final class ModBlockEntities {
         event.registerBlockEntity(ElectricPort.CAPABILITY, MONSTER_MACHINE.get(), (machine, side) -> machine.port);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, MONSTER_MACHINE.get(), (machine, side) -> machine.bait);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, EXPERIENCE_DRAIN.get(), (drain, side) -> drain.tank);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, SOLAR_TOWER.get(), (tower, side) -> tower.salt);
         event.registerBlockEntity(ElectricPort.CAPABILITY, ENGRAVER.get(), (machine, side) -> machine.port);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ENGRAVER.get(), (machine, side) -> machine.items);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, ENGRAVER.get(), (machine, side) -> machine.tank);

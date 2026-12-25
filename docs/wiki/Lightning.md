@@ -192,6 +192,18 @@ It is 5 x 5 blocks: a floor of Adobe Bricks with the Evaporator in the middle of
 
 So a day of sun is enough for about 30 buckets, or 60 sodium.
 
+### Salt Flats
+
+![A salt flat with pools of brine](images/salt_flat.png)
+
+**White plains with a cracked ground** in dry lands: deserts, savannas and badlands, wherever it is flat. They are in Classic worlds, too.
+
+- **The pools are brine already.** A [pump](Steam.md#pump) over one empties it, a bucket works as well. That is enough for your first sodium, before you build an Evaporator.
+- **Salt Crust** gives 2 to 4 **Salt** when you dig it up, or itself with Silk Touch. 4 Salt make a Salt Crust again.
+- **An Evaporator that stands on it** (the 3 x 3 blocks under its middle) makes **100 mB** in the sun instead of 50.
+- **Salt in a [Solar Tower](Nuclear.md#solar-tower)** keeps the heat for the night.
+- Snow doesn't stay on Salt Crust, so it makes a good path in the cold.
+
 ### The Electrolyzer
 
 **Electrolyzer**

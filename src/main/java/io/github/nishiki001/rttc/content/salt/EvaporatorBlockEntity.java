@@ -11,6 +11,7 @@ import io.github.nishiki001.rttc.multiblock.FluidHatchBlockEntity;
 import io.github.nishiki001.rttc.multiblock.HatchedMultiblock;
 import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
+import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import it.unimi.dsi.fastutil.HashCommon;
 import javax.annotation.Nullable;
@@ -31,6 +32,8 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 public class EvaporatorBlockEntity extends BlockEntity implements Panelled, HatchedMultiblock, ElectricBlock.Ticking, Described {
     /** In mB of brine a second; both together add up. */
     public static final int SUN = 50, FIRE = 25;
+    /** So much more the sun makes on a salt flat. */
+    static final int ON_SALT = 2;
     /** How much water becomes one of brine. */
     static final int WATER = 2;
     private static final int INTERVAL = 20, CAPACITY = 8 * FluidType.BUCKET_VOLUME;
@@ -73,7 +76,12 @@ public class EvaporatorBlockEntity extends BlockEntity implements Panelled, Hatc
         BlockPos middle = EvaporatorBlock.middle(getBlockState(), this.worldPosition), pan = middle.above();
         boolean sun = level.dimensionType().hasSkyLight() && level.isDay() && level.canSeeSky(pan) && !level.isRainingAt(pan);
         boolean fire = BlockPos.betweenClosedStream(middle.offset(-1, -1, -1), middle.offset(1, -1, 1)).anyMatch(pos -> HotTubBlock.warms(level.getBlockState(pos)));
-        return (sun ? SUN : 0) + (fire ? FIRE : 0);
+        return (!sun ? 0 : isOnSalt(level, middle.below()) ? ON_SALT * SUN : SUN) + (fire ? FIRE : 0);
+    }
+
+    /** All of the nine blocks under its middle. */
+    private static boolean isOnSalt(ServerLevel level, BlockPos below) {
+        return BlockPos.betweenClosedStream(below.offset(-1, 0, -1), below.offset(1, 0, 1)).allMatch(pos -> level.getBlockState(pos).is(ModBlocks.SALT_CRUST));
     }
 
     private void push(ServerLevel level, BlockState state) {

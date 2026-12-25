@@ -2096,6 +2096,10 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.solar_tower.full", "%s mirrors. It keeps the heat, because nobody takes the steam");
         add("message.rttc.solar_tower.running", "%s mirrors, %s mB of steam a second");
         add("message.rttc.solar_tower.night", "%2$s mB of steam a second out of the heat of the day");
+        add("block.rttc.salt_crust", "Salt Crust");
+        add("item.rttc.salt", "Salt");
+        add("jei.rttc.salt", "Lies on salt flats in dry lands: deserts, savannas and badlands. In a Solar Tower it keeps the heat for the night.");
+        add("jei.rttc.salt_crust", "The ground of a salt flat. An Evaporator that stands on it makes twice as much brine in the sun, and snow doesn't stay on it.");
         add("block.rttc.heliostat", "Heliostat");
         add("jei.rttc.heliostat", "A mirror that turns with the sun and throws its light on the top of a Solar Tower, 4 to 32 blocks away. It must see the sky and the tower, and finds it by itself in a few seconds.");
         add("message.rttc.heliostat.no_tower", "Sees no Solar Tower within %s blocks, or no sky, or the tower has enough mirrors");

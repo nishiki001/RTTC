@@ -253,6 +253,7 @@ public final class ModItems {
     public static final DeferredItem<Item> BEE_GLUE = ModRegistries.ITEMS.registerSimpleItem("bee_glue");
     public static final DeferredItem<Item> SALTPETRE = ModRegistries.ITEMS.registerSimpleItem("saltpetre");
     public static final DeferredItem<Item> SULPHUR = ModRegistries.ITEMS.registerSimpleItem("sulphur");
+    public static final DeferredItem<Item> SALT = ModRegistries.ITEMS.registerSimpleItem("salt");
     public static final DeferredItem<BlockItem> SULPHUR_ORE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SULPHUR_ORE);
     public static final DeferredItem<PollenItem> POLLEN = ModRegistries.ITEMS.registerItem("pollen", PollenItem::new);
     /** Those of meadow bees are vanilla's. */
@@ -706,6 +707,7 @@ public final class ModItems {
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SMOKESTACK));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STEAM_HOOD));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SINTER));
+        items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SALT_CRUST));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.LARGE_BOILER));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STEEL_BOILER));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STEAM_ENGINE));

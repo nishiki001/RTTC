@@ -902,3 +902,9 @@ Since Anton asked for machines, biomes, materials and mechanics instead of vehic
 - **Also:** the first thing that gives star crystals without end, and a reason for a base in the belt.
 - **How to get it:** a Tractor Beam, a star crystal, titanium and fusion coils, and 100 kW.
 - **Tried in the game:** in the belt itself, with metal and crystals, with power given by a command. Not yet: with a real reactor beside it, or a whole minute without help.
+
+### Salt flats
+- **What:** white, cracked plains in dry lands with pools of brine: sodium before you have an evaporator, and salt.
+- **Also:** salt in a Solar Tower keeps its heat through the night (it kept that for nothing before), an evaporator on salt ground is twice as fast, and snow doesn't stay on it.
+- **How to get it:** look for white ground in a desert or savanna. Dig with a shovel.
+- **Tried in the game:** searched five hot or dry places in a Classic world; with the last settings, the one desert I looked at had 7 chunks with salt and pools. Classic deserts are small, so the flats there are, too. Not yet: in a normal world, where deserts are much larger, and a Solar Tower with salt through a whole night.
