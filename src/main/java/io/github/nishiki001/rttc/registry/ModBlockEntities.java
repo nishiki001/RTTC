@@ -153,6 +153,7 @@ import io.github.nishiki001.rttc.content.pipe.ExtractorPipeBlockEntity;
 import io.github.nishiki001.rttc.content.pipe.FluidExtractorPipeBlockEntity;
 import io.github.nishiki001.rttc.content.pipe.FluidPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.FluidPipeBlockEntity;
+import io.github.nishiki001.rttc.content.pipe.FluidValveBlock;
 import io.github.nishiki001.rttc.content.pipe.ItemPipeBlockEntity;
 import io.github.nishiki001.rttc.content.pipe.PipeMaterial;
 import io.github.nishiki001.rttc.content.pipe.SortingPipeBlock;
@@ -907,6 +908,7 @@ public final class ModBlockEntities {
         event.registerBlock(Capabilities.FluidHandler.BLOCK,
                 (level, pos, state, blockEntity, side) -> side == null ? null : new FluidPipeBlock.Entrance(level, pos, side),
                 ModBlocks.FLUID_PIPE.get(), ModBlocks.GLASS_FLUID_PIPE.get());
+        event.registerBlock(Capabilities.FluidHandler.BLOCK, (level, pos, state, entity, side) -> FluidValveBlock.at(level, pos, state, side), ModBlocks.FLUID_VALVE.get());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, TRIP_HAMMER.get(), SidedInvWrapper::new);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, STAMP_MILL.get(), SidedInvWrapper::new);
         for (var gatherer : List.of(DRILL, SHEARER)) { // they hold nothing for others, but pipes connect to their opening

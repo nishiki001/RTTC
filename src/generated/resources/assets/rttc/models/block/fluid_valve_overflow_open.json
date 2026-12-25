@@ -1,0 +1,208 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#body",
+          "uv": [
+            4.0,
+            0.0,
+            12.0,
+            4.0
+          ]
+        },
+        "east": {
+          "texture": "#body",
+          "uv": [
+            4.0,
+            0.0,
+            12.0,
+            5.0
+          ]
+        },
+        "north": {
+          "texture": "#body",
+          "uv": [
+            4.0,
+            0.0,
+            12.0,
+            5.0
+          ]
+        },
+        "south": {
+          "texture": "#body",
+          "uv": [
+            4.0,
+            0.0,
+            12.0,
+            5.0
+          ]
+        },
+        "up": {
+          "texture": "#body",
+          "uv": [
+            4.0,
+            0.0,
+            12.0,
+            4.0
+          ]
+        },
+        "west": {
+          "texture": "#body",
+          "uv": [
+            4.0,
+            0.0,
+            12.0,
+            5.0
+          ]
+        }
+      },
+      "from": [
+        4,
+        0,
+        4
+      ],
+      "to": [
+        12,
+        16,
+        12
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#body",
+          "uv": [
+            3.0,
+            0.0,
+            13.0,
+            4.0
+          ]
+        },
+        "east": {
+          "texture": "#body"
+        },
+        "north": {
+          "texture": "#body"
+        },
+        "south": {
+          "texture": "#body"
+        },
+        "up": {
+          "texture": "#body",
+          "uv": [
+            3.0,
+            0.0,
+            13.0,
+            4.0
+          ]
+        },
+        "west": {
+          "texture": "#body"
+        }
+      },
+      "from": [
+        3,
+        4,
+        3
+      ],
+      "to": [
+        13,
+        12,
+        13
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#wheel",
+          "uv": [
+            7.0,
+            7.0,
+            9.0,
+            9.0
+          ]
+        },
+        "east": {
+          "texture": "#wheel",
+          "uv": [
+            7.0,
+            7.0,
+            9.0,
+            9.0
+          ]
+        },
+        "north": {
+          "texture": "#wheel"
+        },
+        "south": {
+          "texture": "#wheel"
+        },
+        "up": {
+          "texture": "#wheel",
+          "uv": [
+            7.0,
+            7.0,
+            9.0,
+            9.0
+          ]
+        },
+        "west": {
+          "texture": "#wheel",
+          "uv": [
+            7.0,
+            7.0,
+            9.0,
+            9.0
+          ]
+        }
+      },
+      "from": [
+        7,
+        7,
+        13
+      ],
+      "to": [
+        9,
+        9,
+        15
+      ]
+    },
+    {
+      "faces": {
+        "north": {
+          "texture": "#wheel"
+        },
+        "south": {
+          "texture": "#wheel"
+        }
+      },
+      "from": [
+        4,
+        4,
+        14.5
+      ],
+      "rotation": {
+        "angle": 0.0,
+        "axis": "z",
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      },
+      "to": [
+        12,
+        12,
+        14.5
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "body": "rttc:block/fluid_valve_overflow",
+    "particle": "rttc:block/fluid_valve",
+    "wheel": "rttc:block/fluid_valve_open"
+  }
+}

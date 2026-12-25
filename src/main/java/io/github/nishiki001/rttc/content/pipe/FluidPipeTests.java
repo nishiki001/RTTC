@@ -10,6 +10,8 @@ import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -121,6 +123,46 @@ public final class FluidPipeTests {
         push(h, Fluids.WATER, 3000, FluidAction.EXECUTE);
         h.assertTrue(boiler.tank.getFluidAmount() == 3000 && tank.tank.isEmpty(), "the boiler should be served first");
         h.assertTrue(push(h, Fluids.WATER, 3000, FluidAction.EXECUTE) == 3000 && tank.tank.getFluidAmount() == 2000, "the tank should get the rest");
+        h.succeed();
+    }
+
+    /** One way, and by hand and by redstone. Pipes connect to both of its ends. */
+    @GameTest(template = EMPTY)
+    public static void valveLetsThroughOneWay(GameTestHelper h) {
+        row(h, 2);
+        BlockPos at = FIRST.east(2), behind = at.east();
+        h.setBlock(at, ModBlocks.FLUID_VALVE.get().defaultBlockState().setValue(FluidValveBlock.FACING, Direction.EAST));
+        place(h, behind, ModBlocks.FLUID_PIPE.get());
+        TankBlockEntity tank = tank(h, behind.above());
+        h.assertTrue(PipeShapeBlock.isConnected(h.getBlockState(behind), Direction.WEST) && PipeShapeBlock.isConnected(h.getBlockState(at.west()), Direction.EAST), "connected");
+        h.assertTrue(push(h, Fluids.WATER, 1000, FluidAction.SIMULATE) == 1000 && push(h, Fluids.WATER, 1000, FluidAction.EXECUTE) == 1000 && tank.tank.getFluidAmount() == 1000, "through");
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        h.useBlock(at, player);
+        h.assertTrue(push(h, Fluids.WATER, 1000, FluidAction.EXECUTE) == 0, "shut by hand");
+        h.setBlock(at.above(), Blocks.REDSTONE_BLOCK);
+        h.assertTrue(push(h, Fluids.WATER, 1000, FluidAction.EXECUTE) == 1000, "a signal opens it again");
+        h.useBlock(at, player);
+        h.assertTrue(push(h, Fluids.WATER, 1000, FluidAction.EXECUTE) == 0, "or shuts an open one");
+        h.setBlock(at.above(), Blocks.AIR);
+        TankBlockEntity before = tank(h, FIRST.above());
+        IFluidHandler back = h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(behind), Direction.EAST);
+        h.assertTrue(back.fill(new FluidStack(Fluids.WATER, 1000), FluidAction.EXECUTE) == 1000 && before.tank.isEmpty(), "nothing goes back");
+        h.succeed();
+    }
+
+    /** What is behind an overflow valve comes last. A boiler that keeps its steam out of tanks does so through a valve as well. */
+    @GameTest(template = EMPTY)
+    public static void overflowComesLast(GameTestHelper h) {
+        row(h, 2);
+        BlockPos at = FIRST.east(2);
+        TankBlockEntity first = tank(h, FIRST.above());
+        h.setBlock(at, ModBlocks.FLUID_VALVE.get().defaultBlockState().setValue(FluidValveBlock.FACING, Direction.EAST).setValue(FluidValveBlock.OVERFLOW, true));
+        TankBlockEntity last = tank(h, at.east());
+        int room = first.tank.getCapacity();
+        h.assertTrue(push(h, Fluids.WATER, room, FluidAction.EXECUTE) == room && last.tank.isEmpty(), "the other tank first");
+        IFluidHandler line = h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(FIRST), Direction.WEST);
+        h.assertTrue(((FluidPassage) line).fill(new FluidStack(Fluids.WATER, 500), FluidAction.EXECUTE, false) == 0, "no storage behind it either");
+        h.assertTrue(push(h, Fluids.WATER, 500, FluidAction.EXECUTE) == 500 && last.tank.getFluidAmount() == 500, "then the rest");
         h.succeed();
     }
 }

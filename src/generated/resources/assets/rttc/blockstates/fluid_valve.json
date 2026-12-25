@@ -1,0 +1,212 @@
+{
+  "variants": {
+    "facing=down,open=false,overflow=false,powered=false": {
+      "model": "rttc:block/fluid_valve_shut",
+      "x": 180
+    },
+    "facing=down,open=false,overflow=false,powered=true": {
+      "model": "rttc:block/fluid_valve_open",
+      "x": 180
+    },
+    "facing=down,open=false,overflow=true,powered=false": {
+      "model": "rttc:block/fluid_valve_overflow_shut",
+      "x": 180
+    },
+    "facing=down,open=false,overflow=true,powered=true": {
+      "model": "rttc:block/fluid_valve_overflow_open",
+      "x": 180
+    },
+    "facing=down,open=true,overflow=false,powered=false": {
+      "model": "rttc:block/fluid_valve_open",
+      "x": 180
+    },
+    "facing=down,open=true,overflow=false,powered=true": {
+      "model": "rttc:block/fluid_valve_shut",
+      "x": 180
+    },
+    "facing=down,open=true,overflow=true,powered=false": {
+      "model": "rttc:block/fluid_valve_overflow_open",
+      "x": 180
+    },
+    "facing=down,open=true,overflow=true,powered=true": {
+      "model": "rttc:block/fluid_valve_overflow_shut",
+      "x": 180
+    },
+    "facing=east,open=false,overflow=false,powered=false": {
+      "model": "rttc:block/fluid_valve_shut",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,open=false,overflow=false,powered=true": {
+      "model": "rttc:block/fluid_valve_open",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,open=false,overflow=true,powered=false": {
+      "model": "rttc:block/fluid_valve_overflow_shut",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,open=false,overflow=true,powered=true": {
+      "model": "rttc:block/fluid_valve_overflow_open",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,open=true,overflow=false,powered=false": {
+      "model": "rttc:block/fluid_valve_open",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,open=true,overflow=false,powered=true": {
+      "model": "rttc:block/fluid_valve_shut",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,open=true,overflow=true,powered=false": {
+      "model": "rttc:block/fluid_valve_overflow_open",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,open=true,overflow=true,powered=true": {
+      "model": "rttc:block/fluid_valve_overflow_shut",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north,open=false,overflow=false,powered=false": {
+      "model": "rttc:block/fluid_valve_shut",
+      "x": 90
+    },
+    "facing=north,open=false,overflow=false,powered=true": {
+      "model": "rttc:block/fluid_valve_open",
+      "x": 90
+    },
+    "facing=north,open=false,overflow=true,powered=false": {
+      "model": "rttc:block/fluid_valve_overflow_shut",
+      "x": 90
+    },
+    "facing=north,open=false,overflow=true,powered=true": {
+      "model": "rttc:block/fluid_valve_overflow_open",
+      "x": 90
+    },
+    "facing=north,open=true,overflow=false,powered=false": {
+      "model": "rttc:block/fluid_valve_open",
+      "x": 90
+    },
+    "facing=north,open=true,overflow=false,powered=true": {
+      "model": "rttc:block/fluid_valve_shut",
+      "x": 90
+    },
+    "facing=north,open=true,overflow=true,powered=false": {
+      "model": "rttc:block/fluid_valve_overflow_open",
+      "x": 90
+    },
+    "facing=north,open=true,overflow=true,powered=true": {
+      "model": "rttc:block/fluid_valve_overflow_shut",
+      "x": 90
+    },
+    "facing=south,open=false,overflow=false,powered=false": {
+      "model": "rttc:block/fluid_valve_shut",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,open=false,overflow=false,powered=true": {
+      "model": "rttc:block/fluid_valve_open",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,open=false,overflow=true,powered=false": {
+      "model": "rttc:block/fluid_valve_overflow_shut",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,open=false,overflow=true,powered=true": {
+      "model": "rttc:block/fluid_valve_overflow_open",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,open=true,overflow=false,powered=false": {
+      "model": "rttc:block/fluid_valve_open",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,open=true,overflow=false,powered=true": {
+      "model": "rttc:block/fluid_valve_shut",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,open=true,overflow=true,powered=false": {
+      "model": "rttc:block/fluid_valve_overflow_open",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,open=true,overflow=true,powered=true": {
+      "model": "rttc:block/fluid_valve_overflow_shut",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up,open=false,overflow=false,powered=false": {
+      "model": "rttc:block/fluid_valve_shut"
+    },
+    "facing=up,open=false,overflow=false,powered=true": {
+      "model": "rttc:block/fluid_valve_open"
+    },
+    "facing=up,open=false,overflow=true,powered=false": {
+      "model": "rttc:block/fluid_valve_overflow_shut"
+    },
+    "facing=up,open=false,overflow=true,powered=true": {
+      "model": "rttc:block/fluid_valve_overflow_open"
+    },
+    "facing=up,open=true,overflow=false,powered=false": {
+      "model": "rttc:block/fluid_valve_open"
+    },
+    "facing=up,open=true,overflow=false,powered=true": {
+      "model": "rttc:block/fluid_valve_shut"
+    },
+    "facing=up,open=true,overflow=true,powered=false": {
+      "model": "rttc:block/fluid_valve_overflow_open"
+    },
+    "facing=up,open=true,overflow=true,powered=true": {
+      "model": "rttc:block/fluid_valve_overflow_shut"
+    },
+    "facing=west,open=false,overflow=false,powered=false": {
+      "model": "rttc:block/fluid_valve_shut",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,open=false,overflow=false,powered=true": {
+      "model": "rttc:block/fluid_valve_open",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,open=false,overflow=true,powered=false": {
+      "model": "rttc:block/fluid_valve_overflow_shut",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,open=false,overflow=true,powered=true": {
+      "model": "rttc:block/fluid_valve_overflow_open",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,open=true,overflow=false,powered=false": {
+      "model": "rttc:block/fluid_valve_open",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,open=true,overflow=false,powered=true": {
+      "model": "rttc:block/fluid_valve_shut",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,open=true,overflow=true,powered=false": {
+      "model": "rttc:block/fluid_valve_overflow_open",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,open=true,overflow=true,powered=true": {
+      "model": "rttc:block/fluid_valve_overflow_shut",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

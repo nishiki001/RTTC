@@ -560,6 +560,15 @@ The next round of functional things. Six ideas from Gemini's advice, four taken;
 - [x] D. **Restock (Supply Link):** an empty hand is filled again from the Quantum Storage.
 - [x] E. **Ion Cloud and Induction Spire:** a region in the Asteroid Belt with a crystal of its own, for charging what you wear without a cable.
 
+### R31 The middle of the game (2026-12-25)
+Space got a lot lately, so this round is for steam, steel, the first electricity, the Nether and the End.
+- [x] A. **Fluid Valve:** opens, shuts, one way, and an overflow that comes last.
+- [ ] B. **Distributor Pipe:** shares items out evenly.
+- [ ] C. **Bartering:** gold for piglins by pipe, so that a factory in the Nether makes sense.
+- [ ] D. **Coupling Rail:** couples and uncouples carts on the way.
+- [ ] E. **The storage from afar:** its screen where you build, with something from the End.
+- [ ] F. A use for what has only one: helium, tar, creosote, Moon Rock.
+
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs
 - [x] M0.5 Gemini wired up and smoke-tested (`agy`, lang-key smoke test passed and reverted)

@@ -454,6 +454,11 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.relay.gone", "Nothing to connect to at %s, %s, %s any more");
         add("jei.rttc.relay", "Has the same six sides as a machine, chest or tank up to 16 blocks away, for pipes, cables, belts and hoppers. Click it with a Linking Tool, then the machine. The top of the relay is the top of the machine, and so on.");
         add("block.rttc.brazier", "Brazier");
+        add("block.rttc.fluid_valve", "Fluid Valve");
+        add("message.rttc.fluid_valve.open", "Open: lets everything through, one way");
+        add("message.rttc.fluid_valve.overflow", "Overflow: lets through what nobody else wants");
+        add("message.rttc.fluid_valve.shut", "Shut");
+        add("jei.rttc.fluid_valve", "Goes between two fluid pipes, and lets fluids and steam through one way. Right-click opens and shuts it, and so does a redstone signal. Sneak and right-click for overflow: then it only lets through what no machine or tank before it wants.");
         add("message.rttc.brazier.on", "No monsters appear within %s blocks, for another %s minutes");
         add("message.rttc.brazier.empty", "Burns sulphur, and has none");
         add("message.rttc.brazier.stopped", "Put out by redstone. It has enough for %2$s minutes");

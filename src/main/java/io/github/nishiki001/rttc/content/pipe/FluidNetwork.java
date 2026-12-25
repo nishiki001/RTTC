@@ -55,24 +55,27 @@ final class FluidNetwork extends BlockNetwork {
         }
     }
 
-    /** Shares it out evenly, among the machines first, and returns how much was taken. Nothing goes back to {@code from}, and without storage nothing into tanks. */
+    /** Shares it out evenly, among the machines first, then the tanks, then what is behind overflow valves, and returns how much was taken. Nothing goes back to {@code from}, and without storage nothing into tanks. */
     int fill(FluidStack fluid, FluidAction action, BlockPos from, boolean storage) {
         if (this.busy || fluid.isEmpty() || isTooLong() || !isValid()) { // busy: something at an end pushes it on into these pipes
             return 0;
         }
         this.busy = true;
         try {
-            List<IFluidHandler> machines = new ArrayList<>(), tanks = new ArrayList<>();
+            List<IFluidHandler> machines = new ArrayList<>(), tanks = new ArrayList<>(), last = new ArrayList<>();
             this.ends.forEach((pos, cache) -> {
-                IFluidHandler end = pos.equals(from) || loadedState(pos) == null ? null : cache.getCapability(), tank = end == null ? null : TankAccess.behind(end);
-                List<IFluidHandler> kind = this.storage.contains(pos) ? tanks : machines;
+                BlockState state = pos.equals(from) ? null : loadedState(pos);
+                IFluidHandler end = state == null ? null : cache.getCapability(), tank = end == null ? null : TankAccess.behind(end);
+                List<IFluidHandler> kind = this.storage.contains(pos) ? tanks : state != null && FluidValveBlock.isOverflow(state) ? last : machines;
                 if (tank != null && !kind.contains(tank)) { // two hatches of a machine, or two ender tanks of a colour: its room counts once
                     kind.add(tank);
                 }
             });
-            int taken = action.simulate() ? room(machines, fluid) : share(machines, fluid);
-            FluidStack rest = fluid.copyWithAmount(fluid.getAmount() - taken);
-            taken += rest.isEmpty() || !storage ? 0 : action.simulate() ? room(tanks, rest) : share(tanks, rest);
+            int taken = 0;
+            for (List<IFluidHandler> kind : storage ? List.of(machines, tanks, last) : List.of(machines, last)) {
+                FluidStack rest = fluid.copyWithAmount(fluid.getAmount() - taken);
+                taken += rest.isEmpty() || kind.isEmpty() ? 0 : action.simulate() ? room(kind, rest, storage) : share(kind, rest, storage);
+            }
             if (taken > 0 && action.execute()) {
                 flowed(fluid);
             }
@@ -109,10 +112,10 @@ final class FluidNetwork extends BlockNetwork {
         return false;
     }
 
-    private static int room(List<IFluidHandler> tanks, FluidStack fluid) {
+    private static int room(List<IFluidHandler> tanks, FluidStack fluid, boolean storage) {
         int room = 0;
         for (IFluidHandler tank : tanks) {
-            room += tank.fill(fluid.copy(), FluidAction.SIMULATE);
+            room += fill(tank, fluid.copy(), FluidAction.SIMULATE, storage);
             if (room >= fluid.getAmount()) {
                 return fluid.getAmount();
             }
@@ -120,14 +123,19 @@ final class FluidNetwork extends BlockNetwork {
         return room;
     }
 
-    private static int share(List<IFluidHandler> tanks, FluidStack fluid) {
+    /** A valve leads on to others, and there it matters as well. */
+    private static int fill(IFluidHandler tank, FluidStack fluid, FluidAction action, boolean storage) {
+        return tank instanceof FluidPassage passage ? passage.fill(fluid, action, storage) : tank.fill(fluid, action);
+    }
+
+    private static int share(List<IFluidHandler> tanks, FluidStack fluid, boolean storage) {
         int left = fluid.getAmount();
         for (int i = 0; i < tanks.size() && left > 0; i++) {
             int waiting = tanks.size() - i;
-            left -= tanks.get(i).fill(fluid.copyWithAmount((left + waiting - 1) / waiting), FluidAction.EXECUTE);
+            left -= fill(tanks.get(i), fluid.copyWithAmount((left + waiting - 1) / waiting), FluidAction.EXECUTE, storage);
         }
         for (int i = 0; i < tanks.size() && left > 0; i++) { // what the last ones had no room for
-            left -= tanks.get(i).fill(fluid.copyWithAmount(left), FluidAction.EXECUTE);
+            left -= fill(tanks.get(i), fluid.copyWithAmount(left), FluidAction.EXECUTE, storage);
         }
         return fluid.getAmount() - left;
     }

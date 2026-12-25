@@ -14,7 +14,6 @@ import net.minecraft.world.level.block.PipeBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 /** Hands fluids on, see {@link FluidNetwork}. Pumps, boilers and actuators push into it. */
 public class FluidPipeBlock extends PipeShapeBlock implements EntityBlock {
@@ -70,46 +69,11 @@ public class FluidPipeBlock extends PipeShapeBlock implements EntityBlock {
     }
 
     /** Where pumps, boilers and other mods' machines push into the pipe. Nothing can be taken out of it. */
-    public record Entrance(Level level, BlockPos pos, Direction side) implements IFluidHandler {
+    public record Entrance(Level level, BlockPos pos, Direction side) implements FluidPassage {
         @Override
-        public int fill(FluidStack resource, FluidAction action) {
-            return fill(resource, action, true);
-        }
-
-        /** Without storage, tanks get nothing. */
         public int fill(FluidStack resource, FluidAction action, boolean storage) {
             FluidNetwork network = this.level instanceof ServerLevel server ? FluidNetworks.at(server, this.pos) : null;
             return network == null ? 0 : network.fill(resource, action, this.pos.relative(this.side), storage);
-        }
-
-        @Override
-        public FluidStack drain(FluidStack resource, FluidAction action) {
-            return FluidStack.EMPTY;
-        }
-
-        @Override
-        public FluidStack drain(int maxDrain, FluidAction action) {
-            return FluidStack.EMPTY;
-        }
-
-        @Override
-        public int getTanks() {
-            return 1;
-        }
-
-        @Override
-        public FluidStack getFluidInTank(int tank) {
-            return FluidStack.EMPTY;
-        }
-
-        @Override
-        public int getTankCapacity(int tank) {
-            return Integer.MAX_VALUE;
-        }
-
-        @Override
-        public boolean isFluidValid(int tank, FluidStack stack) {
-            return true;
         }
     }
 }

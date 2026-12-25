@@ -67,6 +67,7 @@ import io.github.nishiki001.rttc.content.orchard.TreeTapBlock;
 import io.github.nishiki001.rttc.content.paint.DyedBlock;
 import io.github.nishiki001.rttc.content.party.GarlandHookBlock;
 import io.github.nishiki001.rttc.content.party.LaserProjectorBlock;
+import io.github.nishiki001.rttc.content.pipe.FluidValveBlock;
 import io.github.nishiki001.rttc.content.pipe.ItemPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.OneWayPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.SortingPipeBlock;
@@ -108,6 +109,7 @@ import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import java.util.Arrays;
 import java.util.EnumMap;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.BiConsumer;
@@ -4712,6 +4714,25 @@ public class ModBlockStateProvider extends BlockStateProvider {
         getVariantBuilder(ModBlocks.BRAZIER.get()).forAllStates(state -> ConfiguredModel.builder().modelFile(models[state.getValue(BrazierBlock.LIT) ? 1 : 0]).build());
     }
 
+    /** Upright: the pipe through it, the body with an arrow, and a wheel in front that shows whether it is open. */
+    private void fluidValve() {
+        Map<String, ModelFile> models = new HashMap<>();
+        for (String kind : List.of("", "_overflow")) {
+            for (boolean open : new boolean[] {true, false}) {
+                String name = "fluid_valve" + kind + (open ? "_open" : "_shut");
+                BlockModelBuilder model = models().withExistingParent(name, mcLoc("block/block")).texture("particle", modLoc("block/fluid_valve")).texture("body", modLoc("block/fluid_valve" + kind))
+                        .texture("wheel", modLoc("block/fluid_valve_" + (open ? "open" : "shut"))).renderType("cutout");
+                model.element().from(4, 0, 4).to(12, 16, 12).allFaces((side, face) -> face.texture("#body").uvs(4, 0, 12, side.getAxis().isVertical() ? 4 : 5)).end();
+                model.element().from(3, 4, 3).to(13, 12, 13).allFaces((side, face) -> face.texture("#body").uvs(3, side.getAxis().isVertical() ? 0 : 4, 13, side.getAxis().isVertical() ? 4 : 12)).end();
+                model.element().from(7, 7, 13).to(9, 9, 15).allFaces((side, face) -> face.texture("#wheel").uvs(7, 7, 9, 9)).end();
+                model.element().from(4, 4, 14.5F).to(12, 12, 14.5F).rotation().origin(8, 8, 8).axis(Direction.Axis.Z).angle(open ? 0 : 45).end()
+                        .face(Direction.SOUTH).texture("#wheel").uvs(4, 4, 12, 12).end().face(Direction.NORTH).texture("#wheel").uvs(4, 4, 12, 12).end().end();
+                models.put(kind + open, model);
+            }
+        }
+        directionalBlock(ModBlocks.FLUID_VALVE.get(), state -> models.get((state.getValue(FluidValveBlock.OVERFLOW) ? "_overflow" : "") + FluidValveBlock.flows(state)));
+    }
+
     /** Panes as in the game, once for each kind of creature. */
     private void sortingGate() {
         MultiPartBlockStateBuilder builder = getMultipartBuilder(ModBlocks.SORTING_GATE.get());
@@ -4736,6 +4757,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
     private void factory() {
         sortingGate();
         brazier();
+        fluidValve();
         simpleBlock(ModBlocks.HAZARD_BLOCK.get());
         simpleBlock(ModBlocks.FACTORY_WINDOW.get(), models().cubeAll("factory_window", modLoc("block/factory_window")).renderType("cutout"));
         paneBlockWithRenderType(ModBlocks.CHAIN_LINK_FENCE.get(), modLoc("block/chain_link_fence"), modLoc("block/corrugated_iron"), "cutout_mipped");

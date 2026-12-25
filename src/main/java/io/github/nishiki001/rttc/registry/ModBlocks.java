@@ -217,6 +217,7 @@ import io.github.nishiki001.rttc.content.pipe.ActuatorBlock;
 import io.github.nishiki001.rttc.content.pipe.ExtractorPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.FluidExtractorPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.FluidPipeBlock;
+import io.github.nishiki001.rttc.content.pipe.FluidValveBlock;
 import io.github.nishiki001.rttc.content.pipe.ItemPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.OneWayPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.PipeMaterial;
@@ -668,6 +669,7 @@ public final class ModBlocks {
             () -> new ActuatorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.5F, 6.0F).sound(SoundType.METAL).noOcclusion().pushReaction(PushReaction.BLOCK)));
 
     public static final DeferredBlock<FluidPipeBlock> FLUID_PIPE = ModRegistries.BLOCKS.register("fluid_pipe", () -> new FluidPipeBlock(pipe()));
+    public static final DeferredBlock<FluidValveBlock> FLUID_VALVE = ModRegistries.BLOCKS.register("fluid_valve", () -> new FluidValveBlock(pipe()));
     public static final DeferredBlock<FluidExtractorPipeBlock> FLUID_EXTRACTOR_PIPE = ModRegistries.BLOCKS.register("wooden_fluid_pipe", () -> new FluidExtractorPipeBlock(pipe()));
 
     public static final DeferredBlock<CableBlock> COPPER_CABLE = ModRegistries.BLOCKS.register("copper_cable", () -> new CableBlock(false, cable().sound(SoundType.COPPER)));

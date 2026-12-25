@@ -1028,3 +1028,9 @@ Since Anton asked for machines, biomes, materials and mechanics instead of vehic
 - **Also:** inside the cloud your gear charges by itself. The spire takes 100 kW, but only until it is full.
 - **How to get it:** the large rocket to the belt, then look for violet. The spire: ion crystals, titanium shells, circuits and a Charging Pad, and a tower of copper, iron and titanium.
 - **Tried in the game:** flown to the cloud and through it: the haze, the crystals and the rocks. The spire charged a magnet and a drill in the pocket. Not yet: flying there by rocket, the slow charging inside the cloud in survival, and the spire on real cables.
+
+### Fluid Valve
+- **What:** goes between two fluid pipes and lets things through one way. Opens and shuts by hand and by redstone.
+- **Also:** sneak and right-click for overflow: only what nobody before it wants.
+- **How to get it:** a fluid pipe, two copper plates and a lever.
+- **Tried in the game:** three lines side by side, and one valve shut by a real click. Not yet: a whole boiler house with it.

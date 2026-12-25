@@ -89,3 +89,19 @@ equal shares. **Machines come first**, and tanks get what is left.
 
 A line can have up to 512 pipes in all. Use separate lines for water and steam: an empty tank takes whatever comes first. A tank on a steam line stores
 steam, but it only gives it back through a [Fluid Extractor Pipe](#taking-things-out) or a Mechanical Actuator.
+
+## Fluid Valve
+
+![One valve open, one shut, and one for the overflow](images/fluid_valve.png)
+
+| | | |
+|---|---|---|
+| | Lever | |
+| Copper Plate | Fluid Pipe | Copper Plate |
+
+**Decides what flows where.** Put it between two fluid pipes, or right in front of a machine or tank. It lets water, steam and everything else through **only the way its arrow points**: away from the pipe that you clicked. A [wrench](Gear.md#wrench) turns it.
+
+- **Right-click** opens and shuts it. The wheel is **green** while it is open and **red** when it is shut.
+- A **redstone signal turns it round**: it shuts an open one, and opens one that you have shut.
+- **Sneak and right-click** makes it an **overflow**, with a blue arrow. Then it only lets through what no machine and no tank before it wants. So the boiler gets its water first, and what is left goes to the garden.
+- It joins no lines: each side counts its 512 pipes for itself.

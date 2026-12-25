@@ -125,6 +125,7 @@
     "rttc:steam_crucible",
     "rttc:mechanical_actuator",
     "rttc:fluid_pipe",
+    "rttc:fluid_valve",
     "rttc:wooden_fluid_pipe",
     "rttc:stone_pipe",
     "rttc:item_pipe",

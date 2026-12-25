@@ -2,7 +2,7 @@ package io.github.nishiki001.rttc.content.steam;
 
 import io.github.nishiki001.rttc.content.fluid.TankAccess;
 import io.github.nishiki001.rttc.content.gauge.Reading;
-import io.github.nishiki001.rttc.content.pipe.FluidPipeBlock;
+import io.github.nishiki001.rttc.content.pipe.FluidPassage;
 import io.github.nishiki001.rttc.machine.Panel;
 import io.github.nishiki001.rttc.machine.Panelled;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
@@ -180,7 +180,7 @@ public class BoilerBlockEntity extends BlockEntity implements Panelled, SteamSou
         if (above == null || above.fill(new FluidStack(ModFluids.STEAM, most), IFluidHandler.FluidAction.SIMULATE) <= 0 || !isWhole()) {
             return;
         }
-        int used = above instanceof FluidPipeBlock.Entrance pipe ? pipe.fill(new FluidStack(ModFluids.STEAM, most), IFluidHandler.FluidAction.EXECUTE, false) : 0;
+        int used = above instanceof FluidPassage pipe ? pipe.fill(new FluidStack(ModFluids.STEAM, most), IFluidHandler.FluidAction.EXECUTE, false) : 0;
         if (spare > used) {
             used += above.fill(new FluidStack(ModFluids.STEAM, spare - used), IFluidHandler.FluidAction.EXECUTE);
         }

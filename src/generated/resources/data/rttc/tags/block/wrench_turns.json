@@ -79,6 +79,7 @@
     "rttc:inclined_belt",
     "rttc:iron_pipe",
     "rttc:mechanical_actuator",
+    "rttc:fluid_valve",
     "rttc:transformer",
     "rttc:electricity_meter",
     "rttc:electric_motor",

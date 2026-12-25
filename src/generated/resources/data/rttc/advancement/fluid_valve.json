@@ -1,0 +1,34 @@
+{
+  "parent": "rttc:pump",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "location": [
+          {
+            "block": "rttc:fluid_valve",
+            "condition": "minecraft:block_state_property"
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.fluid_valve.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:fluid_valve"
+    },
+    "title": {
+      "translate": "advancements.rttc.fluid_valve.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
