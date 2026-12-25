@@ -924,4 +924,4 @@ Since Anton asked for machines, biomes, materials and mechanics instead of vehic
 - **What:** a block with a room inside. Build a workshop in it, connect it from the outside like one machine, and carry it away with everything in it.
 - **Also:** the End is good for something now: it takes shulker shells and chorus fruit.
 - **How to get it:** right-click to go in; the door in the wall leads out again.
-- **Tried in the game:** in, out again, and raw iron from a hopper outside at the port inside. Not yet: a whole workshop on real cables, moving the block with somebody inside, two players, saving and loading a world.
+- **Tried in the game:** in, out again, and raw iron from a hopper outside at the port inside. The block was taken away with somebody inside and put down elsewhere: the way out led to the old place, then to the new one. Not yet: a whole workshop on real cables, two players, saving and loading a world.
