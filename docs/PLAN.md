@@ -546,7 +546,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] T. **Gas in caves:** seams deep in caves that can be capped, a safety lamp that warns of them, and a flash for who carries a torch.
 - [ ] U. **Void Siphon:** in the outer End, for Dragon's Breath.
 - [x] V. **Melter:** ice to water, stone to lava, by pipe. The opposite of the Freezer.
-- [ ] W. **Thumper:** shows on the Hologram Table what is below the ground: oil, bunkers, caves.
+- [x] W. **Peat:** in the ground of swamps; dries in the sun to a fuel like coal, and grows in flooded dirt.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

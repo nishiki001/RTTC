@@ -5,7 +5,7 @@ times as fast on steam. You need bronze plates, so build a [crucible](Crucible.m
 
 ## Boiler
 
-Give it water with a bucket (it holds 4) and **coal, charcoal or blocks of coal** by hand or hopper. It lights itself.
+Give it water with a bucket (it holds 4) and **coal, charcoal, blocks of coal or [dried peat](Farming.md#peat)** by hand or hopper. It lights itself.
 
 - It builds up pressure, which takes about 50 seconds from cold to full. Machines start at half pressure.
 - What uses the steam either **touches the boiler**, or gets it through [fluid pipes](Pipes.md#fluid-pipes). Steam goes into pipes only at the

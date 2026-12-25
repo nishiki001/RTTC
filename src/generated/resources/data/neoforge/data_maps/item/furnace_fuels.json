@@ -12,6 +12,9 @@
     "rttc:diesel_bucket": {
       "burn_time": 12800
     },
+    "rttc:dried_peat": {
+      "burn_time": 1600
+    },
     "rttc:ethanol_bucket": {
       "burn_time": 6400
     },

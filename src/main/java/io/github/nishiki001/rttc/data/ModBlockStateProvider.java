@@ -509,6 +509,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(ModBlocks.THERMOPILE.get());
         simpleBlock(ModBlocks.SMOKER_VENT.get(), models().cubeBottomTop("smoker_vent", modLoc("block/smoker_stone"), modLoc("block/smoker_stone"), modLoc("block/smoker_vent")));
         simpleBlock(ModBlocks.SALT_CRUST.get());
+        simpleBlock(ModBlocks.PEAT.get());
+        simpleBlock(ModBlocks.DRIED_PEAT.get());
         simpleBlock(ModBlocks.BAUXITE.get());
         simpleBlock(ModBlocks.ALUMINIUM_BLOCK.get());
         simpleBlock(ModBlocks.STEAM_VENT.get());

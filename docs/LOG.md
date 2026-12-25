@@ -968,3 +968,9 @@ Since Anton asked for machines, biomes, materials and mechanics instead of vehic
 - **Also:** a Steam Hood on a seam gives petroleum gas for ever, enough of them heat a large boiler without coal.
 - **How to get it:** the lamp is a lantern, two bronze plates and glass panes. The seams are in the lowest 50 blocks, in new chunks.
 - **Tried in the game:** lamp, flash with a cow beside it, and a hood that fills a tank. A new Classic world had 28 seams in 625 chunks; after that I doubled their number, which I did not count again. Not yet: a walk through real caves in survival, a boiler on three seams.
+
+### Peat
+- **What:** a new material in the ground of swamps. Dried in the sun it burns like coal, and a flooded field turns dirt into more of it.
+- **Also:** a use for all the dirt out of a quarry. Fixed: the Slime Bulb could not be found in Classic worlds, because only vanilla's own swamps counted.
+- **How to get it:** a shovel and a swamp.
+- **Tried in the game:** a Classic swamp of 26 chunks had 11 patches; a row of peat dried, and a flooded field grew. Not yet: a swamp in a normal world, a locomotive on peat.

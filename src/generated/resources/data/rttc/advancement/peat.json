@@ -1,0 +1,33 @@
+{
+  "parent": "rttc:charcoal",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rttc:dried_peat"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.peat.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:dried_peat"
+    },
+    "title": {
+      "translate": "advancements.rttc.peat.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

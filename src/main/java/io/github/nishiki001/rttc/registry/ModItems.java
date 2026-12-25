@@ -721,6 +721,8 @@ public final class ModItems {
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MINERAL_TRAP));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SMOKER_STONE));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SALT_CRUST));
+        items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.PEAT));
+        items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.DRIED_PEAT));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.LARGE_BOILER));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STEEL_BOILER));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STEAM_ENGINE));

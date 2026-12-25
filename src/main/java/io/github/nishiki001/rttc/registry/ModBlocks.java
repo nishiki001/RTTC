@@ -209,6 +209,7 @@ import io.github.nishiki001.rttc.content.parcel.ParcelOfficeBlock;
 import io.github.nishiki001.rttc.content.party.GarlandHookBlock;
 import io.github.nishiki001.rttc.content.party.LaserProjectorBlock;
 import io.github.nishiki001.rttc.content.party.PresentBlock;
+import io.github.nishiki001.rttc.content.peat.PeatBlock;
 import io.github.nishiki001.rttc.content.pipe.ActuatorBlock;
 import io.github.nishiki001.rttc.content.pipe.ExtractorPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.FluidExtractorPipeBlock;
@@ -429,6 +430,9 @@ public final class ModBlocks {
     public static final DeferredBlock<GasSeamBlock> GAS_SEAM = ModRegistries.BLOCKS.register("gas_seam",
             () -> new GasSeamBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BEDROCK).mapColor(MapColor.COLOR_BLACK).noLootTable()));
     public static final DeferredBlock<Block> SALT_CRUST = ModRegistries.BLOCKS.registerSimpleBlock("salt_crust", BlockBehaviour.Properties.of().mapColor(MapColor.QUARTZ).strength(0.6F).sound(SoundType.SAND));
+    /** In patches in the ground of swamps. */
+    public static final DeferredBlock<PeatBlock> PEAT = ModRegistries.BLOCKS.register("peat", () -> new PeatBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.MUD).randomTicks()));
+    public static final DeferredBlock<Block> DRIED_PEAT = ModRegistries.BLOCKS.registerSimpleBlock("dried_peat", BlockBehaviour.Properties.ofFullCopy(Blocks.DIRT));
     public static final DeferredBlock<SteamHoodBlock> STEAM_HOOD = ModRegistries.BLOCKS.register("steam_hood", () -> new SteamHoodBlock(steamMachine().noOcclusion()));
     /** Black smokers on the floor of the deep sea. The vent glows, so that one finds it in the dark. */
     public static final DeferredBlock<SmokerVentBlock> SMOKER_VENT = ModRegistries.BLOCKS.register("smoker_vent",

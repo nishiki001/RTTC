@@ -3,6 +3,7 @@ package io.github.nishiki001.rttc.data;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.orchard.Fruit;
 import io.github.nishiki001.rttc.content.orchard.Timber;
+import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModItems;
 import io.github.nishiki001.rttc.registry.ModTags;
 import java.util.concurrent.CompletableFuture;
@@ -33,7 +34,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(ItemTags.SWORDS).add(ModItems.FLINT_SWORD.get());
         tag(ModTags.BLOOMERY_ORES).add(Items.RAW_IRON, Items.IRON_ORE, Items.DEEPSLATE_IRON_ORE, ModItems.CRUSHED_IRON.get());
         tag(ModTags.HEARTH_FUEL).add(Items.CHARCOAL);
-        tag(ModTags.BOILER_FUEL).addTag(ItemTags.COALS).addTag(Tags.Items.STORAGE_BLOCKS_COAL);
+        tag(ModTags.BOILER_FUEL).addTag(ItemTags.COALS).addTag(Tags.Items.STORAGE_BLOCKS_COAL).add(ModBlocks.DRIED_PEAT.asItem());
         tag(ItemTags.PICKAXES).add(ModItems.STEEL_PICKAXE.get());
         tag(ItemTags.AXES).add(ModItems.STEEL_AXE.get());
         tag(ItemTags.SHOVELS).add(ModItems.STEEL_SHOVEL.get());

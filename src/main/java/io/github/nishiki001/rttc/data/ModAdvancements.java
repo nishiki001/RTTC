@@ -63,6 +63,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("farming", ROOT, ModItems.RICE, has(ModItems.FLAX_SEEDS, ModItems.RICE), "Something in the Grass", "Find flax seeds or rice in tall grass"),
                 task("fire_starter", "flint_pickaxe", ModItems.FIRE_STARTER, has(ModItems.FIRE_STARTER), "Rub Two Sticks Together", "Make a fire starter"),
                 task("charcoal", "fire_starter", Items.CHARCOAL, has(Items.CHARCOAL), "Slow Burn", "Get charcoal from a furnace or a charcoal pit"),
+                task("peat", "charcoal", ModBlocks.DRIED_PEAT, has(ModBlocks.DRIED_PEAT), "Turf War", "Dry a piece of peat in the sun"),
                 task("adobe_brick", "flint_pickaxe", ModItems.ADOBE_BRICK, has(ModItems.ADOBE_BRICK, ModItems.ADOBE_BRICKS), "Mud Pie", "Mix clay with sand and bake it into an adobe brick"),
                 task("bloomery", "adobe_brick", ModItems.BLOOMERY, MultiblockTrigger.finished(ModBlocks.BLOOMERY.get()), "Brick by Brick", "Build a whole bloomery and look inside"),
                 goal("iron", "bloomery", Items.IRON_INGOT, has(Items.IRON_INGOT), "The Iron Age", "Smelt raw iron with charcoal in the bloomery"),

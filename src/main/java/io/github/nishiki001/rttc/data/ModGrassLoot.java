@@ -5,21 +5,18 @@ import io.github.nishiki001.rttc.registry.ModItems;
 import java.util.Arrays;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.BiConsumer;
-import java.util.stream.Stream;
 import net.minecraft.advancements.critereon.BlockPredicate;
 import net.minecraft.advancements.critereon.ItemPredicate;
 import net.minecraft.advancements.critereon.LocationPredicate;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.loot.LootTableSubProvider;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
-import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoublePlantBlock;
@@ -37,6 +34,7 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
 import net.minecraft.world.level.storage.loot.predicates.MatchTool;
 import net.minecraft.world.level.storage.loot.predicates.TimeCheck;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.GlobalLootModifierProvider;
 import net.neoforged.neoforge.common.loot.AddTableLootModifier;
 import net.neoforged.neoforge.common.loot.LootTableIdCondition;
@@ -59,8 +57,7 @@ final class ModGrassLoot {
         public void generate(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {
             output.accept(SEEDS, LootTable.lootTable().withPool(seed(ModItems.FLAX_SEEDS, CHANCE)).withPool(seed(ModItems.RICE, CHANCE)).withPool(seed(ModItems.RAPESEED, CHANCE)).withPool(seed(ModItems.MAIZE, CHANCE))
                     .withPool(seed(ModItems.MOONBELL, CHANCE).when(TimeCheck.time(IntRange.range(DUSK, DAWN)).setPeriod(DAY)))
-                    .withPool(seed(ModItems.SLIME_BULB, CHANCE).when(LocationCheck.checkLocation(LocationPredicate.Builder.location().setBiomes(
-                            HolderSet.direct(Stream.of(Biomes.SWAMP, Biomes.MANGROVE_SWAMP).map(this.registries.lookupOrThrow(Registries.BIOME)::getOrThrow).toList()))))));
+                    .withPool(seed(ModItems.SLIME_BULB, CHANCE).when(LocationCheck.checkLocation(LocationPredicate.Builder.location().setBiomes(this.registries.lookupOrThrow(Registries.BIOME).getOrThrow(Tags.Biomes.IS_SWAMP))))));
             output.accept(PEPPER, LootTable.lootTable().withPool(seed(ModItems.FIRE_PEPPER, CHANCE)));
             output.accept(MANGO, LootTable.lootTable().withPool(seed(ModItems.MANGO, FRUIT_CHANCE)));
             output.accept(LEMON, LootTable.lootTable().withPool(seed(ModItems.LEMON, FRUIT_CHANCE)));

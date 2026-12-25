@@ -96,7 +96,7 @@ public final class ReachableTests {
         step(List.of(Items.IRON_PICKAXE), ModItems.RAW_URANIUM);
         step(List.of(Items.NETHERRACK), ModItems.SULPHUR);
         step(List.of(Items.NETHERRACK, Items.DIAMOND_PICKAXE), ModItems.SULPHUR_ORE);
-        step(List.of(Fluids.WATER), ModBlocks.SINTER, ModBlocks.SMOKER_STONE, ModBlocks.BAUXITE, ModBlocks.SALT_CRUST, ModItems.SALT);
+        step(List.of(Fluids.WATER), ModBlocks.PEAT, ModBlocks.SINTER, ModBlocks.SMOKER_STONE, ModBlocks.BAUXITE, ModBlocks.SALT_CRUST, ModItems.SALT);
         step(List.of(), "only in a normal world"); // for the two ores that a Classic world lacks, and nothing else needs
         for (String ore : List.of("tin_ore", "uranium_ore", "deepslate_tin_ore", "deepslate_uranium_ore", "moon_cheese_ore", "moon_crystal_ore", "ilmenite_ore", "niobium_ore", "star_crystal_ore")) {
             Object from = ore.startsWith("moon") || ore.startsWith("ilmenite") ? MOON : ore.startsWith("niobium") ? MARS : ore.startsWith("star") ? BELT : ore.startsWith("deepslate") ? "only in a normal world" : Fluids.WATER;
@@ -142,6 +142,7 @@ public final class ReachableTests {
         fluid(ModFluids.BRINE, built(ModBlocks.EVAPORATOR.get()), Fluids.WATER);
         fluid(ModFluids.EXPERIENCE, ModBlocks.EXPERIENCE_DRAIN);
         step(List.of(ModBlocks.AIR_COMPRESSOR), ModFluids.COMPRESSED_AIR.get());
+        step(List.of(ModBlocks.PEAT), ModBlocks.DRIED_PEAT);
         step(List.of(ModBlocks.FREEZER, ModFluids.COMPRESSED_AIR.get()), ModFluids.LIQUID_NITROGEN.get());
         step(List.of(built(ModBlocks.COOLING_TOWER.get()), Fluids.WATER), ModFluids.COOLING_WATER.get());
         step(List.of(ModBlocks.BREWING_VAT, Items.NETHER_WART, Fluids.WATER), ModFluids.POTION.get());

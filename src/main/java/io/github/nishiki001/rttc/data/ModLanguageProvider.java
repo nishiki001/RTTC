@@ -2173,6 +2173,9 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.solar_tower.running", "%s mirrors, %s mB of steam a second");
         add("message.rttc.solar_tower.night", "%2$s mB of steam a second out of the heat of the day");
         add("block.rttc.salt_crust", "Salt Crust");
+        add("block.rttc.peat", "Peat");
+        add("block.rttc.dried_peat", "Dried Peat");
+        add("jei.rttc.peat", "In dark patches in the ground of swamps. Put it down under the open sky, away from water, and the sun dries it to a fuel as good as coal, for furnaces, boilers and locomotives. In a field one block under water, peat slowly turns the dirt beside it into more peat.");
         add("item.rttc.salt", "Salt");
         add("jei.rttc.salt", "Lies on salt flats in dry lands: deserts, savannas and badlands. In a Solar Tower it keeps the heat for the night.");
         add("jei.rttc.salt_crust", "The ground of a salt flat. An Evaporator that stands on it makes twice as much brine in the sun, and snow doesn't stay on it.");

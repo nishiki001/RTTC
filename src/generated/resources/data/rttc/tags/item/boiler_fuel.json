@@ -2,6 +2,7 @@
   "values": [
     "#minecraft:coals",
     "#c:storage_blocks/coal",
+    "rttc:dried_peat",
     "#c:coal_coke"
   ]
 }

@@ -332,3 +332,19 @@ A Milk Bucket and a Brown Mushroom make **3 Cheese**; you get the bucket back.
 | Flour | Flour | Flour |
 
 Moon Cheese works as well. Bake the Raw Pizza in a furnace or smoker, put the **Pizza** down and eat it slice by slice. There are 4, and each fills 2.5 of the food symbols. A whole one can be taken away again, a bitten one can't. A comparator counts the slices.
+
+## Peat
+
+![Peat: a flooded field with pieces that dry in the sun before it, and a patch in a swamp](images/peat.png)
+
+**Fuel that grows back, without trees.** **Peat** is dark and wet, and lies in bare patches in the ground of swamps, five blocks deep. Where the sun shines on a patch, the top is dry already.
+
+1. Dig it up with a shovel.
+2. Put the blocks down **under the open sky, away from water**. By day and without rain the sun dries each to **Dried Peat** in about a minute.
+3. Burn it: a piece is worth as much as **a coal**, in furnaces, [boilers](Steam.md), steam locomotives and steamboats. Wet peat doesn't burn.
+
+**A peat field** turns the dirt that a quarry leaves you into fuel:
+
+- Lay a floor of **Dirt**, flood it **one block deep**, with air above, and put a few pieces of peat among the dirt.
+- Peat turns the dirt beside it into peat, in about five minutes. Dig out most of it, leave some, and fill up with new dirt.
+- Grass doesn't turn, and neither does dirt under deeper water.

@@ -159,6 +159,7 @@ public class ModDataMapProvider extends DataMapProvider {
                 .add(Items.WITHER_SKELETON_SKULL.builtInRegistryHolder(), EntityType.WITHER_SKELETON, false);
         builder(NeoForgeDataMaps.FURNACE_FUELS)
                 .add(ModItems.COKE, new FurnaceFuel(3200), false)
+                .add(ModBlocks.DRIED_PEAT.asItem().builtInRegistryHolder(), new FurnaceFuel(1600), false)
                 .add(ModFluids.CREOSOTE.bucket, new FurnaceFuel(4800), false)
                 .add(ModFluids.TAR.bucket, new FurnaceFuel(4800), false)
                 .add(ModFluids.DIESEL.bucket, new FurnaceFuel(12800), false)
