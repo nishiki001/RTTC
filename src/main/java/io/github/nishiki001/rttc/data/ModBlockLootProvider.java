@@ -195,6 +195,8 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         add(ModBlocks.STAR_CRYSTAL_ORE.get(), block -> createOreDrop(block, ModItems.STAR_CRYSTAL.get()));
         add(ModBlocks.MOON_CHEESE_ORE.get(), block -> createOreDrop(block, ModItems.MOON_CHEESE.get()));
         add(ModBlocks.MOON_CRYSTAL_ORE.get(), block -> createOreDrop(block, ModItems.MOON_CRYSTAL.get()));
+        dropSelf(ModBlocks.MARE_STONE.get());
+        add(ModBlocks.ILMENITE_ORE.get(), block -> createOreDrop(block, ModItems.ILMENITE.get()));
         dropSelf(ModBlocks.MISSION_CONTROL.get());
         dropSelf(ModBlocks.DRAFTING_TABLE.get());
         dropSelf(ModBlocks.PARCEL_OFFICE.get());

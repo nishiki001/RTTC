@@ -1,8 +1,5 @@
 package io.github.nishiki001.rttc.content.moon;
 
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
-import com.mojang.serialization.JsonOps;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.electric.EnergyItem;
 import io.github.nishiki001.rttc.content.gear.PoweredSuit;
@@ -16,13 +13,10 @@ import io.github.nishiki001.rttc.registry.ModFluids;
 import java.io.IOException;
 import java.util.HashMap;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.util.Mth;
-import net.minecraft.world.level.levelgen.DensityFunction;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.QuartPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
@@ -42,7 +36,6 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.biome.BiomeManager;
 import net.minecraft.world.level.biome.BiomeSource;
-import net.minecraft.world.level.biome.FixedBiomeSource;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -50,8 +43,6 @@ import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.ProtoChunk;
 import net.minecraft.world.level.chunk.UpgradeData;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
-import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.WorldGenerationContext;
 import net.minecraft.world.level.levelgen.blending.Blender;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
@@ -69,25 +60,11 @@ public final class MarsTests {
 
     private MarsTests() {}
 
-    private record Land(NoiseBasedChunkGenerator generator, RandomState random) {
-        static Land of(ServerLevel level, long seed) {
-            var registries = level.registryAccess();
-            var settings = registries.registryOrThrow(Registries.NOISE_SETTINGS).getHolderOrThrow(ResourceKey.create(Registries.NOISE_SETTINGS, RTTC.id("mars")));
-            var biome = registries.registryOrThrow(Registries.BIOME).getHolderOrThrow(ResourceKey.create(Registries.BIOME, RTTC.id("mars")));
-            return new Land(new NoiseBasedChunkGenerator(new FixedBiomeSource(biome), settings), RandomState.create(settings.value(), registries.lookupOrThrow(Registries.NOISE), seed));
-        }
-
-        /** Without making chunks. The density falls evenly with the height, by 1 in 64 blocks. */
-        int height(int x, int z) {
-            return Mth.floor(88 + 64 * this.random.router().finalDensity().compute(new DensityFunction.SinglePointContext(x, 88, z)));
-        }
-    }
-
     /** Dunes, tables and canyons, whatever the seed. */
     @GameTest(template = EMPTY)
     public static void marsHasCanyons(GameTestHelper h) {
         for (long seed : new long[] {1, 1976}) {
-            Land land = Land.of(h.getLevel(), seed);
+            Land land = Land.of(h.getLevel(), "mars", seed);
             int low = 0, high = 0, all = 0;
             for (int x = 0; x < 1600; x += 32) {
                 for (int z = 0; z < 1600; z += 32) {
@@ -107,12 +84,12 @@ public final class MarsTests {
     @GameTest(template = EMPTY)
     public static void marsIsMadeOfMars(GameTestHelper h) {
         ServerLevel level = h.getLevel();
-        Land land = Land.of(level, 1976);
+        Land land = Land.of(level, "mars", 1976);
         var biomes = level.registryAccess().registryOrThrow(Registries.BIOME);
         ChunkPos here = new ChunkPos(40, 40); // the same land every time
         ProtoChunk chunk = new ProtoChunk(here, UpgradeData.EMPTY, HEIGHT, biomes, null);
         // a worker does it and asks the server for structures nearby, so nobody may wait for it here
-        CompletableFuture<ChunkAccess> work = land.generator.fillFromNoise(Blender.empty(), land.random, level.structureManager(), chunk);
+        CompletableFuture<ChunkAccess> work = land.generator().fillFromNoise(Blender.empty(), land.random(), level.structureManager(), chunk);
         h.succeedWhen(() -> {
             h.assertTrue(work.isDone(), "still working");
             checkSurface(h, land, work.join());
@@ -123,14 +100,10 @@ public final class MarsTests {
     @GameTest(template = EMPTY)
     public static void marsHasRegions(GameTestHelper h) throws IOException {
         ServerLevel level = h.getLevel();
-        JsonObject stem;
-        try (var reader = level.getServer().getResourceManager().openAsReader(RTTC.id("dimension/mars.json"))) {
-            stem = JsonParser.parseReader(reader).getAsJsonObject();
-        }
-        BiomeSource source = BiomeSource.CODEC.parse(level.registryAccess().createSerializationContext(JsonOps.INSTANCE), stem.getAsJsonObject("generator").get("biome_source")).getOrThrow();
+        BiomeSource source = Land.regions(level, "mars");
         h.assertTrue(source.possibleBiomes().size() == 3, "three regions");
         for (long seed : new long[] {1, 1976, -42}) {
-            var sampler = Land.of(level, seed).random.sampler();
+            var sampler = Land.of(level, "mars", seed).random().sampler();
             Map<String, Integer> found = new HashMap<>();
             Map<String, Integer> nearest = new HashMap<>();
             int all = 0;
@@ -153,19 +126,19 @@ public final class MarsTests {
     @GameTest(template = EMPTY)
     public static void regionsLookDifferent(GameTestHelper h) {
         ServerLevel level = h.getLevel();
-        Land land = Land.of(level, 1976);
+        Land land = Land.of(level, "mars", 1976);
         var biomes = level.registryAccess().registryOrThrow(Registries.BIOME);
         ChunkPos here = new ChunkPos(40, 40); // the same land every time
         Map<String, CompletableFuture<ChunkAccess>> work = new HashMap<>();
         for (String name : List.of("mars_ice", "mars_volcanoes")) {
-            work.put(name, land.generator.fillFromNoise(Blender.empty(), land.random, level.structureManager(), new ProtoChunk(here, UpgradeData.EMPTY, HEIGHT, biomes, null)));
+            work.put(name, land.generator().fillFromNoise(Blender.empty(), land.random(), level.structureManager(), new ProtoChunk(here, UpgradeData.EMPTY, HEIGHT, biomes, null)));
         }
         h.succeedWhen(() -> {
             h.assertTrue(work.values().stream().allMatch(CompletableFuture::isDone), "still working");
             work.forEach((name, done) -> {
                 ChunkAccess chunk = done.join();
                 var biome = biomes.getHolderOrThrow(ResourceKey.create(Registries.BIOME, RTTC.id(name)));
-                land.generator.buildSurface(chunk, new WorldGenerationContext(land.generator, HEIGHT), land.random, level.structureManager(), new BiomeManager((x, y, z) -> biome, 0), biomes, Blender.empty());
+                land.generator().buildSurface(chunk, new WorldGenerationContext(land.generator(), HEIGHT), land.random(), level.structureManager(), new BiomeManager((x, y, z) -> biome, 0), biomes, Blender.empty());
                 int ice = 0;
                 for (int x = 0; x < 16; x++) {
                     for (int z = 0; z < 16; z++) {
@@ -211,7 +184,7 @@ public final class MarsTests {
         ServerLevel level = h.getLevel();
         ChunkPos here = filled.getPos();
         var biomes = level.registryAccess().registryOrThrow(Registries.BIOME);
-        land.generator.buildSurface(filled, new WorldGenerationContext(land.generator, HEIGHT), land.random, level.structureManager(), level.getBiomeManager(), biomes, Blender.empty());
+        land.generator().buildSurface(filled, new WorldGenerationContext(land.generator(), HEIGHT), land.random(), level.structureManager(), level.getBiomeManager(), biomes, Blender.empty());
         int stone = 0, banded = 0;
         for (int x = 0; x < 16; x++) {
             for (int z = 0; z < 16; z++) {

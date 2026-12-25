@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.moon;
 
+import com.google.common.collect.Lists;
 import io.github.nishiki001.rttc.content.coffee.CoffeeMachineBlock;
 import io.github.nishiki001.rttc.content.coffee.CoffeeMachineBlockEntity;
 import io.github.nishiki001.rttc.content.pipe.PipeMaterial;
@@ -23,6 +24,7 @@ import io.github.nishiki001.rttc.content.electric.ElectricTests;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModItems;
+import java.io.IOException;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
@@ -43,6 +45,14 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 import java.util.List;
+import java.util.stream.Stream;
+import net.minecraft.core.QuartPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.biome.BiomeSource;
+import net.minecraft.world.level.levelgen.DensityFunction;
+import net.minecraft.world.level.levelgen.GenerationStep;
+import net.minecraft.world.level.levelgen.RandomState;
 
 @GameTestHolder(RTTC.MODID)
 @PrefixGameTestTemplate(false)
@@ -850,5 +860,44 @@ public final class MoonTests {
     private static int coffee(MissionControlBlockEntity control) {
         int slot = control.rocket().slotOf(ModItems.COFFEE.get());
         return control.items.getStackInSlot(slot).getCount();
+    }
+
+    /** Dark plains, lower and flatter than the rest, within reach of where one lands. */
+    @GameTest(template = "empty")
+    public static void moonHasMaria(GameTestHelper h) throws IOException {
+        BiomeSource source = Land.regions(h.getLevel(), "moon");
+        for (long seed : new long[] {1, 1976, -42}) {
+            RandomState random = Land.of(h.getLevel(), "moon", seed).random();
+            int all = 0, dark = 0, nearest = Integer.MAX_VALUE;
+            double lowest = 128, highest = 0, hills = 0;
+            for (int x = -3000; x <= 3000; x += 60) {
+                for (int z = -3000; z <= 3000; z += 60, all++) {
+                    double y = 64 + 32 * random.router().finalDensity().compute(new DensityFunction.SinglePointContext(x, 64, z));
+                    if (!source.getNoiseBiome(QuartPos.fromBlock(x), 0, QuartPos.fromBlock(z), random.sampler()).is(RTTC.id("moon_mare"))) {
+                        hills = Math.max(hills, y);
+                        continue;
+                    }
+                    dark++;
+                    nearest = Math.min(nearest, (int) Math.hypot(x, z));
+                    if (random.router().temperature().compute(new DensityFunction.SinglePointContext(x, 0, z)) < -0.35) { // not on the shore
+                        lowest = Math.min(lowest, y);
+                        highest = Math.max(highest, y);
+                    }
+                }
+            }
+            h.assertTrue(dark > all / 10 && dark < all / 2 && nearest < 1500, dark + " of " + all + " are dark, the nearest " + nearest + " away");
+            h.assertTrue(highest - lowest < 8 && highest < 64 && hills > highest + 8, "flat plains from " + lowest + " to " + highest + " and hills up to " + hills);
+        }
+        h.succeed();
+    }
+
+    /** Only there are caves, and they go through all that the Moon is made of. */
+    @GameTest(template = "empty")
+    public static void mariaHaveLavaTubes(GameTestHelper h) {
+        var biomes = h.getLevel().registryAccess().registryOrThrow(Registries.BIOME);
+        var carvers = List.copyOf(Lists.newArrayList(biomes.getOrThrow(ResourceKey.create(Registries.BIOME, RTTC.id("moon_mare"))).getGenerationSettings().getCarvers(GenerationStep.Carving.AIR)));
+        h.assertTrue(carvers.size() == 1 && Stream.of(ModBlocks.MARE_STONE, ModBlocks.MOON_STONE, ModBlocks.MOON_DUST).allMatch(block -> carvers.getFirst().value().config().replaceable.contains(block)), "one kind of cave");
+        h.assertFalse(biomes.getOrThrow(ResourceKey.create(Registries.BIOME, RTTC.id("moon"))).getGenerationSettings().getCarvers(GenerationStep.Carving.AIR).iterator().hasNext(), "none in the highlands");
+        h.succeed();
     }
 }

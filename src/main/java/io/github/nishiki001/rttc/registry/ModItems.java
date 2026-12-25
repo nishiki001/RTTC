@@ -342,6 +342,8 @@ public final class ModItems {
             .map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
     public static final DeferredItem<BlockItem> OXYGEN_VENT = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.OXYGEN_VENT);
     public static final DeferredItem<BlockItem> MOON_CRYSTAL_ORE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MOON_CRYSTAL_ORE);
+    public static final DeferredItem<BlockItem> MARE_STONE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MARE_STONE), ILMENITE_ORE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ILMENITE_ORE);
+    public static final DeferredItem<Item> ILMENITE = ModRegistries.ITEMS.registerSimpleItem("ilmenite");
     public static final DeferredItem<BlockItem> MOON_CHEESE_ORE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MOON_CHEESE_ORE);
     public static final DeferredItem<BlockItem> MOON_DUST = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MOON_DUST);
     public static final DeferredItem<BlockItem> MARS_DUST = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MARS_DUST);

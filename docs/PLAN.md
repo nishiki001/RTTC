@@ -531,6 +531,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] E. **Aluminium:** light metal that needs a lot of power, for power lines with a much longer span.
 - [x] F. **Thermite Charge:** melts a shaft straight down and smelts the ores it meets.
 - [x] G. **Solar Tower:** a field of aluminium mirrors that makes steam, and keeps heat for the night.
+- [x] H. **The dark plains of the Moon:** basins with lava tubes, ice and titanium ore.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

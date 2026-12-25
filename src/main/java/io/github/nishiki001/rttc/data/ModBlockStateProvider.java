@@ -256,6 +256,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(ModBlocks.ASTEROID_STONE.get(), ConfiguredModel.allRotations(cubeAll(ModBlocks.ASTEROID_STONE.get()), false));
         simpleBlock(ModBlocks.STAR_CRYSTAL_ORE.get());
         simpleBlock(ModBlocks.MOON_CRYSTAL_ORE.get());
+        simpleBlock(ModBlocks.MARE_STONE.get());
+        simpleBlock(ModBlocks.ILMENITE_ORE.get());
         simpleBlock(ModBlocks.MOON_LAMP.get());
         dyedBlock(ModBlocks.ENDER_CRATE, "ender_crate_side", "ender_crate");
         dyedBlock(ModBlocks.ENDER_TANK, "ender_tank", "ender_tank");

@@ -248,6 +248,9 @@ public class ModItemModelProvider extends ItemModelProvider {
         }
         simpleBlockItem(ModBlocks.MOON_CHEESE_ORE.get());
         simpleBlockItem(ModBlocks.MOON_CRYSTAL_ORE.get());
+        simpleBlockItem(ModBlocks.MARE_STONE.get());
+        simpleBlockItem(ModBlocks.ILMENITE_ORE.get());
+        basicItem(ModItems.ILMENITE.get());
         simpleBlockItem(ModBlocks.LIFE_SUPPORT.get());
         simpleBlockItem(ModBlocks.OXYGEN_VENT.get());
         simpleBlockItem(ModBlocks.GREENHOUSE.get());

@@ -1,0 +1,8 @@
+{
+  "type": "rttc:crater",
+  "config": {
+    "state": {
+      "Name": "rttc:mare_stone"
+    }
+  }
+}

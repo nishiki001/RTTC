@@ -878,3 +878,9 @@ Since Anton asked for machines, biomes, materials and mechanics instead of vehic
 - **Also:** it keeps heat for the night. A full field of 128 mirrors runs two steam turbines by day, or one day and night.
 - **How to get it:** concrete, machine casings, and a lot of aluminium plates and mirrors.
 - **Tried in the game:** a field of 140 mirrors, of which it takes 128, by day, at dusk and at night; it made 3200 mB a second. Not yet: a whole night with a turbine that is in use, the field on Mars, and how it runs on a slow computer.
+
+### The Dark Plains of the Moon
+- **What:** the Moon has its dark spots now: wide, flat basins of dark stone, with lava tubes below them, the first caves there.
+- **Also:** ilmenite, a titanium ore that needs neither water nor a Mixing Tank, and ice, so that a base on the Moon has water of its own.
+- **How to get it:** walk down from the pale hills. An Electrolyzer makes titanium out of ilmenite.
+- **Tried in the game:** flew over a dark plain and into a tube with ice and ore. The tubes were made more common after that, and I have not counted them again. Not yet: a base down there on foot, and breaking the ice for water on the Moon.

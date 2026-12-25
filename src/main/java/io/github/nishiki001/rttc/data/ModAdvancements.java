@@ -272,6 +272,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("oxygen_vent", "life_support", ModItems.OXYGEN_VENT, placed(ModBlocks.OXYGEN_VENT.get()), "Room to Breathe", "Put up an oxygen vent"),
                 goal("moon", "mission_control", ModItems.MOON_ROCK, has(ModItems.MOON_ROCK), "One Small Step", "Send a rocket to the moon and get it back"),
                 goal("moon_landing", "moon", ModItems.MOON_DUST, PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inDimension(Planet.MOON.level)), "The Dish Ran Away with the Spoon", "Fly to the moon yourself"),
+                task("ilmenite", "moon_landing", ModItems.ILMENITE, has(ModItems.ILMENITE), "Sea without Water", "Find ilmenite in the dark plains of the Moon"),
                 task("electrolyzer", "macerator", ModBlocks.ELECTROLYZER, placed(ModBlocks.ELECTROLYZER.get()), "Splitting Hairs", "Put up an electrolyzer: oxygen, lithium, and later titanium"),
                 task("aluminium", "electrolyzer", ModItems.ALUMINIUM_INGOT, has(ModTags.ALUMINIUM_INGOTS), "Canned Electricity", "Make aluminium out of bauxite"),
                 task("thermite", "aluminium", ModBlocks.THERMITE, has(ModBlocks.THERMITE), "Hot Stuff, Coming Through", "Make a thermite charge"),

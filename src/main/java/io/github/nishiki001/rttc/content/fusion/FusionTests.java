@@ -26,6 +26,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HopperBlock;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -49,7 +50,13 @@ public final class FusionTests {
 
     private FusionTests() {}
 
+    /** All of its chunks: the test itself only loads those around its own room. */
+    private static void load(GameTestHelper h, boolean on) {
+        ChunkPos.rangeClosed(new ChunkPos(h.absolutePos(AT.south(10))), 1).forEach(chunk -> h.getLevel().setChunkForced(chunk.x, chunk.z, on));
+    }
+
     private static FusionReactorBlockEntity build(GameTestHelper h) {
+        load(h, true);
         ElectricTests.build(h, AT, ModBlocks.FUSION_REACTOR.get());
         h.setBlock(TERMINAL, ModBlocks.BANK_TERMINAL.get());
         h.setBlock(HATCH, ModBlocks.FLUID_HATCH.get());
@@ -72,6 +79,7 @@ public final class FusionTests {
 
     private static void remove(GameTestHelper h) {
         BlockPos.betweenClosed(AT.offset(-10, 0, 0), AT.offset(10, 6, 20)).forEach(pos -> h.setBlock(pos, Blocks.AIR));
+        load(h, false);
     }
 
     /** It takes the jolt through its terminal, burns, and gives power out through the same one. */

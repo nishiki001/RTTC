@@ -472,6 +472,9 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> MOON_DUST = ModRegistries.BLOCKS.registerSimpleBlock("moon_dust", BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(0.5F).sound(SoundType.SAND));
     public static final DeferredBlock<Block> MOON_CHEESE_ORE = ModRegistries.BLOCKS.registerSimpleBlock("moon_cheese_ore", BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(3).requiresCorrectToolForDrops().sound(SoundType.STONE));
     public static final DeferredBlock<Block> MOON_CRYSTAL_ORE = ModRegistries.BLOCKS.registerSimpleBlock("moon_crystal_ore", BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(3).requiresCorrectToolForDrops().sound(SoundType.STONE));
+    /** The ground of the dark plains, and the ore in it. */
+    public static final DeferredBlock<Block> MARE_STONE = ModRegistries.BLOCKS.registerSimpleBlock("mare_stone", BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(2, 6).requiresCorrectToolForDrops().sound(SoundType.STONE));
+    public static final DeferredBlock<Block> ILMENITE_ORE = ModRegistries.BLOCKS.registerSimpleBlock("ilmenite_ore", BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(3).requiresCorrectToolForDrops().sound(SoundType.STONE));
     public static final DeferredBlock<Block> ASTEROID_STONE = ModRegistries.BLOCKS.registerSimpleBlock("asteroid_stone", BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(2, 6).requiresCorrectToolForDrops().sound(SoundType.STONE));
     /** Glows, so that one sees it from the next rock. */
     public static final DeferredBlock<Block> STAR_CRYSTAL_ORE = ModRegistries.BLOCKS.registerSimpleBlock("star_crystal_ore", BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(3).requiresCorrectToolForDrops().sound(SoundType.STONE).lightLevel(state -> 7).emissiveRendering((state, level, pos) -> true));

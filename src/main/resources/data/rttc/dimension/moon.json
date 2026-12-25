@@ -3,6 +3,40 @@
   "generator": {
     "type": "minecraft:noise",
     "settings": "rttc:moon",
-    "biome_source": { "type": "minecraft:fixed", "biome": "rttc:moon" }
+    "biome_source": {
+      "type": "minecraft:multi_noise",
+      "biomes": [
+        {
+          "biome": "rttc:moon_mare",
+          "parameters": {
+            "temperature": [
+              -2.0,
+              -0.25
+            ],
+            "humidity": 0.0,
+            "continentalness": 0.0,
+            "erosion": 0.0,
+            "depth": 0.0,
+            "weirdness": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "rttc:moon",
+          "parameters": {
+            "temperature": [
+              -0.25,
+              2.0
+            ],
+            "humidity": 0.0,
+            "continentalness": 0.0,
+            "erosion": 0.0,
+            "depth": 0.0,
+            "weirdness": 0.0,
+            "offset": 0.0
+          }
+        }
+      ]
+    }
   }
 }

@@ -802,6 +802,12 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.raw_niobium", "Only on Mars: niobium ore lies deep in Mars Stone, below height 45, and needs a diamond pickaxe. From the bottom of a canyon it is only a short way down.");
         add("block.rttc.moon_cheese_ore", "Moon Cheese Ore");
         add("block.rttc.moon_crystal_ore", "Moon Crystal Ore");
+        add("block.rttc.mare_stone", "Mare Stone");
+        add("block.rttc.ilmenite_ore", "Ilmenite Ore");
+        add("item.rttc.ilmenite", "Ilmenite");
+        add("jei.rttc.ilmenite", "Titanium ore from the dark plains of the Moon. An Electrolyzer makes two Small Piles of Titanium Dust out of one, without water or a Mixing Tank.");
+        add("biome.rttc.moon", "Highlands of the Moon");
+        add("biome.rttc.moon_mare", "Lunar Mare");
         add("item.rttc.moon_crystal", "Moon Crystal");
         add("item.rttc.recall_device", "Recall Device");
         add("entity.rttc.rocket_seat", "Rocket");

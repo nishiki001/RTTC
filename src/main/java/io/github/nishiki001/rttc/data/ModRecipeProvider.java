@@ -928,6 +928,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_sodium", has(ModItems.SODIUM)).save(output);
         electrolyzing(output, ModItems.LITHIUM, 1, Items.CLAY, 0);
         electrolyzing(output, ModItems.ALUMINIUM_INGOT, 1, ModBlocks.BAUXITE, 0);
+        electrolyzing(output, ModItems.TITANIUM_PILE, 2, ModItems.ILMENITE, 0);
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.ALUMINIUM_LINE, 2).pattern(" A ").pattern("ASA").pattern(" A ").define('A', ModTags.ALUMINIUM_PLATES).define('S', ModTags.STEEL_PLATES)
                 .unlockedBy("has_aluminium", has(ModTags.ALUMINIUM_PLATES)).save(output);
         electrolyzing(output, ModItems.LITHIUM, 1, ModItems.MARS_POTATO, 0);

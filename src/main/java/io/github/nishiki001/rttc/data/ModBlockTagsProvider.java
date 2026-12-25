@@ -118,7 +118,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(ModTags.SLEDGE_RUNS).addTag(BlockTags.SNOW).addTag(BlockTags.ICE).add(ModBlocks.MOON_DUST.get(), ModBlocks.MARS_DUST.get());
         tag(ModTags.BULLDOZED).addTag(BlockTags.DIRT).addTag(BlockTags.SAND).addTag(Tags.Blocks.GRAVELS).addTag(BlockTags.BASE_STONE_OVERWORLD).addTag(BlockTags.BASE_STONE_NETHER).addTag(BlockTags.SNOW).addTag(BlockTags.ICE).addTag(Tags.Blocks.ORES)
                 .addTag(BlockTags.LEAVES).addTag(BlockTags.FLOWERS).addTag(BlockTags.SAPLINGS).add(Blocks.SHORT_GRASS, Blocks.TALL_GRASS, Blocks.FERN, Blocks.LARGE_FERN, Blocks.DEAD_BUSH, Blocks.VINE, Blocks.CACTUS, Blocks.SUGAR_CANE, Blocks.BROWN_MUSHROOM,
-                        Blocks.RED_MUSHROOM, Blocks.SANDSTONE, Blocks.RED_SANDSTONE, Blocks.CLAY, Blocks.CALCITE, Blocks.DRIPSTONE_BLOCK, Blocks.POINTED_DRIPSTONE, Blocks.SOUL_SAND, Blocks.SOUL_SOIL, Blocks.END_STONE, ModBlocks.MOON_STONE.get(), ModBlocks.MOON_DUST.get(),
+                        Blocks.RED_MUSHROOM, Blocks.SANDSTONE, Blocks.RED_SANDSTONE, Blocks.CLAY, Blocks.CALCITE, Blocks.DRIPSTONE_BLOCK, Blocks.POINTED_DRIPSTONE, Blocks.SOUL_SAND, Blocks.SOUL_SOIL, Blocks.END_STONE, ModBlocks.MOON_STONE.get(), ModBlocks.MARE_STONE.get(), ModBlocks.MOON_DUST.get(),
                         ModBlocks.MARS_STONE.get(), ModBlocks.BANDED_MARS_STONE.get(), ModBlocks.MARS_DUST.get(), ModBlocks.VOLCANIC_STONE.get(), ModBlocks.SULPHUR_CRUST.get(), ModBlocks.ASTEROID_STONE.get());
         tag(BlockTags.PLANKS).add(ModBlocks.TREATED_PLANKS.get());
         tag(BlockTags.WOODEN_STAIRS).add(ModBlocks.TREATED_STAIRS.get());
@@ -178,8 +178,9 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.NEEDS_IRON_TOOL).addTag(ModTags.URANIUM_ORES);
         tag(ModTags.URANIUM_ORES).add(ModBlocks.URANIUM_ORE.get(), ModBlocks.DEEPSLATE_URANIUM_ORE.get());
         tag(Tags.Blocks.ORES).addTag(ModTags.URANIUM_ORES);
-        tag(Tags.Blocks.ORES).add(ModBlocks.MOON_CHEESE_ORE.get(), ModBlocks.MOON_CRYSTAL_ORE.get(), ModBlocks.STAR_CRYSTAL_ORE.get());
-        tag(BlockTags.NEEDS_IRON_TOOL).add(ModBlocks.MOON_CRYSTAL_ORE.get(), ModBlocks.STAR_CRYSTAL_ORE.get());
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.MARE_STONE.get(), ModBlocks.ILMENITE_ORE.get());
+        tag(Tags.Blocks.ORES).add(ModBlocks.ILMENITE_ORE.get(), ModBlocks.MOON_CHEESE_ORE.get(), ModBlocks.MOON_CRYSTAL_ORE.get(), ModBlocks.STAR_CRYSTAL_ORE.get());
+        tag(BlockTags.NEEDS_IRON_TOOL).add(ModBlocks.ILMENITE_ORE.get(), ModBlocks.MOON_CRYSTAL_ORE.get(), ModBlocks.STAR_CRYSTAL_ORE.get());
         tag(Tags.Blocks.ORES).add(ModBlocks.BAUXITE.get(), ModBlocks.SULPHUR_ORE.get());
         tag(Tags.Blocks.ORES_IN_GROUND_NETHERRACK).add(ModBlocks.SULPHUR_ORE.get());
         tag(ModTags.NIOBIUM_ORES).add(ModBlocks.NIOBIUM_ORE.get());

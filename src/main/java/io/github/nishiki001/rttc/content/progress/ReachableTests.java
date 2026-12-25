@@ -98,8 +98,8 @@ public final class ReachableTests {
         step(List.of(Items.NETHERRACK, Items.DIAMOND_PICKAXE), ModItems.SULPHUR_ORE);
         step(List.of(Fluids.WATER), ModBlocks.SINTER, ModBlocks.BAUXITE);
         step(List.of(), "only in a normal world"); // for the two ores that a Classic world lacks, and nothing else needs
-        for (String ore : List.of("tin_ore", "uranium_ore", "deepslate_tin_ore", "deepslate_uranium_ore", "moon_cheese_ore", "moon_crystal_ore", "niobium_ore", "star_crystal_ore")) {
-            Object from = ore.startsWith("moon") ? MOON : ore.startsWith("niobium") ? MARS : ore.startsWith("star") ? BELT : ore.startsWith("deepslate") ? "only in a normal world" : Fluids.WATER;
+        for (String ore : List.of("tin_ore", "uranium_ore", "deepslate_tin_ore", "deepslate_uranium_ore", "moon_cheese_ore", "moon_crystal_ore", "ilmenite_ore", "niobium_ore", "star_crystal_ore")) {
+            Object from = ore.startsWith("moon") || ore.startsWith("ilmenite") ? MOON : ore.startsWith("niobium") ? MARS : ore.startsWith("star") ? BELT : ore.startsWith("deepslate") ? "only in a normal world" : Fluids.WATER;
             step(List.of(from, Items.DIAMOND_PICKAXE), BuiltInRegistries.ITEM.get(RTTC.id(ore))); // and Silk Touch
         }
         for (Timber timber : Timber.values()) {
@@ -148,7 +148,7 @@ public final class ReachableTests {
 
         // far away; on the first flight, on foot, and what stands in the ruins there, because nothing else brings potatoes to Mars
         step(rocket(Rocket.SMALL, ModFluids.ROCKET_FUEL.source.get()), MOON);
-        step(List.of(MOON), ModItems.MOON_DUST, ModItems.MOON_ROCK, ModItems.MOON_CHEESE, ModItems.MOON_CRYSTAL, ModItems.MOON_STONE);
+        step(List.of(MOON), ModItems.MOON_DUST, ModItems.MOON_ROCK, ModItems.MOON_CHEESE, ModItems.MOON_CRYSTAL, ModItems.MOON_STONE, ModItems.MARE_STONE, ModItems.ILMENITE);
         step(rocket(Rocket.LARGE, ModFluids.ROCKET_FUEL.source.get(), ModFluids.OXYGEN.get(), MOON), MARS, BELT);
         step(List.of(MARS), ModItems.MARS_DUST, ModItems.MARS_STONE, ModItems.BANDED_MARS_STONE, ModItems.VOLCANIC_STONE, ModItems.SULPHUR_CRUST, ModItems.RAW_NIOBIUM, ModItems.MARS_POTATO);
         step(List.of(BELT), ModItems.STAR_CRYSTAL, ModItems.ASTEROID_STONE);

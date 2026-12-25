@@ -349,3 +349,57 @@ def crust(x, y):
 
 save("block/volcanic_stone", volcanic)
 save("block/sulphur_crust", crust)
+
+MARE = [(38, 38, 46), (60, 60, 70), (86, 86, 98), (120, 120, 132)]
+
+
+def mare(x, y):
+    """The ground of the Moon, but dark and smoother."""
+    level = 0.5 + noise.uniform(-0.16, 0.16)
+    for cx, cy, size in ((5, 10, 2.2), (12, 4, 1.7)):
+        far = ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5
+        if far < size:
+            level = 0.27 if x + y < cx + cy else 0.38
+        elif far < size + 0.9 and x + y > cx + cy:
+            level = 0.7
+    return shade(MARE, level)
+
+
+ILMENITE = {c: shade(TITANIUM, v) for c, v in zip("dmlw", (0.05, 0.4, 0.75, 1))}
+SPECKS = """
+................
+..dmm...........
+.dmlwd....dmd...
+.dllmd...dmlwd..
+..ddd....dllmd..
+..........ddd...
+................
+.....dmmd.......
+....dmlwld......
+....dlllmd...dd.
+.....dddd...dlwd
+............dmld
+..dmd........dd.
+.dmlwd..........
+.dllmd...dmd....
+..ddd....dlwd..."""
+
+
+def ilmenite(x, y):
+    return ILMENITE.get(SPECKS.strip("\n").split("\n")[y][x]) or mare(x, y)
+
+
+save("block/mare_stone", mare)
+save("block/ilmenite_ore", ilmenite)
+rows("item/ilmenite", {**ILMENITE, "k": shade(MARE, 0), "g": shade(MARE, 0.5)}, """
+.....kkkk.......
+...kkmllgkk.....
+..kgmwlldmgk....
+..kmlldkgmllk...
+.kgmmdkggmwllk..
+.kggkkgmmdllmk..
+.kmlmggmlmddgk..
+.kmwlmkgmmkggk..
+..kddmmkkkgmk...
+...kkggmlmgk....
+.....kkkkkk.....""")

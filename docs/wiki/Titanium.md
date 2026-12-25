@@ -36,6 +36,10 @@ This is the **Mixing Tank** block, the front of a multiblock **3 wide, 3 deep an
 
 In all, **8 Moon Dust** (and 2 buckets of water) make **1 Titanium Ingot**.
 
+## From Ilmenite
+
+The [dark plains of the Moon](Moon.md#dark-plains) have **Ilmenite Ore**. An Electrolyzer makes **2 Small Piles of Titanium Dust** out of one Ilmenite, with no water and no Mixing Tank, so **2 Ilmenite** are **1 Titanium Ingot**. It gives no neodymium: for that you still need Moon Dust.
+
 ## What to Make of It
 
 - **Titanium Plate**: hammered by hand, in a Trip Hammer (3 ingots → 2 plates) or in a Plate Press (1 ingot → 1 plate), like steel.

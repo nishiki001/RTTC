@@ -146,7 +146,7 @@ The **Orbital Dock** stands on the Moon, on Mars or in the asteroid belt. It is 
 ![Life support, solar panels, a lander and an outpost](images/moon.png)
 
 - **There is nothing to breathe.** After 15 seconds you begin to lose health. There is air for 8 blocks around the Return Capsule, around a running [life support](#life-support), inside a closed room with an [oxygen vent](#oxygen-vent), in a charged [Eclipse Suit](Gear.md#eclipse-suit) (helmet and chestplate, 33 minutes on one tank of oxygen), and in a diving helmet for as long as it lasts. The helmet fills up again where there is air.
-- A potion of Water Breathing or a Turtle Shell doesn't help: there is no water, either.
+- A potion of Water Breathing or a Turtle Shell doesn't help: there is nothing to breathe in the water, either.
 - **Everything alive is light**: you jump more than twice as high, and may fall 8 blocks further. Moon boots come on top of that.
 - The sun always shines, so a Solar Panel always gives 200 W, a Moon Panel nothing. There is no wind for a windmill, and beds explode.
 - **Crops and trees only grow where there is air**, and bone meal does nothing without it, so build a [greenhouse](Farming.md#greenhouse), or put a life support or an oxygen vent next to them. A life support only runs while somebody is within 12 blocks, and so do your crops.
@@ -158,6 +158,19 @@ The **Orbital Dock** stands on the Moon, on Mars or in the asteroid belt. It is 
 | Moon Stone | below | Moon Rock; with Silk Touch, itself |
 | Moon Cheese Ore | height 16 to 80, common | Moon Cheese |
 | Moon Crystal Ore | height 6 to 48, rare, needs an iron pickaxe | Moon Crystal |
+| Mare Stone | the ground of the [dark plains](#dark-plains) | itself |
+| Ilmenite Ore | in the dark plains, height 8 to 54, common, needs an iron pickaxe | Ilmenite, for [Titanium](Titanium.md#from-ilmenite) |
+| Ice | deep in the dark plains | Water |
+
+### Dark Plains
+
+![A dark plain on the Moon](images/mare.png)
+
+The dark spots that one sees from home: **maria**, wide and flat basins where lava has set, lower than the pale highlands around them. There is one within 1500 blocks of where you land. They are the place for a base:
+
+- **Ilmenite Ore** gives [titanium without a Mixing Tank and without water](Titanium.md#from-ilmenite).
+- **Lava tubes**: long caves below the ground, the only ones on the Moon. Some are open to the sky. Close off a piece of one and put an [oxygen vent](#oxygen-vent) in, and you have a hall without building one. It is dark in there, so bring lamps.
+- **Ice** in the walls of the tubes and around them. Break a block of it without Silk Touch and it is a **water source**. Two of them in a trench, with one block between them, fill the middle again and again, so nobody has to fly water to the Moon for [Lunar Solution](Titanium.md) or [oxygen](#life-support).
 
 ### Ruins
 
