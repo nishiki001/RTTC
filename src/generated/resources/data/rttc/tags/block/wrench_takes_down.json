@@ -138,6 +138,7 @@
     "rttc:mechanical_actuator",
     "rttc:fluid_pipe",
     "rttc:fluid_valve",
+    "rttc:fluid_spout",
     "rttc:wooden_fluid_pipe",
     "rttc:copper_cable",
     "rttc:insulated_copper_cable",

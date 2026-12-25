@@ -203,6 +203,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> STEAM_CRUCIBLE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STEAM_CRUCIBLE);
     public static final DeferredItem<BlockItem> FLUID_PIPE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.FLUID_PIPE);
     public static final DeferredItem<BlockItem> FLUID_VALVE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.FLUID_VALVE);
+    public static final DeferredItem<BlockItem> FLUID_SPOUT = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.FLUID_SPOUT);
     public static final DeferredItem<BlockItem> FLUID_EXTRACTOR_PIPE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.FLUID_EXTRACTOR_PIPE);
     public static final DeferredItem<BlockItem> KILN_BRICKS = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.KILN_BRICKS);
     public static final DeferredItem<Item> BRICK_DUST = ModRegistries.ITEMS.registerSimpleItem("brick_dust"), FIRE_CLAY = ModRegistries.ITEMS.registerSimpleItem("fire_clay");

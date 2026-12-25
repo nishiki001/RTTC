@@ -298,6 +298,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('W', ModItems.BEESWAX).define('P', ModTags.COPPER_PLATES).define('G', Tags.Items.GLASS_BLOCKS_COLORLESS)
                 .unlockedBy("has_wax", has(ModItems.BEESWAX)).save(output);
         bees(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.FLUID_SPOUT).pattern("CFC").pattern("CBC").pattern("III").define('C', ModTags.COPPER_PLATES).define('F', ModItems.FLUID_PIPE)
+                .define('B', Items.BUCKET).define('I', ModTags.IRON_PLATES).unlockedBy("has_pipe", has(ModItems.FLUID_PIPE)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.FLUID_VALVE).pattern(" L ").pattern("PFP").define('L', Items.LEVER).define('P', ModTags.COPPER_PLATES)
                 .define('F', ModItems.FLUID_PIPE).unlockedBy("has_pipe", has(ModItems.FLUID_PIPE)).save(output);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.FLUID_EXTRACTOR_PIPE).requires(ModItems.FLUID_PIPE).requires(ItemTags.PLANKS)

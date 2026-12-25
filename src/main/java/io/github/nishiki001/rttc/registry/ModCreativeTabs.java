@@ -38,6 +38,7 @@ public final class ModCreativeTabs {
                         ModItems.ITEM_PIPES.forEach(out::accept);
                         out.accept(ModItems.FLUID_PIPE.get());
                         out.accept(ModItems.FLUID_VALVE.get());
+                        out.accept(ModItems.FLUID_SPOUT.get());
                         out.accept(ModItems.FLUID_EXTRACTOR_PIPE.get());
                         out.accept(ModItems.TANNING_AGENT.get());
                         out.accept(ModItems.FLAX_SEEDS.get());

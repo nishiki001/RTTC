@@ -153,6 +153,7 @@ import io.github.nishiki001.rttc.content.pipe.ExtractorPipeBlockEntity;
 import io.github.nishiki001.rttc.content.pipe.FluidExtractorPipeBlockEntity;
 import io.github.nishiki001.rttc.content.pipe.FluidPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.FluidPipeBlockEntity;
+import io.github.nishiki001.rttc.content.pipe.FluidSpoutBlockEntity;
 import io.github.nishiki001.rttc.content.pipe.FluidValveBlock;
 import io.github.nishiki001.rttc.content.pipe.ItemPipeBlockEntity;
 import io.github.nishiki001.rttc.content.pipe.PipeMaterial;
@@ -435,6 +436,8 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(BrewingVatBlockEntity::new, ModBlocks.BREWING_VAT.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TradingPostBlockEntity>> TRADING_POST = ModRegistries.BLOCK_ENTITY_TYPES.register("trading_post",
             () -> BlockEntityType.Builder.of(TradingPostBlockEntity::new, ModBlocks.TRADING_POST.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FluidSpoutBlockEntity>> FLUID_SPOUT = ModRegistries.BLOCK_ENTITY_TYPES.register("fluid_spout",
+            () -> BlockEntityType.Builder.of(FluidSpoutBlockEntity::new, ModBlocks.FLUID_SPOUT.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BrazierBlockEntity>> BRAZIER = ModRegistries.BLOCK_ENTITY_TYPES.register("brazier",
             () -> BlockEntityType.Builder.of(BrazierBlockEntity::new, ModBlocks.BRAZIER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RelayBlockEntity>> RELAY = ModRegistries.BLOCK_ENTITY_TYPES.register("relay",
@@ -799,6 +802,8 @@ public final class ModBlockEntities {
         event.registerBlockEntity(ElectricPort.CAPABILITY, FREEZER.get(), (freezer, side) -> freezer.port);
         event.registerBlockEntity(ElectricPort.CAPABILITY, MELTER.get(), (melter, side) -> melter.port);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, BRAZIER.get(), (brazier, side) -> brazier.fuel);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, FLUID_SPOUT.get(), (spout, side) -> spout.items);
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, FLUID_SPOUT.get(), (spout, side) -> spout.tank());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, MELTER.get(), (melter, side) -> melter.in);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, MELTER.get(), (melter, side) -> melter.outlet);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, FREEZER.get(), (freezer, side) -> freezer.inlet);

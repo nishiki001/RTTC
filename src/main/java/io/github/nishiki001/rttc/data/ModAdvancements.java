@@ -119,6 +119,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("steam_crucible", "boiler", ModBlocks.STEAM_CRUCIBLE, MultiblockTrigger.finished(ModBlocks.STEAM_CRUCIBLE.get()), "Nothing Wasted", "Build a whole steam crucible, which makes 3 bronze instead of 2"),
                 task("pump", "steam_engine", ModBlocks.PUMP, placed(ModBlocks.PUMP.get()), "Never Carry a Bucket", "Set up a pump to fill the boiler"),
                 task("fluid_valve", "pump", ModItems.FLUID_VALVE, placed(ModBlocks.FLUID_VALVE.get()), "Under Control", "Put a valve between two fluid pipes"),
+                task("fluid_spout", "pump", ModItems.FLUID_SPOUT, placed(ModBlocks.FLUID_SPOUT.get()), "Say When", "Put down a fluid spout"),
                 goal("drill", "steam_engine", ModBlocks.DRILL, MultiblockTrigger.finished(ModBlocks.DRILL.get()), "Boring Work", "Build a whole steam drill, which finds all the ores around it"),
                 task("coke_oven", "bronze", ModBlocks.COKE_OVEN, MultiblockTrigger.finished(ModBlocks.COKE_OVEN.get()), "Twice Baked", "Build a whole coke oven from kiln bricks and look how it is doing"),
                 task("fire_clay", "coke_oven", ModItems.FIRE_CLAY, has(ModItems.FIRE_CLAY), "Playing with Fire", "Mix clay, brick dust and blaze powder or magma cream from the Nether into fire clay"),

@@ -455,6 +455,12 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.relay", "Has the same six sides as a machine, chest or tank up to 16 blocks away, for pipes, cables, belts and hoppers. Click it with a Linking Tool, then the machine. The top of the relay is the top of the machine, and so on.");
         add("block.rttc.brazier", "Brazier");
         add("block.rttc.fluid_valve", "Fluid Valve");
+        add("block.rttc.fluid_spout", "Fluid Spout");
+        add("message.rttc.fluid_spout.fills", "Fills, and pours over things");
+        add("message.rttc.fluid_spout.empties", "Empties");
+        add("message.rttc.fluid_spout.fill", "Fill things instead");
+        add("message.rttc.fluid_spout.empty", "Empty things instead");
+        add("jei.rttc.fluid_spout", "Fills buckets, bottles and tools from a pipe, or empties them into one. It also pours: every recipe with a full bucket and 8 of the same around it, like Treated Planks and Asphalt, works in here without the bucket. It needs no power.");
         add("message.rttc.fluid_valve.open", "Open: lets everything through, one way");
         add("message.rttc.fluid_valve.overflow", "Overflow: lets through what nobody else wants");
         add("message.rttc.fluid_valve.shut", "Shut");

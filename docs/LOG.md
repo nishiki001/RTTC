@@ -1056,3 +1056,9 @@ Since Anton asked for machines, biomes, materials and mechanics instead of vehic
 - **Also:** Sulphur Crust long before the Nether, Volcanic Soil on which plants grow half as fast again, a chamber of lava deep below for a Geothermal Well.
 - **How to get it:** new chunks only. Follow the smoke, or `/locate structure rttc:volcano`.
 - **Tried in the game:** flew to one in a normal world, with its smoke, and watched an eruption. Not yet: the Geothermal Well in its chamber.
+
+### Fluid Spout
+- **What:** fills buckets, bottles and tools from a pipe, or empties them into one, without anybody there.
+- **Also:** pours tar over gravel and creosote over planks. Every crafting recipe with a bucket and 8 of the same works in it.
+- **How to get it:** copper and iron plates, a fluid pipe and a bucket. No power.
+- **Tried in the game:** three buckets of tar poured in by hand, 32 gravel from a hopper: 24 asphalt in the chest below, 8 gravel left over. Not yet: potions and suits in the game (tests cover bottles of water and the Flamethrower).

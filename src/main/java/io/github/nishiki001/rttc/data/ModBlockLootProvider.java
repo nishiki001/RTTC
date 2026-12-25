@@ -373,6 +373,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.CULTIVATOR_MOTOR.get());
         dropSelf(ModBlocks.FLUID_PIPE.get());
         dropSelf(ModBlocks.FLUID_VALVE.get());
+        dropSelf(ModBlocks.FLUID_SPOUT.get());
         dropSelf(ModBlocks.GREENHOUSE.get());
         dropSelf(ModBlocks.TERRAFORMER.get());
         dropSelf(ModBlocks.FUSION_REACTOR.get());

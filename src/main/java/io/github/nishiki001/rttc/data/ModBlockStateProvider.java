@@ -4716,6 +4716,20 @@ public class ModBlockStateProvider extends BlockStateProvider {
         getVariantBuilder(ModBlocks.BRAZIER.get()).forAllStates(state -> ConfiguredModel.builder().modelFile(models[state.getValue(BrazierBlock.LIT) ? 1 : 0]).build());
     }
 
+    /** A tank on four legs, and a nozzle over the plate where things stand. */
+    private void fluidSpout() {
+        BlockModelBuilder model = models().withExistingParent("fluid_spout", mcLoc("block/block")).texture("particle", modLoc("block/fluid_spout")).texture("all", modLoc("block/fluid_spout"));
+        model.element().from(0, 0, 0).to(16, 2, 16).allFaces((side, face) -> face.texture("#all").uvs(0, side.getAxis().isVertical() ? 8 : 9, 16, side.getAxis().isVertical() ? 16 : 11)).end();
+        for (int x = 1; x <= 13; x += 12) {
+            for (int z = 1; z <= 13; z += 12) {
+                model.element().from(x, 2, z).to(x + 2, 9, z + 2).allFaces((side, face) -> face.texture("#all").uvs(0, 9, 2, 16)).end();
+            }
+        }
+        model.element().from(1, 9, 1).to(15, 16, 15).allFaces((side, face) -> face.texture("#all").uvs(side.getAxis().isVertical() ? 11 : 1, 0, 15, side.getAxis().isVertical() ? 7 : 8)).end();
+        model.element().from(6.5F, 6, 6.5F).to(9.5F, 9, 9.5F).allFaces((side, face) -> face.texture("#all").uvs(4, 10, 7, 13)).end();
+        simpleBlock(ModBlocks.FLUID_SPOUT.get(), model);
+    }
+
     /** Upright: the pipe through it, the body with an arrow, and a wheel in front that shows whether it is open. */
     private void fluidValve() {
         Map<String, ModelFile> models = new HashMap<>();
@@ -4760,6 +4774,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         sortingGate();
         brazier();
         fluidValve();
+        fluidSpout();
         simpleBlock(ModBlocks.HAZARD_BLOCK.get());
         simpleBlock(ModBlocks.FACTORY_WINDOW.get(), models().cubeAll("factory_window", modLoc("block/factory_window")).renderType("cutout"));
         paneBlockWithRenderType(ModBlocks.CHAIN_LINK_FENCE.get(), modLoc("block/chain_link_fence"), modLoc("block/corrugated_iron"), "cutout_mipped");

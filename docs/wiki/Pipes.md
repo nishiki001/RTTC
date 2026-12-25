@@ -116,3 +116,20 @@ steam, but it only gives it back through a [Fluid Extractor Pipe](#taking-things
 - A **redstone signal turns it round**: it shuts an open one, and opens one that you have shut.
 - **Sneak and right-click** makes it an **overflow**, with a blue arrow. Then it only lets through what no machine and no tank before it wants. So the boiler gets its water first, and what is left goes to the garden.
 - It joins no lines: each side counts its 512 pipes for itself.
+
+## Fluid Spout
+
+![Gravel comes out of the chest at the left, and asphalt drops into the one below](images/fluid_spout.png)
+
+| | | |
+|---|---|---|
+| Copper Plate | Fluid Pipe | Copper Plate |
+| Copper Plate | Bucket | Copper Plate |
+| Iron Plate | Iron Plate | Iron Plate |
+
+**Where pipes for fluids and pipes for items meet.** It needs no power. Things go in and come out by hand, hopper or [pipe](#where-items-go), and it does two of them a second.
+
+- **It fills** whatever holds a fluid: buckets, glass bottles with water or a [potion](Potions.md), and the tanks of tools and suits. A tool stays until it is full.
+- **It pours.** Every recipe with a full bucket in the middle and **8 of the same around it** works in here without any bucket: planks and creosote become **Treated Planks**, gravel and tar **[Asphalt](Oil.md)**. It takes 8 items and one bucket of fluid at a time.
+- **It empties**, when you press the button on its screen. What comes out goes into the pipes and tanks that touch it.
+- What it can't fill any further goes through, so nothing gets stuck.

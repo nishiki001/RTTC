@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:bucket"
+    },
+    "C": {
+      "tag": "c:plates/copper"
+    },
+    "F": {
+      "item": "rttc:fluid_pipe"
+    },
+    "I": {
+      "tag": "c:plates/iron"
+    }
+  },
+  "pattern": [
+    "CFC",
+    "CBC",
+    "III"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:fluid_spout"
+  }
+}
