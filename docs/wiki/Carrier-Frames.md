@@ -30,7 +30,7 @@
 - A step takes **10 J for each block**, so 100 blocks need 1 kW. The motor stores 20 kJ, runs on 100 V, and moves up to **512 blocks**. An [accumulator](Electricity.md#accumulator) with a cable to the motor can come along, too.
 - Frames **don't hold on to natural ground**: dirt, stone, sand, ores, logs and leaves. So you can build on the ground, and nothing gets torn out.
 - Who stands on it rides along. Plants and water in front give way.
-- **Two motors** that point in opposite directions go there and back, each with its own signal.
+- **Two motors** that point in opposite directions go there and back, each with its own signal. A [Step Controller](Logic.md#step-controller) can switch between them, and a [Watcher](Logic.md#watcher) that sees a certain block tells it where to stop.
 
 ## When It Doesn't Move
 

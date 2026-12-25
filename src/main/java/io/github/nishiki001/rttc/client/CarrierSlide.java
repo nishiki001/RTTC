@@ -70,11 +70,12 @@ final class CarrierSlide {
         if (level == null || player == null) {
             return;
         }
+        SLIDES.forEach(CarrierSlide::finish);
         Set<BlockPos> blocks = Set.copyOf(payload.blocks());
         CarrierSlide slide = new CarrierSlide(level, payload.way(), player.onGround() && !player.isPassenger() && blocks.contains(player.getOnPos()));
         for (BlockPos pos : blocks) {
             BlockPos to = pos.relative(payload.way());
-            if (level.isLoaded(pos) && level.isLoaded(to)) {
+            if (level.isLoaded(pos) && level.isLoaded(to) && !level.getBlockState(pos).is(Blocks.MOVING_PISTON)) { // a real piston may still be busy here
                 slide.states.put(to, level.getBlockState(pos));
                 BlockEntity inside = level.getBlockEntity(pos);
                 if (inside != null) {
@@ -90,6 +91,17 @@ final class CarrierSlide {
             level.setBlockEntity(new Unseen(to, moving, state, payload.way()));
         });
         SLIDES.add(slide);
+    }
+
+    /** When two motors move the same blocks one right after the other: they are where they go, before they go on. */
+    private void finish() {
+        this.states.forEach((to, state) -> {
+            if (this.level.getBlockState(to).is(Blocks.MOVING_PISTON)) {
+                this.level.removeBlockEntity(to);
+                this.level.setBlock(to, state, QUIET);
+            }
+        });
+        this.states.clear();
     }
 
     static void onTick(ClientTickEvent.Post event) {

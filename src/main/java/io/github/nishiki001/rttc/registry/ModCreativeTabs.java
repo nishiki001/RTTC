@@ -397,6 +397,8 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.STEEL_TRAPDOOR.get());
                         out.accept(ModItems.KEYPAD.get());
                         out.accept(ModItems.LOGIC_PLATE.get());
+                        out.accept(ModItems.WATCHER.get());
+                        out.accept(ModItems.STEP_CONTROLLER.get());
                         out.accept(ModItems.HOURGLASS.get());
                         ModItems.REDSTONE_CABLES.forEach(out::accept);
                         ModItems.NEON_TUBES.forEach(out::accept);

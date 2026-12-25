@@ -335,6 +335,8 @@ public class ModItemModelProvider extends ItemModelProvider {
         simpleBlockItem(ModBlocks.SKY_SIGN.get());
         withExistingParent("orrery", modLoc("block/orrery_item"));
         simpleBlockItem(ModBlocks.SEQUENCER.get());
+        simpleBlockItem(ModBlocks.WATCHER.get());
+        simpleBlockItem(ModBlocks.STEP_CONTROLLER.get());
         withExistingParent("shearer", modLoc("block/shearer_item"));
         simpleBlockItem(ModBlocks.FEEDING_TROUGH.get());
         simpleBlockItem(ModBlocks.BAIT_POST.get());

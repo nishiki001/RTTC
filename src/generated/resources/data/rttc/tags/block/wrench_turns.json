@@ -33,6 +33,8 @@
     "rttc:shearer",
     "rttc:phonograph",
     "rttc:sequencer",
+    "rttc:watcher",
+    "rttc:step_controller",
     "rttc:radar",
     "rttc:coffee_machine",
     "rttc:popcorn_machine",

@@ -11,6 +11,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.Unit;
 import io.github.nishiki001.rttc.content.paint.Paint;
 import io.github.nishiki001.rttc.content.builder.Blueprint;
+import io.github.nishiki001.rttc.content.logic.Program;
 import io.github.nishiki001.rttc.content.storage.CrateContent;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.component.DataComponentType;
@@ -99,6 +100,9 @@ public final class ModDataComponents {
     /** What a sequencer plays. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Tune>> TUNE = ModRegistries.DATA_COMPONENTS
             .registerComponentType("tune", b -> b.persistent(Tune.CODEC).networkSynchronized(Tune.STREAM_CODEC).cacheEncoding());
+    /** What a step controller goes through. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Program>> PROGRAM = ModRegistries.DATA_COMPONENTS
+            .registerComponentType("program", b -> b.persistent(Program.CODEC).networkSynchronized(Program.STREAM_CODEC).cacheEncoding());
 
     /** The block that an exchanger puts in. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Block>> EXCHANGES = ModRegistries.DATA_COMPONENTS

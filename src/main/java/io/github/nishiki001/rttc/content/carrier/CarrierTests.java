@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.content.carrier;
 
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.registry.ModBlocks;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
@@ -9,6 +10,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ButtonBlock;
 import net.minecraft.world.level.block.ChestBlock;
@@ -143,6 +145,24 @@ public final class CarrierTests {
         h.setBlock(extra, Blocks.BRICKS);
         h.assertTrue(Carried.find(h.getLevel(), h.absolutePos(motor.above(3)), Direction.UP).obstacle().problem() == Carried.Problem.TOO_MANY, "513 are too many");
         BlockPos.betweenClosed(motor, motor.offset(7, 11, 7)).forEach(pos -> h.setBlock(pos, Blocks.AIR));
+        h.succeed();
+    }
+
+    /** Dust, a repeater and a torch on top of frames tell their neighbours when they are placed. By then all must have the frame below them again. */
+    @GameTest(template = EMPTY, batch = "carrier_redstone")
+    public static void redstoneStaysOnTheFrames(GameTestHelper h) {
+        motor(h);
+        List<Block> parts = List.of(Blocks.REDSTONE_WIRE, Blocks.REPEATER, Blocks.REDSTONE_TORCH, Blocks.COMPARATOR);
+        for (int way = 0; way < parts.size(); way++) {
+            h.setBlock(FRAME.south(way / 2).east(way % 2), ModBlocks.CARRIER_FRAME.get());
+            h.setBlock(FRAME.south(way / 2).east(way % 2).above(), parts.get(way));
+        }
+        h.setBlock(FRAME.below(), Blocks.REDSTONE_BLOCK);
+        h.assertTrue(step(h, MOTOR) && step(h, MOTOR.east()), "two steps");
+        for (int way = 0; way < parts.size(); way++) {
+            h.assertBlockPresent(parts.get(way), FRAME.south(way / 2).east(way % 2 + 2).above());
+        }
+        h.assertTrue(h.getEntities(EntityType.ITEM).isEmpty(), "nothing drops");
         h.succeed();
     }
 }

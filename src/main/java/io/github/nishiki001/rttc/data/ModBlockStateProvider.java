@@ -55,6 +55,8 @@ import io.github.nishiki001.rttc.content.lighthouse.LighthouseBlock;
 import io.github.nishiki001.rttc.content.livestock.FeedingTroughBlock;
 import io.github.nishiki001.rttc.content.livestock.SortingGateBlock;
 import io.github.nishiki001.rttc.content.logic.LogicPlateBlock;
+import io.github.nishiki001.rttc.content.logic.StepControllerBlock;
+import io.github.nishiki001.rttc.content.logic.WatcherBlock;
 import io.github.nishiki001.rttc.content.moon.AuraBlock;
 import io.github.nishiki001.rttc.content.music.PhonographBlock;
 import io.github.nishiki001.rttc.content.music.SequencerBlock;
@@ -1888,6 +1890,10 @@ public class ModBlockStateProvider extends BlockStateProvider {
         horizontalBlock(ModBlocks.PHONOGRAPH.get(), state -> phonographs[state.getValue(PhonographBlock.HAS_RECORD) ? 1 : 0]);
         ModelFile[] sequencers = Stream.of("sequencer", "sequencer_on").map(name -> (ModelFile) models().orientable(name, modLoc("block/sequencer_side"), modLoc("block/" + name), modLoc("block/sequencer_side"))).toArray(ModelFile[]::new);
         horizontalBlock(ModBlocks.SEQUENCER.get(), state -> sequencers[state.getValue(SequencerBlock.LIT) ? 1 : 0]);
+        ModelFile[] controllers = Stream.of("step_controller", "step_controller_on").map(name -> (ModelFile) models().orientable(name, modLoc("block/machine_casing"), modLoc("block/" + name), modLoc("block/machine_casing"))).toArray(ModelFile[]::new);
+        horizontalBlock(ModBlocks.STEP_CONTROLLER.get(), state -> controllers[state.getValue(StepControllerBlock.LIT) ? 1 : 0]);
+        ModelFile[] watchers = Stream.of("", "_on").map(on -> (ModelFile) models().cubeBottomTop("watcher" + on, modLoc("block/watcher_side" + on), modLoc("block/watcher_back" + on), modLoc("block/watcher_front" + on))).toArray(ModelFile[]::new);
+        directionalBlock(ModBlocks.WATCHER.get(), state -> watchers[state.getValue(WatcherBlock.POWERED) ? 1 : 0]);
     }
 
     /** Like a cart at a fair: striped, with a kettle in a box of glass. */

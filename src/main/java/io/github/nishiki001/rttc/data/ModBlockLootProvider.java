@@ -258,6 +258,8 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.PHONOGRAPH.get());
         dropSelf(ModBlocks.SPEAKER.get());
         dropWith(ModBlocks.SEQUENCER.get(), ModDataComponents.TUNE.get());
+        dropWith(ModBlocks.STEP_CONTROLLER.get(), ModDataComponents.PROGRAM.get());
+        dropSelf(ModBlocks.WATCHER.get());
         dropSelf(ModBlocks.SHEARER.get());
         dropSelf(ModBlocks.FEEDING_TROUGH.get());
         dropSelf(ModBlocks.BAIT_POST.get());

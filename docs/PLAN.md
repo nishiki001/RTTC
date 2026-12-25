@@ -601,8 +601,8 @@ Ideas talked over with Gemini. Dropped: Moon Stone as insulation, which only mak
 
 ### R37 Machines that look after themselves (2026-12-25)
 - [x] A. **Engraver puts books on:** the fourth job, by the rules of an anvil, without "Too Expensive!"
-- [ ] B. **Watcher:** a sensor that knows one block or item in front of it
-- [ ] C. **Step Controller:** goes through a list of steps: wait, wait for a signal, switch a side
+- [x] B. **Watcher:** a sensor that knows one block or item in front of it
+- [x] C. **Step Controller:** goes through a list of steps: wait, wait for a signal, switch a side
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

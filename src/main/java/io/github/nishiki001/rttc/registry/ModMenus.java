@@ -9,6 +9,7 @@ import io.github.nishiki001.rttc.content.desk.DeskMenu;
 import io.github.nishiki001.rttc.content.door.KeypadMenu;
 import io.github.nishiki001.rttc.content.electric.AccumulatorMenu;
 import io.github.nishiki001.rttc.content.gear.BackpackMenu;
+import io.github.nishiki001.rttc.content.logic.StepControllerMenu;
 import io.github.nishiki001.rttc.content.music.SequencerMenu;
 import io.github.nishiki001.rttc.content.nuclear.ReactorMenu;
 import io.github.nishiki001.rttc.content.pipe.SortingPipeMenu;
@@ -69,6 +70,8 @@ public final class ModMenus {
 
     public static final DeferredHolder<MenuType<?>, MenuType<SequencerMenu>> SEQUENCER =
             ModRegistries.MENU_TYPES.register("sequencer", () -> new MenuType<>(SequencerMenu::new, FeatureFlags.VANILLA_SET));
+    public static final DeferredHolder<MenuType<?>, MenuType<StepControllerMenu>> STEP_CONTROLLER =
+            ModRegistries.MENU_TYPES.register("step_controller", () -> new MenuType<>(StepControllerMenu::new, FeatureFlags.VANILLA_SET));
     public static final DeferredHolder<MenuType<?>, MenuType<KeypadMenu>> KEYPAD =
             ModRegistries.MENU_TYPES.register("keypad", () -> new MenuType<>(KeypadMenu::new, FeatureFlags.VANILLA_SET));
 

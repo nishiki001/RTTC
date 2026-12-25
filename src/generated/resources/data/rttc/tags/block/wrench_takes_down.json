@@ -57,6 +57,8 @@
     "rttc:phonograph",
     "rttc:speaker",
     "rttc:sequencer",
+    "rttc:watcher",
+    "rttc:step_controller",
     "rttc:toy_rails",
     "rttc:hologram_table",
     "rttc:star_projector",

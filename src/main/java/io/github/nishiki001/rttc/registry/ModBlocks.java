@@ -183,6 +183,8 @@ import io.github.nishiki001.rttc.content.livestock.ShearerBlock;
 import io.github.nishiki001.rttc.content.livestock.SortingGateBlock;
 import io.github.nishiki001.rttc.content.logic.HourglassBlock;
 import io.github.nishiki001.rttc.content.logic.LogicPlateBlock;
+import io.github.nishiki001.rttc.content.logic.StepControllerBlock;
+import io.github.nishiki001.rttc.content.logic.WatcherBlock;
 import io.github.nishiki001.rttc.content.mischief.IndustrialTntBlock;
 import io.github.nishiki001.rttc.content.mischief.NukeBlock;
 import io.github.nishiki001.rttc.content.mischief.SealedChargeBlock;
@@ -497,6 +499,8 @@ public final class ModBlocks {
     public static final DeferredBlock<PhonographBlock> PHONOGRAPH = ModRegistries.BLOCKS.register("phonograph", () -> new PhonographBlock(treatedWood().noOcclusion()));
     public static final DeferredBlock<SpeakerBlock> SPEAKER = ModRegistries.BLOCKS.register("speaker", () -> new SpeakerBlock(treatedWood().noOcclusion().pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<SequencerBlock> SEQUENCER = ModRegistries.BLOCKS.register("sequencer", () -> new SequencerBlock(treatedWood()));
+    public static final DeferredBlock<WatcherBlock> WATCHER = ModRegistries.BLOCKS.register("watcher", () -> new WatcherBlock(electricMachine()));
+    public static final DeferredBlock<StepControllerBlock> STEP_CONTROLLER = ModRegistries.BLOCKS.register("step_controller", () -> new StepControllerBlock(electricMachine()));
     public static final DeferredBlock<ToyRailsBlock> TOY_RAILS = ModRegistries.BLOCKS.register("toy_rails",
             () -> new ToyRailsBlock(BlockBehaviour.Properties.of().strength(0.2F).sound(SoundType.WOOD).noCollission().noOcclusion().pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<HologramTableBlock> HOLOGRAM_TABLE = ModRegistries.BLOCKS.register("hologram_table",

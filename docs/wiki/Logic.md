@@ -44,6 +44,57 @@ count. Its answer comes after a tenth of a second.
 
 **Sneak and right-click** to set the time: 0.1, 0.5, 1 or 5 seconds for a pulse; 0.5, 1, 5 or 30 seconds from one clock pulse to the next.
 
+## Watcher
+
+![One waits for ripe wheat, the other for iron in a chest](images/watcher.png)
+
+| | | |
+|---|---|---|
+| Iron Plate | Redstone Dust | Iron Plate |
+| Glass | Circuit | Redstone Dust |
+| Iron Plate | Redstone Dust | Iron Plate |
+
+**It knows what is in front of it.** Place it so that its lens looks at a block, right-click it, and click its slot with an item. The item stays with you. While the Watcher sees that, it gives a **redstone signal to all its other sides**.
+
+| Picture | It sees |
+|---|---|
+| none | any block |
+| a block | that block, for example the end of the way for a [Carrier Motor](Carrier-Frames.md) |
+| seeds, or what you plant | that plant; with **Only Ripe** just when you can harvest it |
+| any item | a chest, crate or machine with **at least so many** of it: from 1 to 4096 |
+| a full bucket | its liquid in front of it, or at least so many buckets of it in a tank |
+
+- **If There** and **If Missing** turn it around. A Watcher at a chest of plates, with 64+ and If Missing, starts your machine only when you run short.
+- It looks twice a second and needs no power.
+
+## Step Controller
+
+![Its screen: the first step waits for a signal, then left, a pause, and right](images/step_controller.png)
+
+| | | |
+|---|---|---|
+| Iron Plate | Glass Pane | Iron Plate |
+| Logic Plate | Circuit | Logic Plate |
+| Iron Plate | Logic Plate | Iron Plate |
+
+**One thing after the other, by itself**, like the program of a washing machine. It has up to **12 steps** and goes through them again and again.
+
+- Each column is a step. Click the squares to say **which sides give a signal** in it: left, back, right or top, as you see it from the front.
+- The row below says **until when**. Click a step there, and change it with the long button: for a time from half a second to 10 minutes, or **until a signal comes or goes**, from below or at the front.
+- **Run** starts it with the first step. If that waits for a signal, a button or a [Watcher](#watcher) starts each round.
+- It keeps its program when you break it, so you can give it to a friend.
+
+For example, a [gate on frames](Carrier-Frames.md) with a motor for each direction, one at the left of the controller and one at its right, and a button below it:
+
+| Step | Signal | Until |
+|---|---|---|
+| 1 | none | a signal from below |
+| 2 | left | 10 seconds are over |
+| 3 | none | 5 seconds are over |
+| 4 | right | 10 seconds are over |
+
+**Put a solid block at each end of its way.** The gate stops there by itself, so it always closes at the same place, and 10 seconds are enough for every gate of up to 10 blocks.
+
 ## Hourglass
 
 ![One is running, the other is through and has lit the lamp](images/hourglass.png)

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "rttc:block/watcher_back_on",
+    "side": "rttc:block/watcher_side_on",
+    "top": "rttc:block/watcher_front_on"
+  }
+}

@@ -240,6 +240,8 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("block_breaker", "plate", ModBlocks.BLOCK_BREAKER, placed(ModBlocks.BLOCK_BREAKER.get()), "Breaking the Block", "Set up a block breaker"),
                 task("redstone_cable", "root", ModBlocks.REDSTONE_CABLES.get(DyeColor.RED), has(ModTags.REDSTONE_CABLES), "Cut the Red One", "Make redstone cables"),
                 task("logic_plate", "plate", ModItems.LOGIC_PLATE, placed(ModBlocks.LOGIC_PLATE.get()), "If This, Then That", "Place a logic plate"),
+                task("watcher", "logic_plate", ModItems.WATCHER, placed(ModBlocks.WATCHER.get()), "I Spy", "Let a watcher look at something"),
+                task("step_controller", "logic_plate", ModItems.STEP_CONTROLLER, placed(ModBlocks.STEP_CONTROLLER.get()), "One After the Other", "Put up a step controller"),
                 task("calliope", "steam_engine", ModItems.CALLIOPE, placed(ModBlocks.CALLIOPE.get()), "The Circus Is in Town", "Put down a calliope pipe"),
                 task("odd_crop", "farming", ModItems.MOONBELL, has(ModItems.ODD_CROPS.toArray(ItemLike[]::new)), "Not from around Here", "Find a crop that grows by its own rule"),
                 task("feeding_trough", "farming", ModItems.FEEDING_TROUGH, placed(ModBlocks.FEEDING_TROUGH.get()), "Dinner's Ready", "Put down a feeding trough for your animals"),

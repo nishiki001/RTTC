@@ -127,6 +127,8 @@ import io.github.nishiki001.rttc.content.livestock.BaitPostBlockEntity;
 import io.github.nishiki001.rttc.content.livestock.FeedingTroughBlockEntity;
 import io.github.nishiki001.rttc.content.livestock.ShearerBlockEntity;
 import io.github.nishiki001.rttc.content.logic.HourglassBlockEntity;
+import io.github.nishiki001.rttc.content.logic.StepControllerBlockEntity;
+import io.github.nishiki001.rttc.content.logic.WatcherBlockEntity;
 import io.github.nishiki001.rttc.content.monster.MonsterMachineBlockEntity;
 import io.github.nishiki001.rttc.content.moon.AtmosphereSpireBlockEntity;
 import io.github.nishiki001.rttc.content.moon.GreenhouseBlockEntity;
@@ -366,6 +368,10 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(ToyTrainBlockEntity::new, ModBlocks.TOY_RAILS.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SequencerBlockEntity>> SEQUENCER = ModRegistries.BLOCK_ENTITY_TYPES.register("sequencer",
             () -> BlockEntityType.Builder.of(SequencerBlockEntity::new, ModBlocks.SEQUENCER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WatcherBlockEntity>> WATCHER = ModRegistries.BLOCK_ENTITY_TYPES.register("watcher",
+            () -> BlockEntityType.Builder.of(WatcherBlockEntity::new, ModBlocks.WATCHER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StepControllerBlockEntity>> STEP_CONTROLLER = ModRegistries.BLOCK_ENTITY_TYPES.register("step_controller",
+            () -> BlockEntityType.Builder.of(StepControllerBlockEntity::new, ModBlocks.STEP_CONTROLLER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<HologramTableBlockEntity>> HOLOGRAM_TABLE = ModRegistries.BLOCK_ENTITY_TYPES.register("hologram_table",
             () -> BlockEntityType.Builder.of(HologramTableBlockEntity::new, ModBlocks.HOLOGRAM_TABLE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StarProjectorBlockEntity>> STAR_PROJECTOR = ModRegistries.BLOCK_ENTITY_TYPES.register("star_projector",

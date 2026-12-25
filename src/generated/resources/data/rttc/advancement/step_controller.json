@@ -1,0 +1,34 @@
+{
+  "parent": "rttc:logic_plate",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "location": [
+          {
+            "block": "rttc:step_controller",
+            "condition": "minecraft:block_state_property"
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.step_controller.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:step_controller"
+    },
+    "title": {
+      "translate": "advancements.rttc.step_controller.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

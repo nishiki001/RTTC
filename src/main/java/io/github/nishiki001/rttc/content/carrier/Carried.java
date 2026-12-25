@@ -8,6 +8,7 @@ import io.github.nishiki001.rttc.registry.ModTags;
 import io.github.nishiki001.rttc.rope.RopeEnd;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.Deque;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -205,8 +206,10 @@ final class Carried {
             }
         }
         this.blocks.forEach(level::removeBlockEntity); // first, or they would drop what they have
-        this.blocks.forEach(pos -> level.setBlock(pos, Blocks.AIR.defaultBlockState(), QUIET));
-        states.forEach((to, state) -> level.setBlock(to, state, QUIET));
+        List<BlockPos> order = new ArrayList<>(this.blocks); // dust before the block that it lies on
+        order.sort(Comparator.comparing(pos -> level.getBlockState(pos).isCollisionShapeFullBlock(level, pos)));
+        order.forEach(pos -> level.setBlock(pos, Blocks.AIR.defaultBlockState(), QUIET));
+        place(level, states);
         contents.forEach((to, tag) -> {
             BlockEntity inside = level.getBlockEntity(to);
             if (inside != null) {
@@ -218,6 +221,22 @@ final class Carried {
         SlidePayload.send(level, this.blocks.iterator().next(), this.way, this.blocks);
         tellNeighbours(level, states);
         riders.forEach(this::carry);
+    }
+
+    /** A block may tell its neighbours that it is there, and dust without its frame would fall off. So none of them speaks before all are placed. */
+    private static void place(ServerLevel level, Map<BlockPos, BlockState> states) {
+        boolean before = level.captureBlockSnapshots;
+        level.captureBlockSnapshots = true;
+        int captured = level.capturedBlockSnapshots.size();
+        states.forEach((to, state) -> level.setBlock(to, state, QUIET));
+        level.captureBlockSnapshots = before;
+        level.capturedBlockSnapshots.subList(captured, level.capturedBlockSnapshots.size()).clear();
+        states.forEach((to, state) -> {
+            level.markAndNotifyBlock(to, level.getChunkAt(to), Blocks.AIR.defaultBlockState(), state, QUIET, Block.UPDATE_LIMIT);
+            if (level.getBlockState(to) == state) {
+                state.onPlace(level, to, Blocks.AIR.defaultBlockState(), true);
+            }
+        });
     }
 
     /** Sends the real blocks to everybody, when they have arrived on the screens. */

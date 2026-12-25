@@ -1137,3 +1137,14 @@ Since Anton asked for machines, biomes, materials and mechanics instead of vehic
 - **What:** the Engraver's fourth job: it puts an enchanted book onto a tool or armour, or two books together. It never gets "Too Expensive!".
 - **How to get it:** any Engraver; 50 points of liquid experience for each level.
 - **Tried in the game:** only in the automatic tests.
+
+### Watcher
+- **What:** a sensor that knows what is in front of it: a certain block, a ripe crop, a liquid, or at least so many of an item in a chest. Gives a redstone signal while it is there, or while it is missing.
+- **How to get it:** a Circuit, Iron Plates, Redstone and Glass.
+- **Tried in the game:** see the Step Controller.
+
+### Step Controller
+- **What:** a program without typing: up to 12 steps in a grid. In each one you choose which sides give a signal, and whether it goes on after a time or when a signal comes or goes.
+- **Also:** gates on Carrier Frames that open and close by themselves, airlocks, machines that take turns. The sequencer's screen shares its code now.
+- **How to get it:** three Logic Plates, a Circuit, Iron Plates and a Glass Pane.
+- **Tried in the game:** a gate on frames with two motors that opens, waits and closes, with the controller and redstone dust riding on it, and three Watchers at wheat and a barrel. That showed a crash with two motors, and dust that fell off its frame; both are fixed. Not yet: a Watcher as the end stop of a carrier, and a program that runs for a whole day.

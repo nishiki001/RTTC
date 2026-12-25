@@ -2,6 +2,8 @@ package io.github.nishiki001.rttc.content.logic;
 
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.registry.ModBlocks;
+import io.github.nishiki001.rttc.registry.ModDataComponents;
+import io.github.nishiki001.rttc.registry.ModItems;
 import java.util.List;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
@@ -9,10 +11,14 @@ import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.ObserverBlock;
 import net.minecraft.world.level.block.RedstoneLampBlock;
+import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -202,5 +208,125 @@ public final class LogicTests {
             h.useBlock(at, player);
             h.assertTrue(glass.left() == 200, "all of it again");
         }).thenExecuteAfter(10, () -> h.assertBlockProperty(front, RedstoneLampBlock.LIT, false)).thenExecuteAfter(195, () -> h.assertBlockProperty(front, RedstoneLampBlock.LIT, true)).thenSucceed();
+    }
+
+    private static final BlockPos WATCHER = new BlockPos(2, 2, 2);
+
+    /** What it looks at is north of it. */
+    private static boolean sees(GameTestHelper h) {
+        h.getBlockState(WATCHER).tick(h.getLevel(), h.absolutePos(WATCHER), h.getLevel().random);
+        return h.getBlockState(WATCHER).getValue(WatcherBlock.POWERED);
+    }
+
+    /** A block, a ripe crop, enough of an item in a chest, a liquid; and the other way round. */
+    @GameTest(template = EMPTY)
+    public static void watcherKnowsWhatItSees(GameTestHelper h) {
+        h.setBlock(WATCHER, ModBlocks.WATCHER.get());
+        WatcherBlockEntity watcher = h.getBlockEntity(WATCHER);
+        BlockPos ahead = WATCHER.north();
+        h.assertFalse(sees(h), "nothing there");
+        h.setBlock(ahead, Blocks.STONE);
+        h.assertTrue(sees(h), "without a picture any block will do");
+        h.assertTrue(h.getLevel().getSignal(h.absolutePos(WATCHER.south()), Direction.SOUTH) == 0 && h.getBlockState(WATCHER).getSignal(h.getLevel(), h.absolutePos(WATCHER), Direction.NORTH) == 15
+                && h.getBlockState(WATCHER).getSignal(h.getLevel(), h.absolutePos(WATCHER), Direction.SOUTH) == 0, "a signal to the back, but not to what it sees");
+        watcher.wanted.setStackInSlot(0, new ItemStack(Items.WHEAT_SEEDS));
+        h.assertFalse(sees(h), "that is no wheat");
+        h.setBlock(ahead.below(), Blocks.FARMLAND);
+        h.setBlock(ahead, Blocks.WHEAT);
+        h.assertTrue(sees(h), "wheat of any age");
+        watcher.ripe();
+        h.assertFalse(sees(h), "it isn't ripe");
+        h.setBlock(ahead, Blocks.WHEAT.defaultBlockState().setValue(CropBlock.AGE, 7));
+        h.assertTrue(sees(h), "now it is");
+        h.setBlock(ahead, Blocks.BARREL);
+        watcher.wanted.setStackInSlot(0, new ItemStack(Items.IRON_INGOT));
+        watcher.more();
+        h.<BarrelBlockEntity>getBlockEntity(ahead).setItem(3, new ItemStack(Items.IRON_INGOT, 5));
+        h.assertFalse(sees(h), "five are less than eight");
+        h.<BarrelBlockEntity>getBlockEntity(ahead).setItem(7, new ItemStack(Items.IRON_INGOT, 3));
+        h.assertTrue(sees(h), "eight in two places");
+        watcher.invert();
+        h.assertFalse(sees(h), "the other way round");
+        watcher.invert();
+        watcher.wanted.setStackInSlot(0, new ItemStack(Items.LAVA_BUCKET));
+        h.assertFalse(sees(h), "no lava");
+        h.setBlock(ahead, Blocks.LAVA);
+        h.assertTrue(sees(h), "lava");
+        h.setBlock(ahead, Blocks.AIR);
+        h.succeed();
+    }
+
+    private static final BlockPos CONTROLLER = new BlockPos(2, 3, 2);
+
+    /** It faces north, so its left is east, its input is below. */
+    private static StepControllerBlockEntity controller(GameTestHelper h) {
+        h.setBlock(CONTROLLER, ModBlocks.STEP_CONTROLLER.get());
+        StepControllerBlockEntity controller = h.getBlockEntity(CONTROLLER);
+        controller.setProgram(h.getLevel(), Program.EMPTY.resized(-1).flip(0, 0).flip(1, 3).flip(1, 1).nextUntil(1).flip(2, 2).longer(2, -1));
+        h.setBlock(CONTROLLER.east(), Blocks.REDSTONE_LAMP);
+        h.setBlock(CONTROLLER.south(), Blocks.REDSTONE_LAMP);
+        h.setBlock(CONTROLLER.west(), Blocks.REDSTONE_LAMP);
+        h.setBlock(CONTROLLER.above(), Blocks.REDSTONE_LAMP);
+        return controller;
+    }
+
+    private static void assertLamps(GameTestHelper h, boolean left, boolean back, boolean right, boolean top) {
+        BlockPos[] lamps = {CONTROLLER.east(), CONTROLLER.south(), CONTROLLER.west(), CONTROLLER.above()};
+        boolean[] on = {left, back, right, top};
+        for (int i = 0; i < lamps.length; i++) {
+            h.assertTrue(h.getBlockState(lamps[i]).getValue(RedstoneLampBlock.LIT) == on[i], "lamp " + i + " should be " + on[i]);
+        }
+    }
+
+    /** A second, then until a signal comes from below, then half a second, and again. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void stepControllerGoesThroughItsProgram(GameTestHelper h) {
+        StepControllerBlockEntity controller = controller(h);
+        assertLamps(h, false, false, false, false);
+        controller.turnOn(h.getLevel(), true);
+        h.runAfterDelay(10, () -> assertLamps(h, true, false, false, false));
+        h.runAfterDelay(60, () -> {
+            assertLamps(h, false, true, false, true);
+            h.setBlock(CONTROLLER.below(), Blocks.REDSTONE_BLOCK);
+        });
+        h.runAfterDelay(66, () -> {
+            assertLamps(h, false, false, true, false);
+            h.setBlock(CONTROLLER.below(), Blocks.AIR);
+        });
+        h.runAfterDelay(85, () -> {
+            assertLamps(h, true, false, false, false);
+            controller.turnOn(h.getLevel(), false);
+        });
+        h.runAfterDelay(92, () -> {
+            assertLamps(h, false, false, false, false);
+            h.succeed();
+        });
+    }
+
+    /** A program that never waits doesn't run in circles, the menu can't break it, and the item keeps it. */
+    @GameTest(template = EMPTY, timeoutTicks = 60)
+    public static void stepControllerSurvivesNonsense(GameTestHelper h) {
+        StepControllerBlockEntity controller = controller(h);
+        Program quick = Program.EMPTY.resized(-9);
+        controller.setProgram(h.getLevel(), quick.nextUntil(0).nextUntil(0));
+        h.assertTrue(controller.program().length() == 1 && controller.program().steps().getFirst().until() == Program.Until.BELOW_OFF, "one step that is over at once");
+        controller.turnOn(h.getLevel(), true);
+        StepControllerMenu menu = new StepControllerMenu(1, controller);
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        for (int button = -3; button < StepControllerMenu.CLEAR + 5; button++) {
+            if (button != StepControllerMenu.RUN) {
+                menu.clickMenuButton(player, button);
+            }
+        }
+        h.assertTrue(controller.program().equals(Program.EMPTY), "the last button clears it");
+        for (int i = 0; i < 20; i++) {
+            menu.clickMenuButton(player, StepControllerMenu.MORE);
+        }
+        menu.clickMenuButton(player, StepControllerMenu.button(3, 11));
+        h.assertTrue(controller.program().length() == Program.MOST && menu.isOn(3, 11) && menu.length() == Program.MOST && menu.now() >= 0, "twelve at most");
+        ItemStack item = new ItemStack(ModItems.STEP_CONTROLLER.get());
+        item.applyComponents(controller.collectComponents());
+        h.assertTrue(controller.program().equals(item.get(ModDataComponents.PROGRAM.get())), "the item keeps it");
+        h.runAfterDelay(20, h::succeed);
     }
 }
