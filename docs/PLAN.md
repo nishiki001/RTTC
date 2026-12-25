@@ -631,6 +631,14 @@ Numbers are those of the PDF. What isn't named here stays as it is.
 - Open: solar tower (11)
 - Later, together and in detail: dam and water turbine (9), biofuel (14); maybe dredge (24)
 
+### R40 Review against Tekkit (2026-12-25)
+Anton: Tekkit Classic is the main benchmark for the vibe, GregTech 4 the right kind of GregTech, GTNH not. The review (a PDF, not in the repo) has 15 numbered suggestions; **nothing of it is decided**, wait for the answer.
+- Change: painted Machine Casings and a white reactor (1), upgrade cards (2), merge what is the same twice (3), Fermenter, Mixing Tank and Terraformer as one block (4), two creative tabs (5)
+- Remove: Electrolysis Hall (6), Solar Tower (7), Particle Collider (8), leftovers (9), small things (10)
+- Add: covers (11), marble (12), electric sword (13)
+- Dam stays as it is (14), biofuel with half the machines (15)
+- Three versions: light (55 to 48 multiblocks), recommended (44), strict (33)
+
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs
 - [x] M0.5 Gemini wired up and smoke-tested (`agy`, lang-key smoke test passed and reverted)
