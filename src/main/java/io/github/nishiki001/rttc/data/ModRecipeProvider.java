@@ -936,6 +936,8 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.ASTEROID_CATCHER).pattern("PTP").pattern("CMC").pattern("PSP").define('P', ModItems.TITANIUM_PLATE).define('T', ModItems.TRACTOR_BEAM)
                 .define('C', ModItems.CIRCUIT).define('M', ModBlocks.MACHINE_CASING).define('S', ModItems.STAR_CRYSTAL).unlockedBy("has_star_crystal", has(ModItems.STAR_CRYSTAL)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.SALT_CRUST).pattern("SS").pattern("SS").define('S', ModItems.SALT).unlockedBy("has_salt", has(ModItems.SALT)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.CRYSTAL_VAT).pattern("SCS").pattern("AMA").pattern("SCS").define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT)
+                .define('A', ModItems.MOON_CRYSTAL).define('M', ModItems.MACHINE_CASING).unlockedBy("has_moon_crystal", has(ModItems.MOON_CRYSTAL)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.LEACHING_PLANT).pattern("SCS").pattern("AMA").pattern("SCS").define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT)
                 .define('A', ModBlocks.MACERATOR).define('M', ModItems.MACHINE_CASING).unlockedBy("has_macerator", has(ModBlocks.MACERATOR)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.ELECTROLYSIS_HALL).pattern("TCT").pattern("EME").pattern("TCT").define('T', ModTags.TITANIUM_PLATES).define('C', ModItems.CIRCUIT)

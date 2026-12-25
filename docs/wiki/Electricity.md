@@ -516,6 +516,35 @@ An [Electrolyzer](#machines) or an [Electrolysis Hall](#electrolysis-hall) turns
 
 It is light, so it makes [power lines](#power-lines) that hang over **128 blocks** instead of 48.
 
+## Crystal Vat
+
+![A crystal grows in the brine](images/crystal_vat.png)
+
+**Plant a crystal and wait.** Put in one piece as a seed, and a crystal grows on it until it fills the whole vat. The seed stays for the next one.
+
+![Crystal Vat](images/structures/crystal_vat.png)
+
+| Seed | A whole crystal | With 50 kW |
+|---|---|---|
+| Nether Quartz | 128 | 11 minutes |
+| Amethyst Shard | 64 | 11 minutes |
+| Moon Crystal | 12 | 43 minutes |
+
+- A whole crystal takes **32 [Moon Rocks](Moon.md#what-it-brings)** and **4 buckets of [brine](Lightning.md#evaporator)**.
+- **The larger it is, the faster it gets larger.** Halfway it is worth a quarter. The button on its screen cuts it at any time and says what you get, but patience pays. A whole one is cut by itself.
+- With less than **50 kW** it only takes longer. When something runs out it waits, and nothing is lost.
+- It is 5 x 5 blocks and 6 high: a floor of Smooth Stone in an edge of **Machine Casings**, 4 layers of **Glass** or Reinforced Glass between posts of casings, and a rim of casings. It is open at the top.
+- In the lower edge: a [Bank Terminal](Lightning.md#bank-terminal) for power, a **Fluid Hatch** for the brine, and an **Item Hatch** for the seed and the Moon Rock, which also hands out the crystals.
+- Diamonds and emeralds don't grow in it.
+
+The controller:
+
+| | | |
+|---|---|---|
+| Steel Plate | Circuit | Steel Plate |
+| Moon Crystal | Machine Casing | Moon Crystal |
+| Steel Plate | Circuit | Steel Plate |
+
 ## Matter Fabricator
 
 **Makes something out of nothing.** Put one thing in, and it makes copies of it for as long as it has power. The original stays.

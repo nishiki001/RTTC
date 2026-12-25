@@ -1,0 +1,19 @@
+{
+  "values": {
+    "#c:gems/amethyst": {
+      "color": 11565792,
+      "joules": 1000000,
+      "most": 64
+    },
+    "#c:gems/quartz": {
+      "color": 15788254,
+      "joules": 1000000,
+      "most": 128
+    },
+    "rttc:moon_crystal": {
+      "color": 9228528,
+      "joules": 4000000,
+      "most": 12
+    }
+  }
+}

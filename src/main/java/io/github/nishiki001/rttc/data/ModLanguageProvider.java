@@ -2137,6 +2137,13 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.terminal_machine.no_power", "Needs power");
         add("block.rttc.electrolysis_hall", "Electrolysis Hall");
         add("block.rttc.leaching_plant", "Leaching Plant");
+        add("block.rttc.crystal_vat", "Crystal Vat");
+        add("message.rttc.crystal_vat.empty", "Needs a seed: quartz, an amethyst shard or a Moon Crystal");
+        add("message.rttc.crystal_vat.no_rock", "Needs Moon Rock");
+        add("message.rttc.crystal_vat.no_brine", "Needs brine");
+        add("message.rttc.crystal_vat.running", "Grows with %s kW");
+        add("message.rttc.crystal_vat.cut", "Cut it now: %s");
+        add("jei.rttc.crystal_vat", "Grows a crystal on a seed that it keeps, out of 32 Moon Rocks and 4 buckets of brine: 128 Nether Quartz, 64 Amethyst Shards or 12 Moon Crystals. The larger it is, the faster it gets larger, so half the time gives a quarter. It takes up to 50 kW, 11 minutes for a whole one and 43 for Moon Crystals.");
         add("block.rttc.sulphur_ore", "Sulphur Ore");
         add("block.rttc.volcanic_soil", "Volcanic Soil");
         add("jei.rttc.volcanic_soil", "From the slopes of a volcano. Plants grow on it half as fast again, it never dries out, and nobody tramples it.");

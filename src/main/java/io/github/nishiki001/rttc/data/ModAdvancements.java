@@ -303,6 +303,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("sulphur", "macerator", ModItems.SULPHUR, has(ModItems.SULPHUR), "Smells Like Success", "Dig for sulphur, on a volcano or in the Nether"),
                 task("brazier", "sulphur", ModItems.BRAZIER, placed(ModBlocks.BRAZIER.get()), "Fire and Brimstone", "Put down a brazier"),
                 goal("leaching_plant", "sulphur", ModBlocks.LEACHING_PLANT, MultiblockTrigger.finished(ModBlocks.LEACHING_PLANT.get()), "Three for One", "Build a whole leaching plant"),
+                goal("crystal_vat", "moon_landing", ModBlocks.CRYSTAL_VAT, MultiblockTrigger.finished(ModBlocks.CRYSTAL_VAT.get()), "Patience Is a Virtue", "Build a whole crystal vat"),
                 task("evaporator", "electrolyzer", ModBlocks.EVAPORATOR, MultiblockTrigger.finished(ModBlocks.EVAPORATOR.get()), "Worth Its Salt", "Build a whole evaporator, for sodium"),
                 task("mixing_tank", "moon_landing", ModBlocks.MIXING_TANK, MultiblockTrigger.finished(ModBlocks.MIXING_TANK.get()), "Moon Soup", "Build a whole mixing tank"),
                 goal("titanium", "mixing_tank", ModItems.TITANIUM_INGOT, has(ModTags.TITANIUM_INGOTS), "Lighter than Steel", "Make a titanium ingot"),

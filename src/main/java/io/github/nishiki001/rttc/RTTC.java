@@ -11,6 +11,7 @@ import io.github.nishiki001.rttc.content.comfort.HammockBlock;
 import io.github.nishiki001.rttc.content.comfort.SaunaStoveBlock;
 import io.github.nishiki001.rttc.content.comfort.SleepingBagBlock;
 import io.github.nishiki001.rttc.content.copper.PlainCopper;
+import io.github.nishiki001.rttc.content.crystal.CrystalGrowth;
 import io.github.nishiki001.rttc.content.desk.DeskPayloads;
 import io.github.nishiki001.rttc.content.electric.FlashPayload;
 import io.github.nishiki001.rttc.content.export.ExportGoods;
@@ -98,7 +99,7 @@ public final class RTTC {
         modBus.addListener(Graves::onSetup);
         modBus.addListener((RegisterTicketControllersEvent event) -> List.of(Locomotive.TICKETS, WorldAnchorBlockEntity.TICKETS).forEach(event::register));
         modBus.addListener(ModBlockEntities::registerCapabilities);
-        modBus.addListener((RegisterDataMapTypesEvent event) -> List.of(MonsterBait.MAP, Warmth.MAP, Heaviness.MAP, Melting.MAP, ParcelOrder.MAP, PlantOil.MAP, ExportGoods.ITEMS, ExportGoods.FLUIDS).forEach(event::register));
+        modBus.addListener((RegisterDataMapTypesEvent event) -> List.of(MonsterBait.MAP, Warmth.MAP, Heaviness.MAP, Melting.MAP, ParcelOrder.MAP, PlantOil.MAP, CrystalGrowth.MAP, ExportGoods.ITEMS, ExportGoods.FLUIDS).forEach(event::register));
         modBus.addListener(ClassicWorldPayload::register);
         modBus.addListener(JetpackItem.Jets::register);
         modBus.addListener(Horn::register);

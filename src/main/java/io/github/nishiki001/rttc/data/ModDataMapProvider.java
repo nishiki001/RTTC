@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.data;
 
 import io.github.nishiki001.rttc.content.biofuel.PlantOil;
+import io.github.nishiki001.rttc.content.crystal.CrystalGrowth;
 import io.github.nishiki001.rttc.content.export.ExportGoods;
 import io.github.nishiki001.rttc.content.freezer.MelterBlockEntity;
 import io.github.nishiki001.rttc.content.freezer.Melting;
@@ -135,6 +136,9 @@ public class ModDataMapProvider extends DataMapProvider {
                 .add(Tags.Items.END_STONES, new Heaviness(1), false).add(Tags.Items.NETHERRACKS, new Heaviness(1), false).add(Tags.Items.OBSIDIANS, new Heaviness(2), false)
                 .add(Tags.Items.STORAGE_BLOCKS_IRON, new Heaviness(3), false).add(Tags.Items.STORAGE_BLOCKS_COPPER, new Heaviness(3), false).add(ModBlocks.STEEL_BLOCK.asItem().builtInRegistryHolder(), new Heaviness(3), false)
                 .add(Tags.Items.STORAGE_BLOCKS_GOLD, new Heaviness(7), false);
+        builder(CrystalGrowth.MAP)
+                .add(Tags.Items.GEMS_QUARTZ, new CrystalGrowth(128, 1_000_000, 0xF0E8DE), false).add(Tags.Items.GEMS_AMETHYST, new CrystalGrowth(64, 1_000_000, 0xB07AE0), false)
+                .add(ModItems.MOON_CRYSTAL, new CrystalGrowth(12, 4_000_000, 0x8CD0F0), false);
         builder(PlantOil.MAP)
                 .add(ModItems.RAPESEED, 50, false)
                 .add(ModItems.FLAX_SEEDS, 30, false)

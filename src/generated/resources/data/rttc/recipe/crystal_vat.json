@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "rttc:moon_crystal"
+    },
+    "C": {
+      "item": "rttc:circuit"
+    },
+    "M": {
+      "item": "rttc:machine_casing"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "pattern": [
+    "SCS",
+    "AMA",
+    "SCS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:crystal_vat"
+  }
+}

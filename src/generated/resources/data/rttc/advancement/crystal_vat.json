@@ -1,0 +1,30 @@
+{
+  "parent": "rttc:moon_landing",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "controller": "rttc:crystal_vat"
+      },
+      "trigger": "rttc:multiblock_finished"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.crystal_vat.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "rttc:crystal_vat"
+    },
+    "title": {
+      "translate": "advancements.rttc.crystal_vat.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

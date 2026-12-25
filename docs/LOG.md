@@ -1074,3 +1074,9 @@ Since Anton asked for machines, biomes, materials and mechanics instead of vehic
 - **Also:** gold and iron nuggets now and then. A nice early use for four water wheels.
 - **How to get it:** Treated Planks, bronze and two buckets. It stands on the shore.
 - **Tried in the game:** at a pool, with a steam engine: after a few seconds 10 clay balls, gravel, sand and an iron nugget lay in the chest. Not yet: at a real river and on the coast.
+
+### Crystal Vat
+- **What:** a tall glass basin in which one crystal grows on a seed: 128 quartz, 64 amethyst or 12 Moon Crystals. You see it grow.
+- **Also:** you may cut it at any time, but halfway it is only worth a quarter. A good use for Moon Rock and brine.
+- **How to get it:** two Moon Crystals, steel and circuits; then casings and glass, 50 kW, Moon Rock and brine.
+- **Tried in the game:** three vats with crystals of three sizes, the brine, and the screen with its button. Not yet: a whole crystal grown by real power through a cable.

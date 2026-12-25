@@ -195,6 +195,7 @@
     "rttc:particle_collider",
     "rttc:radio_telescope",
     "rttc:leaching_plant",
+    "rttc:crystal_vat",
     "rttc:atmosphere_spire",
     "rttc:induction_spire",
     "rttc:asteroid_catcher",

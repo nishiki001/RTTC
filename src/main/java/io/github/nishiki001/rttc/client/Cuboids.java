@@ -15,12 +15,22 @@ final class Cuboids {
     private static final float EDGE = 1e-3F;
     private final VertexConsumer buffer;
     private final PoseStack pose;
-    private final int light;
+    private final int light, alpha;
 
     Cuboids(MultiBufferSource buffers, PoseStack pose, int light) {
-        this.buffer = buffers.getBuffer(RenderType.entityCutout(TextureAtlas.LOCATION_BLOCKS));
+        this(buffers.getBuffer(RenderType.entityCutout(TextureAtlas.LOCATION_BLOCKS)), pose, light, 0xFF);
+    }
+
+    private Cuboids(VertexConsumer buffer, PoseStack pose, int light, int alpha) {
+        this.buffer = buffer;
         this.pose = pose;
         this.light = light;
+        this.alpha = alpha;
+    }
+
+    /** For liquids that something stands in: draw that first. */
+    static Cuboids clear(MultiBufferSource buffers, PoseStack pose, int light, int alpha) {
+        return new Cuboids(buffers.getBuffer(RenderType.entityTranslucentCull(TextureAtlas.LOCATION_BLOCKS)), pose, light, alpha);
     }
 
     static TextureAtlasSprite sprite(ResourceLocation texture) {
@@ -58,7 +68,7 @@ final class Cuboids {
                 for (int corner = 0; corner < 4; corner++) {
                     float right = corner == 1 || corner == 2 ? w : 0, up = corner >= 2 ? h : 0;
                     this.buffer.addVertex(this.pose.last(), x + rx * (s + right) + ux * (t + up), y + ry * (s + right) + uy * (t + up), z + rz * (s + right) + uz * (t + up))
-                            .setColor(0xFF000000 | colour).setUv(sprite.getU(right), sprite.getV(1 - up)).setOverlay(OverlayTexture.NO_OVERLAY).setLight(this.light)
+                            .setColor(this.alpha << 24 | colour).setUv(sprite.getU(right), sprite.getV(1 - up)).setOverlay(OverlayTexture.NO_OVERLAY).setLight(this.light)
                             .setNormal(this.pose.last(), nx, ny, nz);
                 }
             }

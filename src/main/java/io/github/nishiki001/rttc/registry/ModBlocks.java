@@ -59,6 +59,7 @@ import io.github.nishiki001.rttc.content.comfort.SleepingBagBlock;
 import io.github.nishiki001.rttc.content.comfort.SofaBlock;
 import io.github.nishiki001.rttc.content.comfort.TableLampBlock;
 import io.github.nishiki001.rttc.content.comfort.TrampolineBlock;
+import io.github.nishiki001.rttc.content.crystal.CrystalVatBlock;
 import io.github.nishiki001.rttc.content.cultivator.CultivatorBlock;
 import io.github.nishiki001.rttc.content.dam.WaterTurbineBlock;
 import io.github.nishiki001.rttc.content.defence.BarbedWireBlock;
@@ -787,6 +788,7 @@ public final class ModBlocks {
     public static final DeferredBlock<RadioTelescopeBlock> RADIO_TELESCOPE = ModRegistries.BLOCKS.register("radio_telescope",
             () -> new RadioTelescopeBlock(electricMachine().lightLevel(s -> s.getValue(RadioTelescopeBlock.LIT) ? 10 : 0)));
     public static final DeferredBlock<LeachingPlantBlock> LEACHING_PLANT = ModRegistries.BLOCKS.register("leaching_plant", () -> new LeachingPlantBlock(electricMachine()));
+    public static final DeferredBlock<CrystalVatBlock> CRYSTAL_VAT = ModRegistries.BLOCKS.register("crystal_vat", () -> new CrystalVatBlock(electricMachine()));
     public static final DeferredBlock<AtmosphereSpireBlock> ATMOSPHERE_SPIRE = ModRegistries.BLOCKS.register("atmosphere_spire", () -> new AtmosphereSpireBlock(electricMachine()));
     public static final DeferredBlock<InductionSpireBlock> INDUCTION_SPIRE = ModRegistries.BLOCKS.register("induction_spire", () -> new InductionSpireBlock(electricMachine()));
     public static final DeferredBlock<AsteroidCatcherBlock> ASTEROID_CATCHER = ModRegistries.BLOCKS.register("asteroid_catcher", () -> new AsteroidCatcherBlock(electricMachine()));
