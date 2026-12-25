@@ -1110,3 +1110,9 @@ Since Anton asked for machines, biomes, materials and mechanics instead of vehic
 - **Also:** with helium from the fusion reactor it holds the Wither, which then breaks no blocks inside.
 - **How to get it:** the projector as before; helium by pipe.
 - **Tried in the game:** husks in a cage, the screen, and a Wither shoved at the edge again and again: with helium it stayed within 13 blocks, without it flew out. A stone wall inside stayed whole. Not yet: a real fight with it, and helium through a pipe.
+
+### Bait Post
+- **What:** put food on it, and all animals within 16 blocks that eat it come. Rotten Flesh brings monsters.
+- **Also:** a redstone signal hides the bait. Behind a sorting gate it sorts young from old without you.
+- **How to get it:** a bowl, a stick and planks.
+- **Tried in the game:** a pen with six cows and calves, with gates and without, and five kinds of monsters around Rotten Flesh. Not yet: a herd that walks between two posts on a clock.

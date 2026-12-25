@@ -588,6 +588,13 @@ Ideas talked over with Gemini. Dropped: frozen gas in the snow (gas in caves doe
 - [x] C. **Rising air:** campfires, lava and the volcano carry a hang glider up. Better than fixed places in the hills, because players can build them.
 - [x] D. **A cage of force:** the Force Field Projector can keep monsters in instead of out, and with helium it holds even the Wither.
 
+### R35 Creatures, bees and weather at work (2026-12-25)
+Ideas talked over with Gemini. Dropped: Moon Stone as insulation, which only makes machines a little better.
+- [x] A. **Bait Post:** calls animals or monsters, so that herds go through gates and into traps by themselves.
+- [ ] B. **Northern lights for the Lightning Tower:** where it snows, it draws power from them at night.
+- [ ] C. **Pollination:** bees near a field bring a bigger harvest, and mushroom islands get a bee of their own.
+- [ ] D. **Steady wind on the ridges:** no gusts on windswept hills, and a cliff carries a hang glider.
+
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs
 - [x] M0.5 Gemini wired up and smoke-tested (`agy`, lang-key smoke test passed and reverted)

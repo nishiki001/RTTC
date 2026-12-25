@@ -243,6 +243,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("calliope", "steam_engine", ModItems.CALLIOPE, placed(ModBlocks.CALLIOPE.get()), "The Circus Is in Town", "Put down a calliope pipe"),
                 task("odd_crop", "farming", ModItems.MOONBELL, has(ModItems.ODD_CROPS.toArray(ItemLike[]::new)), "Not from around Here", "Find a crop that grows by its own rule"),
                 task("feeding_trough", "farming", ModItems.FEEDING_TROUGH, placed(ModBlocks.FEEDING_TROUGH.get()), "Dinner's Ready", "Put down a feeding trough for your animals"),
+                task("bait_post", "feeding_trough", ModItems.BAIT_POST, placed(ModBlocks.BAIT_POST.get()), "Come Here, All of You", "Put down a bait post"),
                 task("sorting_gate", "feeding_trough", ModItems.SORTING_GATE, placed(ModBlocks.SORTING_GATE.get()), "Not on the List", "Put down a sorting gate"),
                 task("beehouse", "farming", ModItems.BEEHOUSE, placed(ModBlocks.BEEHOUSE.get()), "Full House", "Build a beehouse for a swarm of bees"),
                 task("centrifuge", "beehouse", ModItems.CENTRIFUGE, placed(ModBlocks.CENTRIFUGE.get()), "In a Spin", "Set up a centrifuge for wax and honey"),

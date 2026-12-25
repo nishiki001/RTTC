@@ -205,6 +205,24 @@ Any planks will do:
 - One kind of feed at a time. Wheat is for cows and sheep, seeds for chickens, carrots for pigs.
 - Wild wolves, cats and horses only eat from your hand.
 
+## Bait Post
+
+![A calf comes through the gates for wheat, the cows stay behind](images/bait_post.png)
+
+| |
+|---|
+| Bowl |
+| Stick |
+| Oak Planks |
+
+**Calls animals, and monsters too.** Right-click it with food: everybody within **16 blocks** who eats that comes and stays near. Nobody eats it up, and an empty hand takes it back.
+
+- **Wheat** for cows, sheep and goats, **seeds** for chickens, a **carrot** for pigs and rabbits.
+- **Rotten Flesh** for monsters, as long as they aren't hunting somebody. Those with a name don't come. Put it behind a trap, in a [cage](Electricity.md#a-cage), or in a corner far from your door.
+- **A redstone signal hides the bait.** With two posts and a [clock](Logic.md), a herd walks from one side to the other by itself.
+- Behind a [sorting gate](#sorting-gate) it does what you would do with wheat in your hand: all come running, and only the ones on the sign get through.
+- Fences and walls stop them, so leave a way open.
+
 ## Sorting Gate
 
 | | | |
@@ -224,7 +242,7 @@ Makes 4. **Bars that only one kind can walk through.** For everybody else they a
 
 - **Build it two blocks high**, or they jump over it.
 - **Old and young apart:** stand behind the gate with [their feed](#feeding-trough) in your hand. All come running, but only the ones on the sign get through. The next time turn the sign round and take the grown ones out.
-- On their own, animals hardly ever go through: young ones stay with their parents.
+- On their own, animals hardly ever go through: young ones stay with their parents. A [bait post](#bait-post) behind the gate calls them.
 - **At a monster farm** with the gem on the sign, loot gets out and monsters stay in.
 
 ![Calves come through for wheat, the cows stay behind](images/sorting_gate.png)

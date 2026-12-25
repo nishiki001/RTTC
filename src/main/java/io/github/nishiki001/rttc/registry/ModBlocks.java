@@ -176,6 +176,7 @@ import io.github.nishiki001.rttc.content.leaching.LeachingPlantBlock;
 import io.github.nishiki001.rttc.content.leather.AgitatedVatBlock;
 import io.github.nishiki001.rttc.content.lift.WinchBlock;
 import io.github.nishiki001.rttc.content.lighthouse.LighthouseBlock;
+import io.github.nishiki001.rttc.content.livestock.BaitPostBlock;
 import io.github.nishiki001.rttc.content.livestock.FeedingTroughBlock;
 import io.github.nishiki001.rttc.content.livestock.ShearerBlock;
 import io.github.nishiki001.rttc.content.livestock.SortingGateBlock;
@@ -479,6 +480,7 @@ public final class ModBlocks {
     public static final DeferredBlock<LevelCrossingBlock> LEVEL_CROSSING = ModRegistries.BLOCKS.register("level_crossing", () -> new LevelCrossingBlock(steamMachine().noOcclusion()));
     public static final DeferredBlock<LaunchPadBlock> LAUNCH_PAD = ModRegistries.BLOCKS.register("launch_pad", () -> new LaunchPadBlock(steamMachine().noOcclusion()));
     public static final DeferredBlock<FeedingTroughBlock> FEEDING_TROUGH = ModRegistries.BLOCKS.register("feeding_trough", () -> new FeedingTroughBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).noOcclusion()));
+    public static final DeferredBlock<BaitPostBlock> BAIT_POST = ModRegistries.BLOCKS.register("bait_post", () -> new BaitPostBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).noOcclusion()));
     public static final DeferredBlock<SortingGateBlock> SORTING_GATE = ModRegistries.BLOCKS.register("sorting_gate", () -> new SortingGateBlock(sheetMetal().noOcclusion()));
     public static final DeferredBlock<WildNestBlock> WILD_NEST = ModRegistries.BLOCKS.register("wild_nest",
             () -> new WildNestBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).strength(0.4F).sound(SoundType.WOOD).noOcclusion().ignitedByLava().pushReaction(PushReaction.DESTROY)));

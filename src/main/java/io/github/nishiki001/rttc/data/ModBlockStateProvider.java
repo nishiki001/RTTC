@@ -1814,6 +1814,14 @@ public class ModBlockStateProvider extends BlockStateProvider {
             }
             troughs[filled] = trough;
         }
+        BlockModelBuilder bait = models().withExistingParent("bait_post", mcLoc("block/block")).texture("particle", mcLoc("block/oak_planks")).texture("wood", mcLoc("block/oak_planks")).texture("log", mcLoc("block/oak_log"));
+        bait.element().from(4, 0, 4).to(12, 2, 12).allFaces((face, builder) -> builder.texture("#wood"));
+        bait.element().from(6, 2, 6).to(10, 10, 10).allFaces((face, builder) -> builder.texture("#log"));
+        bait.element().from(3, 10, 3).to(13, 11, 13).allFaces((face, builder) -> builder.texture("#wood"));
+        for (int[] rim : new int[][] {{3, 3, 13, 4}, {3, 12, 13, 13}, {3, 4, 4, 12}, {12, 4, 13, 12}}) {
+            bait.element().from(rim[0], 11, rim[1]).to(rim[2], 12, rim[3]).allFaces((face, builder) -> builder.texture("#wood"));
+        }
+        simpleBlock(ModBlocks.BAIT_POST.get(), bait);
         getVariantBuilder(ModBlocks.FEEDING_TROUGH.get()).forAllStates(state -> ConfiguredModel.builder().modelFile(troughs[state.getValue(FeedingTroughBlock.FILLED) ? 1 : 0]).build());
         BlockModelBuilder shearer = shearerFrame("shearer");
         shearerRoller(part("shearer_roller", "treated_planks")); // the renderer turns it

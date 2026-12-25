@@ -13,8 +13,10 @@ import net.minecraft.world.item.ItemDisplayContext;
 final class ShowcaseRenderer implements BlockEntityRenderer<ShowcaseBlockEntity> {
     private static final int TURN = 180; // ticks
     private final ItemRenderer items;
+    private final double height;
 
-    ShowcaseRenderer(BlockEntityRendererProvider.Context context) {
+    ShowcaseRenderer(BlockEntityRendererProvider.Context context, double height) {
+        this.height = height;
         this.items = context.getItemRenderer();
     }
 
@@ -24,7 +26,7 @@ final class ShowcaseRenderer implements BlockEntityRenderer<ShowcaseBlockEntity>
             return;
         }
         pose.pushPose();
-        pose.translate(0.5, 0.5, 0.5);
+        pose.translate(0.5, this.height, 0.5);
         pose.mulPose(Axis.YP.rotationDegrees((showcase.getLevel().getGameTime() % TURN + partialTick) * 360 / TURN));
         pose.scale(1.2F, 1.2F, 1.2F);
         this.items.renderStatic(showcase.shown(), ItemDisplayContext.GROUND, light, OverlayTexture.NO_OVERLAY, pose, buffers, showcase.getLevel(), 0);

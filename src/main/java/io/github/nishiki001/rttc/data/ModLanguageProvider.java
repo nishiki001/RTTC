@@ -1502,6 +1502,8 @@ public class ModLanguageProvider extends LanguageProvider {
         add("item.rttc.royal_jelly", "Royal Jelly");
         add("jei.rttc.bee_smoker", "Calms a Wild Nest for half a minute. Without it the bees sting and fly away.");
         add("block.rttc.feeding_trough", "Feeding Trough");
+        add("block.rttc.bait_post", "Bait Post");
+        add("jei.rttc.bait_post", "Put food on it, and every animal within 16 blocks that eats it comes and stays near. Rotten Flesh brings monsters. A redstone signal hides the bait. Nobody eats it up.");
         add("block.rttc.shearer", "Shearer");
         add("message.rttc.feeding_trough.empty", "Empty. Put in what your animals eat");
         add("message.rttc.feeding_trough.filled", "%s × %s");

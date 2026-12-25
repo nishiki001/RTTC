@@ -148,7 +148,8 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.LAID_TABLE.get(), LaidTableRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.TOY_TRAIN.get(), ToyTrainRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.DRAUGHTS_TABLE.get(), DraughtsRenderer::new);
-            e.registerBlockEntityRenderer(ModBlockEntities.SHOWCASE.get(), ShowcaseRenderer::new);
+            e.registerBlockEntityRenderer(ModBlockEntities.SHOWCASE.get(), context -> new ShowcaseRenderer(context, 0.5));
+            e.registerBlockEntityRenderer(ModBlockEntities.BAIT_POST.get(), context -> new ShowcaseRenderer(context, 0.8));
             e.registerBlockEntityRenderer(ModBlockEntities.AQUARIUM.get(), AquariumRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.WEATHER_STATION.get(), WeatherStationRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.STATION_CLOCK.get(), StationClockRenderer::new);

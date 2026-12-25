@@ -29,6 +29,10 @@ public class ShowcaseBlock extends BaseEntityBlock {
         return simpleCodec(ShowcaseBlock::new);
     }
 
+    protected boolean accepts(ItemStack stack) {
+        return true;
+    }
+
     @Override
     protected RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
@@ -46,7 +50,7 @@ public class ShowcaseBlock extends BaseEntityBlock {
 
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        if (stack.isEmpty() || !(level.getBlockEntity(pos) instanceof ShowcaseBlockEntity showcase) || !showcase.shown().isEmpty()) {
+        if (stack.isEmpty() || !accepts(stack) || !(level.getBlockEntity(pos) instanceof ShowcaseBlockEntity showcase) || !showcase.shown().isEmpty()) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
         if (!level.isClientSide) {

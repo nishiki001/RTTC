@@ -265,6 +265,7 @@ public final class ModCreativeTabs {
                         ModItems.RECORDS.forEach(out::accept);
                         out.accept(ModItems.SHEARER.get());
                         out.accept(ModItems.FEEDING_TROUGH.get());
+                        out.accept(ModItems.BAIT_POST.get());
                         out.accept(ModItems.SORTING_GATE.get());
                         out.accept(ModItems.BEE_SMOKER.get());
                         out.accept(ModItems.BEEHOUSE.get());

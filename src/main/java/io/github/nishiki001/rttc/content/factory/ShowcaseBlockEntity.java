@@ -8,6 +8,7 @@ import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** Holds what is shown. */
@@ -15,7 +16,11 @@ public class ShowcaseBlockEntity extends BlockEntity {
     private ItemStack shown = ItemStack.EMPTY;
 
     public ShowcaseBlockEntity(BlockPos pos, BlockState state) {
-        super(ModBlockEntities.SHOWCASE.get(), pos, state);
+        this(ModBlockEntities.SHOWCASE.get(), pos, state);
+    }
+
+    protected ShowcaseBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+        super(type, pos, state);
     }
 
     public ItemStack shown() {
@@ -23,7 +28,7 @@ public class ShowcaseBlockEntity extends BlockEntity {
     }
 
     /** Returns what was there. */
-    ItemStack show(ItemStack stack) {
+    public ItemStack show(ItemStack stack) {
         ItemStack before = this.shown;
         this.shown = stack;
         setChanged();

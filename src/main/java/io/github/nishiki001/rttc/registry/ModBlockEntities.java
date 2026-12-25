@@ -122,6 +122,7 @@ import io.github.nishiki001.rttc.content.leaching.LeachingPlantBlockEntity;
 import io.github.nishiki001.rttc.content.leather.AgitatedVatBlockEntity;
 import io.github.nishiki001.rttc.content.lift.WinchBlockEntity;
 import io.github.nishiki001.rttc.content.lighthouse.LighthouseBlockEntity;
+import io.github.nishiki001.rttc.content.livestock.BaitPostBlockEntity;
 import io.github.nishiki001.rttc.content.livestock.FeedingTroughBlockEntity;
 import io.github.nishiki001.rttc.content.livestock.ShearerBlockEntity;
 import io.github.nishiki001.rttc.content.logic.HourglassBlockEntity;
@@ -339,6 +340,8 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(LevelCrossingBlockEntity::new, ModBlocks.LEVEL_CROSSING.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FeedingTroughBlockEntity>> FEEDING_TROUGH = ModRegistries.BLOCK_ENTITY_TYPES.register("feeding_trough",
             () -> BlockEntityType.Builder.of(FeedingTroughBlockEntity::new, ModBlocks.FEEDING_TROUGH.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BaitPostBlockEntity>> BAIT_POST = ModRegistries.BLOCK_ENTITY_TYPES.register("bait_post",
+            () -> BlockEntityType.Builder.of(BaitPostBlockEntity::new, ModBlocks.BAIT_POST.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GrandApiaryBlockEntity>> GRAND_APIARY = ModRegistries.BLOCK_ENTITY_TYPES.register("grand_apiary",
             () -> BlockEntityType.Builder.of(GrandApiaryBlockEntity::new, ModBlocks.GRAND_APIARY.get()).build(null));
     @SuppressWarnings("DataFlowIssue")

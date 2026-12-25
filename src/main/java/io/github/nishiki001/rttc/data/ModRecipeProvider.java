@@ -1179,6 +1179,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_steel", has(ModTags.STEEL_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.SORTING_GATE, 4).pattern("BTB").pattern("BTB").define('B', Items.IRON_BARS).define('T', Items.REDSTONE_TORCH)
                 .unlockedBy("has_bars", has(Items.IRON_BARS)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.BAIT_POST).pattern("B").pattern("S").pattern("P").define('B', Items.BOWL).define('S', Tags.Items.RODS_WOODEN).define('P', ItemTags.PLANKS)
+                .unlockedBy("has_bowl", has(Items.BOWL)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.FEEDING_TROUGH).pattern("P P").pattern("PPP").pattern("S S").define('P', ItemTags.PLANKS).define('S', Tags.Items.RODS_WOODEN)
                 .unlockedBy("has_wheat", has(Items.WHEAT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.SHEARER).pattern("PSP").pattern("BCB").define('P', ModItems.TREATED_PLANKS).define('S', ModBlocks.SHAFTS.get(KineticMaterial.IRON)).define('B', ModTags.BRONZE_PLATES).define('C', Items.SHEARS)

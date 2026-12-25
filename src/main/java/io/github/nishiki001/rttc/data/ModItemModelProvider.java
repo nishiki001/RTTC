@@ -335,6 +335,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         simpleBlockItem(ModBlocks.SEQUENCER.get());
         withExistingParent("shearer", modLoc("block/shearer_item"));
         simpleBlockItem(ModBlocks.FEEDING_TROUGH.get());
+        simpleBlockItem(ModBlocks.BAIT_POST.get());
         withExistingParent("sorting_gate", mcLoc("item/generated")).texture("layer0", modLoc("block/sorting_gate_adults"));
         simpleBlockItem(ModBlocks.APIARY.get());
         withExistingParent("centrifuge", modLoc("block/centrifuge_with_frames"));

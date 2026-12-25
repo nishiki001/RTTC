@@ -1,0 +1,34 @@
+{
+  "parent": "rttc:feeding_trough",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "location": [
+          {
+            "block": "rttc:bait_post",
+            "condition": "minecraft:block_state_property"
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.bait_post.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:bait_post"
+    },
+    "title": {
+      "translate": "advancements.rttc.bait_post.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
