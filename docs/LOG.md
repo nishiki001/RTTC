@@ -950,3 +950,9 @@ Since Anton asked for machines, biomes, materials and mechanics instead of vehic
 - **Also:** lava and ice serve all thermopiles around them, so a good pattern makes much more out of the same blocks.
 - **How to get it:** 4 copper plates, 4 iron plates and a copper coil.
 - **Tried in the game:** four of them between lava and packed ice light three lamps. Not yet: a large pattern in the Nether, on a steam or smoker vent.
+
+### Weight Drum and Escapement
+- **What:** stores the power of shafts. The drum winds a weight of up to 64 blocks up a deep shaft with what the machines leave over; the Escapement lets it down again and turns another shaft, as strong as the weight is heavy.
+- **Also:** one water wheel can wind up over night what drives a millstone by day.
+- **How to get it:** treated planks, iron plates, string and iron shafts, long before electricity.
+- **Tried in the game:** half a stack of iron on a tower turned a millstone, and the drum lost just what that took. Not yet: winding it with real water wheels over a night, a shaft of 64 blocks.

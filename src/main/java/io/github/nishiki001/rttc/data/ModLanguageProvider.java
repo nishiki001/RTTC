@@ -671,6 +671,14 @@ public class ModLanguageProvider extends LanguageProvider {
         add("entity.rttc.lift_cage", "Lift");
         add("message.rttc.winch.no_room", "The cage needs %s empty blocks under the winch");
         add("jei.rttc.winch", "Hangs a cage into the shaft below it, up to 100 blocks deep. Right-click the cage to ride to the other end, sneak to get out. It comes when you wait at the other end. Needs 400 Nm while it moves; a faster shaft makes a faster lift.");
+        add("block.rttc.weight_drum", "Weight Drum");
+        add("block.rttc.escapement", "Escapement");
+        add("message.rttc.weight_drum.no_weight", "Put a weight in: stone, or better blocks of iron or gold");
+        add("message.rttc.weight_drum.no_shaft", "The weight needs an open shaft below it, 3 blocks wide and long");
+        add("message.rttc.weight_drum.holds", "%s of %s kJ, turns with %s Nm");
+        add("message.rttc.escapement.no_drum", "Put its back against a Weight Drum");
+        add("message.rttc.escapement.down", "The weight is down: wind it up first");
+        add("jei.rttc.weight_drum", "Stores the power of shafts: it lifts a heavy weight in the shaft below it, 3 blocks wide and long and up to 64 deep, with what the machines leave over. An Escapement beside it lets the weight down again and turns another shaft. The heavier the weight, the stronger; the deeper the shaft, the longer.");
         add("jei.rttc.fan", "Blows items, animals, monsters and you away, 3 blocks far for every rad/s of its shaft. Pointing up at 2 rad/s or more it lifts them. Needs 300 Nm. Sneak to resist.");
         add("jei.rttc.conveyor_belt", "Carries items, animals and you. Items go into the chest or machine at its end. Turn one belt with a shaft from the side or below: belts pass the power on, and each needs 10 Nm. A faster shaft makes a faster belt. Sneak to stand still.");
         add("block.rttc.treated_planks", "Treated Planks");

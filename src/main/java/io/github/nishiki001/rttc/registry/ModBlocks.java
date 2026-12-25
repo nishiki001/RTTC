@@ -287,6 +287,8 @@ import io.github.nishiki001.rttc.content.trade.TradingPostBlock;
 import io.github.nishiki001.rttc.content.tube.PassengerTubeBlock;
 import io.github.nishiki001.rttc.content.village.DraftingTableBlock;
 import io.github.nishiki001.rttc.content.weather.WeatherStationBlock;
+import io.github.nishiki001.rttc.content.weight.EscapementBlock;
+import io.github.nishiki001.rttc.content.weight.WeightDrumBlock;
 import io.github.nishiki001.rttc.content.windpower.WindTurbineBlock;
 import io.github.nishiki001.rttc.content.wood.ChairBlock;
 import io.github.nishiki001.rttc.content.wood.CupboardBlock;
@@ -621,6 +623,8 @@ public final class ModBlocks {
     public static final DeferredBlock<BlockPlacerBlock> BLOCK_PLACER = ModRegistries.BLOCKS.register("block_placer", () -> new BlockPlacerBlock(arm()));
     public static final DeferredBlock<FanBlock> FAN = ModRegistries.BLOCKS.register("fan", () -> new FanBlock(treatedWood().noOcclusion()));
     public static final DeferredBlock<WinchBlock> WINCH = ModRegistries.BLOCKS.register("winch", () -> new WinchBlock(treatedWood().noOcclusion()));
+    public static final DeferredBlock<WeightDrumBlock> WEIGHT_DRUM = ModRegistries.BLOCKS.register("weight_drum", () -> new WeightDrumBlock(treatedWood().noOcclusion()));
+    public static final DeferredBlock<EscapementBlock> ESCAPEMENT = ModRegistries.BLOCKS.register("escapement", () -> new EscapementBlock(treatedWood().noOcclusion()));
     public static final DeferredBlock<CultivatorBlock> CULTIVATOR = ModRegistries.BLOCKS.register("cultivator", () -> new CultivatorBlock(electricMachine()));
     public static final DeferredBlock<Block> WAXED_ADOBE_BRICKS = waxed("waxed_adobe_bricks"), DIFFUSER = waxed("diffuser"),
             HYGROMETER = waxed("hygrometer"), ACIDITY_SENSOR = waxed("acidity_sensor"), CULTIVATOR_MOTOR = waxed("cultivator_motor");

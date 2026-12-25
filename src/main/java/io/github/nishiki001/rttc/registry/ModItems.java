@@ -709,6 +709,8 @@ public final class ModItems {
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BLOCK_PLACER));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.FAN));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.WINCH));
+        items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.WEIGHT_DRUM));
+        items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ESCAPEMENT));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BOILER));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SMOKESTACK));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STEAM_HOOD));

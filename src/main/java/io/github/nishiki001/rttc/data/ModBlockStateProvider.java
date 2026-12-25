@@ -348,6 +348,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         arm(ModBlocks.BLOCK_BREAKER.get(), "block_breaker");
         arm(ModBlocks.BLOCK_PLACER.get(), "block_placer");
         winch();
+        weightDrum();
         cable(ModBlocks.COPPER_CABLE.get(), "copper_cable", 2);
         cable(ModBlocks.INSULATED_COPPER_CABLE.get(), "insulated_copper_cable", 3);
         superconductingCable();
@@ -3196,6 +3197,35 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     /** A drum of rope in a wooden box; and the cage that hangs on it, which an entity renderer draws. */
+    private void weightDrum() {
+        BlockModelBuilder drum = part("weight_drum", "treated_planks").texture("rope", modLoc("block/rope")).texture("iron", mcLoc("block/iron_block"));
+        box(drum, "#iron", 0, 13, 0, 16, 16, 16);
+        for (float x : new float[] {0, 13}) {
+            for (float z : new float[] {0, 13}) {
+                box(drum, "#metal", x, 0, z, x + 3, 13, z + 3);
+            }
+        }
+        box(drum, "#rope", 3, 2, 3, 13, 12, 13);
+        box(drum, "#iron", 1, 5, 6, 3, 9, 10);
+        box(drum, "#iron", 13, 5, 6, 15, 9, 10);
+        box(drum, "#iron", 6, 5, 1, 10, 9, 3);
+        box(drum, "#iron", 6, 5, 13, 10, 9, 15);
+        simpleBlock(ModBlocks.WEIGHT_DRUM.get(), drum);
+        ModelFile[] models = new ModelFile[2];
+        for (int turning = 0; turning < 2; turning++) { // the anchor tips from one side to the other
+            BlockModelBuilder model = part(turning == 0 ? "escapement" : "escapement_on", "treated_planks").texture("iron", mcLoc("block/iron_block")).texture("wheel", modLoc(turning == 0 ? "block/escapement_wheel" : "block/escapement_wheel_on"));
+            box(model, "#metal", 0, 0, 0, 16, 2, 16);
+            box(model, "#metal", 0, 14, 0, 16, 16, 16);
+            box(model, "#metal", 0, 2, 0, 2, 14, 16);
+            box(model, "#metal", 14, 2, 0, 16, 14, 16);
+            box(model, "#wheel", 2, 2, 5, 14, 14, 7);
+            box(model, "#wheel", 2, 2, 9, 14, 14, 11);
+            box(model, "#iron", 6, 6, 0, 10, 10, 16);
+            models[turning] = model;
+        }
+        horizontalBlock(ModBlocks.ESCAPEMENT.get(), state -> models[state.getValue(KineticPart.TURNING) ? 1 : 0]);
+    }
+
     private void winch() {
         BlockModelBuilder model = part("winch", "treated_planks").texture("rope", modLoc("block/rope")).texture("iron", mcLoc("block/iron_block"));
         box(model, "#metal", 0, 12, 0, 16, 16, 16);

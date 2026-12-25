@@ -15,11 +15,13 @@ import net.neoforged.neoforge.registries.datamaps.builtin.FurnaceFuel;
 import net.neoforged.neoforge.registries.datamaps.builtin.NeoForgeDataMaps;
 import io.github.nishiki001.rttc.content.monster.MonsterBait;
 import io.github.nishiki001.rttc.content.thermal.Warmth;
+import io.github.nishiki001.rttc.content.weight.Heaviness;
 import java.util.Map;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.registries.datamaps.builtin.Strippable;
 
 /** NeoForge's data maps: what our crops are worth in the composter, as much as vanilla's, and how long things burn. */
@@ -117,6 +119,10 @@ public class ModDataMapProvider extends DataMapProvider {
                 .forEach((block, value) -> warmth.add(block.builtInRegistryHolder(), new Warmth(value), false));
         Map.of(Blocks.WATER, -1, Blocks.ICE, -2, Blocks.SNOW_BLOCK, -2, Blocks.POWDER_SNOW, -2, Blocks.PACKED_ICE, -3, Blocks.BLUE_ICE, -4)
                 .forEach((block, value) -> warmth.add(block.builtInRegistryHolder(), new Warmth(value), false));
+        builder(Heaviness.MAP)
+                .add(Tags.Items.STONES, new Heaviness(1), false).add(Tags.Items.COBBLESTONES, new Heaviness(1), false).add(Items.STONE_BRICKS.builtInRegistryHolder(), new Heaviness(1), false)
+                .add(Tags.Items.STORAGE_BLOCKS_IRON, new Heaviness(3), false).add(Tags.Items.STORAGE_BLOCKS_COPPER, new Heaviness(3), false).add(ModBlocks.STEEL_BLOCK.asItem().builtInRegistryHolder(), new Heaviness(3), false)
+                .add(Tags.Items.STORAGE_BLOCKS_GOLD, new Heaviness(7), false);
         builder(PlantOil.MAP)
                 .add(ModItems.RAPESEED, 50, false)
                 .add(ModItems.FLAX_SEEDS, 30, false)

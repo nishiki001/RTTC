@@ -73,6 +73,7 @@
     "rttc:block_breaker",
     "rttc:block_placer",
     "rttc:fan",
+    "rttc:escapement",
     "rttc:conveyor_belt",
     "rttc:inclined_belt",
     "rttc:iron_pipe",

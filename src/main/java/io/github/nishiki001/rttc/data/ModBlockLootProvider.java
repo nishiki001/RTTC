@@ -352,6 +352,8 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.BLOCK_BREAKER.get());
         dropSelf(ModBlocks.BLOCK_PLACER.get());
         dropSelf(ModBlocks.WINCH.get());
+        dropSelf(ModBlocks.WEIGHT_DRUM.get());
+        dropSelf(ModBlocks.ESCAPEMENT.get());
         dropSelf(ModBlocks.CULTIVATOR.get());
         dropSelf(ModBlocks.WAXED_ADOBE_BRICKS.get());
         dropSelf(ModBlocks.DIFFUSER.get());

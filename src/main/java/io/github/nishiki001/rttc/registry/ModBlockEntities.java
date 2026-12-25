@@ -202,6 +202,8 @@ import io.github.nishiki001.rttc.content.thermal.ThermopileBlockEntity;
 import io.github.nishiki001.rttc.content.toy.ToyTrainBlockEntity;
 import io.github.nishiki001.rttc.content.trade.TradingPostBlockEntity;
 import io.github.nishiki001.rttc.content.weather.WeatherStationBlockEntity;
+import io.github.nishiki001.rttc.content.weight.EscapementBlockEntity;
+import io.github.nishiki001.rttc.content.weight.WeightDrumBlockEntity;
 import io.github.nishiki001.rttc.content.windpower.WindTurbineBlockEntity;
 import io.github.nishiki001.rttc.content.wood.CupboardBlockEntity;
 import io.github.nishiki001.rttc.content.workbench.WorkbenchBlockEntity;
@@ -303,6 +305,10 @@ public final class ModBlockEntities {
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WinchBlockEntity>> WINCH =
             ModRegistries.BLOCK_ENTITY_TYPES.register("winch", () -> BlockEntityType.Builder.of(WinchBlockEntity::new, ModBlocks.WINCH.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WeightDrumBlockEntity>> WEIGHT_DRUM =
+            ModRegistries.BLOCK_ENTITY_TYPES.register("weight_drum", () -> BlockEntityType.Builder.of(WeightDrumBlockEntity::new, ModBlocks.WEIGHT_DRUM.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<EscapementBlockEntity>> ESCAPEMENT =
+            ModRegistries.BLOCK_ENTITY_TYPES.register("escapement", () -> BlockEntityType.Builder.of(EscapementBlockEntity::new, ModBlocks.ESCAPEMENT.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WhistleBlockEntity>> WHISTLE =
             ModRegistries.BLOCK_ENTITY_TYPES.register("whistle", () -> BlockEntityType.Builder.of(WhistleBlockEntity::new, ModBlocks.WHISTLE.get(), ModBlocks.CALLIOPE.get()).build(null));

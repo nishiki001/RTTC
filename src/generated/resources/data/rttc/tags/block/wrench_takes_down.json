@@ -117,6 +117,8 @@
     "rttc:block_placer",
     "rttc:fan",
     "rttc:winch",
+    "rttc:weight_drum",
+    "rttc:escapement",
     "rttc:cultivator",
     "rttc:energy_hatch",
     "rttc:item_hatch",

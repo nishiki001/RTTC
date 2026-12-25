@@ -1,0 +1,34 @@
+{
+  "parent": "rttc:millstone",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "location": [
+          {
+            "block": "rttc:weight_drum",
+            "condition": "minecraft:block_state_property"
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.weight_drum.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:weight_drum"
+    },
+    "title": {
+      "translate": "advancements.rttc.weight_drum.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
