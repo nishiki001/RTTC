@@ -94,6 +94,7 @@ public final class ReachableTests {
         step(List.of(), (Object[]) vanilla(FOUND));
         step(List.of(), ModItems.FLAX_SEEDS, ModItems.MAIZE, ModItems.RICE, ModItems.RAPESEED, ModItems.SLIME_BULB, ModItems.MOONBELL, ModItems.TEA_LEAVES, ModItems.COFFEE_BEANS, ModItems.RAW_TIN, Fluids.WATER);
         step(List.of(Items.IRON_PICKAXE), ModItems.RAW_URANIUM);
+        step(List.of(Items.STONE_PICKAXE), ModItems.VOLCANIC_STONE, ModItems.SULPHUR_CRUST, ModItems.VOLCANIC_SOIL, ModItems.SULPHUR);
         step(List.of(Items.NETHERRACK), ModItems.SULPHUR);
         step(List.of(Items.NETHERRACK, Items.DIAMOND_PICKAXE), ModItems.SULPHUR_ORE);
         step(List.of(Fluids.WATER), ModBlocks.PEAT, ModBlocks.SINTER, ModBlocks.SMOKER_STONE, ModBlocks.BAUXITE, ModBlocks.SALT_CRUST, ModItems.SALT);
@@ -152,7 +153,7 @@ public final class ReachableTests {
         step(rocket(Rocket.SMALL, ModFluids.ROCKET_FUEL.source.get()), MOON);
         step(List.of(MOON), ModItems.MOON_DUST, ModItems.MOON_ROCK, ModItems.MOON_CHEESE, ModItems.MOON_CRYSTAL, ModItems.MOON_STONE, ModItems.MARE_STONE, ModItems.ILMENITE);
         step(rocket(Rocket.LARGE, ModFluids.ROCKET_FUEL.source.get(), ModFluids.OXYGEN.get(), MOON), MARS, BELT);
-        step(List.of(MARS), ModItems.MARS_DUST, ModItems.MARS_STONE, ModItems.BANDED_MARS_STONE, ModItems.VOLCANIC_STONE, ModItems.SULPHUR_CRUST, ModItems.RAW_NIOBIUM, ModItems.MARS_POTATO);
+        step(List.of(MARS), ModItems.MARS_DUST, ModItems.MARS_STONE, ModItems.BANDED_MARS_STONE, ModItems.RAW_NIOBIUM, ModItems.MARS_POTATO);
         step(List.of(BELT), ModItems.STAR_CRYSTAL, ModItems.ION_CRYSTAL, ModItems.ASTEROID_STONE);
 
         // what else one can do

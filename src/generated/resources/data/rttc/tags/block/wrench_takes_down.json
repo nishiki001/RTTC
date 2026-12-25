@@ -78,6 +78,7 @@
     "rttc:robot_arm",
     "rttc:collector",
     "rttc:parcel_office",
+    "rttc:volcanic_vent",
     "rttc:mission_control",
     "rttc:weather_station",
     "rttc:showcase",

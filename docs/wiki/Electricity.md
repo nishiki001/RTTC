@@ -502,7 +502,7 @@ The controller:
 
 ![Sulphur ore in the Nether](images/sulphur.png)
 
-**Sulphur Ore** is in the **Nether**, below height 56 and mostly around the lava. Any pickaxe will do. Each gives 2 or 3 Sulphur, and more with Fortune.
+You get it early from the slopes of a **[volcano](Volcano.md)**. **Sulphur Ore** is in the **Nether**, below height 56 and mostly around the lava. Any pickaxe will do. Each gives 2 or 3 Sulphur, and more with Fortune.
 
 A Sulphur, a [Saltpetre](Bees.md) and a coal or charcoal make **4 Gunpowder**.
 

@@ -191,6 +191,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
             dropSelf(block.get());
         }
         add(ModBlocks.NIOBIUM_ORE.get(), block -> createOreDrop(block, ModItems.RAW_NIOBIUM.get()));
+        dropSelf(ModBlocks.VOLCANIC_SOIL.get());
         for (var block : List.of(ModBlocks.SULPHUR_ORE, ModBlocks.SULPHUR_CRUST)) {
             add(block.get(), b -> createSilkTouchDispatchTable(b, applyExplosionDecay(b, LootItem.lootTableItem(ModItems.SULPHUR.get())
                     .apply(SetItemCountFunction.setCount(UniformGenerator.between(2, 3))).apply(ApplyBonusCount.addOreBonusCount(this.registries.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE))))));

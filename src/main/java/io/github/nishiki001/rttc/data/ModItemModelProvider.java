@@ -349,6 +349,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.SULPHUR.get());
         basicItem(ModItems.SALT.get());
         withExistingParent("sulphur_ore", modLoc("block/sulphur_ore"));
+        withExistingParent("volcanic_soil", modLoc("block/volcanic_soil"));
         basicItem(ModItems.POLLEN.get());
         simpleBlockItem(ModBlocks.BEEHOUSE.get());
         basicItem(ModItems.BEE_SMOKER.get());

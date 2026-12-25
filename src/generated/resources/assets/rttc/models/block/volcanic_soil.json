@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_top",
+  "textures": {
+    "side": "rttc:block/volcanic_soil",
+    "top": "rttc:block/volcanic_soil_top"
+  }
+}

@@ -510,6 +510,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
         glowingTop(ModBlocks.PROJECTOR.get(), "force_field_projector");
         simpleBlock(ModBlocks.URANIUM_ORE.get());
         simpleBlock(ModBlocks.SULPHUR_ORE.get());
+        simpleBlock(ModBlocks.VOLCANIC_SOIL.get(), models().cubeTop("volcanic_soil", modLoc("block/volcanic_soil"), modLoc("block/volcanic_soil_top")));
+        simpleBlock(ModBlocks.VOLCANIC_VENT.get());
         simpleBlock(ModBlocks.SINTER.get());
         simpleBlock(ModBlocks.SMOKER_STONE.get());
         simpleBlock(ModBlocks.GAS_SEAM.get());

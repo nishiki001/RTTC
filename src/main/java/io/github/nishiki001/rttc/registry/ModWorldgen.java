@@ -9,9 +9,13 @@ import io.github.nishiki001.rttc.content.moon.VolcanoFeature;
 import io.github.nishiki001.rttc.content.oil.OilWellFeature;
 import io.github.nishiki001.rttc.content.salt.SaltFlatFeature;
 import io.github.nishiki001.rttc.content.seafloor.BlackSmokerFeature;
+import io.github.nishiki001.rttc.content.volcano.VolcanoPiece;
+import io.github.nishiki001.rttc.content.volcano.VolcanoStructure;
 import io.github.nishiki001.rttc.world.classic.ClassicBiomeSource;
 import io.github.nishiki001.rttc.world.classic.ClassicTerrain;
 import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.structure.StructureType;
+import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
 /** What the world-gen JSON refers to: codec types for the Classic preset ({@code rttc:beta_terrain}, {@code rttc:classic}), and features. */
@@ -27,6 +31,9 @@ public final class ModWorldgen {
     public static final DeferredHolder<Feature<?>, SaltFlatFeature> SALT_FLAT = ModRegistries.FEATURES.register("salt_flat", SaltFlatFeature::new);
     public static final DeferredHolder<Feature<?>, CraterFeature> CRATER = ModRegistries.FEATURES.register("crater", CraterFeature::new);
     public static final DeferredHolder<Feature<?>, VolcanoFeature> VOLCANO = ModRegistries.FEATURES.register("volcano", VolcanoFeature::new);
+    /** The one in the Overworld is too large for a feature. */
+    public static final DeferredHolder<StructureType<?>, StructureType<VolcanoStructure>> VOLCANO_STRUCTURE = ModRegistries.STRUCTURE_TYPES.register("volcano", () -> () -> VolcanoStructure.CODEC);
+    public static final DeferredHolder<StructurePieceType, StructurePieceType> VOLCANO_PIECE = ModRegistries.STRUCTURE_PIECES.register("volcano", () -> (context, tag) -> new VolcanoPiece(tag));
 
     public static final DeferredHolder<Feature<?>, WildNestFeature> WILD_NEST = ModRegistries.FEATURES.register("wild_nest", WildNestFeature::new);
 

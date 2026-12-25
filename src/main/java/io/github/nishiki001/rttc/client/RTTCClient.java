@@ -103,6 +103,7 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.AGITATED_VAT.get(), AgitatedVatRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.STEAM_ENGINE.get(), SteamRenderers.Engine::new);
             e.registerEntityRenderer(ModEntities.DYNAMITE.get(), ThrownItemRenderer::new);
+            e.registerEntityRenderer(ModEntities.LAVA_BOMB.get(), context -> new ThrownItemRenderer<>(context, 3, true));
             e.registerEntityRenderer(ModEntities.BLACK_HOLE.get(), BlackHoleRenderer::new);
             e.registerEntityRenderer(ModEntities.WEATHER_ROCKET.get(), context -> new ThrownItemRenderer<>(context, 2, true));
             e.registerEntityRenderer(ModEntities.SAUCER.get(), SaucerRenderer::new);
@@ -279,7 +280,8 @@ public final class RTTCClient {
         modBus.addListener(RegisterClientExtensionsEvent.class,
                 e -> ModItems.METAL_CHESTS.forEach(chest -> e.registerItem(MetalChestRenderer.ITEM, chest.get())));
         modBus.addListener(RegisterParticleProvidersEvent.class, e -> {
-            e.registerSpriteSet(ModParticles.PLUME.get(), PlumeProvider::new);
+            e.registerSpriteSet(ModParticles.PLUME.get(), PlumeProvider::steam);
+            e.registerSpriteSet(ModParticles.VOLCANO_SMOKE.get(), PlumeProvider::volcano);
             e.registerSpriteSet(ModParticles.BLAST_SMOKE.get(), BlastSmokeParticle.Provider::new);
             e.registerSpriteSet(ModParticles.BEE.get(), BeeParticle.Provider::new);
             e.registerSpriteSet(ModParticles.CONFETTI.get(), ConfettiParticle.Provider::new);

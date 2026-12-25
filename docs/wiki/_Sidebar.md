@@ -21,6 +21,7 @@
 - [Coke and Steel](Coke-and-Steel.md)
 - [Titanium](Titanium.md)
 - [Deep Sea](Deep-Sea.md)
+- [Volcano](Volcano.md)
 
 ## Power
 

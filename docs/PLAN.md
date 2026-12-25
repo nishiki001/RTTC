@@ -567,7 +567,12 @@ Space got a lot lately, so this round is for steam, steel, the first electricity
 - [x] C. **Bartering:** the Trading Post gives gold to piglins, so that a factory in the Nether makes sense.
 - D. Coupling Rail: dropped. Loading stations empty a train where it stands, and there is enough about trains.
 - [x] E. **Storage Tablet:** the storage's screen in your hand, with something from the End.
-- [ ] F. A use for what has only one: helium, tar, creosote, Moon Rock.
+- F. Carbon fibre out of tar: dropped. All it could do is done by steel, reinforced stone or the suits.
+
+### R32 Fire and water (2026-12-25)
+- [x] A. **Volcano** in the Overworld, with eruptions, sulphur and Volcanic Soil. Everybody remembers those of Tekkit Classic.
+- [ ] B. **Fluid Spout:** fills and empties buckets, bottles and tools from a pipe, and pours tar on gravel and creosote on planks.
+- [ ] C. **A reason to live in the End.**
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

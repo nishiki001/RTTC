@@ -366,6 +366,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> BANDED_MARS_STONE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BANDED_MARS_STONE);
     public static final DeferredItem<BlockItem> VOLCANIC_STONE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.VOLCANIC_STONE);
     public static final DeferredItem<BlockItem> SULPHUR_CRUST = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SULPHUR_CRUST);
+    public static final DeferredItem<BlockItem> VOLCANIC_SOIL = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.VOLCANIC_SOIL);
     public static final DeferredItem<BlockItem> MARS_BRICKS = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MARS_BRICKS);
     public static final DeferredItem<BlockItem> NIOBIUM_ORE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.NIOBIUM_ORE);
     public static final DeferredItem<BlockItem> NIOBIUM_BLOCK = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.NIOBIUM_BLOCK);

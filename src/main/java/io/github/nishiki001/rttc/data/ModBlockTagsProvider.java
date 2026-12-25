@@ -71,7 +71,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.DOORS).add(ModBlocks.STEEL_DOOR.get());
         tag(BlockTags.TRAPDOORS).add(ModBlocks.STEEL_TRAPDOOR.get());
         tag(BlockTags.SNOW_LAYER_CANNOT_SURVIVE_ON).add(ModBlocks.SALT_CRUST.get());
-        tag(BlockTags.MINEABLE_WITH_SHOVEL).add(ModBlocks.PEAT.get(), ModBlocks.DRIED_PEAT.get(), ModBlocks.SALT_CRUST.get(), ModBlocks.GOLF_GREEN.get(), ModBlocks.GOLF_HOLE.get(), ModBlocks.LAWN.get());
+        tag(BlockTags.MINEABLE_WITH_SHOVEL).add(ModBlocks.VOLCANIC_SOIL.get(), ModBlocks.PEAT.get(), ModBlocks.DRIED_PEAT.get(), ModBlocks.SALT_CRUST.get(), ModBlocks.GOLF_GREEN.get(), ModBlocks.GOLF_HOLE.get(), ModBlocks.LAWN.get());
         tag(BlockTags.DIRT).add(ModBlocks.LAWN.get());
         tag(BlockTags.ANIMALS_SPAWNABLE_ON).add(ModBlocks.LAWN.get());
         tag(ModTags.MOWN).add(Blocks.SHORT_GRASS, Blocks.TALL_GRASS, Blocks.FERN, Blocks.LARGE_FERN);

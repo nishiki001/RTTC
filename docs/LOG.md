@@ -1050,3 +1050,9 @@ Since Anton asked for machines, biomes, materials and mechanics instead of vehic
 - **Also:** it is a Supply Link too, and keeps link and charge when it is made out of one.
 - **How to get it:** a Supply Link, a Store Desk, two titanium plates and a shulker shell from the End.
 - **Tried in the game:** 14 kinds put away from 400 blocks off, closed, opened again, all there. Not yet: ordering things with it.
+
+### Volcano
+- **What:** mountains with a lake of lava and a column of smoke, in the Overworld. They erupt every few days while somebody is near.
+- **Also:** Sulphur Crust long before the Nether, Volcanic Soil on which plants grow half as fast again, a chamber of lava deep below for a Geothermal Well.
+- **How to get it:** new chunks only. Follow the smoke, or `/locate structure rttc:volcano`.
+- **Tried in the game:** flew to one in a normal world, with its smoke, and watched an eruption. Not yet: the Geothermal Well in its chamber.

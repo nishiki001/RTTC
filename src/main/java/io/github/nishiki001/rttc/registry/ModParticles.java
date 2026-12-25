@@ -19,5 +19,7 @@ public final class ModParticles {
     /** Over a cooling tower, seen from far away. */
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> PLUME = ModRegistries.PARTICLE_TYPES.register("plume", () -> new SimpleParticleType(true));
 
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> VOLCANO_SMOKE = ModRegistries.PARTICLE_TYPES.register("volcano_smoke", () -> new SimpleParticleType(true));
+
     static void init() {}
 }

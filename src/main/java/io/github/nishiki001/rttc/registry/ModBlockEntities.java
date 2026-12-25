@@ -206,6 +206,7 @@ import io.github.nishiki001.rttc.content.telescope.OrreryBlockEntity;
 import io.github.nishiki001.rttc.content.thermal.ThermopileBlockEntity;
 import io.github.nishiki001.rttc.content.toy.ToyTrainBlockEntity;
 import io.github.nishiki001.rttc.content.trade.TradingPostBlockEntity;
+import io.github.nishiki001.rttc.content.volcano.VolcanicVentBlockEntity;
 import io.github.nishiki001.rttc.content.ward.BrazierBlockEntity;
 import io.github.nishiki001.rttc.content.weather.WeatherStationBlockEntity;
 import io.github.nishiki001.rttc.content.weight.EscapementBlockEntity;
@@ -238,6 +239,8 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 /** Block entity types. */
 public final class ModBlockEntities {
     @SuppressWarnings("DataFlowIssue") // the data-fixer type may be null for mod block entities
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<VolcanicVentBlockEntity>> VOLCANIC_VENT =
+            ModRegistries.BLOCK_ENTITY_TYPES.register("volcanic_vent", () -> BlockEntityType.Builder.of(VolcanicVentBlockEntity::new, ModBlocks.VOLCANIC_VENT.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BloomeryBlockEntity>> BLOOMERY =
             ModRegistries.BLOCK_ENTITY_TYPES.register("bloomery",
                     () -> BlockEntityType.Builder.of(BloomeryBlockEntity::new, ModBlocks.BLOOMERY.get()).build(null));

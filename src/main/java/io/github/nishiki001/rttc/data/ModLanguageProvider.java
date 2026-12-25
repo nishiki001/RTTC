@@ -2123,8 +2123,12 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.electrolysis_hall", "Electrolysis Hall");
         add("block.rttc.leaching_plant", "Leaching Plant");
         add("block.rttc.sulphur_ore", "Sulphur Ore");
+        add("block.rttc.volcanic_soil", "Volcanic Soil");
+        add("jei.rttc.volcanic_soil", "From the slopes of a volcano. Plants grow on it half as fast again, it never dries out, and nobody tramples it.");
+        add("block.rttc.volcanic_vent", "Volcanic Vent");
+        add("entity.rttc.lava_bomb", "Lava Bomb");
         add("item.rttc.sulphur", "Sulphur");
-        add("jei.rttc.sulphur", "From Sulphur Ore in the Nether, most of it near the lava. A Leaching Plant makes acid of it, and with saltpetre and coal it becomes gunpowder.");
+        add("jei.rttc.sulphur", "From Sulphur Crust on a volcano, or from Sulphur Ore in the Nether, most of it near the lava. A Leaching Plant makes acid of it, and with saltpetre and coal it becomes gunpowder.");
         add("jei.rttc.leaching_plant", "Makes 3 crushed ores out of every raw one, one a second with 20 kW. It needs water and sulphur: one sulphur and one bucket make acid for 4 ores. It never finds cobalt or neodymium; only a macerator does.");
         add("message.rttc.leaching_plant.empty", "Needs raw ore");
         add("message.rttc.leaching_plant.no_water", "Needs water for its acid");
