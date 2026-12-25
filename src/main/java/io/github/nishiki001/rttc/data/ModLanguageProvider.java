@@ -1247,6 +1247,11 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.tea_bush", "Tea Bush");
         add("block.rttc.tremor_fern", "Tremor Fern");
         add("jei.rttc.tremor_fern", "Grows in jungles. Folds up when it feels a footstep, a door or a broken block within 8 blocks, and gives a redstone signal, stronger the closer it was. Wool swallows it, and whoever sneaks isn't felt. Bone meal makes one more.");
+        add("block.rttc.glowcap", "Glowcap");
+        add("jei.rttc.glowcap", "Grows on the mycelium of mushroom fields. In a brewing stand or a Brewing Vat it turns an awkward potion into a Potion of Haste, with which you dig and hit faster. On mycelium it spreads slowly, in any light, up to five of them close together.");
+        for (String[] form : new String[][] {{"potion", "Potion of Haste"}, {"splash_potion", "Splash Potion of Haste"}, {"lingering_potion", "Lingering Potion of Haste"}, {"tipped_arrow", "Arrow of Haste"}}) {
+            add("item.minecraft." + form[0] + ".effect.rttc.haste", form[1]);
+        }
         add("item.rttc.tea_leaves", "Tea Leaves");
         add("item.rttc.dried_tea", "Dried Tea");
         add("item.rttc.cider", "Cider");

@@ -237,6 +237,7 @@ import io.github.nishiki001.rttc.content.pocket.PocketRoomBlock;
 import io.github.nishiki001.rttc.content.pocket.RoomExitBlock;
 import io.github.nishiki001.rttc.content.pocket.RoomPortBlock;
 import io.github.nishiki001.rttc.content.potion.BrewingVatBlock;
+import io.github.nishiki001.rttc.content.potion.GlowcapBlock;
 import io.github.nishiki001.rttc.content.potion.VaporizerBlockEntity;
 import io.github.nishiki001.rttc.content.qsd.CraftingPortBlockEntity;
 import io.github.nishiki001.rttc.content.qsd.ExportPortBlockEntity;
@@ -960,6 +961,7 @@ public final class ModBlocks {
     public static final DeferredBlock<TeaBushBlock> TEA_BUSH = ModRegistries.BLOCKS.register("tea_bush", () -> new TeaBushBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SWEET_BERRY_BUSH)));
     public static final DeferredBlock<TremorFernBlock> TREMOR_FERN = ModRegistries.BLOCKS.register("tremor_fern",
             () -> new TremorFernBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY)));
+    public static final DeferredBlock<GlowcapBlock> GLOWCAP = ModRegistries.BLOCKS.register("glowcap", () -> new GlowcapBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BROWN_MUSHROOM).lightLevel(state -> 8)));
     public static final Map<Timber, Timber.Parts> TIMBER = Maps.immutableEnumMap(Maps.toMap(List.of(Timber.values()), Timber::register));
     public static final Map<ParquetPattern, DeferredBlock<TwoWoodsBlock>> PARQUET = Maps.immutableEnumMap(Maps.toMap(List.of(ParquetPattern.values()),
             pattern -> ModRegistries.BLOCKS.register(pattern.id(), () -> new TwoWoodsBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS), 1, 2))));

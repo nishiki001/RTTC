@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#c:is_mushroom",
+  "features": "rttc:glowcap",
+  "step": "vegetal_decoration"
+}

@@ -3,6 +3,8 @@ package io.github.nishiki001.rttc.content.potion;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.electric.FacingElectricBlock;
 import io.github.nishiki001.rttc.registry.ModBlocks;
+import io.github.nishiki001.rttc.registry.ModItems;
+import io.github.nishiki001.rttc.registry.ModPotions;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -18,10 +20,12 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.Potion;
+import net.minecraft.world.item.alchemy.PotionBrewing;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
@@ -150,6 +154,28 @@ public class PotionTests {
         double before = vaporizer.energy.energy();
         vaporizer.second(h.getLevel(), true);
         h.assertTrue(vaporizer.energy.energy() == before, "stopped by redstone");
+        h.succeed();
+    }
+
+    /** Only on mycelium, where it spreads, and it makes the potion that nothing else makes, also in the vat. */
+    @GameTest(template = "empty")
+    public static void glowcapSpreadsAndBrewsHaste(GameTestHelper h) {
+        BlockPos.betweenClosed(1, 1, 1, 5, 1, 5).forEach(pos -> h.setBlock(pos, Blocks.MYCELIUM));
+        BlockPos middle = new BlockPos(3, 2, 3);
+        BlockState cap = ModBlocks.GLOWCAP.get().defaultBlockState();
+        h.setBlock(middle, cap);
+        h.setBlock(1, 1, 1, Blocks.STONE);
+        h.assertTrue(!cap.canSurvive(h.getLevel(), h.absolutePos(new BlockPos(1, 2, 1))) && cap.canSurvive(h.getLevel(), h.absolutePos(new BlockPos(2, 2, 1))), "only on mycelium");
+        for (int i = 0; i < 3000; i++) {
+            cap.randomTick(h.getLevel(), h.absolutePos(middle), h.getLevel().random);
+        }
+        long caps = BlockPos.betweenClosedStream(1, 2, 1, 5, 2, 5).filter(pos -> h.getBlockState(pos).is(ModBlocks.GLOWCAP)).count();
+        h.assertTrue(caps == 5, "five close together, not " + caps);
+        PotionBrewing brewing = h.getLevel().potionBrewing();
+        ItemStack haste = brewing.mix(ModItems.GLOWCAP.toStack(), PotionContents.createItemStack(Items.POTION, Potions.AWKWARD));
+        h.assertTrue(haste.get(DataComponents.POTION_CONTENTS).is(ModPotions.HASTE), "haste");
+        h.assertTrue(brewing.mix(new ItemStack(Items.REDSTONE), haste).get(DataComponents.POTION_CONTENTS).is(ModPotions.LONG_HASTE)
+                && brewing.mix(new ItemStack(Items.GLOWSTONE_DUST), haste).get(DataComponents.POTION_CONTENTS).is(ModPotions.STRONG_HASTE), "longer or stronger");
         h.succeed();
     }
 }

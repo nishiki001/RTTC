@@ -15,6 +15,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.alchemy.Potion;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.biome.BiomeSource;
@@ -42,6 +43,7 @@ public final class ModRegistries {
     public static final DeferredRegister<SoundEvent> SOUND_EVENTS = DeferredRegister.create(Registries.SOUND_EVENT, RTTC.MODID);
     public static final DeferredRegister<ArmorMaterial> ARMOR_MATERIALS = DeferredRegister.create(Registries.ARMOR_MATERIAL, RTTC.MODID);
     public static final DeferredRegister<MenuType<?>> MENU_TYPES = DeferredRegister.create(Registries.MENU, RTTC.MODID);
+    public static final DeferredRegister<Potion> POTIONS = DeferredRegister.create(Registries.POTION, RTTC.MODID);
     public static final DeferredRegister<RecipeType<?>> RECIPE_TYPES = DeferredRegister.create(Registries.RECIPE_TYPE, RTTC.MODID);
     public static final DeferredRegister<RecipeSerializer<?>> RECIPE_SERIALIZERS =
             DeferredRegister.create(Registries.RECIPE_SERIALIZER, RTTC.MODID);
@@ -76,6 +78,7 @@ public final class ModRegistries {
         ModSounds.init();
         ModArmorMaterials.init();
         ModMenus.init();
+        ModPotions.init();
         ModRecipes.init();
         ModAttachments.init();
         ModTriggers.init();
@@ -98,6 +101,7 @@ public final class ModRegistries {
         SOUND_EVENTS.register(modBus);
         ARMOR_MATERIALS.register(modBus);
         MENU_TYPES.register(modBus);
+        POTIONS.register(modBus);
         RECIPE_TYPES.register(modBus);
         RECIPE_SERIALIZERS.register(modBus);
         ATTACHMENT_TYPES.register(modBus);

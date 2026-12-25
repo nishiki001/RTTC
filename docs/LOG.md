@@ -1149,3 +1149,8 @@ Since Anton asked for machines, biomes, materials and mechanics instead of vehic
 - **Also:** gates on Carrier Frames that open and close by themselves, airlocks, machines that take turns. The sequencer's screen shares its code now.
 - **How to get it:** three Logic Plates, a Circuit, Iron Plates and a Glass Pane.
 - **Tried in the game:** a gate on frames with two motors that opens, waits and closes, with the controller and redstone dust riding on it, and three Watchers at wheat and a barrel. That showed a crash with two motors, and dust that fell off its frame; both are fixed. Not yet: a Watcher as the end stop of a carrier, and a program that runs for a whole day.
+
+### Glowcap and the Potion of Haste
+- **What:** a glowing mushroom that grows only in mushroom fields. It brews a Potion of Haste, up to Haste II. With a Vaporizer a whole mine works faster.
+- **How to get it:** find a mushroom island. Take some mycelium home with Silk Touch, and it grows there.
+- **Tried in the game:** patches in a mushroom field of a Classic world, and Haste II from a Vaporizer. Not yet: finding a real mushroom island on foot.

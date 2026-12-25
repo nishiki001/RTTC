@@ -47,6 +47,7 @@ public final class ModCreativeTabs {
                         ModItems.ODD_CROPS.forEach(out::accept);
                         out.accept(ModItems.RICE.get());
                         out.accept(ModItems.TREMOR_FERN.get());
+                        out.accept(ModItems.GLOWCAP.get());
                         out.accept(ModItems.RICE_BREAD.get());
                         out.accept(ModItems.RICE_BALL.get());
                         out.accept(ModItems.TIN_CAN.get());

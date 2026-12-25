@@ -166,6 +166,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         crucible(ModBlocks.STEAM_CRUCIBLE.get(), "steam_crucible", "encased_adobe_bricks");
         crucibleLining();
         crop(ModBlocks.COFFEE_PLANT.get(), "coffee_plant", CoffeeBlock.AGE, 0, 0, 1, 1, 2, 2, 2, 3);
+        simpleBlock(ModBlocks.GLOWCAP.get(), models().cross("glowcap", modLoc("block/glowcap")).renderType("cutout"));
         ModelFile fern = models().cross("tremor_fern", modLoc("block/tremor_fern")).renderType("cutout"), folded = models().cross("tremor_fern_folded", modLoc("block/tremor_fern_folded")).renderType("cutout");
         getVariantBuilder(ModBlocks.TREMOR_FERN.get()).forAllStatesExcept(state -> ConfiguredModel.builder().modelFile(SculkSensorBlock.getPhase(state) == SculkSensorPhase.ACTIVE ? folded : fern).build(),
                 SculkSensorBlock.POWER, SculkSensorBlock.WATERLOGGED);

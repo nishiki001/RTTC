@@ -27,6 +27,23 @@ It needs **1 kW with 100 V**, water, and no blaze powder.
 - It knows every recipe that a brewing stand knows, those of other mods as well. Only gunpowder and dragon's breath don't work: they change the bottle and not the potion.
 - A redstone signal stops it.
 
+## Glowcap and the Potion of Haste
+
+![Glowcaps on a mushroom island](images/glowcap.png)
+
+**An orange mushroom that glows.** It only grows in **mushroom fields**, on mycelium, and it is the reason to look for such an island in the ocean.
+
+| Brew | Into | You get |
+|---|---|---|
+| Glowcap | an awkward potion | **Potion of Haste**: you dig and hit faster, for 3 minutes |
+| Redstone Dust | a Potion of Haste | 8 minutes |
+| Glowstone Dust | a Potion of Haste | **Haste II**, 90 seconds |
+
+With a [Vaporizer](#vaporizer) in your mine or workshop, everybody there digs faster for as long as the tank lasts. In the Brewing Vat the recipe is Nether Wart, Glowcap and Glowstone Dust.
+
+- **Grow it at home:** take mycelium with you, with a tool that has Silk Touch, and plant one on it. It spreads slowly, in any light, up to five close together, so give each group some room. Bone meal does nothing.
+- Mycelium spreads over dirt beside it by itself, if there is light.
+
 ## Vaporizer
 
 ![A Vaporizer at work](images/vaporizer.png)

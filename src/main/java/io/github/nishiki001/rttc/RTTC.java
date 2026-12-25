@@ -66,6 +66,7 @@ import io.github.nishiki001.rttc.network.BlockNetworks;
 import io.github.nishiki001.rttc.network.LinePayload;
 import io.github.nishiki001.rttc.network.SettlingNetworks;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
+import io.github.nishiki001.rttc.registry.ModPotions;
 import io.github.nishiki001.rttc.registry.ModRegistries;
 import io.github.nishiki001.rttc.world.classic.ClassicWorld;
 import io.github.nishiki001.rttc.world.classic.ClassicWorldPayload;
@@ -118,6 +119,7 @@ public final class RTTC {
         NeoForge.EVENT_BUS.addListener(SkatesItem::onEquipmentChange);
         NeoForge.EVENT_BUS.addListener(ClassicWorld::onServerStarted);
         NeoForge.EVENT_BUS.addListener(Engineer::onTrades);
+        NeoForge.EVENT_BUS.addListener(ModPotions::brewing);
         NeoForge.EVENT_BUS.addListener(ClassicWorld::onServerStopped);
         NeoForge.EVENT_BUS.addListener(PlainCopper::onDatapackSync);
         NeoForge.EVENT_BUS.addListener(CharcoalPit::onRightClickBlock);
