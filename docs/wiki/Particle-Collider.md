@@ -27,18 +27,8 @@ In the lowest layer, put these in place of casings:
 
 | Put in | Get |
 |---|---|
-| Block of Iron | Micro Black Hole |
 | Block of Gold | Netherite Scrap |
 | Block of Amethyst | Echo Shard |
 | Sea Lantern | Heart of the Sea |
 | Moon Crystal | Star Crystal |
 
-## Micro Black Hole
-
-Throw it. It opens where it hits something, or after 2 seconds in the air, and for **6 seconds** everything within 12 blocks falls into it: monsters, loose items and experience.
-
-![A black hole and the monsters around it](images/black_hole.png)
-
-- **Monsters are crushed** in its middle. What they drop lies there in a heap afterwards, together with everything else that lay around.
-- It leaves **people, animals, bosses and blocks** alone.
-- A dispenser throws it, too.

@@ -138,7 +138,7 @@ Sneak or press Esc to stop. When something hits you, you are back at once.
 - **Endermen** and **shulkers** stay where they are. So a [Monster Machine](#monster-machine) with Ender Pearls becomes a pearl farm, and your garden keeps its grass blocks.
 - **Ender pearls and chorus fruit** do nothing, neither yours nor a visitor's. A thrown pearl is gone.
 - Endermen still don't take damage from arrows and bullets. Use a [Tesla coil](Electricity.md#tesla-coil), water or a sword.
-- [Teleporters](Electricity.md#teleporter), [Warp Gates](Warp-Gate.md) and portals work as always.
+- [Warp Gates](Warp-Gate.md) and portals work as always.
 - It takes **200 W** at 100 V, also while nobody is there. A **redstone signal** switches it off.
 
 ## Sentry Gun

@@ -33,7 +33,7 @@ public class FuelPumpBlockEntity extends BlockEntity implements Panelled, Descri
     public static final int RANGE = 3;
     private static final int INTERVAL = 20;
 
-    public final FluidTank tank = DieselTank.of(this, BUCKETS * FluidType.BUCKET_VOLUME, fluid -> DieselTank.isDiesel(fluid) || fluid.is(ModFluids.HELIUM));
+    public final FluidTank tank = DieselTank.of(this, BUCKETS * FluidType.BUCKET_VOLUME, DieselTank::isDiesel);
 
     public FuelPumpBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.FUEL_PUMP.get(), pos, state);

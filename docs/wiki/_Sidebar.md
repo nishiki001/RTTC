@@ -67,7 +67,7 @@
 - [Supply Cannon](Supply-Cannon.md)
 - [Zip Line](Zip-Line.md)
 - [Cable Car](Cable-Car.md)
-- [Balloons and Airship](Balloon.md)
+- [Balloons](Balloon.md)
 - [Steamboat](Steamboat.md)
 - [Roads](Roads.md)
 - [Snow and Ice](Snow.md)
@@ -75,7 +75,6 @@
 - [To the Moon](Moon.md)
 - [Mars](Mars.md)
 - [Asteroid Belt](Asteroid-Belt.md)
-- [Radio Telescope](Radio-Telescope.md)
 
 ## You and your base
 

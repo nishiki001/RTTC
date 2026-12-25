@@ -6,7 +6,6 @@ import io.github.nishiki001.rttc.content.fluid.TankAccess;
 import io.github.nishiki001.rttc.content.nuclear.ReactorBlockEntity;
 import io.github.nishiki001.rttc.electric.ElectricBlock;
 import io.github.nishiki001.rttc.machine.Described;
-import io.github.nishiki001.rttc.machine.InputSlot;
 import io.github.nishiki001.rttc.machine.Panel;
 import io.github.nishiki001.rttc.machine.Panelled;
 import io.github.nishiki001.rttc.multiblock.FluidHatchBlockEntity;
@@ -15,7 +14,6 @@ import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import io.github.nishiki001.rttc.registry.ModAttachments;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import io.github.nishiki001.rttc.registry.ModFluids;
-import io.github.nishiki001.rttc.registry.ModItems;
 import javax.annotation.Nullable;
 import it.unimi.dsi.fastutil.HashCommon;
 import net.minecraft.core.BlockPos;
@@ -26,7 +24,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.FluidTags;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -46,16 +43,14 @@ public class SolarTowerBlockEntity extends BlockEntity implements Panelled, Hatc
     public static final int MOST_STEAM = MOST_MIRRORS * EACH;
     /** From the tower to a mirror, on each axis. */
     static final int NEAREST = 4, RANGE = 32;
-    /** In mB of steam: a minute of full sun by itself, and five with a whole stack of salt. */
-    static final int BARE_HEAT = 60 * MOST_STEAM, SALT_HEAT = 240 * MOST_STEAM / Item.DEFAULT_MAX_STACK_SIZE;
+    /** In mB of steam: five minutes of full sun. */
+    static final int MOST_HEAT = 300 * MOST_STEAM;
     private static final int SECOND = 20, LOOK = 5;
     private static final int WATER_CAPACITY = 8 * FluidType.BUCKET_VOLUME, STEAM_CAPACITY = 16 * FluidType.BUCKET_VOLUME;
 
     final SavedTank water = new SavedTank(this, WATER_CAPACITY, f -> f.is(FluidTags.WATER));
     final SavedTank steam = new SavedTank(this, STEAM_CAPACITY, f -> f.is(ModFluids.STEAM));
     private final IFluidHandler inlet = TankAccess.fillOnly(this.water), outlet = TankAccess.drainOnly(this.steam);
-    /** It melts, keeps the heat and never gets less. */
-    public final InputSlot salt = new InputSlot(this, stack -> stack.is(ModItems.SALT));
     int heat;
     /** How many mirrors shine at it, also on the client. */
     private int mirrors;
@@ -174,14 +169,10 @@ public class SolarTowerBlockEntity extends BlockEntity implements Panelled, Hatc
         }
     }
 
-    int mostHeat() {
-        return BARE_HEAT + this.salt.stack().getCount() * SALT_HEAT;
-    }
-
     /** A second of light goes in and a second of steam comes out. Returns how much. */
     private int boil(int light) {
         int before = this.heat;
-        this.heat = Math.min(mostHeat(), this.heat + light);
+        this.heat = Math.min(MOST_HEAT, this.heat + light);
         int water = Math.min(this.water.getFluidAmount(), Math.min(Math.min(this.heat, MOST_STEAM), this.steam.getSpace()) / ReactorBlockEntity.STEAM), steam = water * ReactorBlockEntity.STEAM;
         if (water > 0) {
             this.heat -= steam;
@@ -213,8 +204,8 @@ public class SolarTowerBlockEntity extends BlockEntity implements Panelled, Hatc
     @Override
     public void panel(Panel panel) {
         panel.tank(this.water);
-        panel.gauge(Panel.Look.HEAT, () -> (double) this.heat / mostHeat(), () -> Component.translatable("gui.rttc.panel.heat", 100L * this.heat / mostHeat()));
-        panel.tank(this.steam).in(this.salt, 0);
+        panel.gauge(Panel.Look.HEAT, () -> (double) this.heat / MOST_HEAT, () -> Component.translatable("gui.rttc.panel.heat", 100L * this.heat / MOST_HEAT));
+        panel.tank(this.steam);
     }
 
     @Override
@@ -222,7 +213,6 @@ public class SolarTowerBlockEntity extends BlockEntity implements Panelled, Hatc
         super.saveAdditional(tag, registries);
         tag.put("water", this.water.writeToNBT(registries, new CompoundTag()));
         tag.put("steam", this.steam.writeToNBT(registries, new CompoundTag()));
-        tag.put("salt", this.salt.serializeNBT(registries));
         tag.putInt("heat", this.heat);
     }
 
@@ -231,7 +221,6 @@ public class SolarTowerBlockEntity extends BlockEntity implements Panelled, Hatc
         super.loadAdditional(tag, registries);
         this.water.readFromNBT(registries, tag.getCompound("water"));
         this.steam.readFromNBT(registries, tag.getCompound("steam"));
-        this.salt.deserializeNBT(registries, tag.getCompound("salt"));
         this.heat = tag.getInt("heat");
         this.mirrors = tag.getInt("mirrors"); // only in what the client gets
     }

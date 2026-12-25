@@ -53,7 +53,6 @@ import io.github.nishiki001.rttc.content.storm.LightningTowers;
 import io.github.nishiki001.rttc.content.thermal.Warmth;
 import io.github.nishiki001.rttc.content.village.Engineer;
 import io.github.nishiki001.rttc.content.ward.SpawnWards;
-import io.github.nishiki001.rttc.content.weight.Heaviness;
 import io.github.nishiki001.rttc.data.RTTCDataGen;
 import io.github.nishiki001.rttc.machine.Carrier;
 import io.github.nishiki001.rttc.machine.PanelPayload;
@@ -96,7 +95,7 @@ public final class RTTC {
         modBus.addListener(Graves::onSetup);
         modBus.addListener((RegisterTicketControllersEvent event) -> List.of(Locomotive.TICKETS, WorldAnchorBlockEntity.TICKETS).forEach(event::register));
         modBus.addListener(ModBlockEntities::registerCapabilities);
-        modBus.addListener((RegisterDataMapTypesEvent event) -> List.of(MonsterBait.MAP, Warmth.MAP, Heaviness.MAP, Melting.MAP, ParcelOrder.MAP, PlantOil.MAP, CrystalGrowth.MAP, ExportGoods.ITEMS, ExportGoods.FLUIDS).forEach(event::register));
+        modBus.addListener((RegisterDataMapTypesEvent event) -> List.of(MonsterBait.MAP, Warmth.MAP, Melting.MAP, ParcelOrder.MAP, PlantOil.MAP, CrystalGrowth.MAP, ExportGoods.ITEMS, ExportGoods.FLUIDS).forEach(event::register));
         modBus.addListener(ClassicWorldPayload::register);
         modBus.addListener(JetpackItem.Jets::register);
         modBus.addListener(Horn::register);

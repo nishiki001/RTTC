@@ -214,11 +214,11 @@ public final class SpaceElevatorTests {
         BlockPos a = new BlockPos(2, 1, 2), b = a.east(2), c = b.east(2);
         h.setBlock(a, ModBlocks.SPACE_ELEVATOR.get());
         h.setBlock(b, ModBlocks.ORBITAL_DOCK.get());
-        h.setBlock(c, ModBlocks.TELEPORTER.get());
+        h.setBlock(c, ModBlocks.WARP_GATE.get());
         SpaceElevatorBlockEntity tower = h.getBlockEntity(a);
         OrbitalDockBlockEntity dock = h.getBlockEntity(b);
         h.assertTrue(tower.fits(dock) && !dock.fits(tower), "only the tower is where it should be");
-        h.assertTrue(!tower.fits(h.getBlockEntity(c)), "a teleporter is something else");
+        h.assertTrue(!tower.fits(h.getBlockEntity(c)), "a gate is something else");
         h.succeed();
     }
 }

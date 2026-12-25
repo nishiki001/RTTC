@@ -96,7 +96,7 @@ public final class ReachableTests {
         step(List.of(Items.IRON_PICKAXE), ModItems.RAW_URANIUM);
         step(List.of(Items.NETHERRACK), ModItems.SULPHUR);
         step(List.of(Items.NETHERRACK, Items.DIAMOND_PICKAXE), ModItems.SULPHUR_ORE);
-        step(List.of(Fluids.WATER), ModBlocks.PEAT, ModBlocks.SINTER, ModBlocks.BAUXITE, ModBlocks.SALT_CRUST, ModItems.SALT, ModBlocks.GLOWCAP);
+        step(List.of(Fluids.WATER), ModBlocks.PEAT, ModBlocks.SINTER, ModBlocks.BAUXITE, ModBlocks.GLOWCAP);
         step(List.of(), "only in a normal world"); // for the two ores that a Classic world lacks, and nothing else needs
         for (String ore : List.of("tin_ore", "uranium_ore", "deepslate_tin_ore", "deepslate_uranium_ore", "moon_cheese_ore", "moon_crystal_ore", "ilmenite_ore", "niobium_ore", "star_crystal_ore", "ion_crystal_ore")) {
             Object from = ore.startsWith("moon") || ore.startsWith("ilmenite") ? MOON : ore.startsWith("niobium") ? MARS : ore.startsWith("star") || ore.startsWith("ion") ? BELT : ore.startsWith("deepslate") ? "only in a normal world" : Fluids.WATER;
@@ -214,7 +214,6 @@ public final class ReachableTests {
         machines.put(ModRecipes.ELECTRIC_SMELTING.get(), List.of(ModBlocks.ELECTRIC_FURNACE.asItem()));
         machines.put(ModRecipes.PRINTING.get(), List.of(ModBlocks.PRINTING_PRESS.asItem()));
         machines.put(ModRecipes.COLLIDING.get(), List.of(built(ModBlocks.PARTICLE_COLLIDER.get())));
-        machines.put(ModRecipes.TRADING.get(), List.of(built(ModBlocks.RADIO_TELESCOPE.get()), ModItems.GOLDEN_RECORD.get()));
         machines.put(ModRecipes.CENTRIFUGING.get(), List.of(ModBlocks.CENTRIFUGE.asItem()));
         return machines;
     }

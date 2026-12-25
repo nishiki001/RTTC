@@ -105,9 +105,7 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.AGITATED_VAT.get(), AgitatedVatRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.STEAM_ENGINE.get(), SteamRenderers.Engine::new);
             e.registerEntityRenderer(ModEntities.DYNAMITE.get(), ThrownItemRenderer::new);
-            e.registerEntityRenderer(ModEntities.BLACK_HOLE.get(), BlackHoleRenderer::new);
             e.registerEntityRenderer(ModEntities.WEATHER_ROCKET.get(), context -> new ThrownItemRenderer<>(context, 2, true));
-            e.registerEntityRenderer(ModEntities.SAUCER.get(), SaucerRenderer::new);
             e.registerEntityRenderer(ModEntities.SATELLITE_ROCKET.get(), context -> new ThrownItemRenderer<>(context, 2, true));
             e.registerEntityRenderer(ModEntities.SATELLITE_BEAM.get(), SatelliteBeamRenderer::new);
             e.registerEntityRenderer(ModEntities.PRIMED_CHARGE.get(), TntRenderer::new);
@@ -115,7 +113,6 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.CRATE.get(), CrateRenderer::new);
             e.registerEntityRenderer(ModEntities.LIFT_CAGE.get(), LiftCageRenderer::new);
             e.registerEntityRenderer(ModEntities.BALLOON.get(), GasBalloonRenderer::new);
-            e.registerEntityRenderer(ModEntities.AIRSHIP.get(), AirshipRenderer::new);
             e.registerEntityRenderer(ModEntities.CABLE_CAR.get(), CableCarRenderer::new);
             e.registerEntityRenderer(ModEntities.DART.get(), DartRenderer::new);
             e.registerEntityRenderer(ModEntities.GOLF_BALL.get(), GolfBallRenderer::new);
@@ -195,8 +192,6 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.LEACHING_PLANT.get(), LeachingPlantRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.ATMOSPHERE_SPIRE.get(), AtmosphereSpireRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.INDUCTION_SPIRE.get(), InductionSpireRenderer::new);
-            e.registerBlockEntityRenderer(ModBlockEntities.WEIGHT_DRUM.get(), WeightDrumRenderer::new);
-            e.registerBlockEntityRenderer(ModBlockEntities.RADIO_TELESCOPE.get(), RadioTelescopeRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.MATTER_FABRICATOR.get(), MatterFabricatorRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.SUPPLY_CANNON.get(), SupplyCannonRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.SUPPLY_POD.get(), SupplyPodRenderer::new);
@@ -348,10 +343,8 @@ public final class RTTCClient {
             e.register(LaidTableRenderer.CUP);
             e.register(LaidTableRenderer.DRINK);
             e.register(GasBalloonRenderer.BALLOON);
-            e.register(AirshipRenderer.GONDOLA);
-            e.register(AirshipRenderer.HULL);
-            e.register(AirshipRenderer.FINS);
-            e.register(AirshipRenderer.PROPELLER);
+            e.register(SkySignRenderer.HULL);
+            e.register(SkySignRenderer.FINS);
             e.register(CableCarRenderer.CABIN);
             e.register(CablePostRenderer.ROPE);
             e.register(CablePostRenderer.ARM);
@@ -444,7 +437,6 @@ public final class RTTCClient {
             e.register(NightVisionKey.KEY);
         });
         NeoForge.EVENT_BUS.addListener(HornKey::onTick);
-        NeoForge.EVENT_BUS.addListener(AirshipRenderer::onTick);
         NeoForge.EVENT_BUS.addListener(NightVisionKey::onTick);
         NeoForge.EVENT_BUS.addListener(ManualScreen::onTick);
         NeoForge.EVENT_BUS.addListener(TelescopeScreen::onUse);

@@ -1195,3 +1195,4 @@ Since Anton asked for machines, biomes, materials and mechanics instead of vehic
 - **Supply Cannon:** type in X and Z and shoot there without a flare.
 - **Rock Drill and Electric Drill:** sneak and right-click for 3 x 3.
 - **Looks:** paler acid in the Leaching Plant, peat like dark dirt, no red on the wheel of the Cable Car.
+- **Gone after the second look:** weight drum, salt flats, micro black hole, small teleporter, airship, radio telescope. The Recall Device brings you to a Warp Gate now.

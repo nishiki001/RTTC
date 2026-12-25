@@ -241,6 +241,21 @@ public class WarpGateBlockEntity extends ElectricBlockEntity implements Describe
         return true;
     }
 
+    /** For whoever comes with a {@link RecallDeviceItem}. False if something is in the way, or the ring isn't whole. */
+    boolean receive(ServerLevel level, Player player) {
+        check(level);
+        Vec3 to = middle().add(Vec3.atLowerCornerOf(facing().getNormal()).scale(OUT));
+        if (!this.whole || !hasRoom(level, player, to)) {
+            return false;
+        }
+        flash((ServerLevel) player.level(), player.position());
+        player.stopRiding();
+        player.resetFallDistance();
+        player.teleportTo(level, to.x, to.y, to.z, Set.of(), facing().toYRot(), player.getXRot());
+        flash(level, to);
+        return true;
+    }
+
     private static boolean hasRoom(ServerLevel level, Entity entity, Vec3 to) {
         return level.noCollision(entity, entity.getBoundingBox().move(to.subtract(entity.position())).deflate(1e-3));
     }

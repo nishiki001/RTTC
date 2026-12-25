@@ -248,7 +248,6 @@ import io.github.nishiki001.rttc.content.road.LawnBlock;
 import io.github.nishiki001.rttc.content.road.RoadMarkingBlock;
 import io.github.nishiki001.rttc.content.road.StreetLampBlock;
 import io.github.nishiki001.rttc.content.salt.EvaporatorBlock;
-import io.github.nishiki001.rttc.content.saucer.RadioTelescopeBlock;
 import io.github.nishiki001.rttc.content.scrap.RecyclerBlockEntity;
 import io.github.nishiki001.rttc.content.solar.HeliostatBlock;
 import io.github.nishiki001.rttc.content.solar.SolarTowerBlock;
@@ -276,7 +275,6 @@ import io.github.nishiki001.rttc.content.storage.CrateBlock;
 import io.github.nishiki001.rttc.content.storage.CrateMaterial;
 import io.github.nishiki001.rttc.content.storage.MetalChestBlock;
 import io.github.nishiki001.rttc.content.storm.LightningTowerBlock;
-import io.github.nishiki001.rttc.content.teleport.TeleporterBlock;
 import io.github.nishiki001.rttc.content.telescope.OrreryBlock;
 import io.github.nishiki001.rttc.content.telescope.TelescopeBlock;
 import io.github.nishiki001.rttc.content.telescope.PeriscopeBlock;
@@ -288,8 +286,6 @@ import io.github.nishiki001.rttc.content.tube.PassengerTubeBlock;
 import io.github.nishiki001.rttc.content.village.DraftingTableBlock;
 import io.github.nishiki001.rttc.content.ward.BrazierBlock;
 import io.github.nishiki001.rttc.content.weather.WeatherStationBlock;
-import io.github.nishiki001.rttc.content.weight.EscapementBlock;
-import io.github.nishiki001.rttc.content.weight.WeightDrumBlock;
 import io.github.nishiki001.rttc.content.windpower.WindTurbineBlock;
 import io.github.nishiki001.rttc.content.wood.ChairBlock;
 import io.github.nishiki001.rttc.content.wood.CupboardBlock;
@@ -419,7 +415,6 @@ public final class ModBlocks {
     public static final DeferredBlock<SteamVentBlock> STEAM_VENT = ModRegistries.BLOCKS.register("steam_vent",
             () -> new SteamVentBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BEDROCK).mapColor(MapColor.SAND).noLootTable()));
     public static final DeferredBlock<Block> SINTER = ModRegistries.BLOCKS.registerSimpleBlock("sinter", BlockBehaviour.Properties.ofFullCopy(Blocks.SANDSTONE));
-    public static final DeferredBlock<Block> SALT_CRUST = ModRegistries.BLOCKS.registerSimpleBlock("salt_crust", BlockBehaviour.Properties.of().mapColor(MapColor.QUARTZ).strength(0.6F).sound(SoundType.SAND));
     /** In patches in the ground of swamps. */
     public static final DeferredBlock<PeatBlock> PEAT = ModRegistries.BLOCKS.register("peat", () -> new PeatBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.MUD).randomTicks()));
     public static final DeferredBlock<Block> DRIED_PEAT = ModRegistries.BLOCKS.registerSimpleBlock("dried_peat", BlockBehaviour.Properties.ofFullCopy(Blocks.DIRT));
@@ -625,8 +620,6 @@ public final class ModBlocks {
     public static final DeferredBlock<MechanicalHandBlock> MECHANICAL_HAND = ModRegistries.BLOCKS.register("mechanical_hand", () -> new MechanicalHandBlock(arm()));
     public static final DeferredBlock<FanBlock> FAN = ModRegistries.BLOCKS.register("fan", () -> new FanBlock(treatedWood().noOcclusion()));
     public static final DeferredBlock<WinchBlock> WINCH = ModRegistries.BLOCKS.register("winch", () -> new WinchBlock(treatedWood().noOcclusion()));
-    public static final DeferredBlock<WeightDrumBlock> WEIGHT_DRUM = ModRegistries.BLOCKS.register("weight_drum", () -> new WeightDrumBlock(treatedWood().noOcclusion()));
-    public static final DeferredBlock<EscapementBlock> ESCAPEMENT = ModRegistries.BLOCKS.register("escapement", () -> new EscapementBlock(treatedWood().noOcclusion()));
     public static final DeferredBlock<CultivatorBlock> CULTIVATOR = ModRegistries.BLOCKS.register("cultivator", () -> new CultivatorBlock(electricMachine()));
     public static final DeferredBlock<Block> WAXED_ADOBE_BRICKS = waxed("waxed_adobe_bricks"), DIFFUSER = waxed("diffuser"),
             HYGROMETER = waxed("hygrometer"), ACIDITY_SENSOR = waxed("acidity_sensor"), CULTIVATOR_MOTOR = waxed("cultivator_motor");
@@ -699,8 +692,6 @@ public final class ModBlocks {
     /** One walks about 40 % faster on it. */
     public static final DeferredBlock<Block> ASPHALT = ModRegistries.BLOCKS.register("asphalt", () -> new Block(asphalt()));
     public static final DeferredBlock<SlabBlock> ASPHALT_SLAB = ModRegistries.BLOCKS.register("asphalt_slab", () -> new SlabBlock(asphalt()));
-    public static final DeferredBlock<TeleporterBlock> TELEPORTER = ModRegistries.BLOCKS.register("teleporter",
-            () -> new TeleporterBlock(electricMachine().lightLevel(s -> s.getValue(TeleporterBlock.LIT) ? 10 : 0)));
     public static final DeferredBlock<ProjectorBlock> PROJECTOR = ModRegistries.BLOCKS.register("force_field_projector",
             () -> new ProjectorBlock(electricMachine().lightLevel(s -> s.getValue(ProjectorBlock.LIT) ? 12 : 0)));
     /** Solid light; the emitters come after what they lay. */
@@ -755,8 +746,6 @@ public final class ModBlocks {
             () -> new ArcFurnaceBlock(electricMachine().lightLevel(s -> s.getValue(ArcFurnaceBlock.LIT) ? 15 : 0)));
     public static final DeferredBlock<ParticleColliderBlock> PARTICLE_COLLIDER = ModRegistries.BLOCKS.register("particle_collider",
             () -> new ParticleColliderBlock(electricMachine().lightLevel(s -> s.getValue(ParticleColliderBlock.LIT) ? 10 : 0)));
-    public static final DeferredBlock<RadioTelescopeBlock> RADIO_TELESCOPE = ModRegistries.BLOCKS.register("radio_telescope",
-            () -> new RadioTelescopeBlock(electricMachine().lightLevel(s -> s.getValue(RadioTelescopeBlock.LIT) ? 10 : 0)));
     public static final DeferredBlock<LeachingPlantBlock> LEACHING_PLANT = ModRegistries.BLOCKS.register("leaching_plant", () -> new LeachingPlantBlock(electricMachine()));
     public static final DeferredBlock<CrystalVatBlock> CRYSTAL_VAT = ModRegistries.BLOCKS.register("crystal_vat", () -> new CrystalVatBlock(electricMachine()));
     public static final DeferredBlock<AtmosphereSpireBlock> ATMOSPHERE_SPIRE = ModRegistries.BLOCKS.register("atmosphere_spire", () -> new AtmosphereSpireBlock(electricMachine()));

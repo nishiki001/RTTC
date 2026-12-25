@@ -22,7 +22,6 @@ import io.github.nishiki001.rttc.content.orchard.Fruit;
 import io.github.nishiki001.rttc.content.orchard.Timber;
 import io.github.nishiki001.rttc.content.pipe.PipeMaterial;
 import io.github.nishiki001.rttc.content.rail.TankCart;
-import io.github.nishiki001.rttc.content.saucer.TradingRecipe;
 import io.github.nishiki001.rttc.content.steam.HammeringRecipe;
 import io.github.nishiki001.rttc.content.steam.StampingRecipe;
 import io.github.nishiki001.rttc.content.steel.CokingRecipe;
@@ -718,12 +717,9 @@ public class ModRecipeProvider extends RecipeProvider {
         rotor(output, ModTags.BRONZE_PLATES, ModItems.BRONZE_ROTOR);
         rotor(output, ModTags.STEEL_PLATES, ModItems.STEEL_ROTOR);
         rotor(output, ModTags.TITANIUM_PLATES, ModItems.TITANIUM_ROTOR);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.TELEPORTER)
-                .pattern("CEC").pattern("SMS").pattern("SWS").define('C', ModItems.CIRCUIT).define('E', Items.ENDER_EYE).define('S', ModTags.STEEL_PLATES)
-                .define('M', ModItems.MACHINE_CASING).define('W', ModBlocks.WINDING).unlockedBy("has_winding", has(ModBlocks.WINDING)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.LINKING_TOOL)
                 .pattern(" E").pattern("C ").define('E', Tags.Items.ENDER_PEARLS).define('C', ModItems.CIRCUIT)
-                .unlockedBy("has_teleporter", has(ModBlocks.TELEPORTER)).save(output);
+                .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.PROJECTOR)
                 .pattern("GDG").pattern("WMW").pattern("SCS").define('G', Items.GLASS).define('D', Tags.Items.STORAGE_BLOCKS_DIAMOND).define('W', ModBlocks.WINDING)
                 .define('M', ModItems.MACHINE_CASING).define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT)
@@ -912,7 +908,6 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.ARC_FURNACE).pattern("SCS").pattern("EME").pattern("SCS").define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT)
                 .define('E', ModBlocks.ELECTRIC_FURNACE).define('M', ModItems.MACHINE_CASING).unlockedBy("has_electric_furnace", has(ModBlocks.ELECTRIC_FURNACE)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.SALT_CRUST).pattern("SS").pattern("SS").define('S', ModItems.SALT).unlockedBy("has_salt", has(ModItems.SALT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.CRYSTAL_VAT).pattern("SCS").pattern("AMA").pattern("SCS").define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT)
                 .define('A', ModItems.MOON_CRYSTAL).define('M', ModItems.MACHINE_CASING).unlockedBy("has_moon_crystal", has(ModItems.MOON_CRYSTAL)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.LEACHING_PLANT).pattern("SCS").pattern("AMA").pattern("SCS").define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT)
@@ -1049,14 +1044,6 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.FAN)
                 .pattern("PIP").pattern("ISI").pattern("PIP")
                 .define('P', ModItems.TREATED_PLANKS).define('I', ModTags.IRON_PLATES).define('S', ModBlocks.SHAFTS.get(KineticMaterial.WOOD))
-                .unlockedBy("has_planks", has(ModItems.TREATED_PLANKS)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.WEIGHT_DRUM)
-                .pattern("PIP").pattern("TST").pattern("PIP")
-                .define('P', ModItems.TREATED_PLANKS).define('I', ModTags.IRON_PLATES).define('T', Tags.Items.STRINGS).define('S', ModBlocks.SHAFTS.get(KineticMaterial.IRON))
-                .unlockedBy("has_planks", has(ModItems.TREATED_PLANKS)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.ESCAPEMENT)
-                .pattern("PIP").pattern("ISI").pattern("PIP")
-                .define('P', ModItems.TREATED_PLANKS).define('I', ModTags.IRON_PLATES).define('S', ModBlocks.SHAFTS.get(KineticMaterial.IRON))
                 .unlockedBy("has_planks", has(ModItems.TREATED_PLANKS)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModBlocks.WINCH)
                 .pattern("PSP").pattern("TTT").pattern("PIP")
@@ -1277,8 +1264,6 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.KITE).pattern(" P ").pattern("PTP").pattern(" S ").define('P', Items.PAPER).define('T', Tags.Items.RODS_WOODEN).define('S', Tags.Items.STRINGS)
                 .unlockedBy("has_paper", has(Items.PAPER)).save(output);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, ModItems.EMPTY_BALLOON, 4).requires(Tags.Items.SLIMEBALLS).requires(Tags.Items.STRINGS).unlockedBy("has_slime", has(Tags.Items.SLIMEBALLS)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.AIRSHIP).pattern("WWW").pattern("SBS").pattern("PCP").define('W', ItemTags.WOOL).define('S', ModTags.STEEL_PLATES).define('B', ModItems.HOT_AIR_BALLOON)
-                .define('P', Items.PISTON).define('C', Tags.Items.CHESTS_WOODEN).unlockedBy("has_diesel", has(ModFluids.DIESEL.bucket)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.BUMPER_CAR).pattern("ILI").pattern("INI").pattern("WWW").define('I', ModTags.IRON_PLATES).define('L', Items.LEATHER).define('N', ModBlocks.WINDING).define('W', ItemTags.WOOL)
                 .unlockedBy("has_floor", has(ModItems.DISCO_FLOOR)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.SLEDGE).pattern("W S").pattern("PPP").pattern("III").define('W', ItemTags.WOOL).define('S', Items.STRING).define('P', ItemTags.PLANKS).define('I', Tags.Items.INGOTS_IRON)
@@ -1351,25 +1336,18 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapelessRecipeBuilder.shapeless(RecipeCategory.TOOLS, ModItems.SUPPLY_FLARE, 4).requires(ModItems.FLARE, 4).requires(ModItems.CIRCUIT)
                 .unlockedBy("has_supply_cannon", has(ModBlocks.SUPPLY_CANNON)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.SPACE_ELEVATOR).pattern("SKS").pattern("CTC").pattern("SKS").define('S', ModBlocks.TITANIUM_SHELL).define('K', ModBlocks.FUSION_COIL)
-                .define('C', ModItems.CIRCUIT).define('T', ModBlocks.TELEPORTER).unlockedBy("has_niobium", has(ModTags.NIOBIUM_PLATES)).save(output);
+                .define('C', ModItems.CIRCUIT).define('T', ModBlocks.MOTOR).unlockedBy("has_niobium", has(ModTags.NIOBIUM_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.PARTICLE_COLLIDER).pattern("SCS").pattern("NMN").pattern("SCS").define('S', ModBlocks.TITANIUM_SHELL).define('C', ModItems.CIRCUIT)
                 .define('N', ModBlocks.FUSION_COIL).define('M', ModItems.MOON_CRYSTAL).unlockedBy("has_fusion_coil", has(ModBlocks.FUSION_COIL)).save(output);
-        Map.of(Items.IRON_BLOCK, ModItems.BLACK_HOLE, Items.GOLD_BLOCK, Items.NETHERITE_SCRAP, Items.AMETHYST_BLOCK, Items.ECHO_SHARD, Items.SEA_LANTERN, Items.HEART_OF_THE_SEA, ModItems.MOON_CRYSTAL, ModItems.STAR_CRYSTAL)
+        Map.of(Items.GOLD_BLOCK, Items.NETHERITE_SCRAP, Items.AMETHYST_BLOCK, Items.ECHO_SHARD, Items.SEA_LANTERN, Items.HEART_OF_THE_SEA, ModItems.MOON_CRYSTAL, ModItems.STAR_CRYSTAL)
                 .forEach((from, to) -> new SingleItemRecipeBuilder(RecipeCategory.MISC, CollidingRecipe::new, Ingredient.of(from), to, 1)
                         .unlockedBy("has_item", has(from)).save(output, RTTC.id("colliding/" + getItemName(to))));
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.RADIO_TELESCOPE).pattern("III").pattern("CKC").pattern("SMS").define('I', Items.IRON_BLOCK).define('C', ModItems.CIRCUIT)
-                .define('K', ModItems.STAR_CRYSTAL).define('S', ModTags.STEEL_PLATES).define('M', ModBlocks.MACHINE_CASING).unlockedBy("has_star_crystal", has(ModItems.STAR_CRYSTAL)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.GOLDEN_RECORD).pattern(" G ").pattern("GNG").pattern(" G ").define('G', Tags.Items.INGOTS_GOLD).define('N', Items.NOTE_BLOCK)
-                .unlockedBy("has_telescope", has(ModBlocks.RADIO_TELESCOPE)).save(output);
-        Map.of(Items.CAKE, new ItemStack(ModItems.STAR_CRYSTAL.get()), Items.HONEY_BOTTLE, new ItemStack(ModItems.MOON_CRYSTAL.get()), Items.PUMPKIN_PIE, new ItemStack(Items.DIAMOND),
-                Items.PAINTING, new ItemStack(Items.ENDER_PEARL, 2), Items.GOLDEN_CARROT, new ItemStack(Items.EXPERIENCE_BOTTLE, 4), Items.EGG, new ItemStack(Items.ECHO_SHARD))
-                .forEach((from, to) -> output.accept(RTTC.id("trading/" + getItemName(from)), new TradingRecipe("", Ingredient.of(from), to), null));
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.INDUCTION_SPIRE).pattern("SXS").pattern("CPC").pattern("SXS").define('S', ModBlocks.TITANIUM_SHELL).define('X', ModItems.ION_CRYSTAL)
                 .define('C', ModItems.CIRCUIT).define('P', ModBlocks.CHARGING_PAD).unlockedBy("has_ion_crystal", has(ModItems.ION_CRYSTAL)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.ATMOSPHERE_SPIRE).pattern("SXS").pattern("CLC").pattern("SXS").define('S', ModBlocks.TITANIUM_SHELL).define('X', ModItems.STAR_CRYSTAL)
                 .define('C', ModItems.CIRCUIT).define('L', ModItems.LIFE_SUPPORT).unlockedBy("has_star_crystal", has(ModItems.STAR_CRYSTAL)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.WARP_GATE).pattern("SXS").pattern("CTC").pattern("SXS").define('S', ModBlocks.TITANIUM_SHELL).define('X', ModItems.STAR_CRYSTAL)
-                .define('C', ModItems.CIRCUIT).define('T', ModBlocks.TELEPORTER).unlockedBy("has_star_crystal", has(ModItems.STAR_CRYSTAL)).save(output);
+                .define('C', ModItems.CIRCUIT).define('T', Items.ENDER_EYE).unlockedBy("has_star_crystal", has(ModItems.STAR_CRYSTAL)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.ORBITAL_DOCK).pattern("SKS").pattern("CMC").pattern("SKS").define('S', ModBlocks.TITANIUM_SHELL).define('K', ModBlocks.FUSION_COIL)
                 .define('C', ModItems.CIRCUIT).define('M', ModBlocks.MACHINE_CASING).unlockedBy("has_niobium", has(ModTags.NIOBIUM_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.FUSION_REACTOR).pattern("SCS").pattern("XKX").pattern("SCS").define('S', ModBlocks.TITANIUM_SHELL).define('C', ModItems.CIRCUIT)

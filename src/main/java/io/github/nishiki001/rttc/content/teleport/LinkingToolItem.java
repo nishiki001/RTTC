@@ -19,7 +19,7 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
-/** Click one teleporter or end of a space elevator, then the other: from then on they lead to each other. */
+/** Click one warp gate or end of a space elevator, then the other: from then on they lead to each other. */
 public class LinkingToolItem extends Item {
     public LinkingToolItem(Properties properties) {
         super(properties.stacksTo(1));
@@ -75,7 +75,7 @@ public class LinkingToolItem extends Item {
         tool.remove(ModDataComponents.LINK);
         Linkable other = at(level, first);
         if (other == null) {
-            return "message.rttc.teleporter.gone";
+            return "message.rttc.linking_tool.gone";
         }
         if (!clicked.fits(other) || !other.fits(clicked)) {
             return "message.rttc.linking_tool.not_fitting";

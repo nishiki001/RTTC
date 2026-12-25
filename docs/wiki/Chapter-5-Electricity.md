@@ -70,7 +70,7 @@ A windmill or two is enough for a workshop. A quarry needs up to 16 kW. This is 
 
 | 1000 V | 100 V |
 |---|---|
-| Quarry, Tesla Coil, Teleporter, Force Field Projector, Mission Control | everything else |
+| Quarry, Tesla Coil, Force Field Projector, Mission Control | everything else |
 
 ## 4. Over long ways
 
@@ -99,6 +99,6 @@ the alternator runs. Making fuel takes 5 kW from a field, and 16 kW from a well.
 
 ## On the side
 
-A [Cultivator](Farming.md#cultivator), which does all of the farming. [Defence](Defence.md) against monsters, a [control room](Control-Room.md), and a [teleporter](Electricity.md#teleporter).
+A [Cultivator](Farming.md#cultivator), which does all of the farming. [Defence](Defence.md) against monsters, and a [control room](Control-Room.md).
 
 Next: **[6. Oil, or a Field](Chapter-6-Fuel.md)**

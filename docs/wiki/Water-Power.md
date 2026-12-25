@@ -31,7 +31,6 @@ turns in **rad/s**. Neither has much to do with real physics.
 | Horse Mill | Makes 100 or 200 Nm at 1 rad/s, without water, see [below](#horse-mill) |
 | Windmill | Makes up to 600 Nm in clear weather, at 2 rad/s, see [Wind Power](Wind-Power.md) |
 | Bellows | Needs 100 Nm while the fire burns. Makes a [bloomery](Bloomery.md) twice as fast, and a [crucible](Crucible.md) hot |
-| Weight Drum, Escapement | Store power, see [below](#weight-drum) |
 | Millstone | Always needs 400 Nm, so two water wheels. Grinds one item in 5 seconds |
 | Agitated Vat | Needs 200 Nm while its lid is on. Makes [leather](Leather.md) |
 | Printing Press | Always needs 200 Nm. Prints a [newspaper](#printing-press) about your world |
@@ -211,46 +210,6 @@ At 1 rad/s it empties a bucket every **4 seconds**, and a windmill makes it twic
 | In the sea | 40 with Sand, 25 with Gravel, 17 with Clay Balls, 10 with Prismarine Shards, 5 or 6 with Prismarine Crystals, 1 or 2 with a Nautilus Shell, nearly 1 with a Wet Sponge, and one Heart of the Sea in 1000 |
 
 So a dredge by the river has the clay for [fire bricks](Coke-and-Steel.md#fire-bricks), and one at the coast saves you the fight for a sponge.
-
-## Weight Drum
-
-![A weight of iron on its rope, and an Escapement beside the drum](images/weight_drum.png)
-
-**Keeps the power of a wheel for later.** The drum lifts a heavy weight with what your machines leave over. When you need it, the weight sinks and turns a shaft, and much stronger than the wheel that lifted it: **one water wheel can wind up all night what drives a millstone by day.**
-
-**Weight Drum**
-
-| | | |
-|---|---|---|
-| Treated Planks | Iron Plate | Treated Planks |
-| String | Iron Shaft | String |
-| Treated Planks | Iron Plate | Treated Planks |
-
-**Escapement**
-
-| | | |
-|---|---|---|
-| Treated Planks | Iron Plate | Treated Planks |
-| Iron Plate | Iron Shaft | Iron Plate |
-| Treated Planks | Iron Plate | Treated Planks |
-
-1. Put the **drum over an open shaft, 3 blocks wide and 3 long**, up to 64 deep. It may also stand on a tower.
-2. Lead a shaft from your wheels to its side or top. It takes up to 1600 Nm, but only what the machines on that shaft don't need.
-3. Right-click it and put up to 64 blocks in as a **weight**.
-4. Put the **Escapement** beside the drum. The shaft at its front turns at **1 rad/s**, and it has nothing to do with the shaft that winds.
-
-| Weight | Turns with, for 64 | Holds, for each block that it sinks |
-|---|---|---|
-| Stone, Cobblestone, Stone Bricks | 960 Nm | 12.8 kJ |
-| Block of Iron, Copper or Steel | 2880 Nm | 38.4 kJ |
-| Block of Gold | 6720 Nm | 89.6 kJ |
-
-- **The heavier the weight, the stronger. The deeper the shaft, the longer.** 64 stones are 8 blocks high, so in a shaft of 40 blocks they sink 32: that is 410 kJ, or a millstone for 17 minutes. A water wheel lifts them in 34.
-- It only uses what the machines take. When they stand still, the weight hangs still.
-- Once the weight is down, the Escapement waits until a tenth of the way is wound up again.
-- A **redstone signal** stops the Escapement. With a [lever or a clock](Logic.md) you save the power for when you want it.
-- **Mind the shafts:** an iron one takes 3200 Nm. A heavy weight of gold needs bronze.
-- Anything in the shaft shortens the way, and what the weight had above that is lost.
 
 ## Automating the saw and millstone
 

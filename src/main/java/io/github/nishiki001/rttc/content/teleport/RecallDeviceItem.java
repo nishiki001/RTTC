@@ -23,10 +23,12 @@ import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 
-/** Brings whoever holds it to a teleporter, from anywhere. The teleporter itself needs no power for that. */
+/** Brings whoever holds it to a warp gate, from anywhere. The gate itself needs no power for that, but it has to be whole. */
 public class RecallDeviceItem extends ChargedItem {
+    /** In J: for every jump, and for each block of the way. To another dimension it is always the most. */
+    private static final int LEAST = 50_000, PER_BLOCK = 50, MOST = 500_000;
     /** Enough for the longest way, twice. */
-    public static final int CAPACITY = 2 * TeleporterBlockEntity.MOST;
+    public static final int CAPACITY = 2 * MOST;
     private static final int HOLD = 40, HUM = 8;
 
     public RecallDeviceItem(Properties properties) {
@@ -34,13 +36,13 @@ public class RecallDeviceItem extends ChargedItem {
     }
 
     @Override
-    public InteractionResult useOn(UseOnContext context) {
+    public InteractionResult onItemUseFirst(ItemStack stack, UseOnContext context) { // before the gate shows its screen
         Level level = context.getLevel();
-        if (!(level.getBlockEntity(context.getClickedPos()) instanceof TeleporterBlockEntity)) {
+        if (!(level.getBlockEntity(context.getClickedPos()) instanceof WarpGateBlockEntity)) {
             return InteractionResult.PASS;
         }
         if (!level.isClientSide) {
-            context.getItemInHand().set(ModDataComponents.LINK, GlobalPos.of(level.dimension(), context.getClickedPos().immutable()));
+            stack.set(ModDataComponents.LINK, GlobalPos.of(level.dimension(), context.getClickedPos().immutable()));
             tell(context.getPlayer(), "message.rttc.recall_device.linked");
             level.playSound(null, context.getClickedPos(), SoundEvents.NOTE_BLOCK_BIT.value(), SoundSource.BLOCKS, 0.6F, 1.4F);
         }
@@ -67,7 +69,7 @@ public class RecallDeviceItem extends ChargedItem {
     }
 
     private static int cost(Level level, Player player, GlobalPos link) {
-        return TeleporterBlockEntity.cost(GlobalPos.of(level.dimension(), player.blockPosition()), link);
+        return !level.dimension().equals(link.dimension()) ? MOST : (int) Math.min(MOST, LEAST + PER_BLOCK * Math.sqrt(player.blockPosition().distSqr(link.pos())));
     }
 
     @Override
@@ -96,10 +98,10 @@ public class RecallDeviceItem extends ChargedItem {
     /** Loads the place, as a portal does. Returns what is wrong, or null. */
     static String go(Player player, GlobalPos link) {
         ServerLevel there = player.getServer().getLevel(link.dimension());
-        if (there == null || !(there.getBlockEntity(link.pos()) instanceof TeleporterBlockEntity teleporter)) {
-            return "message.rttc.teleporter.gone";
+        if (there == null || !(there.getBlockEntity(link.pos()) instanceof WarpGateBlockEntity gate)) {
+            return "message.rttc.linking_tool.gone";
         }
-        return teleporter.receive(player) ? null : "message.rttc.teleporter.blocked";
+        return gate.receive(there, player) ? null : "message.rttc.warp_gate.blocked";
     }
 
     private static void tell(Player player, String message) {

@@ -708,43 +708,6 @@ save(draw("""
 ................
 ................""".replace("n", "t")), "neutron_reflector", "item")
 
-for on in (False, True):
-    COLOURS |= {"P": (120, 230, 214) if on else (30, 84, 82), "p": (52, 158, 150) if on else (22, 58, 58), "Q": (226, 255, 248) if on else (44, 112, 108)}
-    suffix = "_on" if on else ""
-    save(draw("""
-................
-.kkkkkkkkkkkkkk.
-.kpppppkkpppppk.
-.kpkkkkppkkkkpk.
-.kpkPPPPPPPPkpk.
-.kpkPppppppPkpk.
-.kpkPpQQQQpPkpk.
-.kkpPpQQQQpPpkk.
-.kkpPpQQQQpPpkk.
-.kpkPpQQQQpPkpk.
-.kpkPppppppPkpk.
-.kpkPPPPPPPPkpk.
-.kpkkkkppkkkkpk.
-.kpppppkkpppppk.
-.kkkkkkkkkkkkkk.
-................""", CASING), f"teleporter{suffix}_top")
-    save(draw("""
-................
-................
-................
-................
-................
-.kkkkkkkkkkkkkk.
-.kPPPPPPPPPPPPk.
-.kppppppppppppk.
-.kkkkkkkkkkkkkk.
-................
-................
-................
-................
-................
-................
-................""", CASING), f"teleporter{suffix}_side")
 save(draw("""
 ................
 ................
@@ -2012,30 +1975,6 @@ CYAN, CYAN_DARK, NIGHT = (96, 232, 226), (30, 116, 128), (14, 22, 34)
 
 front("particle_collider_front", collider(False))
 front("particle_collider_front_on", collider(True))
-
-
-def dish(lit):
-    """A small dish on a dark screen, and waves that go out from it while it sends."""
-    rows = ["..............",
-            ".........1....",
-            "......1...1...",
-            ".w.....1..1...",
-            ".ww.....1..1..",
-            ".www..r.1..1..",
-            "..www.r..1.1..",
-            "..wwwr...1.1..",
-            "...www...1....",
-            "...wwwww......",
-            "....w.wwww....",
-            "....i.........",
-            "...iii........",
-            ".............."]
-    colours = {"w": (226, 228, 232), "i": (120, 124, 132), "r": (206, 48, 40), "1": (110, 255, 150) if lit else (30, 62, 42)}
-    return lambda x, y: colours.get(rows[y - 1][x - 1], (14, 20, 18)) if 2 <= x <= 13 and 2 <= y <= 13 else None
-
-
-front("radio_telescope_front", dish(False))
-front("radio_telescope_front_on", dish(True))
 front("warp_gate_front", warp_gate(False))
 front("warp_gate_front_on", warp_gate(True))
 front("core_laser_front", core(False))

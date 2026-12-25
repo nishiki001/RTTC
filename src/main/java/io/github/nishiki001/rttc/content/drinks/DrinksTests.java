@@ -128,6 +128,7 @@ public final class DrinksTests {
         cider.finishUsingItem(new ItemStack(cider), h.getLevel(), first);
         h.assertTrue(first.hasEffect(MobEffects.CONFUSION), "two at once are");
         players.forEach(h.getLevel().getServer().getPlayerList()::remove);
+        players.forEach(h.getLevel().getServer().getPlayerList()::remove);
         h.succeed();
     }
 

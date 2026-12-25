@@ -185,7 +185,6 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
             add(block.get(), b -> createSilkTouchDispatchTable(b, applyExplosionDecay(b, LootItem.lootTableItem(ModItems.SULPHUR.get())
                     .apply(SetItemCountFunction.setCount(UniformGenerator.between(2, 3))).apply(ApplyBonusCount.addOreBonusCount(this.registries.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE))))));
         }
-        add(ModBlocks.SALT_CRUST.get(), block -> createSilkTouchDispatchTable(block, applyExplosionDecay(block, LootItem.lootTableItem(ModItems.SALT.get()).apply(SetItemCountFunction.setCount(UniformGenerator.between(2, 4))))));
         add(ModBlocks.MOON_STONE.get(), block -> createSingleItemTableWithSilkTouch(block, ModItems.MOON_ROCK));
         dropSelf(ModBlocks.MOON_DUST.get());
         dropSelf(ModBlocks.ASTEROID_STONE.get());
@@ -351,8 +350,6 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.BLOCK_PLACER.get());
         dropSelf(ModBlocks.MECHANICAL_HAND.get());
         dropSelf(ModBlocks.WINCH.get());
-        dropSelf(ModBlocks.WEIGHT_DRUM.get());
-        dropSelf(ModBlocks.ESCAPEMENT.get());
         dropSelf(ModBlocks.CULTIVATOR.get());
         dropSelf(ModBlocks.WAXED_ADOBE_BRICKS.get());
         dropSelf(ModBlocks.DIFFUSER.get());
@@ -376,7 +373,6 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.GLOWCAP.get());
         dropSelf(ModBlocks.ATMOSPHERE_SPIRE.get());
         dropSelf(ModBlocks.INDUCTION_SPIRE.get());
-        dropSelf(ModBlocks.RADIO_TELESCOPE.get());
         dropSelf(ModBlocks.PARTICLE_COLLIDER.get());
         dropSelf(ModBlocks.SPACE_ELEVATOR.get());
         dropSelf(ModBlocks.ORBITAL_DOCK.get());

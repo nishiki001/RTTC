@@ -276,7 +276,6 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.BEE_GLUE.get());
                         out.accept(ModItems.SALTPETRE.get());
                         out.accept(ModItems.SULPHUR_ORE.get());
-                        out.accept(ModItems.SALT.get());
                         out.accept(ModItems.SULPHUR.get());
                         out.accept(ModItems.POLLEN.get());
                         out.accept(ModItems.ROYAL_JELLY.get());
@@ -339,16 +338,13 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.SUNSHINE_ROCKET.get());
                         out.accept(ModItems.STORM_ROCKET.get());
                         out.accept(ModItems.LASER_SATELLITE.get());
-                        out.accept(ModItems.GOLDEN_RECORD.get());
                         out.accept(ModItems.TARGET_MARKER.get());
-                        out.accept(ModItems.BLACK_HOLE.get());
                         out.accept(ModItems.CABLE_CAR_STATION.get());
                         out.accept(ModItems.CABLE_PYLON.get());
                         out.accept(ModItems.STEEL_ROPE.get());
                         out.accept(ModItems.ZIP_POST.get());
                         out.accept(ModItems.ZIP_ROPE.get());
                         out.accept(ModItems.HOT_AIR_BALLOON.get());
-                        out.accept(ModItems.AIRSHIP.get());
                         out.accept(ModItems.STEAMBOAT.get());
                         out.accept(ModItems.ROAD_CAR.get());
                         out.accept(ModItems.MOWER.get());

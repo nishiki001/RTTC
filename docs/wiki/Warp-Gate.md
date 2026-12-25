@@ -1,6 +1,6 @@
 # Warp Gate
 
-**A ring as high as a house. Two of them are one door: walk or drive in at one end, and you are at the other**, on the far side of the world or on another planet. The [teleporter](Electricity.md#teleporter) takes one person at a time after a countdown; this takes your car, your trailer and your horse without stopping.
+**A ring as high as a house. Two of them are one door: walk or drive in at one end, and you are at the other**, on the far side of the world or on another planet. It takes your car, your trailer and your horse, and nobody has to stop.
 
 ![Warp Gate](images/structures/warp_gate.png)
 
@@ -9,7 +9,7 @@
 | | | |
 |---|---|---|
 | Titanium Shell | Star Crystal | Titanium Shell |
-| Circuit | Teleporter | Circuit |
+| Circuit | Eye of Ender | Circuit |
 | Titanium Shell | Star Crystal | Titanium Shell |
 
 The Star Crystals come from the [Asteroid Belt](Asteroid-Belt.md), the niobium for the coils from [Mars](Mars.md).

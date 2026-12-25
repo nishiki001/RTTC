@@ -627,7 +627,8 @@ Numbers are those of the PDF. What isn't named here stays as it is.
 - [x] N. **Supply Link** (38) goes, its job stays in the Storage Tablet
 - [x] O. **Supply Cannon** (55): a place can be chosen
 - [x] P. Drills mine 3x3 (asked for instead of the bulldozer)
-- Open: weight drum (3), solar tower (11), salt flats (20), micro black hole (30), small teleporter next to the warp gate (88), airship (119)
+- [x] Q. **Gone as well:** weight drum, salt flats, micro black hole, small teleporter (the Recall Device leads to a warp gate now), airship, radio telescope
+- Open: solar tower (11)
 - Later, together and in detail: dam and water turbine (9), biofuel (14); maybe dredge (24)
 
 ## Milestones

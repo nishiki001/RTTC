@@ -2,7 +2,6 @@ package io.github.nishiki001.rttc.registry;
 
 import com.google.common.collect.Maps;
 import io.github.nishiki001.rttc.RTTC;
-import io.github.nishiki001.rttc.content.balloon.Airship;
 import io.github.nishiki001.rttc.content.balloon.BalloonItem;
 import io.github.nishiki001.rttc.content.balloon.EmptyBalloonItem;
 import io.github.nishiki001.rttc.content.balloon.GasBalloonItem;
@@ -20,7 +19,6 @@ import io.github.nishiki001.rttc.content.builder.ExchangerItem;
 import io.github.nishiki001.rttc.content.cannon.SupplyFlareItem;
 import io.github.nishiki001.rttc.content.coffee.CoffeeItem;
 import io.github.nishiki001.rttc.content.coffee.TeaItem;
-import io.github.nishiki001.rttc.content.collider.BlackHoleItem;
 import io.github.nishiki001.rttc.content.drinks.Brew;
 import io.github.nishiki001.rttc.content.drinks.BrewItem;
 import io.github.nishiki001.rttc.content.electric.AccumulatorItem;
@@ -243,7 +241,6 @@ public final class ModItems {
     public static final DeferredItem<Item> BEE_GLUE = ModRegistries.ITEMS.registerSimpleItem("bee_glue");
     public static final DeferredItem<Item> SALTPETRE = ModRegistries.ITEMS.registerSimpleItem("saltpetre");
     public static final DeferredItem<Item> SULPHUR = ModRegistries.ITEMS.registerSimpleItem("sulphur");
-    public static final DeferredItem<Item> SALT = ModRegistries.ITEMS.registerSimpleItem("salt");
     public static final DeferredItem<BlockItem> SULPHUR_ORE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SULPHUR_ORE);
     public static final DeferredItem<PollenItem> POLLEN = ModRegistries.ITEMS.registerItem("pollen", PollenItem::new);
     /** Those of meadow bees are vanilla's. */
@@ -472,7 +469,7 @@ public final class ModItems {
     public static final List<DeferredItem<BlockItem>> ELECTRIC = Stream.of(ModBlocks.DYNAMO, ModBlocks.COBALT_DYNAMO, ModBlocks.NEODYMIUM_DYNAMO, ModBlocks.SOLAR_PANEL, ModBlocks.INVERTER, ModBlocks.LAMP, ModBlocks.MACERATOR, ModBlocks.ELECTRIC_FURNACE, ModBlocks.PLATE_PRESS, ModBlocks.ELECTROLYZER, ModBlocks.AIR_COMPRESSOR, ModBlocks.CRYOSTAT, ModBlocks.BATTERY_BANK, ModBlocks.BANK_TERMINAL, ModBlocks.SODIUM_CELL, ModBlocks.LITHIUM_CELL, ModBlocks.NIOBIUM_CELL, ModBlocks.RECYCLER, ModBlocks.MATTER_FABRICATOR,
                     ModBlocks.CHARGING_PAD,
                     ModBlocks.SWITCH, ModBlocks.ELECTRICITY_METER, ModBlocks.TRANSFORMER, ModBlocks.LINE_TRANSFORMER, ModBlocks.WINDING, ModBlocks.GOLD_WINDING, ModBlocks.SUPERCONDUCTING_WINDING, ModBlocks.POWER_TERMINAL, ModBlocks.ALTERNATOR, ModBlocks.TESLA_COIL, ModBlocks.SENTRY_GUN, ModBlocks.SEARCHLIGHT, ModBlocks.MOTOR,
-                    ModBlocks.QUARRY, ModBlocks.FILLER, ModBlocks.BUILDER, ModBlocks.LANDMARK, ModBlocks.TELEPORTER, ModBlocks.PROJECTOR, ModBlocks.DISTILLATION_TOWER, ModBlocks.MIXING_TANK, ModBlocks.REFINERY, ModBlocks.DIESEL_ENGINE, ModBlocks.STEAM_TURBINE, ModBlocks.WIND_TURBINE, ModBlocks.COOLING_TOWER, ModBlocks.WATER_TURBINE, ModBlocks.REACTOR_CASING, ModBlocks.REACTOR, ModBlocks.URANIUM_ORE, ModBlocks.DEEPSLATE_URANIUM_ORE)
+                    ModBlocks.QUARRY, ModBlocks.FILLER, ModBlocks.BUILDER, ModBlocks.LANDMARK, ModBlocks.PROJECTOR, ModBlocks.DISTILLATION_TOWER, ModBlocks.MIXING_TANK, ModBlocks.REFINERY, ModBlocks.DIESEL_ENGINE, ModBlocks.STEAM_TURBINE, ModBlocks.WIND_TURBINE, ModBlocks.COOLING_TOWER, ModBlocks.WATER_TURBINE, ModBlocks.REACTOR_CASING, ModBlocks.REACTOR, ModBlocks.URANIUM_ORE, ModBlocks.DEEPSLATE_URANIUM_ORE)
             .map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
     public static final DeferredItem<BlockItem> CULTIVATOR = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.CULTIVATOR);
     /** What its tower is made of. */
@@ -512,10 +509,7 @@ public final class ModItems {
 
     public static final DeferredItem<WeatherRocketItem> SUNSHINE_ROCKET = ModRegistries.ITEMS.registerItem("sunshine_rocket", p -> new WeatherRocketItem(p, false));
     public static final DeferredItem<SatelliteItem> LASER_SATELLITE = ModRegistries.ITEMS.registerItem("laser_satellite", SatelliteItem::new);
-    /** For the {@link ModBlocks#RADIO_TELESCOPE}. */
-    public static final DeferredItem<Item> GOLDEN_RECORD = ModRegistries.ITEMS.registerSimpleItem("golden_record", new Item.Properties().stacksTo(16));
     public static final DeferredItem<TargetMarkerItem> TARGET_MARKER = ModRegistries.ITEMS.registerItem("target_marker", TargetMarkerItem::new);
-    public static final DeferredItem<BlackHoleItem> BLACK_HOLE = ModRegistries.ITEMS.registerItem("black_hole", BlackHoleItem::new, new Item.Properties().stacksTo(16).rarity(Rarity.EPIC));
     public static final DeferredItem<WeatherRocketItem> STORM_ROCKET = ModRegistries.ITEMS.registerItem("storm_rocket", p -> new WeatherRocketItem(p, true));
     public static final DeferredItem<BlockItem> GARLAND_HOOK = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.GARLAND_HOOK);
     public static final DeferredItem<BlockItem> FOUNTAIN_JET = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.FOUNTAIN_JET, DyedBlock.item());
@@ -556,7 +550,6 @@ public final class ModItems {
     public static final DeferredItem<VehicleItem<BumperCar>> BUMPER_CAR = ModRegistries.ITEMS.registerItem("bumper_car", p -> new VehicleItem<>(ModEntities.BUMPER_CAR, ClipContext.Fluid.NONE, p));
     public static final DeferredItem<SkatesItem> SKATES = ModRegistries.ITEMS.registerItem("skates", SkatesItem::new);
     public static final DeferredItem<SnowballGunItem> SNOWBALL_GUN = ModRegistries.ITEMS.registerItem("snowball_gun", SnowballGunItem::new);
-    public static final DeferredItem<VehicleItem<Airship>> AIRSHIP = ModRegistries.ITEMS.registerItem("airship", p -> new VehicleItem<>(ModEntities.AIRSHIP, ClipContext.Fluid.NONE, p));
     public static final DeferredItem<EmptyBalloonItem> EMPTY_BALLOON = ModRegistries.ITEMS.registerItem("empty_balloon", EmptyBalloonItem::new);
     public static final DeferredItem<GasBalloonItem> BALLOON = ModRegistries.ITEMS.registerItem("balloon", GasBalloonItem::new);
     public static final DeferredItem<KiteItem> KITE = ModRegistries.ITEMS.registerItem("kite", p -> new KiteItem(p.stacksTo(1)));
@@ -623,7 +616,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> LOADING_STATION = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.LOADING_STATION);
     public static final DeferredItem<BlockItem> WATER_TOWER = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.WATER_TOWER);
     /** The controller first. */
-    public static final List<DeferredItem<BlockItem>> FUSION = Stream.of(ModBlocks.FUSION_REACTOR, ModBlocks.TITANIUM_SHELL, ModBlocks.FUSION_COIL, ModBlocks.ARC_FURNACE, ModBlocks.PARTICLE_COLLIDER, ModBlocks.RADIO_TELESCOPE, ModBlocks.ELECTROLYSIS_HALL, ModBlocks.INDUCTION_SPIRE, ModBlocks.ATMOSPHERE_SPIRE, ModBlocks.LEACHING_PLANT, ModBlocks.CRYSTAL_VAT, ModBlocks.CORE_LASER, ModBlocks.LASER_LENS, ModBlocks.SPACE_ELEVATOR, ModBlocks.ORBITAL_DOCK, ModBlocks.WARP_GATE, ModBlocks.SUPPLY_CANNON).map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
+    public static final List<DeferredItem<BlockItem>> FUSION = Stream.of(ModBlocks.FUSION_REACTOR, ModBlocks.TITANIUM_SHELL, ModBlocks.FUSION_COIL, ModBlocks.ARC_FURNACE, ModBlocks.PARTICLE_COLLIDER, ModBlocks.ELECTROLYSIS_HALL, ModBlocks.INDUCTION_SPIRE, ModBlocks.ATMOSPHERE_SPIRE, ModBlocks.LEACHING_PLANT, ModBlocks.CRYSTAL_VAT, ModBlocks.CORE_LASER, ModBlocks.LASER_LENS, ModBlocks.SPACE_ELEVATOR, ModBlocks.ORBITAL_DOCK, ModBlocks.WARP_GATE, ModBlocks.SUPPLY_CANNON).map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
     public static final DeferredItem<SupplyFlareItem> SUPPLY_FLARE = ModRegistries.ITEMS.register("supply_flare", () -> new SupplyFlareItem(ModBlocks.SUPPLY_POD.get(), new Item.Properties().stacksTo(16)));
     /** Seed press, fermenter, bio refinery and the generator that burns what they make. */
     public static final List<DeferredItem<BlockItem>> BIOFUEL = Stream.of(ModBlocks.SEED_PRESS, ModBlocks.FERMENTER, ModBlocks.BIO_REFINERY, ModBlocks.COMBUSTION_GENERATOR)
@@ -686,14 +679,11 @@ public final class ModItems {
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MECHANICAL_HAND));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.FAN));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.WINCH));
-        items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.WEIGHT_DRUM));
-        items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ESCAPEMENT));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BOILER));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SMOKESTACK));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STEAM_HOOD));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SINTER));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.DREDGE));
-        items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SALT_CRUST));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.PEAT));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.DRIED_PEAT));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.LARGE_BOILER));

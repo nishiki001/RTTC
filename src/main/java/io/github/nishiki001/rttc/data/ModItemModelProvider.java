@@ -61,7 +61,7 @@ public class ModItemModelProvider extends ItemModelProvider {
             basicItem(liquid.bucket.get());
         }
         ModBlocks.WOODWORK.forEach(work -> withExistingParent(work.getId().getPath(), mcLoc("block/block")).texture("particle", mcLoc("block/oak_planks"))); // TwoWoodsItemModel shows the rest
-        for (var part : List.of(ModBlocks.WOODWORKING_BENCH, ModBlocks.WATER_TOWER, ModBlocks.STORE_DESK, ModBlocks.STORAGE_INTERFACE, ModBlocks.QUANTUM_STORAGE, ModBlocks.STORAGE_UNIT, ModBlocks.EXPORT_PORT, ModBlocks.CRAFTING_PORT, ModBlocks.EXPORT_DEPOT, ModBlocks.CORE_LASER, ModBlocks.WARP_GATE, ModBlocks.ARC_FURNACE, ModBlocks.PARTICLE_COLLIDER, ModBlocks.RADIO_TELESCOPE, ModBlocks.ELECTROLYSIS_HALL, ModBlocks.INDUCTION_SPIRE, ModBlocks.ATMOSPHERE_SPIRE, ModBlocks.LEACHING_PLANT, ModBlocks.CRYSTAL_VAT, ModBlocks.SPACE_ELEVATOR, ModBlocks.ORBITAL_DOCK, ModBlocks.SUPPLY_CANNON, ModBlocks.LASER_LENS, ModBlocks.GRAND_APIARY, ModBlocks.LOADING_STATION, ModBlocks.FUSION_REACTOR, ModBlocks.TITANIUM_SHELL, ModBlocks.FUSION_COIL)) {
+        for (var part : List.of(ModBlocks.WOODWORKING_BENCH, ModBlocks.WATER_TOWER, ModBlocks.STORE_DESK, ModBlocks.STORAGE_INTERFACE, ModBlocks.QUANTUM_STORAGE, ModBlocks.STORAGE_UNIT, ModBlocks.EXPORT_PORT, ModBlocks.CRAFTING_PORT, ModBlocks.EXPORT_DEPOT, ModBlocks.CORE_LASER, ModBlocks.WARP_GATE, ModBlocks.ARC_FURNACE, ModBlocks.PARTICLE_COLLIDER, ModBlocks.ELECTROLYSIS_HALL, ModBlocks.INDUCTION_SPIRE, ModBlocks.ATMOSPHERE_SPIRE, ModBlocks.LEACHING_PLANT, ModBlocks.CRYSTAL_VAT, ModBlocks.SPACE_ELEVATOR, ModBlocks.ORBITAL_DOCK, ModBlocks.SUPPLY_CANNON, ModBlocks.LASER_LENS, ModBlocks.GRAND_APIARY, ModBlocks.LOADING_STATION, ModBlocks.FUSION_REACTOR, ModBlocks.TITANIUM_SHELL, ModBlocks.FUSION_COIL)) {
             simpleBlockItem(part.get());
         }
         for (var machine : List.of(ModBlocks.SEED_PRESS, ModBlocks.FERMENTER, ModBlocks.BIO_REFINERY, ModBlocks.COMBUSTION_GENERATOR)) {
@@ -349,7 +349,6 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.BEE_GLUE.get());
         basicItem(ModItems.SALTPETRE.get());
         basicItem(ModItems.SULPHUR.get());
-        basicItem(ModItems.SALT.get());
         withExistingParent("sulphur_ore", modLoc("block/sulphur_ore"));
         basicItem(ModItems.POLLEN.get());
         simpleBlockItem(ModBlocks.BEEHOUSE.get());
@@ -368,7 +367,6 @@ public class ModItemModelProvider extends ItemModelProvider {
         ModItems.REDSTONE_CABLES.forEach(cable -> withExistingParent(cable.getId().getPath(), modLoc("block/redstone_cable_item")));
         withExistingParent("logic_plate", modLoc("block/logic_plate_and"));
         basicItem(ModItems.HOT_AIR_BALLOON.get());
-        basicItem(ModItems.AIRSHIP.get());
         basicItem(ModItems.EMPTY_BALLOON.get());
         basicItem(ModItems.KITE.get()).texture("layer1", modLoc("item/kite_frame"));
         basicItem(ModItems.BALLOON.get()).texture("layer1", modLoc("item/balloon_string"));
@@ -398,10 +396,8 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.SCRAP.get());
         basicItem(ModItems.SCRAP_BOX.get());
         basicItem(ModItems.SUNSHINE_ROCKET.get());
-        basicItem(ModItems.BLACK_HOLE.get());
         basicItem(ModItems.STORM_ROCKET.get());
         basicItem(ModItems.LASER_SATELLITE.get());
-        basicItem(ModItems.GOLDEN_RECORD.get());
         handheldItem(ModItems.TARGET_MARKER.get());
         simpleBlockItem(ModBlocks.ZIP_POST.get());
         simpleBlockItem(ModBlocks.CABLE_CAR_STATION.get());

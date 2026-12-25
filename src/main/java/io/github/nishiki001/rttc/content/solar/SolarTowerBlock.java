@@ -79,7 +79,6 @@ public class SolarTowerBlock extends FacingElectricBlock implements MultiblockCo
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
         if (!state.is(newState.getBlock()) && level instanceof ServerLevel server && level.getBlockEntity(pos) instanceof SolarTowerBlockEntity tower) {
             tower.letGo(server);
-            popResource(level, pos, tower.salt.takeAll());
         }
         super.onRemove(state, level, pos, newState, movedByPiston);
     }

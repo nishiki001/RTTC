@@ -112,6 +112,7 @@ public final class PanelTests {
         menu.clicked(AgitatedVatBlockEntity.HIDES, 0, ClickType.QUICK_MOVE, player);
         h.assertTrue(player.getInventory().countItem(Items.ROTTEN_FLESH) == 2, "and now they come out");
         player.discard();
+        h.getLevel().getServer().getPlayerList().remove(player);
         h.succeed();
     }
 

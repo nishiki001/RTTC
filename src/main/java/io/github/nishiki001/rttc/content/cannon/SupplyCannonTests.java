@@ -147,6 +147,7 @@ public final class SupplyCannonTests {
             h.setBlock(GROUND, Blocks.AIR);
             BlockPos.betweenClosed(AT.offset(-2, 0, 0), AT.offset(2, SupplyCannonBlock.MUZZLE, 4)).forEach(pos -> h.setBlock(pos, Blocks.AIR));
             player.discard();
+            h.getLevel().getServer().getPlayerList().remove(player);
         }).thenSucceed();
     }
 

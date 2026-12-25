@@ -1,10 +1,8 @@
 package io.github.nishiki001.rttc.registry;
 
-import io.github.nishiki001.rttc.content.collider.BlackHole;
 import io.github.nishiki001.rttc.content.rail.SnowPlough;
 import io.github.nishiki001.rttc.content.rail.Handcar;
 import io.github.nishiki001.rttc.content.slide.SlideRide;
-import io.github.nishiki001.rttc.content.balloon.Airship;
 import io.github.nishiki001.rttc.content.balloon.GasBalloon;
 import io.github.nishiki001.rttc.content.balloon.HotAirBalloon;
 import io.github.nishiki001.rttc.content.balloon.Kite;
@@ -33,7 +31,6 @@ import io.github.nishiki001.rttc.content.road.RoadCar;
 import io.github.nishiki001.rttc.content.road.Trailer;
 import io.github.nishiki001.rttc.content.satellite.SatelliteBeam;
 import io.github.nishiki001.rttc.content.satellite.SatelliteRocket;
-import io.github.nishiki001.rttc.content.saucer.Saucer;
 import io.github.nishiki001.rttc.content.snow.Sledge;
 import io.github.nishiki001.rttc.content.tube.TubeRide;
 import io.github.nishiki001.rttc.content.weather.WeatherRocket;
@@ -71,8 +68,6 @@ public final class ModEntities {
             () -> EntityType.Builder.<Kite>of(Kite::new, MobCategory.MISC).sized(Kite.SIZE, Kite.SIZE).noSave().noSummon().fireImmune().clientTrackingRange(6).updateInterval(1).build("kite"));
     public static final DeferredHolder<EntityType<?>, EntityType<GasBalloon>> BALLOON = ModRegistries.ENTITY_TYPES.register("balloon",
             () -> EntityType.Builder.<GasBalloon>of(GasBalloon::new, MobCategory.MISC).sized(GasBalloon.WIDTH, GasBalloon.HEIGHT).clientTrackingRange(6).updateInterval(1).build("balloon"));
-    public static final DeferredHolder<EntityType<?>, EntityType<Airship>> AIRSHIP = ModRegistries.ENTITY_TYPES.register("airship",
-            () -> EntityType.Builder.<Airship>of(Airship::new, MobCategory.MISC).sized(Airship.WIDTH, Airship.HEIGHT).clientTrackingRange(12).build("airship"));
     public static final DeferredHolder<EntityType<?>, EntityType<HotAirBalloon>> HOT_AIR_BALLOON = ModRegistries.ENTITY_TYPES.register("hot_air_balloon",
             () -> EntityType.Builder.<HotAirBalloon>of(HotAirBalloon::new, MobCategory.MISC).sized(HotAirBalloon.WIDTH, HotAirBalloon.HEIGHT).clientTrackingRange(10).build("hot_air_balloon"));
 
@@ -90,14 +85,10 @@ public final class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<Steamboat>> STEAMBOAT = ModRegistries.ENTITY_TYPES.register("steamboat",
             () -> EntityType.Builder.<Steamboat>of(Steamboat::new, MobCategory.MISC).sized(Steamboat.WIDTH, Steamboat.HEIGHT).clientTrackingRange(10).build("steamboat"));
 
-    public static final DeferredHolder<EntityType<?>, EntityType<BlackHole>> BLACK_HOLE = ModRegistries.ENTITY_TYPES.register("black_hole",
-            () -> EntityType.Builder.<BlackHole>of(BlackHole::new, MobCategory.MISC).sized(0.25F, 0.25F).fireImmune().clientTrackingRange(8).updateInterval(5).build("black_hole"));
     public static final DeferredHolder<EntityType<?>, EntityType<SatelliteRocket>> SATELLITE_ROCKET = ModRegistries.ENTITY_TYPES.register("satellite_rocket",
             () -> EntityType.Builder.<SatelliteRocket>of(SatelliteRocket::new, MobCategory.MISC).sized(0.25F, 0.25F).fireImmune().clientTrackingRange(10).updateInterval(5).build("satellite_rocket"));
     public static final DeferredHolder<EntityType<?>, EntityType<SatelliteBeam>> SATELLITE_BEAM = ModRegistries.ENTITY_TYPES.register("satellite_beam",
             () -> EntityType.Builder.<SatelliteBeam>of(SatelliteBeam::new, MobCategory.MISC).sized(0.5F, 0.5F).noSave().noSummon().fireImmune().clientTrackingRange(32).updateInterval(20).build("satellite_beam"));
-    public static final DeferredHolder<EntityType<?>, EntityType<Saucer>> SAUCER = ModRegistries.ENTITY_TYPES.register("saucer",
-            () -> EntityType.Builder.<Saucer>of(Saucer::new, MobCategory.MISC).sized(Saucer.WIDTH, Saucer.HEIGHT).fireImmune().clientTrackingRange(16).updateInterval(20).build("saucer"));
     public static final DeferredHolder<EntityType<?>, EntityType<WeatherRocket>> WEATHER_ROCKET = ModRegistries.ENTITY_TYPES.register("weather_rocket",
             () -> EntityType.Builder.<WeatherRocket>of(WeatherRocket::new, MobCategory.MISC).sized(0.25F, 0.25F).fireImmune().clientTrackingRange(10).updateInterval(5).build("weather_rocket"));
 

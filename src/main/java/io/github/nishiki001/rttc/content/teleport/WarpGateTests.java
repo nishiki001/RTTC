@@ -3,8 +3,10 @@ package io.github.nishiki001.rttc.content.teleport;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.road.RoadCar;
 import io.github.nishiki001.rttc.content.road.Trailer;
+import io.github.nishiki001.rttc.electric.EnergyItem;
 import io.github.nishiki001.rttc.machine.VehicleItem;
 import io.github.nishiki001.rttc.registry.ModBlocks;
+import io.github.nishiki001.rttc.registry.ModDataComponents;
 import io.github.nishiki001.rttc.registry.ModEntities;
 import io.github.nishiki001.rttc.registry.ModItems;
 import java.util.List;
@@ -25,6 +27,8 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -175,5 +179,37 @@ public final class WarpGateTests {
                 });
             });
         });
+    }
+
+    @GameTest(template = "empty", batch = "recall_device")
+    public static void recallDeviceBringsHome(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        BlockPos a = h.absolutePos(BlockPos.ZERO).offset(0, 0, 9600).atY(60), shell = a.below();
+        WarpGateBlockEntity gate = gate(level, a, Direction.NORTH);
+        GlobalPos home = GlobalPos.of(level.dimension(), a);
+        ServerPlayer player = h.makeMockServerPlayerInLevel();
+        player.setGameMode(GameType.SURVIVAL);
+        Vec3 far = h.absoluteVec(new Vec3(4, 2, 4));
+        player.teleportTo(far.x, far.y, far.z);
+        ItemStack device = ModItems.RECALL_DEVICE.toStack();
+        player.setItemInHand(InteractionHand.MAIN_HAND, device);
+        device.use(level, player, InteractionHand.MAIN_HAND);
+        h.assertFalse(player.isUsingItem(), "not before it knows where to");
+        player.gameMode.useItemOn(player, level, device, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(a), Direction.NORTH, a, false));
+        h.assertTrue(home.equals(device.get(ModDataComponents.LINK)), "should be linked, and not open the gate's screen");
+        device.use(level, player, InteractionHand.MAIN_HAND);
+        h.assertFalse(player.isUsingItem(), "not without power");
+        EnergyItem.full(device);
+        device.use(level, player, InteractionHand.MAIN_HAND);
+        h.assertTrue(player.isUsingItem(), "should work now");
+        player.stopUsingItem();
+        BlockState whole = level.getBlockState(shell);
+        level.setBlock(shell, Blocks.AIR.defaultBlockState(), QUIET);
+        h.assertTrue("message.rttc.warp_gate.blocked".equals(RecallDeviceItem.go(player, home)) && player.position().closerThan(far, 1), "not to a broken ring");
+        level.setBlock(shell, whole, QUIET);
+        h.assertTrue(RecallDeviceItem.go(player, home) == null && ahead(gate, player) > 1 && player.position().closerThan(middle(gate), 3), "home, is at " + player.position());
+        remove(level, a);
+        h.assertTrue("message.rttc.linking_tool.gone".equals(RecallDeviceItem.go(player, home)), "gone");
+        done(h, player);
     }
 }

@@ -30,7 +30,7 @@ Every step can be reached from the one before it.
 8. The Nether, for **fire bricks**. The [blast furnace](Coke-and-Steel.md#blast-furnace): steel.
 9. The [beam engine](Steam.md#beam-engine) on steel shafts.
 10. A [dynamo](Electricity.md) and copper cables, an Electric Furnace, a Macerator, a Plate Press.
-11. The **alternator** and [1000 volts](Electricity.md#1000-volts): a quarry, a teleporter, a Tesla Coil.
+11. The **alternator** and [1000 volts](Electricity.md#1000-volts): a quarry, a force field, a Tesla Coil.
 12. **Fuel**: [kerosene](Oil.md) from a well, or [ethanol](Biofuel.md) from a field, and a [refinery](Oil.md#refinery) that makes rocket fuel of it.
 13. **Uranium** and the [reactor](Nuclear.md) with its steam turbines.
 14. [To the Moon](Moon.md), and home with Moon Dust.

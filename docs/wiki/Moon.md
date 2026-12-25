@@ -104,7 +104,7 @@ It has two ends. The **Space Elevator** at home is a tower 11 blocks wide and 22
 | | | |
 |---|---|---|
 | Titanium Shell | Niobium-Tin Coil | Titanium Shell |
-| Circuit | Teleporter | Circuit |
+| Circuit | Electric Motor | Circuit |
 | Titanium Shell | Niobium-Tin Coil | Titanium Shell |
 
 The **Orbital Dock** stands on the Moon, on Mars or in the asteroid belt. It is smaller and needs no power of its own:
@@ -122,7 +122,7 @@ The **Orbital Dock** stands on the Moon, on Mars or in the asteroid belt. It is 
 ![A dock high above the Moon](images/orbital_dock.png)
 
 1. **Build both.** Their JEI pages show every layer. Nothing may be above the coil in their middle, all the way up to the sky.
-2. **Link them** with a [Linking Tool](Electricity.md#teleporter): right-click one, fly to the other, right-click that. Each tower has one dock.
+2. **Link them** with a [Linking Tool](Electricity.md#linking-tool): right-click one, fly to the other, right-click that. Each tower has one dock.
 3. **Power** goes into the tower through [Bank Terminals](Lightning.md#bank-terminal) in place of casings in the edge of its floor. Superconducting cable carries the most.
 4. Press **Open Tunnel**.
 5. **Items** go in at the Item Hatch on the left and come out at the one on the right, at both ends, by [pipe](Pipes.md) or by hand in the screen.
@@ -255,7 +255,7 @@ A Moon Crystal with Glass on its four sides makes 4. As bright as glowstone, wit
 | Circuit | Linking Tool | Circuit |
 | Steel Plate | Battery | Steel Plate |
 
-**Brings you to a [teleporter](Electricity.md#teleporter), from anywhere**, also from the Moon. Right-click the teleporter with it once, charge it like any electric tool, then hold right-click for 2 seconds. It costs 50 kJ and 50 J for each block of the way, at most 500 kJ, which is also the price from another dimension. It holds 1 MJ. The teleporter needs no power for that and may be linked to another one.
+**Brings you to a [Warp Gate](Warp-Gate.md), from anywhere**, also from the Moon. Right-click the Warp Gate block with it once, charge it like any electric tool, then hold right-click for 2 seconds. It costs 50 kJ and 50 J for each block of the way, at most 500 kJ, which is also the price from another dimension. It holds 1 MJ. One gate is enough for that. It needs no power and no link to a second one, but it has to be whole.
 
 ## What It Brings
 

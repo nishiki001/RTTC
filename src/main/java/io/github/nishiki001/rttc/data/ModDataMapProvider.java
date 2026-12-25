@@ -18,7 +18,6 @@ import net.neoforged.neoforge.registries.datamaps.builtin.FurnaceFuel;
 import net.neoforged.neoforge.registries.datamaps.builtin.NeoForgeDataMaps;
 import io.github.nishiki001.rttc.content.monster.MonsterBait;
 import io.github.nishiki001.rttc.content.thermal.Warmth;
-import io.github.nishiki001.rttc.content.weight.Heaviness;
 import java.util.Map;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Items;
@@ -131,11 +130,6 @@ public class ModDataMapProvider extends DataMapProvider {
                 .add(Items.PACKED_ICE.builtInRegistryHolder(), new Melting(Fluids.WATER, 9 * FluidType.BUCKET_VOLUME, 9 * MelterBlockEntity.ICE_SECONDS), false)
                 .add(Tags.Items.STONES, lava, false).add(Tags.Items.COBBLESTONES, lava, false).add(Items.OBSIDIAN.builtInRegistryHolder(), lava, false)
                 .add(Items.NETHERRACK.builtInRegistryHolder(), lava, false).add(ModItems.MOON_ROCK, lava, false);
-        builder(Heaviness.MAP)
-                .add(Tags.Items.STONES, new Heaviness(1), false).add(Tags.Items.COBBLESTONES, new Heaviness(1), false).add(Items.STONE_BRICKS.builtInRegistryHolder(), new Heaviness(1), false)
-                .add(Tags.Items.END_STONES, new Heaviness(1), false).add(Tags.Items.NETHERRACKS, new Heaviness(1), false).add(Tags.Items.OBSIDIANS, new Heaviness(2), false)
-                .add(Tags.Items.STORAGE_BLOCKS_IRON, new Heaviness(3), false).add(Tags.Items.STORAGE_BLOCKS_COPPER, new Heaviness(3), false).add(ModBlocks.STEEL_BLOCK.asItem().builtInRegistryHolder(), new Heaviness(3), false)
-                .add(Tags.Items.STORAGE_BLOCKS_GOLD, new Heaviness(7), false);
         builder(CrystalGrowth.MAP)
                 .add(Tags.Items.GEMS_QUARTZ, new CrystalGrowth(128, 1_000_000, 0xF0E8DE), false).add(Tags.Items.GEMS_AMETHYST, new CrystalGrowth(64, 1_000_000, 0xB07AE0), false)
                 .add(ModItems.MOON_CRYSTAL, new CrystalGrowth(12, 4_000_000, 0x8CD0F0), false);

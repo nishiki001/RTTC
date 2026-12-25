@@ -72,6 +72,7 @@ public class StasisTests {
             h.assertTrue(out.size() == 2, "both: " + out.size());
             out.forEach(v -> h.assertTrue(v.getOffers().size() == offers && v.getVillagerData().getLevel() == 3 && v.getName().getString().equals("Anna"), "the same trades and name"));
             player.discard();
+            h.getLevel().getServer().getPlayerList().remove(player);
             h.succeed();
         });
     }
@@ -102,6 +103,8 @@ public class StasisTests {
         h.assertFalse(capsule.canFitInsideContainerItems(), "not into a shulker box");
         player.discard();
         other.discard();
+        h.getLevel().getServer().getPlayerList().remove(player);
+        h.getLevel().getServer().getPlayerList().remove(other);
         h.succeed();
     }
 }

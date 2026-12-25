@@ -43,7 +43,6 @@
     "rttc:filler",
     "rttc:builder",
     "rttc:diesel_engine",
-    "rttc:teleporter",
     "rttc:world_anchor",
     "rttc:block_breaker",
     "rttc:block_placer",

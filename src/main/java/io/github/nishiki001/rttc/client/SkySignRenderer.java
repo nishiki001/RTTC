@@ -19,9 +19,10 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 
-/** The hull of the {@link AirshipRenderer airship}, larger, with glowing letters on both sides. It sways a little in the wind. */
+/** A small airship out of two equal halves with fins on the back one, and glowing letters on both sides. It sways a little in the wind. */
 final class SkySignRenderer extends MovingPartRenderer<SkySignBlockEntity> {
-    static final ModelResourceLocation ROPE = ModelResourceLocation.standalone(RTTC.id("block/sky_sign_rope"));
+    static final ModelResourceLocation ROPE = ModelResourceLocation.standalone(RTTC.id("block/sky_sign_rope")), HULL = ModelResourceLocation.standalone(RTTC.id("block/sky_sign_hull")),
+            FINS = ModelResourceLocation.standalone(RTTC.id("block/sky_sign_fins"));
     private static final int DISTANCE = 256, LETTER_HEIGHT = 8;
     /** Of the hull, whose halves are 3 blocks long and have a radius of 22 pixels without it. */
     private static final float SCALE = 2.6F, HALF = 1.5F * SCALE, RADIUS = 22 / 16F * SCALE;
@@ -60,9 +61,9 @@ final class SkySignRenderer extends MovingPartRenderer<SkySignBlockEntity> {
             pose.mulPose(Axis.YP.rotationDegrees(half * 180));
             pose.translate(0, 0, -HALF);
             pose.scale(SCALE, SCALE, SCALE);
-            draw(AirshipRenderer.HULL, sign.colour().getTextureDiffuseColor(), pose, buffers, bright, overlay);
+            draw(HULL, sign.colour().getTextureDiffuseColor(), pose, buffers, bright, overlay);
             if (half == 1) {
-                draw(AirshipRenderer.FINS, sign.colour().getTextureDiffuseColor(), pose, buffers, bright, overlay);
+                draw(FINS, sign.colour().getTextureDiffuseColor(), pose, buffers, bright, overlay);
             }
             pose.popPose();
         }

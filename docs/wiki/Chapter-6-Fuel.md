@@ -1,6 +1,6 @@
 # 6. Oil, or a Field
 
-**The goal: fuel.** It starts engines at once, it drives cars, trains and an airship, and without it no rocket ever leaves the ground.
+**The goal: fuel.** It starts engines at once, it drives cars and trains, and without it no rocket ever leaves the ground.
 
 <!-- goals: oil distillation_tower seed_press fermenter biodiesel refinery diesel_engine -->
 
@@ -40,7 +40,7 @@ For a rocket you only need the fermenter: one makes 32 buckets of ethanol in 11 
 
 - A **[Combustion Generator](Biofuel.md#combustion-generator)**: one block, 2 kW, whatever you put in.
 - The **[Diesel Engine](Oil.md#diesel-engine)**: as strong as a beam engine, but it starts at once and stops by itself when nobody needs it. The best reserve there is.
-- A **[road car](Roads.md)**, a **[diesel locomotive](Trains.md#diesel-locomotive)** and an **[airship](Balloon.md#airship)** for four.
+- A **[road car](Roads.md)** and a **[diesel locomotive](Trains.md#diesel-locomotive)**.
 
 ## 3. Rocket fuel
 

@@ -371,15 +371,9 @@ redstone signal turns it off. On top of the Tesla Coil go 2 Copper Windings and 
 
 A Torch and a Lapis Lazuli. Three of them in an L tell a [Quarry](#quarry), a [Filler](#filler) or a [Blueprint](#blueprint-and-builder) where to work.
 
-### Teleporter
+### Linking Tool
 
-**Stand on it, and after a moment you are at the other one.** Link two of them with a **Linking Tool**: right-click the first, then the second. They always lead to each other, also in another dimension.
-
-- A jump takes **50 kJ, and 5 kJ more for every 100 blocks**, but never more than 500 kJ. To another dimension it is always 500 kJ. Only the one you leave from pays.
-- It takes 1000 V and charges with up to 50 kW, so the longest jump needs 10 seconds. It is lit when it has enough. Right-click it to see where it leads.
-- Every player, animal and item on it goes along for the same price. With a redstone signal it also sends animals and items without you.
-- Much later a [Warp Gate](Warp-Gate.md) takes you with your car, and without a countdown.
-- Get off your horse or out of the boat first. Step off before you want to go back. The other one needs two free blocks above it.
+An Ender Pearl at the top right and a Circuit at the bottom left. **Right-click two things that belong together, one after the other:** a [relay](#relay) and its machine, a [crafting port](Crates.md#quantum-storage-device) and its workbench, a [space elevator](Moon.md#space-elevator) and its dock, or two [Warp Gates](Warp-Gate.md).
 
 ### Relay
 
@@ -391,7 +385,7 @@ A Torch and a Lapis Lazuli. Three of them in an L tell a [Quarry](#quarry), a [F
 
 ![A hopper fills a chest through one relay, a battery feeds a melter through the other](images/relay.png)
 
-Makes 2. **A machine's six sides once more, up to 16 blocks away.** For when a machine has no side left, or no room for pipes around it. Right-click the relay with a [Linking Tool](#teleporter), then the machine, chest or tank.
+Makes 2. **A machine's six sides once more, up to 16 blocks away.** For when a machine has no side left, or no room for pipes around it. Right-click the relay with a [Linking Tool](#linking-tool), then the machine, chest or tank.
 
 - What you connect to a side of the relay is connected to the **same side** of the machine: what goes into its top goes in at the top. Pipes, cables, belts and hoppers don't notice the difference.
 - **Generators and batteries** work through it too, so a cable can begin at a relay.

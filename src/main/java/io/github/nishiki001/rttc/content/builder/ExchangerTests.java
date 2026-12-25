@@ -65,6 +65,7 @@ public class ExchangerTests {
         h.assertTrue(EnergyItem.energy(tool) == 7 * ExchangerItem.JOULES, "and paid for");
         h.assertBlockPresent(ModBlocks.TANKS.get(TankMaterial.GLASS).get(), LOW.above());
         player.discard();
+        h.getLevel().getServer().getPlayerList().remove(player);
         h.succeed();
     }
 
@@ -82,6 +83,7 @@ public class ExchangerTests {
         h.assertTrue(use(h, player, LOW, false) && h.getBlockState(LOW) == Blocks.BRICK_STAIRS.withPropertiesOf(stairs), "the same way round");
         h.assertFalse(use(h, player, LOW.east(2), false), "bedrock");
         player.discard();
+        h.getLevel().getServer().getPlayerList().remove(player);
         h.succeed();
     }
 }

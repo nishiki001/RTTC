@@ -128,7 +128,7 @@ It is 18 blocks high: a foot of Machine Casings, a hollow shaft of light gray or
 2. Put up Heliostats, **4 to 32 blocks away** from the tower. They find it by themselves within some seconds and turn with the sun. Each must see the sky and the top of the tower. One that lies flat does nothing: right-click it.
 3. Each makes **25 mB of steam a second** in full sun, less in the morning, in the evening and in the rain. The tower takes up to **128**: that is 3200 mB, two [steam turbines](#steam-turbine).
 
-**At night it goes on, with salt.** What the tower doesn't need by day it keeps as heat: a minute of full sun by itself, and **five with 64 [Salt](Lightning.md#salt-flats)** in the slot on its screen. The salt is never used up. So a full field runs **two turbines by day, or, with salt, one day and night**.
+**At night it goes on.** What the tower doesn't need by day it keeps as heat, up to 5 minutes of full sun. So a full field runs **two turbines by day, or one day and night**.
 
 Aluminium comes from [bauxite](Electricity.md#aluminium).
 
