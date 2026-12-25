@@ -105,7 +105,10 @@ public final class HorseMillTests {
             h.useBlock(AT, player);
             h.assertTrue(mill.supply() == HorseMillBlockEntity.WEAK, "back again");
             cow[0].discard();
-        }).thenWaitUntil(() -> h.assertItemEntityCountIs(Items.LEAD, AT, 3, 2)).thenExecute(() -> h.assertTrue(mill.supply() == 0, "nobody there")).thenSucceed();
+        }).thenWaitUntil(() -> {
+            h.assertTrue(mill.supply() == 0, "it hasn't noticed that nobody is there");
+            h.assertItemEntityCountIs(Items.LEAD, AT, 3, 2);
+        }).thenSucceed();
     }
 
     /** Broken with an animal at it: the lead comes out, and the animal is free. */

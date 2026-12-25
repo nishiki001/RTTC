@@ -182,6 +182,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("filler", "accumulator", ModBlocks.FILLER, placed(ModBlocks.FILLER.get()), "Terraforming", "Put down a filler"),
                 task("solar_panel", "accumulator", ModBlocks.SOLAR_PANEL, placed(ModBlocks.SOLAR_PANEL.get()), "Here Comes the Sun", "Put down a solar panel"),
                 task("thermopile", "accumulator", ModItems.THERMOPILE, placed(ModBlocks.THERMOPILE.get()), "Running Hot and Cold", "Put down a thermopile"),
+                task("relay", "accumulator", ModItems.RELAY, placed(ModBlocks.RELAY.get()), "Outside the Box", "Put down a relay"),
                 task("chainsaw", "accumulator", ModItems.CHAINSAW, has(ModItems.CHAINSAW), "Timber!", "Make a chainsaw"),
                 task("spring_boots", "accumulator", ModItems.SPRING_BOOTS, has(ModItems.SPRING_BOOTS), "One Giant Leap", "Make spring boots"),
                 goal("jetpack", "accumulator", ModItems.JETPACK, has(ModItems.JETPACK), "Up, Up and Away", "Make a jetpack"),

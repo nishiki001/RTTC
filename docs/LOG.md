@@ -998,3 +998,9 @@ Since Anton asked for machines, biomes, materials and mechanics instead of vehic
 - **Also:** hold wheat behind it, and only the calves come through, or only the cows.
 - **How to get it:** iron bars and redstone torches, early on.
 - **Tried in the game:** three cows and six calves. Left alone for 4 minutes, none went through (they stay together). With wheat in hand on the other side, calves came through and no cow did. Not yet: monsters and items in a real farm, riding through on a horse.
+
+### Relay
+- **What:** has the same six sides as a machine, chest or tank up to 16 blocks away, for pipes, cables, belts and hoppers.
+- **Also:** works for generators and batteries, and sparks show the way to its machine.
+- **How to get it:** ender pearls, circuits and a machine casing make two. The Linking Tool links it.
+- **Tried in the game:** a hopper filled a chest through one relay, and a battery fed a melter through another. Not yet: pipes with liquids, a relay on a big multiblock, crossing into chunks that are not loaded.

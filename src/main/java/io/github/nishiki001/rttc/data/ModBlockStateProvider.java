@@ -77,6 +77,7 @@ import io.github.nishiki001.rttc.content.rail.LevelCrossingBlock;
 import io.github.nishiki001.rttc.content.rail.RoutingRailBlock;
 import io.github.nishiki001.rttc.content.rail.SignalRailBlock;
 import io.github.nishiki001.rttc.content.rail.StraightRailBlock;
+import io.github.nishiki001.rttc.content.relay.RelayBlock;
 import io.github.nishiki001.rttc.content.road.LawnBlock;
 import io.github.nishiki001.rttc.content.road.RoadMarkingBlock;
 import io.github.nishiki001.rttc.content.road.StreetLampBlock;
@@ -508,6 +509,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(ModBlocks.SMOKER_STONE.get());
         simpleBlock(ModBlocks.GAS_SEAM.get());
         simpleBlock(ModBlocks.THERMOPILE.get());
+        ModelFile relay = cubeAll(ModBlocks.RELAY.get()), relayLinked = models().cubeAll("relay_linked", modLoc("block/relay_linked"));
+        getVariantBuilder(ModBlocks.RELAY.get()).forAllStates(state -> ConfiguredModel.builder().modelFile(state.getValue(RelayBlock.LINKED) ? relayLinked : relay).build());
         simpleBlock(ModBlocks.SMOKER_VENT.get(), models().cubeBottomTop("smoker_vent", modLoc("block/smoker_stone"), modLoc("block/smoker_stone"), modLoc("block/smoker_vent")));
         simpleBlock(ModBlocks.SALT_CRUST.get());
         simpleBlock(ModBlocks.PEAT.get());

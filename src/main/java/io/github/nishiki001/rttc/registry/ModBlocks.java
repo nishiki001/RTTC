@@ -243,6 +243,7 @@ import io.github.nishiki001.rttc.content.rail.ChainLiftRailBlock;
 import io.github.nishiki001.rttc.content.rail.StationRailBlock;
 import io.github.nishiki001.rttc.content.rail.StraightRailBlock;
 import io.github.nishiki001.rttc.content.redstone.RedstoneCableBlock;
+import io.github.nishiki001.rttc.content.relay.RelayBlock;
 import io.github.nishiki001.rttc.content.road.FinishLineBlock;
 import io.github.nishiki001.rttc.content.road.FuelPumpBlock;
 import io.github.nishiki001.rttc.content.road.LawnBlock;
@@ -557,6 +558,7 @@ public final class ModBlocks {
     public static final DeferredBlock<LightningTowerBlock> LIGHTNING_TOWER = ModRegistries.BLOCKS.register("lightning_tower", () -> new LightningTowerBlock(electricMachine()));
     public static final DeferredBlock<FluidGeneratorBlock> LAVA_GENERATOR = ModRegistries.BLOCKS.register("lava_generator", () -> new FluidGeneratorBlock(FluidGeneratorBlock.Kind.LAVA, electricMachine().lightLevel(state -> state.getValue(FluidGeneratorBlock.LIT) ? 13 : 0)));
     public static final DeferredBlock<ThermopileBlock> THERMOPILE = ModRegistries.BLOCKS.register("thermopile", () -> new ThermopileBlock(electricMachine()));
+    public static final DeferredBlock<RelayBlock> RELAY = ModRegistries.BLOCKS.register("relay", () -> new RelayBlock(electricMachine()));
     public static final DeferredBlock<PizzaBlock> PIZZA = ModRegistries.BLOCKS.register("pizza", () -> new PizzaBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(0.5F).sound(SoundType.WOOL).pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<WaterSlideBlock> WATER_SLIDE = ModRegistries.BLOCKS.register("water_slide", () -> new WaterSlideBlock(BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).strength(0.8F).sound(SoundType.METAL).noOcclusion()));
     public static final DeferredBlock<SwingBlock> SWING = ModRegistries.BLOCKS.register("swing",

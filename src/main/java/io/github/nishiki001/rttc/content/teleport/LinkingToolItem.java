@@ -16,6 +16,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
 
 /** Click one teleporter or end of a space elevator, then the other: from then on they lead to each other. */
 public class LinkingToolItem extends Item {
@@ -26,11 +28,23 @@ public class LinkingToolItem extends Item {
     /** First, because the block would open its screen. */
     @Override
     public InteractionResult onItemUseFirst(ItemStack stack, UseOnContext context) {
-        if (!(context.getLevel().getBlockEntity(context.getClickedPos()) instanceof Linkable clicked)) {
+        BlockEntity block = context.getLevel().getBlockEntity(context.getClickedPos());
+        Pointing first = first(context.getLevel(), stack);
+        if (!(block instanceof Linkable) && !(block instanceof Pointing) && first == null) {
             return InteractionResult.PASS;
         }
         if (context.getLevel() instanceof ServerLevel level) {
-            String message = link(level, stack, here(level, context.getClickedPos()), clicked);
+            GlobalPos here = here(level, context.getClickedPos());
+            String message;
+            if (block instanceof Pointing) {
+                stack.set(ModDataComponents.LINK, here);
+                message = "message.rttc.relay.first";
+            } else if (first != null) {
+                stack.remove(ModDataComponents.LINK);
+                message = first.pointTo(level, here);
+            } else {
+                message = link(level, stack, here, (Linkable) block);
+            }
             Player player = context.getPlayer();
             if (player != null) {
                 player.displayClientMessage(Component.translatable(message), true);
@@ -38,6 +52,13 @@ public class LinkingToolItem extends Item {
             level.playSound(null, context.getClickedPos(), SoundEvents.NOTE_BLOCK_BIT.value(), SoundSource.BLOCKS, 0.6F, 1.4F);
         }
         return InteractionResult.sidedSuccess(context.getLevel().isClientSide);
+    }
+
+    /** What was clicked before, if that leads to any block. Never loads anything. */
+    @Nullable
+    private static Pointing first(Level level, ItemStack tool) {
+        GlobalPos first = tool.get(ModDataComponents.LINK);
+        return first != null && first.dimension() == level.dimension() && level.isLoaded(first.pos()) && level.getBlockEntity(first.pos()) instanceof Pointing pointing ? pointing : null;
     }
 
     private static GlobalPos here(ServerLevel level, BlockPos pos) {

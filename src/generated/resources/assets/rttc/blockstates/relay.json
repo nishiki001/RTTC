@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "linked=false": {
+      "model": "rttc:block/relay"
+    },
+    "linked=true": {
+      "model": "rttc:block/relay_linked"
+    }
+  }
+}

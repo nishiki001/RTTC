@@ -445,6 +445,14 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.teleporter.linked", "Leads to %s, %s, %s. It has %s kJ, and a jump takes %s kJ");
         add("jei.rttc.teleporter", "Stand on it, and after a moment you are at the other one. A jump takes 50 kJ, and 5 kJ more for every 100 blocks, but never more than 500 kJ; as much as that to another dimension. Everything on it goes along. With a redstone signal it also sends animals and items by themselves. Needs 1000 V.");
         add("jei.rttc.linking_tool", "Right-click one Teleporter and then another one to link them. In the same way it links a Space Elevator with its Orbital Dock on another planet, and a Crafting Port with its Automatic Workbench.");
+        add("block.rttc.relay", "Relay");
+        add("message.rttc.relay.first", "Now click the machine that it should lead to");
+        add("message.rttc.relay.far", "Too far: at most 16 blocks each way");
+        add("message.rttc.relay.nothing", "Nothing there that a pipe or cable could connect to");
+        add("message.rttc.relay.none", "Leads nowhere yet. Click it with a Linking Tool, then a machine");
+        add("message.rttc.relay.leads", "Leads to: %s at %s, %s, %s");
+        add("message.rttc.relay.gone", "Nothing to connect to at %s, %s, %s any more");
+        add("jei.rttc.relay", "Has the same six sides as a machine, chest or tank up to 16 blocks away, for pipes, cables, belts and hoppers. Click it with a Linking Tool, then the machine. The top of the relay is the top of the machine, and so on.");
         add("block.rttc.force_field_projector", "Force Field Projector");
         add("message.rttc.projector.on", "The force field is up");
         add("message.rttc.projector.off", "Turned off by redstone");

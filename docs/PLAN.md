@@ -550,7 +550,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] Y. **Stasis Capsule:** carries one animal or villager, also through a warp gate.
 - [x] Z. **Exchanger:** a tool that replaces walls in place, without letting air out or water in.
 - [x] AA. **Sorting Gate:** lets only players, animals, young ones, monsters or items through.
-- [ ] AB. **Relay:** the six sides of a machine again, up to 16 blocks away.
+- [x] AB. **Relay:** the six sides of a machine again, up to 16 blocks away.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

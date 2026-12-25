@@ -381,6 +381,24 @@ A Torch and a Lapis Lazuli. Three of them in an L tell a [Quarry](#quarry), a [F
 - Much later a [Warp Gate](Warp-Gate.md) takes you with your car, and without a countdown.
 - Get off your horse or out of the boat first. Step off before you want to go back. The other one needs two free blocks above it.
 
+### Relay
+
+| | | |
+|---|---|---|
+| | Ender Pearl | |
+| Circuit | Machine Casing | Circuit |
+| | Ender Pearl | |
+
+![A hopper fills a chest through one relay, a battery feeds a melter through the other](images/relay.png)
+
+Makes 2. **A machine's six sides once more, up to 16 blocks away.** For when a machine has no side left, or no room for pipes around it. Right-click the relay with a [Linking Tool](#teleporter), then the machine, chest or tank.
+
+- What you connect to a side of the relay is connected to the **same side** of the machine: what goes into its top goes in at the top. Pipes, cables, belts and hoppers don't notice the difference.
+- **Generators and batteries** work through it too, so a cable can begin at a relay.
+- One machine can have several relays. A relay doesn't lead to another relay.
+- It takes no power. Right-click it with an empty hand, and sparks show the way to its machine.
+- It doesn't carry shafts, and a machine that pushes out its work only does so at its own front.
+
 ### Force Field Projector
 
 **Keeps monsters out of everything within 16 blocks**, in a ball around it. Those that are inside get thrown out, and a shock every second until they are. No new ones appear, and what monsters shoot in soon vanishes.
