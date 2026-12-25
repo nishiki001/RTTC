@@ -40,7 +40,8 @@ public final class NewsTests {
         return all.toString();
     }
 
-    @GameTest(template = EMPTY, timeoutTicks = 200)
+    /** In a batch of its own: with a new day there are other news, and other tests change the time. */
+    @GameTest(template = EMPTY, batch = "news_press", timeoutTicks = 200)
     public static void pressPrintsNewspapers(GameTestHelper h) {
         BlockPos at = new BlockPos(3, 2, 3);
         h.setBlock(at, ModBlocks.PRINTING_PRESS.get().defaultBlockState().setValue(ProcessorBlock.FACING, Direction.NORTH));

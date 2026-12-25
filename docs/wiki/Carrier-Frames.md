@@ -38,6 +38,7 @@ Right-click the motor. It says which block is the reason, and where, and that bl
 
 - **Something solid is in the way.** It never breaks anything by itself. [Block Breakers](Water-Power.md#block-breaker-and-block-placer) in front can do that.
 - **It can't be moved:** large machines of many blocks and their hatches, [power lines](Electricity.md#power-lines) and other ropes, and what is linked to a place, such as a [quarry](Electricity.md#quarry), a [teleporter](Electricity.md#teleporter), a [relay](Electricity.md#relay) or a [World Anchor](Gear.md#world-anchor). A piston that is out can't, either.
+- **Links are lost:** a workbench or display board that was linked to a chest on the frames looks for it at the old place. Link it again.
 - **The land there isn't loaded.** It waits until somebody comes near.
 
 Cables, pipes and shafts let go of their neighbours when they leave, and connect to whatever they come to. So a machine on frames can go from one [pipe](Pipes.md) to the next.

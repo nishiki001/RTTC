@@ -2,11 +2,18 @@ package io.github.nishiki001.rttc.content.carrier;
 
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.registry.ModBlocks;
+import io.github.nishiki001.rttc.registry.ModTags;
+import io.github.nishiki001.rttc.registry.SavingTests;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -17,6 +24,7 @@ import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.LeverBlock;
 import net.minecraft.world.level.block.PipeBlock;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.AttachFace;
@@ -163,6 +171,55 @@ public final class CarrierTests {
             h.assertBlockPresent(parts.get(way), FRAME.south(way / 2).east(way % 2 + 2).above());
         }
         h.assertTrue(h.getEntities(EntityType.ITEM).isEmpty(), "nothing drops");
+        h.succeed();
+    }
+
+    /** Every block there is, also those of later: it is carried as it was, with what is in it, or it refuses. Nothing drops, and nothing breaks. */
+    @GameTest(template = EMPTY, batch = "carrier_every_block", timeoutTicks = 400)
+    public static void everyBlockComesAlongWhole(GameTestHelper h) {
+        List<String> wrong = new ArrayList<>();
+        int carried = 0;
+        BlockPos on = FRAME.above(), to = on.east();
+        for (Block block : BuiltInRegistries.BLOCK) {
+            BlockPos.betweenClosed(MOTOR.offset(-1, -1, -1), MOTOR.offset(3, 3, 3)).forEach(pos -> h.setBlock(pos, Blocks.AIR));
+            h.getEntities(EntityType.ITEM).forEach(Entity::discard);
+            motor(h);
+            BlockState state = block.defaultBlockState();
+            if (state.isAir() || state.is(ModTags.CARRIERS_LET_GO) || state.canBeReplaced() || state.is(ModBlocks.CARRIER_MOTOR)) {
+                continue;
+            }
+            try {
+                h.setBlock(on, state);
+                state = h.getBlockState(on);
+                if (!state.canSurvive(h.getLevel(), h.absolutePos(on)) || !Block.updateFromNeighbourShapes(state, h.getLevel(), h.absolutePos(on)).is(block)) {
+                    continue; // half a door, or a torch without a wall
+                }
+                BlockEntity machine = h.getLevel().getBlockEntity(h.absolutePos(on));
+                if (machine != null) {
+                    SavingTests.contents(machine, true);
+                }
+                CompoundTag before = machine == null ? null : machine.saveWithoutMetadata(h.getLevel().registryAccess());
+                h.getEntities(EntityType.ITEM).forEach(Entity::discard);
+                if (step(h, MOTOR)) {
+                    carried++;
+                    BlockEntity moved = h.getLevel().getBlockEntity(h.absolutePos(to));
+                    CompoundTag after = moved == null ? null : moved.saveWithoutMetadata(h.getLevel().registryAccess());
+                    if (!h.getBlockState(to).is(block)) {
+                        wrong.add(block + " became " + h.getBlockState(to));
+                    } else if (!Objects.equals(before, after)) {
+                        wrong.add(block + ": " + before + " became " + after);
+                    } else if (!h.getEntities(EntityType.ITEM).isEmpty()) {
+                        wrong.add(block + " dropped something");
+                    } else if (!h.getBlockState(on).isAir()) {
+                        wrong.add(block + " left " + h.getBlockState(on));
+                    }
+                }
+            } catch (RuntimeException | IllegalAccessException problem) {
+                wrong.add(block + ": " + problem);
+            }
+        }
+        h.assertTrue(wrong.isEmpty(), String.join("\n", wrong));
+        h.assertTrue(carried > 1000, "only " + carried + " can be carried");
         h.succeed();
     }
 }

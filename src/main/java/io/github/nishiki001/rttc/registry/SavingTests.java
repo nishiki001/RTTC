@@ -55,7 +55,7 @@ public final class SavingTests {
     private SavingTests() {}
 
     /** Puts something into each inventory, tank and energy store that it has, and returns what is in them, by name. */
-    private static Map<String, String> contents(Object holder, boolean fill) throws IllegalAccessException {
+    public static Map<String, String> contents(Object holder, boolean fill) throws IllegalAccessException {
         Map<String, String> found = new TreeMap<>();
         if (holder instanceof Container container && container.getContainerSize() > 0) {
             if (fill) {

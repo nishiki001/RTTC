@@ -1132,6 +1132,7 @@ Since Anton asked for machines, biomes, materials and mechanics instead of vehic
 - **Also:** you ride along when you stand on it. If it is stuck, the motor names the block that is the reason. Frames mow a field on their way.
 - **How to get it:** Treated Planks and Steel Plates for 8 frames; an Electric Motor, a Circuit, frames and Steel Plates for the motor.
 - **Tried in the game:** a gate of 42 blocks, a harvester with an accumulator that rides along and feeds the motor, and riding to the side, up and down. Not yet: two players at once, a slow connection, and Iris shaders during the slide.
+- **Checked by a test:** every block there is, 1106 of them, filled with items, liquid and power, is carried whole or refuses.
 
 ### Engraver puts books on
 - **What:** the Engraver's fourth job: it puts an enchanted book onto a tool or armour, or two books together. It never gets "Too Expensive!".
