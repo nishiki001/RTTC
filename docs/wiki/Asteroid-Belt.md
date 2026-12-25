@@ -2,7 +2,7 @@
 
 ![Rocks and ice as far as one can see, and a wreck between them](images/asteroid_belt.png)
 
-**Rocks in the dark, and nothing below them.** The [large rocket](Moon.md#the-large-rocket) goes there, just as to [Mars](Mars.md). You don't need it to get on: it is a place to hop around in with friends, for whole blocks of metal and for **Star Crystals**, which are found nowhere else.
+**Rocks in the dark, and nothing below them.** The [large rocket](Moon.md#the-large-rocket) goes there, just as to [Mars](Mars.md). You don't need it to get on: it is a place to hop around in with friends, for whole blocks of metal and for **Star Crystals**, which are found nowhere else. With a reactor up there, an [Asteroid Catcher](#asteroid-catcher) brings both without end.
 
 ## Getting There
 
@@ -92,3 +92,31 @@ Hang one over each block of the doorway. The curtain reaches up to **8 blocks** 
 **Hold right-click** on a creature, a boat or something that lies around, up to **16 blocks** away. It floats in front of you and goes where you look, until you let go. **Let go while you turn, and it flies.**
 
 It takes 2 kW while it holds something, and a full one lasts for 100 seconds. It can't lift players, bosses or carts, nor anything behind a wall.
+
+## Asteroid Catcher
+
+![A rock comes down in the beam, and the rollers grind it up](images/asteroid_catcher.png)
+
+**Metal and star crystals for as long as you have power.** It pulls rocks out of the dark that nobody would ever get to, and grinds them up. The rocks that you walk on stay where they are.
+
+| | | |
+|---|---|---|
+| Titanium Plate | Tractor Beam | Titanium Plate |
+| Circuit | Machine Casing | Circuit |
+| Titanium Plate | Star Crystal | Titanium Plate |
+
+![Asteroid Catcher](images/structures/asteroid_catcher.png)
+
+A funnel, 11 blocks wide and 7 high. Right-click its controller to see what is missing. Put a **Bank Terminal** and an **Item Hatch** in place of Machine Casings in its lowest layer.
+
+- It needs **100 kW** and works **only in the Asteroid Belt**, with nothing above it. A [nuclear reactor](Nuclear.md) or a [fusion reactor](Fusion.md) on the same rock is enough for several.
+- **The button on its screen** says what it looks for. Whatever is on its way is lost when you change that.
+- It waits while fewer than 4 of its 9 slots are empty.
+
+| Looks for | One rock in | What is in it |
+|---|---|---|
+| **Metal** | 60 seconds | 4 to 10 blocks of raw iron, copper or gold, each worth 9 pieces, and 1 to 3 Cobalt Dust |
+| **Ice** | 40 seconds | 24 to 40 Packed Ice and 6 to 12 Blue Ice |
+| **Crystals** | 2 minutes | 3 to 6 Star Crystals |
+
+Stone comes with the metal and the crystals. An [Ender Crate](Crates.md#ender-crate) brings everything home.

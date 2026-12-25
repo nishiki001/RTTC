@@ -88,7 +88,7 @@ public abstract class TerminalMachineBlockEntity extends ElectricBlockEntity imp
         };
         this.outputs = outputs == 0 ? (IItemHandlerModifiable) EmptyItemHandler.INSTANCE : new RangedWrapper(this.items, inputs, slots);
         this.outlet = outputs == 0 ? this.outputs : new TakeOnly(this.items, inputs, slots);
-        this.hatch = new CombinedInvWrapper(new RangedWrapper(this.items, 0, inputs) {
+        this.hatch = inputs == 0 ? this.outlet : new CombinedInvWrapper(new RangedWrapper(this.items, 0, inputs) {
             @Override
             public ItemStack extractItem(int slot, int amount, boolean simulate) {
                 return ItemStack.EMPTY;

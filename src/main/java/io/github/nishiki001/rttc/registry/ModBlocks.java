@@ -24,6 +24,7 @@ import io.github.nishiki001.rttc.content.alarm.AlarmBlock;
 import io.github.nishiki001.rttc.content.anchor.WorldAnchorBlock;
 import io.github.nishiki001.rttc.content.arcade.ArcadeMachineBlock;
 import io.github.nishiki001.rttc.content.arcade.ClawMachineBlock;
+import io.github.nishiki001.rttc.content.asteroid.AsteroidCatcherBlock;
 import io.github.nishiki001.rttc.content.bank.BankTerminalBlock;
 import io.github.nishiki001.rttc.content.bank.BatteryBankBlock;
 import io.github.nishiki001.rttc.content.bank.BatteryCellBlock;
@@ -722,6 +723,7 @@ public final class ModBlocks {
     public static final DeferredBlock<RadioTelescopeBlock> RADIO_TELESCOPE = ModRegistries.BLOCKS.register("radio_telescope",
             () -> new RadioTelescopeBlock(electricMachine().lightLevel(s -> s.getValue(RadioTelescopeBlock.LIT) ? 10 : 0)));
     public static final DeferredBlock<LeachingPlantBlock> LEACHING_PLANT = ModRegistries.BLOCKS.register("leaching_plant", () -> new LeachingPlantBlock(electricMachine()));
+    public static final DeferredBlock<AsteroidCatcherBlock> ASTEROID_CATCHER = ModRegistries.BLOCKS.register("asteroid_catcher", () -> new AsteroidCatcherBlock(electricMachine()));
     public static final DeferredBlock<ElectrolysisHallBlock> ELECTROLYSIS_HALL = ModRegistries.BLOCKS.register("electrolysis_hall",
             () -> new ElectrolysisHallBlock(electricMachine().lightLevel(s -> s.getValue(ElectrolysisHallBlock.LIT) ? 10 : 0)));
 

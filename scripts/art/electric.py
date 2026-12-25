@@ -1502,6 +1502,25 @@ def leaching(lit):
 
 front("leaching_plant_front", leaching(False))
 front("leaching_plant_front_on", leaching(True))
+
+
+def catcher(lit):
+    """A rock in the beam, above the open jaws."""
+    def pixel(x, y):
+        if not (2 <= x <= 13 and 2 <= y <= 13):
+            return None
+        if y >= 10 and (x - 2 <= y - 9 or 13 - x <= y - 9) or y >= 13:
+            return shade(TITANIUM, 0.8 if y < 12 else 0.5)
+        if (x - 7.5) ** 2 + (y - 6.5) ** 2 < 8:
+            return (96, 226, 150) if lit and (x, y) in ((7, 6), (9, 7)) else (140, 131, 120) if x + y < 14 else (92, 86, 80)
+        if 5 <= x <= 10:
+            return (128, 214, 238) if lit else (40, 58, 72)
+        return (14, 16, 26)
+    return pixel
+
+
+front("asteroid_catcher_front", catcher(False))
+front("asteroid_catcher_front_on", catcher(True))
 front("electrolysis_hall_front", hall(False))
 front("electrolysis_hall_front_on", hall(True))
 

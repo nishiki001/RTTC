@@ -14,6 +14,7 @@ import io.github.nishiki001.rttc.content.defence.SearchlightBlockEntity;
 import io.github.nishiki001.rttc.content.arm.RobotArmBlockEntity;
 import io.github.nishiki001.rttc.content.anchor.WorldAnchorBlockEntity;
 import io.github.nishiki001.rttc.content.arcade.ClawMachineBlockEntity;
+import io.github.nishiki001.rttc.content.asteroid.AsteroidCatcherBlockEntity;
 import io.github.nishiki001.rttc.content.bank.BankTerminalBlockEntity;
 import io.github.nishiki001.rttc.content.bank.BatteryBankBlockEntity;
 import io.github.nishiki001.rttc.content.bees.CentrifugeBlockEntity;
@@ -374,6 +375,8 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(RadioTelescopeBlockEntity::new, ModBlocks.RADIO_TELESCOPE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LeachingPlantBlockEntity>> LEACHING_PLANT = ModRegistries.BLOCK_ENTITY_TYPES.register("leaching_plant",
             () -> BlockEntityType.Builder.of(LeachingPlantBlockEntity::new, ModBlocks.LEACHING_PLANT.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AsteroidCatcherBlockEntity>> ASTEROID_CATCHER = ModRegistries.BLOCK_ENTITY_TYPES.register("asteroid_catcher",
+            () -> BlockEntityType.Builder.of(AsteroidCatcherBlockEntity::new, ModBlocks.ASTEROID_CATCHER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ElectrolysisHallBlockEntity>> ELECTROLYSIS_HALL = ModRegistries.BLOCK_ENTITY_TYPES.register("electrolysis_hall",
             () -> BlockEntityType.Builder.of(ElectrolysisHallBlockEntity::new, ModBlocks.ELECTROLYSIS_HALL.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WarpGateBlockEntity>> WARP_GATE = ModRegistries.BLOCK_ENTITY_TYPES.register("warp_gate",

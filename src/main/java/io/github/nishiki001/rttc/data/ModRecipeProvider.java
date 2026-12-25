@@ -906,6 +906,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.ARC_FURNACE).pattern("SCS").pattern("EME").pattern("SCS").define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT)
                 .define('E', ModBlocks.ELECTRIC_FURNACE).define('M', ModItems.MACHINE_CASING).unlockedBy("has_electric_furnace", has(ModBlocks.ELECTRIC_FURNACE)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.ASTEROID_CATCHER).pattern("PTP").pattern("CMC").pattern("PSP").define('P', ModItems.TITANIUM_PLATE).define('T', ModItems.TRACTOR_BEAM)
+                .define('C', ModItems.CIRCUIT).define('M', ModBlocks.MACHINE_CASING).define('S', ModItems.STAR_CRYSTAL).unlockedBy("has_star_crystal", has(ModItems.STAR_CRYSTAL)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.LEACHING_PLANT).pattern("SCS").pattern("AMA").pattern("SCS").define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT)
                 .define('A', ModBlocks.MACERATOR).define('M', ModItems.MACHINE_CASING).unlockedBy("has_macerator", has(ModBlocks.MACERATOR)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.ELECTROLYSIS_HALL).pattern("TCT").pattern("EME").pattern("TCT").define('T', ModTags.TITANIUM_PLATES).define('C', ModItems.CIRCUIT)

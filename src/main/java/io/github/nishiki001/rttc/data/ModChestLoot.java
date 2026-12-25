@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.data;
 
+import io.github.nishiki001.rttc.content.asteroid.Rock;
 import io.github.nishiki001.rttc.content.scrap.ScrapBoxItem;
 import io.github.nishiki001.rttc.content.worldgen.Ruins;
 import io.github.nishiki001.rttc.kinetic.KineticMaterial;
@@ -51,6 +52,17 @@ record ModChestLoot(HolderLookup.Provider registries) implements LootTableSubPro
                         .add(some(Items.ENDER_PEARL, 4, 2, 5)).add(some(ModItems.DYNAMITE, 4, 3, 8)))
                 .withPool(LootPool.lootPool()
                         .add(some(ModItems.STAR_CRYSTAL, 12, 3, 7)).add(some(ModItems.NIOBIUM_INGOT, 6, 2, 4)).add(some(Items.DIAMOND, 4, 4, 9)).add(some(Items.GOLDEN_APPLE, 3, 2, 4)).add(some(ModItems.ECLIPSE_HELMET, 1, 1, 1)).add(some(ModItems.ECLIPSE_BOOTS, 1, 1, 1))));
+        // no more stacks than the asteroid catcher has room for
+        output.accept(Rock.METAL.loot, LootTable.lootTable()
+                .withPool(LootPool.lootPool().add(some(Items.RAW_IRON_BLOCK, 5, 6, 10)).add(some(Items.RAW_COPPER_BLOCK, 3, 6, 10)).add(some(Items.RAW_GOLD_BLOCK, 2, 4, 7)))
+                .withPool(LootPool.lootPool().add(some(ModItems.COBALT_DUST, 1, 1, 3)))
+                .withPool(LootPool.lootPool().add(some(ModItems.ASTEROID_STONE, 1, 8, 16))));
+        output.accept(Rock.ICE.loot, LootTable.lootTable()
+                .withPool(LootPool.lootPool().add(some(Items.PACKED_ICE, 1, 24, 40)))
+                .withPool(LootPool.lootPool().add(some(Items.BLUE_ICE, 1, 6, 12))));
+        output.accept(Rock.CRYSTAL.loot, LootTable.lootTable()
+                .withPool(LootPool.lootPool().add(some(ModItems.STAR_CRYSTAL, 1, 3, 6)))
+                .withPool(LootPool.lootPool().add(some(ModItems.ASTEROID_STONE, 1, 16, 32))));
         output.accept(Ruins.BUNKER_LOOT, LootTable.lootTable()
                 .withPool(LootPool.lootPool().setRolls(UniformGenerator.between(4, 7))
                         .add(some(ModItems.STEEL_INGOT, 8, 2, 6)).add(some(ModItems.STEEL_PLATE, 6, 1, 4)).add(some(ModItems.COPPER_COIL, 6, 1, 3)).add(some(ModItems.INSULATED_COPPER_CABLE, 6, 4, 12))

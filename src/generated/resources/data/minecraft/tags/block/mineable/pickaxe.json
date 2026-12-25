@@ -278,6 +278,7 @@
     "rttc:particle_collider",
     "rttc:radio_telescope",
     "rttc:electrolysis_hall",
+    "rttc:asteroid_catcher",
     "rttc:leaching_plant",
     "rttc:sulphur_ore",
     "rttc:space_elevator",

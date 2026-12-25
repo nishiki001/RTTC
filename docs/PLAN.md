@@ -534,6 +534,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] H. **The dark plains of the Moon:** basins with lava tubes, ice and titanium ore.
 - [x] I. **Engraver:** enchants with liquid experience, and lifts enchantments off onto books.
 - [x] J. **Draining:** the pump empties flooded caves and rooms under water, but only water that is closed in.
+- [x] K. **Asteroid Catcher:** a huge funnel in the Asteroid Belt that pulls rocks in with a beam and grinds them up, for metal, ice or star crystals without end.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

@@ -1989,6 +1989,14 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.leaching_plant.no_sulphur", "Needs sulphur for its acid");
         add("message.rttc.leaching_plant.running", "Leaching with %s kW");
         add("gui.rttc.leaching_plant.acid", "Acid: %s / %s mB");
+        add("block.rttc.asteroid_catcher", "Asteroid Catcher");
+        add("jei.rttc.asteroid_catcher", "Pulls rocks out of the dark and grinds them up. It only works in the Asteroid Belt, below a free sky. A button chooses between metal, ice and star crystals. Needs 100 kW through a Bank Terminal.");
+        add("message.rttc.asteroid_catcher.elsewhere", "There are only enough rocks in the Asteroid Belt");
+        add("message.rttc.asteroid_catcher.no_sky", "Something is in the way above it");
+        add("message.rttc.asteroid_catcher.running", "Catching a rock with %s kW");
+        add("gui.rttc.asteroid_catcher.metal", "Catches: Metal");
+        add("gui.rttc.asteroid_catcher.ice", "Catches: Ice");
+        add("gui.rttc.asteroid_catcher.crystal", "Catches: Crystals");
         add("block.rttc.radio_telescope", "Radio Telescope");
         add("jei.rttc.radio_telescope", "Sends a Golden Record to the stars, for 12 MJ. Then a flying saucer comes, 14 blocks in front of the controller. Throw things into its beam, and it pays for them. It also likes cows. The dish needs the open sky. Power and records go in at the lowest layer.");
         add("jei.rttc.trading", "Throw it into the beam of the saucer that the telescope calls");

@@ -896,3 +896,9 @@ Since Anton asked for machines, biomes, materials and mechanics instead of vehic
 - **Also:** it refuses the open sea, notices leaks, and leaves slabs and fences standing.
 - **How to get it:** every pump can do it.
 - **Tried in the game:** drained a glass room of 7 by 7 by 5 under water: no block of water was left, and none came back. Not yet: a real cave with an uneven roof, and a leak while it runs.
+
+### Asteroid Catcher
+- **What:** a funnel 11 blocks wide in the Asteroid Belt. A beam pulls down a rock from far above, two rollers grind it up, and you get metal, ice or star crystals, whichever you choose.
+- **Also:** the first thing that gives star crystals without end, and a reason for a base in the belt.
+- **How to get it:** a Tractor Beam, a star crystal, titanium and fusion coils, and 100 kW.
+- **Tried in the game:** in the belt itself, with metal and crystals, with power given by a command. Not yet: with a real reactor beside it, or a whole minute without help.

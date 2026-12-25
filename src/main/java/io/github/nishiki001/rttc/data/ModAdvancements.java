@@ -303,6 +303,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 goal("nova_suit", "niobium", ModItems.NOVA_CHESTPLATE, wearing(ModItems.NOVA_SUIT), "Supernova", "Wear a whole Nova Suit"),
                 goal("zero_g", "nova_suit", ModItems.ZERO_G_CHESTPLATE, wearing(List.of(ModItems.NOVA_HELMET, ModItems.ZERO_G_CHESTPLATE, ModItems.NOVA_LEGGINGS, ModItems.NOVA_BOOTS)), "Gravity Is Optional", "Wear a Zero-G Chestplate with the rest of the Nova Suit"),
                 task("tractor_beam", "belt_landing", ModItems.TRACTOR_BEAM, has(ModItems.TRACTOR_BEAM), "Not the Droids", "Make a tractor beam out of star crystals"),
+                goal("asteroid_catcher", "belt_landing", ModBlocks.ASTEROID_CATCHER, MultiblockTrigger.finished(ModBlocks.ASTEROID_CATCHER.get()), "Bring It On", "Build a whole asteroid catcher"),
                 task("belt_ruin", "belt_landing", ModBlocks.TITANIUM_SHELL, LootTableTrigger.TriggerInstance.lootTableUsed(Ruins.BELT_LOOT), "Salvage Rights", "Find a wreck in the Asteroid Belt"),
                 task("mars_ruin", "mars_landing", ModBlocks.MARS_BRICKS, LootTableTrigger.TriggerInstance.lootTableUsed(Ruins.MARS_LOOT), "Potatoes Not Included", "Find what others have left on Mars"),
                 task("mars_volcano", "mars_landing", ModBlocks.VOLCANIC_STONE, has(ModBlocks.VOLCANIC_STONE), "The Floor Was Lava", "Find a volcano on Mars and bring home a piece of it"),
