@@ -109,7 +109,7 @@ public final class MarsTests {
         ServerLevel level = h.getLevel();
         Land land = Land.of(level, 1976);
         var biomes = level.registryAccess().registryOrThrow(Registries.BIOME);
-        ChunkPos here = new ChunkPos(h.absolutePos(BlockPos.ZERO));
+        ChunkPos here = new ChunkPos(40, 40); // the same land every time
         ProtoChunk chunk = new ProtoChunk(here, UpgradeData.EMPTY, HEIGHT, biomes, null);
         // a worker does it and asks the server for structures nearby, so nobody may wait for it here
         CompletableFuture<ChunkAccess> work = land.generator.fillFromNoise(Blender.empty(), land.random, level.structureManager(), chunk);
@@ -155,7 +155,7 @@ public final class MarsTests {
         ServerLevel level = h.getLevel();
         Land land = Land.of(level, 1976);
         var biomes = level.registryAccess().registryOrThrow(Registries.BIOME);
-        ChunkPos here = new ChunkPos(h.absolutePos(BlockPos.ZERO));
+        ChunkPos here = new ChunkPos(40, 40); // the same land every time
         Map<String, CompletableFuture<ChunkAccess>> work = new HashMap<>();
         for (String name : List.of("mars_ice", "mars_volcanoes")) {
             work.put(name, land.generator.fillFromNoise(Blender.empty(), land.random, level.structureManager(), new ProtoChunk(here, UpgradeData.EMPTY, HEIGHT, biomes, null)));

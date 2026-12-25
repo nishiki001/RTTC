@@ -138,6 +138,8 @@
     "rttc:cooling_tower",
     "rttc:geothermal_well",
     "rttc:evaporator",
+    "rttc:solar_tower",
+    "rttc:heliostat",
     "rttc:water_turbine",
     "rttc:wind_turbine",
     "rttc:distillation_tower",

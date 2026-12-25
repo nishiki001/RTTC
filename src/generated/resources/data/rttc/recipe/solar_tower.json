@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "rttc:circuit"
+    },
+    "M": {
+      "item": "rttc:machine_casing"
+    },
+    "P": {
+      "item": "rttc:copper_plate"
+    },
+    "R": {
+      "item": "rttc:mirror"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "pattern": [
+    "SRS",
+    "PMP",
+    "SCS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:solar_tower"
+  }
+}

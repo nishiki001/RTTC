@@ -486,6 +486,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> GEOTHERMAL_WELL = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.GEOTHERMAL_WELL), HEAT_EXCHANGER = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.HEAT_EXCHANGER),
             WELL_PIPE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.WELL_PIPE);
     public static final DeferredItem<BlockItem> EVAPORATOR = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.EVAPORATOR), MIRROR = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MIRROR);
+    public static final DeferredItem<BlockItem> SOLAR_TOWER = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SOLAR_TOWER), HELIOSTAT = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.HELIOSTAT);
     public static final DeferredItem<Item> COBALT_DUST = ModRegistries.ITEMS.registerSimpleItem("cobalt_dust");
     public static final DeferredItem<Item> NEODYMIUM_DUST = ModRegistries.ITEMS.registerSimpleItem("neodymium_dust");
     public static final DeferredItem<Item> COBALT_MAGNET = ModRegistries.ITEMS.registerSimpleItem("cobalt_magnet");

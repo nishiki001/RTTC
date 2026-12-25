@@ -61,6 +61,10 @@ public final class ModAttachments {
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<Set<BlockPos>>> FORCE_FIELDS =
             ModRegistries.ATTACHMENT_TYPES.register("force_fields", () -> AttachmentType.<Set<BlockPos>>builder(() -> new HashSet<>()).build());
 
+    /** Server levels only: every heliostat that is loaded, for the solar towers. Not saved, they add themselves. */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Set<BlockPos>>> HELIOSTATS =
+            ModRegistries.ATTACHMENT_TYPES.register("heliostats", () -> AttachmentType.<Set<BlockPos>>builder(() -> new HashSet<>()).build());
+
     /** Server levels only: every lighthouse that shines. Not saved, they add themselves. */
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<Set<BlockPos>>> LIGHTHOUSES =
             ModRegistries.ATTACHMENT_TYPES.register("lighthouses", () -> AttachmentType.<Set<BlockPos>>builder(() -> new HashSet<>()).build());

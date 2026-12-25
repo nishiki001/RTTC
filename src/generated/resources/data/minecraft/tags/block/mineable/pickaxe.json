@@ -5,6 +5,8 @@
     "rttc:wind_turbine",
     "rttc:cooling_tower",
     "rttc:evaporator",
+    "rttc:solar_tower",
+    "rttc:heliostat",
     "rttc:quantum_storage",
     "rttc:storage_unit",
     "rttc:export_port",

@@ -293,7 +293,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         }
         simpleBlock(ModBlocks.ASPHALT.get());
         slabBlock(ModBlocks.ASPHALT_SLAB.get(), modLoc("block/asphalt"), modLoc("block/asphalt"));
-        for (DeferredBlock<? extends FacingElectricBlock> machine : List.of(ModBlocks.FUSION_REACTOR, ModBlocks.CORE_LASER, ModBlocks.WARP_GATE, ModBlocks.ARC_FURNACE, ModBlocks.PARTICLE_COLLIDER, ModBlocks.RADIO_TELESCOPE, ModBlocks.ELECTROLYSIS_HALL, ModBlocks.LEACHING_PLANT, ModBlocks.MATTER_FABRICATOR, ModBlocks.QUANTUM_STORAGE, ModBlocks.SPACE_ELEVATOR, ModBlocks.ORBITAL_DOCK, ModBlocks.SUPPLY_CANNON, ModBlocks.SEED_PRESS, ModBlocks.FERMENTER, ModBlocks.BIO_REFINERY, ModBlocks.COMBUSTION_GENERATOR, ModBlocks.MIXING_TANK, ModBlocks.DISTILLATION_TOWER, ModBlocks.REFINERY, ModBlocks.LAVA_GENERATOR, ModBlocks.OXYGEN_VENT, ModBlocks.GREENHOUSE, ModBlocks.TERRAFORMER, ModBlocks.COOLING_TOWER, ModBlocks.EVAPORATOR, ModBlocks.GEOTHERMAL_WELL)) {
+        for (DeferredBlock<? extends FacingElectricBlock> machine : List.of(ModBlocks.FUSION_REACTOR, ModBlocks.CORE_LASER, ModBlocks.WARP_GATE, ModBlocks.ARC_FURNACE, ModBlocks.PARTICLE_COLLIDER, ModBlocks.RADIO_TELESCOPE, ModBlocks.ELECTROLYSIS_HALL, ModBlocks.LEACHING_PLANT, ModBlocks.MATTER_FABRICATOR, ModBlocks.QUANTUM_STORAGE, ModBlocks.SPACE_ELEVATOR, ModBlocks.ORBITAL_DOCK, ModBlocks.SUPPLY_CANNON, ModBlocks.SEED_PRESS, ModBlocks.FERMENTER, ModBlocks.BIO_REFINERY, ModBlocks.COMBUSTION_GENERATOR, ModBlocks.MIXING_TANK, ModBlocks.DISTILLATION_TOWER, ModBlocks.REFINERY, ModBlocks.LAVA_GENERATOR, ModBlocks.OXYGEN_VENT, ModBlocks.GREENHOUSE, ModBlocks.TERRAFORMER, ModBlocks.COOLING_TOWER, ModBlocks.EVAPORATOR, ModBlocks.SOLAR_TOWER, ModBlocks.GEOTHERMAL_WELL)) {
             String name = machine.getId().getPath();
             ModelFile off = electricMachine(name, name + "_front"), on = electricMachine(name + "_on", name + "_front_on");
             horizontalBlock(machine.get(), state -> state.getValue(BlockStateProperties.LIT) ? on : off);
@@ -535,6 +535,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         landMine();
         sentryGun();
         searchlight();
+        heliostat();
         steamCannon();
         simpleBlock(ModBlocks.INDUSTRIAL_TNT.get(), models().cubeBottomTop("industrial_tnt", modLoc("block/industrial_tnt_side"), modLoc("block/industrial_tnt_bottom"), modLoc("block/industrial_tnt_top")));
         simpleBlock(ModBlocks.THERMITE.get(), models().cubeBottomTop("thermite", modLoc("block/thermite_side"), modLoc("block/thermite_bottom"), modLoc("block/thermite_top")));
@@ -3908,6 +3909,24 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     /** The renderer turns the lamp around the middle of its model. */
+    /** The renderer draws the mirror, which turns around the top of the post. */
+    private void heliostat() {
+        BlockModelBuilder post = part("heliostat", "machine_casing"), item = part("heliostat_item", "machine_casing");
+        for (BlockModelBuilder model : List.of(post, item)) {
+            box(model, "#metal", 4, 0, 4, 12, 2, 12);
+            box(model, "#metal", 7, 2, 7, 9, 13, 9);
+        }
+        simpleBlock(ModBlocks.HELIOSTAT.get(), post);
+        mirror(part("heliostat_mirror", "aluminium_block"), 8);
+        mirror(item, 13);
+    }
+
+    private void mirror(BlockModelBuilder model, int y) {
+        model.texture("frame", modLoc("block/aluminium_block")).texture("mirror", modLoc("block/mirror"));
+        box(model, "#frame", 1, y - 1, 1, 15, y, 15);
+        model.element().from(1.5F, y, 1.5F).to(14.5F, y + 0.25F, 14.5F).face(Direction.UP).texture("#mirror").end().end();
+    }
+
     private void searchlight() {
         BlockModelBuilder foot = part("searchlight", "machine_casing"), item = part("searchlight_item", "machine_casing");
         for (BlockModelBuilder model : List.of(foot, item)) {

@@ -167,6 +167,8 @@ import io.github.nishiki001.rttc.content.road.WorkVehicle;
 import io.github.nishiki001.rttc.content.salt.EvaporatorBlockEntity;
 import io.github.nishiki001.rttc.content.saucer.RadioTelescopeBlockEntity;
 import io.github.nishiki001.rttc.content.scrap.RecyclerBlockEntity;
+import io.github.nishiki001.rttc.content.solar.HeliostatBlockEntity;
+import io.github.nishiki001.rttc.content.solar.SolarTowerBlockEntity;
 import io.github.nishiki001.rttc.content.steam.BeamEngineBlockEntity;
 import io.github.nishiki001.rttc.content.steam.BoilerBlockEntity;
 import io.github.nishiki001.rttc.content.steam.DrillBlockEntity;
@@ -671,6 +673,10 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(GeothermalWellBlockEntity::new, ModBlocks.GEOTHERMAL_WELL.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<EvaporatorBlockEntity>> EVAPORATOR = ModRegistries.BLOCK_ENTITY_TYPES.register("evaporator",
             () -> BlockEntityType.Builder.of(EvaporatorBlockEntity::new, ModBlocks.EVAPORATOR.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SolarTowerBlockEntity>> SOLAR_TOWER = ModRegistries.BLOCK_ENTITY_TYPES.register("solar_tower",
+            () -> BlockEntityType.Builder.of(SolarTowerBlockEntity::new, ModBlocks.SOLAR_TOWER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<HeliostatBlockEntity>> HELIOSTAT = ModRegistries.BLOCK_ENTITY_TYPES.register("heliostat",
+            () -> BlockEntityType.Builder.of(HeliostatBlockEntity::new, ModBlocks.HELIOSTAT.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WaterTurbineBlockEntity>> WATER_TURBINE = ModRegistries.BLOCK_ENTITY_TYPES.register("water_turbine",
             () -> BlockEntityType.Builder.of(WaterTurbineBlockEntity::new, ModBlocks.WATER_TURBINE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WindTurbineBlockEntity>> WIND_TURBINE = ModRegistries.BLOCK_ENTITY_TYPES.register("wind_turbine",

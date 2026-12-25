@@ -1,9 +1,13 @@
 package io.github.nishiki001.rttc.content.mischief;
 
+import io.github.nishiki001.rttc.ServerSettings;
 import io.github.nishiki001.rttc.content.electric.ElectricSmeltingRecipe;
+import io.github.nishiki001.rttc.content.field.ForceFields;
+import io.github.nishiki001.rttc.kinetic.Digging;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
@@ -43,7 +47,7 @@ public class ThermiteBlock extends ChargeBlock {
             level.sendParticles(ParticleTypes.LAVA, charge.getX(), charge.getY() + 0.5, charge.getZ(), 2, 0.6, 0.2, 0.6, 0);
             level.sendParticles(ParticleTypes.FLAME, charge.getX(), charge.getY() + 0.2, charge.getZ(), 6, 0.8, 0.1, 0.8, 0.02);
         }
-        if (charge.onGround()) {
+        if (charge.onGround() && ServerSettings.BLASTS_BREAK_BLOCKS.get()) {
             melt(level, charge, charge.blockPosition().below());
             charge.setDeltaMovement(Vec3.ZERO); // or it would hop on the edge of the hole
         }
@@ -53,7 +57,7 @@ public class ThermiteBlock extends ChargeBlock {
         ItemStack tool = new ItemStack(Items.NETHERITE_PICKAXE);
         for (BlockPos pos : BlockPos.betweenClosed(middle.offset(-1, 0, -1), middle.offset(1, 0, 1))) {
             BlockState state = level.getBlockState(pos);
-            if (state.isAir() || state.getBlock() instanceof LiquidBlock || !melts(level, pos, state)) {
+            if (state.isAir() || state.getBlock() instanceof LiquidBlock || !melts(level, pos, state, charge)) {
                 continue;
             }
             if (state.is(Tags.Blocks.ORES)) {
@@ -72,8 +76,10 @@ public class ThermiteBlock extends ChargeBlock {
         level.playSound(null, middle, SoundEvents.LAVA_EXTINGUISH, SoundSource.BLOCKS, 0.5F, 0.6F);
     }
 
-    private static boolean melts(ServerLevel level, BlockPos pos, BlockState state) {
-        return state.getDestroySpeed(level, pos) >= 0 && (state.getBlock().getExplosionResistance() < HOLDS || state.is(Tags.Blocks.OBSIDIANS));
+    private static boolean melts(ServerLevel level, BlockPos pos, BlockState state, PrimedCharge charge) {
+        return state.getDestroySpeed(level, pos) >= 0 && (state.getBlock().getExplosionResistance() < HOLDS || state.is(Tags.Blocks.OBSIDIANS))
+                && !ForceFields.covers(level, Vec3.atCenterOf(pos))
+                && (charge.getOwner() instanceof ServerPlayer player ? Digging.isAllowed(level, pos, state, player) : Digging.isAllowed(level, pos, state));
     }
 
     /** Burnt out. */

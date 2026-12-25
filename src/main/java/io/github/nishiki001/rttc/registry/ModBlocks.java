@@ -238,6 +238,8 @@ import io.github.nishiki001.rttc.content.road.StreetLampBlock;
 import io.github.nishiki001.rttc.content.salt.EvaporatorBlock;
 import io.github.nishiki001.rttc.content.saucer.RadioTelescopeBlock;
 import io.github.nishiki001.rttc.content.scrap.RecyclerBlockEntity;
+import io.github.nishiki001.rttc.content.solar.HeliostatBlock;
+import io.github.nishiki001.rttc.content.solar.SolarTowerBlock;
 import io.github.nishiki001.rttc.content.steam.BeamEngineBlock;
 import io.github.nishiki001.rttc.content.steam.BoilerBlock;
 import io.github.nishiki001.rttc.content.steam.BoilerTier;
@@ -638,6 +640,8 @@ public final class ModBlocks {
     public static final DeferredBlock<HeatExchangerBlock> HEAT_EXCHANGER = ModRegistries.BLOCKS.register("heat_exchanger", () -> new HeatExchangerBlock(electricMachine()));
     public static final DeferredBlock<WellPipeBlock> WELL_PIPE = ModRegistries.BLOCKS.register("well_pipe", () -> new WellPipeBlock(sheetMetal().noOcclusion()));
     public static final DeferredBlock<EvaporatorBlock> EVAPORATOR = ModRegistries.BLOCKS.register("evaporator", () -> new EvaporatorBlock(electricMachine()));
+    public static final DeferredBlock<SolarTowerBlock> SOLAR_TOWER = ModRegistries.BLOCKS.register("solar_tower", () -> new SolarTowerBlock(electricMachine()));
+    public static final DeferredBlock<HeliostatBlock> HELIOSTAT = ModRegistries.BLOCKS.register("heliostat", () -> new HeliostatBlock(electricMachine().noOcclusion()));
     public static final DeferredBlock<Block> MIRROR = ModRegistries.BLOCKS.register("mirror", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.DIAMOND).strength(1.5F).sound(SoundType.GLASS)));
     public static final DeferredBlock<WaterTurbineBlock> WATER_TURBINE = ModRegistries.BLOCKS.register("water_turbine", () -> new WaterTurbineBlock(electricMachine()));
     public static final DeferredBlock<WindTurbineBlock> WIND_TURBINE = ModRegistries.BLOCKS.register("wind_turbine", () -> new WindTurbineBlock(electricMachine()));

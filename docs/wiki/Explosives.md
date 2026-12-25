@@ -26,7 +26,7 @@ Right-click to throw it. It goes off after 3 seconds and makes a hole about 5 bl
 It doesn't explode. Two seconds after you light it, it starts to melt the ground under it and sinks into it: a **straight shaft, 3 blocks wide and about 25 deep**, in 10 seconds.
 
 - **The ores that it meets are smelted**, and lie at the bottom as ingots. Stone and everything else is gone.
-- It goes through **obsidian** as well. Bedrock and [reinforced stone and glass](Gear.md#reinforced-stone-and-glass) hold.
+- It goes through **obsidian** as well. Bedrock, [reinforced stone and glass](Gear.md#reinforced-stone-and-glass) and a [force field](Electricity.md#force-field-projector) hold.
 - Don't stand near it: it sets you on fire. Shears only help before it burns.
 - Good for a way down to the diamonds, a lift shaft, or a look at what is below. For [aluminium](Electricity.md#aluminium) you need an Electrolyzer.
 

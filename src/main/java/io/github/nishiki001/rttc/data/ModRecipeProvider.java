@@ -942,6 +942,10 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_pipe", has(ModItems.WELL_PIPE)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.GEOTHERMAL_WELL).pattern("SCS").pattern("UMU").pattern("SPS").define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT).define('U', ModBlocks.PUMP)
                 .define('M', ModItems.MACHINE_CASING).define('P', ModItems.WELL_PIPE).unlockedBy("has_pipe", has(ModItems.WELL_PIPE)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.SOLAR_TOWER).pattern("SRS").pattern("PMP").pattern("SCS").define('S', ModTags.STEEL_PLATES).define('R', ModItems.MIRROR).define('P', ModItems.COPPER_PLATE)
+                .define('M', ModItems.MACHINE_CASING).define('C', ModItems.CIRCUIT).unlockedBy("has_mirror", has(ModItems.MIRROR)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.HELIOSTAT, 4).pattern("RRR").pattern("AAA").pattern("SCS").define('R', ModItems.MIRROR).define('A', ModTags.ALUMINIUM_PLATES).define('S', ModTags.STEEL_PLATES)
+                .define('C', ModItems.CIRCUIT).unlockedBy("has_aluminium", has(ModTags.ALUMINIUM_INGOTS)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.EVAPORATOR).pattern("RRR").pattern("PMP").pattern("AAA").define('R', ModItems.MIRROR).define('P', ModItems.COPPER_PLATE).define('M', ModItems.MACHINE_CASING)
                 .define('A', ModItems.ADOBE_BRICKS).unlockedBy("has_mirror", has(ModItems.MIRROR)).save(output);
         output.accept(RTTC.id("electrolyzing/titanium_pile"), new ElectrolyzingRecipe(new FluidStack(ModFluids.LUNAR_SOLUTION.source, FluidType.BUCKET_VOLUME),

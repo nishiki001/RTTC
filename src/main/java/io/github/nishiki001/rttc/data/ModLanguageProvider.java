@@ -2060,6 +2060,18 @@ public class ModLanguageProvider extends LanguageProvider {
         add("gui.rttc.geothermal_well.raise", "Raise Pipes");
         add("block.rttc.evaporator", "Evaporator");
         add("jei.rttc.evaporator", "A pan between mirrors that boils water down to brine, 2 buckets to 1: 50 mB a second in the sun, and 25 with fire, lava or magma under it. Water goes in at the back, brine comes out at the sides. It needs no power.");
+        add("block.rttc.solar_tower", "Solar Tower");
+        add("jei.rttc.solar_tower", "Heliostats around it throw the light of the sun on its top, and it makes steam with that: 25 mB a second for each of them, for up to 128. Water goes in at the back, steam comes out at the sides. What nobody uses by day stays inside as heat, for the night. It needs no power.");
+        add("message.rttc.solar_tower.no_mirrors", "No mirror shines at it. Put up Heliostats, 4 to 32 blocks away");
+        add("message.rttc.solar_tower.dark", "Waits for the sun, with %s mirrors");
+        add("message.rttc.solar_tower.no_water", "Hot, but needs water, at its back");
+        add("message.rttc.solar_tower.full", "%s mirrors. It keeps the heat, because nobody takes the steam");
+        add("message.rttc.solar_tower.running", "%s mirrors, %s mB of steam a second");
+        add("message.rttc.solar_tower.night", "%2$s mB of steam a second out of the heat of the day");
+        add("block.rttc.heliostat", "Heliostat");
+        add("jei.rttc.heliostat", "A mirror that turns with the sun and throws its light on the top of a Solar Tower, 4 to 32 blocks away. It must see the sky and the tower, and finds it by itself in a few seconds.");
+        add("message.rttc.heliostat.no_tower", "Sees no Solar Tower within %s blocks, or no sky, or the tower has enough mirrors");
+        add("message.rttc.heliostat.running", "Shines at the tower at %s, %s");
         add("message.rttc.evaporator.running", "Making %s mB of brine a second");
         add("message.rttc.evaporator.full", "No room for more brine");
         add("message.rttc.evaporator.no_water", "Needs water, at its back");

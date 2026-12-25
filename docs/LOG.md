@@ -872,3 +872,9 @@ Since Anton asked for machines, biomes, materials and mechanics instead of vehic
 - **Also:** it goes through obsidian, but not through reinforced stone.
 - **How to get it:** four iron, four aluminium and a gunpowder make two.
 - **Tried in the game:** one burnt through dirt, stone, two ores and obsidian behind glass. Not yet: into a cave, a lake or lava, and with several at once.
+
+### Solar Tower
+- **What:** a tower 18 blocks high, and Heliostats: mirrors on posts that turn with the sun and throw its light on the tower's top until it glows. That makes steam.
+- **Also:** it keeps heat for the night. A full field of 128 mirrors runs two steam turbines by day, or one day and night.
+- **How to get it:** concrete, machine casings, and a lot of aluminium plates and mirrors.
+- **Tried in the game:** a field of 140 mirrors, of which it takes 128, by day, at dusk and at night; it made 3200 mB a second. Not yet: a whole night with a turbine that is in use, the field on Mars, and how it runs on a slow computer.

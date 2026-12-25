@@ -97,6 +97,26 @@ DULL = {**COLOURS, "y": (150, 132, 84), "Y": (176, 156, 98), "d": (92, 122, 132)
 for name, colours in (("evaporator_front", DULL), ("evaporator_front_on", {**DULL, "y": (244, 190, 50), "Y": (255, 236, 130), "d": (116, 186, 200), "w": (244, 250, 250)})):
     save(draw(EVAPORATOR, CASING, colours), name)
 
+SOLAR_TOWER = """
+................
+.kkkkkkkkkkkkkk.
+.kddddddddddddk.
+.kdddddYYdddddk.
+.kddddyYYyddddk.
+.kdddddwwdddddk.
+.kdddddwwdddddk.
+.kdydddwwdddydk.
+.kddydwwwwdyddk.
+.kdddywwwwydddk.
+.kddddwwwwddddk.
+.kSSddwwwwddSSk.
+.kdSSdwwwwdSSdk.
+.kddddwwwwddddk.
+.kkkkkkkkkkkkkk.
+................"""
+for name, colours in (("solar_tower_front", {**COLOURS, "d": (34, 44, 62), "y": (34, 44, 62), "Y": (70, 74, 82)}), ("solar_tower_front_on", {**COLOURS, "d": (74, 122, 170)})):
+    save(draw(SOLAR_TOWER, CASING, colours), name)
+
 GEOTHERMAL_WELL = """
 ................
 .......kk.......

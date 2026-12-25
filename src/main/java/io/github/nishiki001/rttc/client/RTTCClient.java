@@ -223,6 +223,8 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.WATER_TURBINE.get(), context -> new WaterTurbineRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.WIND_TURBINE.get(), context -> new WindTurbineRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.EVAPORATOR.get(), context -> new EvaporatorRenderer());
+            e.registerBlockEntityRenderer(ModBlockEntities.SOLAR_TOWER.get(), SolarRenderers.Tower::new);
+            e.registerBlockEntityRenderer(ModBlockEntities.HELIOSTAT.get(), SolarRenderers.Heliostat::new);
             e.registerBlockEntityRenderer(ModBlockEntities.SKY_SIGN.get(), SkySignRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.ORRERY.get(), context -> new OrreryRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.ITEM_PIPE.get(), ItemPipeRenderer::new);
@@ -287,6 +289,7 @@ public final class RTTCClient {
             e.register(SwingRenderer.SEAT);
             e.register(SearchlightRenderer.LAMP);
             e.register(SearchlightRenderer.LIT);
+            e.register(SolarRenderers.Heliostat.MIRROR);
             e.register(RobotArmRenderer.LINK);
             e.register(RobotArmRenderer.CLAW);
             e.register(RotorRenderer.WaterWheel.WHEEL);

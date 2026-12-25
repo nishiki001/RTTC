@@ -105,6 +105,8 @@ public class ModItemModelProvider extends ItemModelProvider {
         simpleBlockItem(ModBlocks.HEAT_EXCHANGER.get());
         simpleBlockItem(ModBlocks.WELL_PIPE.get());
         simpleBlockItem(ModBlocks.EVAPORATOR.get());
+        simpleBlockItem(ModBlocks.SOLAR_TOWER.get());
+        withExistingParent("heliostat", modLoc("block/heliostat_item"));
         simpleBlockItem(ModBlocks.MIRROR.get());
         withExistingParent("paint_sprayer", mcLoc("item/generated")).texture("layer0", modLoc("item/paint_sprayer")).texture("layer1", modLoc("item/paint_sprayer_paint"));
         withExistingParent("backpack", mcLoc("item/generated")).texture("layer0", modLoc("item/backpack")).texture("layer1", modLoc("item/backpack_overlay"));

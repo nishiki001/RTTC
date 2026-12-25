@@ -100,6 +100,38 @@ It only works as much as the turbines need. You see the plume from far away whil
 
 Use pipes of their own for cooling water, or it ends up where the steam should go.
 
+## Solar Tower
+
+![A solar tower with its field of mirrors](images/solar.png)
+
+**Steam out of sunlight, without fuel.** Mirrors all around throw the sun on the top of a tower until it glows. Every mirror counts, so you can begin with ten and add more whenever you have aluminium.
+
+| | | |
+|---|---|---|
+| Steel Plate | Mirror | Steel Plate |
+| Copper Plate | Machine Casing | Copper Plate |
+| Steel Plate | Circuit | Steel Plate |
+
+![Solar Tower](images/structures/solar_tower.png)
+
+It is 18 blocks high: a foot of Machine Casings, a hollow shaft of light gray or white concrete, three layers of **black concrete** at the top, and a lid. It needs no power.
+
+**4 Heliostats**
+
+| | | |
+|---|---|---|
+| Mirror | Mirror | Mirror |
+| Aluminium Plate | Aluminium Plate | Aluminium Plate |
+| Steel Plate | Circuit | Steel Plate |
+
+1. **Water** goes into the Fluid Hatch at the back. **Steam** comes out of the hatches at the left and right; one of them can be a Machine Casing.
+2. Put up Heliostats, **4 to 32 blocks away** from the tower. They find it by themselves within some seconds and turn with the sun. Each must see the sky and the top of the tower. One that lies flat does nothing: right-click it.
+3. Each makes **25 mB of steam a second** in full sun, less in the morning, in the evening and in the rain. The tower takes up to **128**: that is 3200 mB, two [steam turbines](#steam-turbine).
+
+**At night it goes on.** What the tower doesn't need by day it keeps as heat, five minutes of full sun at most. So a full field runs **two turbines by day, or one day and night**.
+
+Aluminium comes from [bauxite](Electricity.md#aluminium).
+
 ## Geothermal Well
 
 ![A derrick with its plume](images/geothermal.png)

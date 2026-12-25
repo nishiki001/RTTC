@@ -2,7 +2,9 @@ package io.github.nishiki001.rttc.content.mischief;
 
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.ServerSettings;
+import io.github.nishiki001.rttc.content.field.ForceFields;
 import io.github.nishiki001.rttc.content.field.ProjectorBlockEntity;
+import io.github.nishiki001.rttc.registry.ModAttachments;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModEntities;
 import io.github.nishiki001.rttc.registry.ModItems;
@@ -276,12 +278,41 @@ public final class MischiefTests {
             Crater crater = new Crater(level, null, Vec3.atCenterOf(h.absolutePos(middle)), 10);
             for (int i = 0; i < 200 && crater.step(); i++) {}
             Explosives.mine(h.spawnItem(Items.STICK, middle), 4);
+            burn(level, h.absolutePos(middle));
         } finally {
             ServerSettings.BLASTS_BREAK_BLOCKS.set(true);
         }
         for (Direction side : Direction.values()) {
             h.assertBlockPresent(Blocks.DIRT, middle.relative(side));
         }
+        burn(level, h.absolutePos(middle));
+        h.assertBlockNotPresent(Blocks.DIRT, middle.below());
+        h.succeed();
+    }
+
+    /** Thermite that already burns, for a tick. */
+    private static void burn(ServerLevel level, BlockPos pos) {
+        ThermiteBlock block = ModBlocks.THERMITE.get();
+        PrimedCharge charge = block.charge(level, pos, null);
+        charge.setFuse(ThermiteBlock.BURNING);
+        charge.setOnGround(true);
+        block.countDown(level, charge);
+    }
+
+    @GameTest(template = EMPTY, batch = "thermite_field")
+    public static void forceFieldHoldsThermite(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        BlockPos edge = new BlockPos(3, 2, 3), projector = h.absolutePos(edge).below(ForceFields.RADIUS / 2);
+        h.setBlock(edge.below(), Blocks.DIRT);
+        level.getData(ModAttachments.FORCE_FIELDS).add(projector);
+        try {
+            burn(level, h.absolutePos(edge));
+            h.assertBlockPresent(Blocks.DIRT, edge.below());
+        } finally {
+            level.getData(ModAttachments.FORCE_FIELDS).remove(projector);
+        }
+        burn(level, h.absolutePos(edge));
+        h.assertBlockNotPresent(Blocks.DIRT, edge.below());
         h.succeed();
     }
 }

@@ -292,6 +292,8 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.WELL_PIPE.get());
                         out.accept(ModItems.HEAT_EXCHANGER.get());
                         out.accept(ModItems.EVAPORATOR.get());
+                        out.accept(ModItems.SOLAR_TOWER.get());
+                        out.accept(ModItems.HELIOSTAT.get());
                         out.accept(ModItems.MIRROR.get());
                         out.accept(ModItems.LITHIUM.get());
                         out.accept(ModItems.SCRAP.get());

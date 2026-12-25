@@ -530,6 +530,7 @@ electronics (hygrometer, acidity sensor). Fruit trees: apple, mango, more. Tea p
 - [x] D. **Hot springs:** a little steam without fuel, long before the Geothermal Well.
 - [x] E. **Aluminium:** light metal that needs a lot of power, for power lines with a much longer span.
 - [x] F. **Thermite Charge:** melts a shaft straight down and smelts the ores it meets.
+- [x] G. **Solar Tower:** a field of aluminium mirrors that makes steam, and keeps heat for the night.
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs
