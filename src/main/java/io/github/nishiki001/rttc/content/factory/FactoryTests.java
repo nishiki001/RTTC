@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.content.factory;
 
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.registry.ModBlocks;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
@@ -120,6 +121,22 @@ public final class FactoryTests {
         h.assertTrue(h.getBlockState(corner).getValue(ShutterBlock.OPEN), "opens again");
         h.setBlock(far, Blocks.AIR);
         h.assertFalse(h.getBlockState(corner).getValue(ShutterBlock.OPEN), "closes when the one with the signal is gone");
+        h.succeed();
+    }
+
+    /** On top of one another they stay in one wall, although one looks along it. */
+    @GameTest(template = "empty")
+    public static void shuttersLineUp(GameTestHelper h) {
+        BlockPos one = new BlockPos(3, 1, 3), at = h.absolutePos(one);
+        Player player = h.makeMockPlayer(GameType.CREATIVE);
+        for (Direction.Axis axis : List.of(Direction.Axis.X, Direction.Axis.Z)) {
+            h.getLevel().setBlockAndUpdate(at, ModBlocks.SHUTTER.get().defaultBlockState().setValue(ShutterBlock.AXIS, axis));
+            h.setBlock(one.above(), Blocks.AIR);
+            ItemStack stack = new ItemStack(ModBlocks.SHUTTER.get());
+            player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+            stack.useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(at).add(0, 0.5, 0), Direction.UP, at, false)));
+            h.assertBlockProperty(one.above(), ShutterBlock.AXIS, axis);
+        }
         h.succeed();
     }
 

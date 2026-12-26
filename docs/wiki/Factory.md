@@ -37,7 +37,7 @@ A grate to walk on, high above your machines. **It gets railings by itself** whe
 | Corrugated Iron | Corrugated Iron | Corrugated Iron |
 | | Redstone Dust | |
 
-A gate **as big as you like**: all shutters that touch each other in one wall open together, up to 1024 of them. Right-click it, or give any one of them a redstone signal. When it is open, only the roll at its top is left.
+A gate **as big as you like**: all shutters that touch each other in one wall open together, up to 1024 of them. Right-click it, or give any one of them a redstone signal. The first one stands across your view; the ones that you put on it line up with it. When it is open, only the roll at its top is left.
 
 ## Steel Door
 

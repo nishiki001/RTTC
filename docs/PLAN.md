@@ -675,14 +675,14 @@ Progress:
 - [x] Carrier Frame gets stuck when both directions are on.
 - [x] Mars: the small return rocket at the landing place sends you home at a click. It should be the rocket you came with: it lands with you, needs fuel, and flies back.
 - [x] Two race posts for one track count separately (finish line and start post).
-- [ ] Brewing Vat says "Empty, holds 16" while it shows liquid.
+- [x] Brewing Vat says "Empty, holds 16" while it shows liquid.
 - [x] Steam Turbine asks for a "large boiler" when it runs on a reactor, and shows "Empty 0 of 1 buckets".
 - [x] Light bridge and air curtain break like glass.
 - [x] Sticky comb: JEI doesn't say which bees give it. Check all combs.
 - [x] Crystal Vat: "Cut it now, 72" does nothing visible and nobody understands it.
 - [x] Terraformer: one button for the climate, another for on and off. Its idle Bank Terminal talks about a Battery Bank.
 - [x] Name on the airships reaches under the tail fin: smaller text.
-- [ ] Toolbox, wool and other odd names in the gallery: check when passing.
+- [x] Toolbox, wool and other odd names in the gallery: check when passing.
 
 **3. Changes**
 - [x] Extractor pipes (items and fluids) show which side they take from, and a wrench chooses it, as in BuildCraft. How fast they are depends on the speed of the actuator.

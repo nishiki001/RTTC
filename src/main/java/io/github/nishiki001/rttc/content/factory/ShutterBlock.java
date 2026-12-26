@@ -42,7 +42,9 @@ public class ShutterBlock extends GateBlock {
 
     @Override
     protected BlockState facing(BlockPlaceContext context) {
-        return defaultBlockState().setValue(AXIS, context.getHorizontalDirection().getAxis());
+        BlockState beside = context.getLevel().getBlockState(context.getClickedPos().relative(context.getClickedFace().getOpposite()));
+        boolean goesOn = beside.is(this) && beside.getValue(AXIS) != context.getClickedFace().getAxis(); // a wall of them goes on as it is, from wherever one looks
+        return defaultBlockState().setValue(AXIS, goesOn ? beside.getValue(AXIS) : context.getHorizontalDirection().getAxis());
     }
 
     @Override
