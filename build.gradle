@@ -23,7 +23,7 @@ sourceSets.main.resources {
 
     // Exclude common development only resources from finalized outputs
     exclude("**/*.bbmodel") // BlockBench project files
-    exclude("src/generated/**/.cache") // datagen cache files
+    exclude(".cache/**") // datagen cache files
 }
 
 // The wiki is also the manual in the game. Names of assets are in lower case.
@@ -32,6 +32,13 @@ processResources {
         include '*.md', 'images/*.png' // those of multiblocks are for the web, the manual draws them itself
         into 'assets/rttc/manual'
         rename { it.toLowerCase(Locale.ROOT) }
+    }
+}
+
+// The license goes along with every download.
+jar {
+    from(files('COPYING', 'COPYING.LESSER')) {
+        into 'META-INF'
     }
 }
 

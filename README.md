@@ -5,9 +5,19 @@ Beta-style worlds, and a steam → rails → electricity progression inspired by
 
 New here? Read the [player wiki](docs/wiki/Home.md): progression, recipes and how things work.
 
-Work in progress. See `docs/PLAN.md`.
+Still a beta: back up your world before you update. Plans are in `docs/PLAN.md`.
 
 Developed with Claude Code and Gemini.
+
+## Install
+You need Minecraft 1.21.1 with [NeoForge](https://neoforged.net/) 21.1.267 or a newer 21.1 version, and Java 21.
+
+1. Download `rttc-<version>.jar` from the [releases](https://github.com/nishiki001/RTTC/releases/latest).
+2. Put it in the folder `mods` of your game. RTTC needs no other mods; JEI and Jade are optional.
+3. When you create a world, set the world type to **Classic** for the old-style terrain.
+
+On a server: the same jar goes in the server's folder `mods`, and every player needs it, too. See
+[Server Settings](docs/wiki/Server-Settings.md) for the Classic world there.
 
 ## Development
 - JDK 21, IntelliJ IDEA (open `build.gradle` as a project).

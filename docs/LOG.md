@@ -1217,3 +1217,9 @@ Anton played through all stations and named what doesn't fit together. All of it
 - **Mechanical Actuator** without holes, and a redstone signal stops it. The shaft of a steam engine turns the way its wheel does, whichever way it faces.
 - **Gone:** Brazier, Life Support.
 - **Tried since, in the game:** a new showcase world with all of it, read out station by station. New pictures in the wiki.
+
+## 2026-12-27, first download (0.1.0)
+
+- **The jar in a plain NeoForge**, outside the development setup: a server with nothing but RTTC (normal and Classic world), a client that joined it, and a showcase world alone with JEI, Sodium and Iris. No errors from the mod.
+- The jar no longer contains the cache of the data generator, and has the license in it.
+- The wiki named the wrong folder for the server's settings; they are in `config`.
