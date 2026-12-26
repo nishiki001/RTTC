@@ -20,7 +20,7 @@ The rocket itself is back **after about 10 minutes**, twice as long as from the 
 
 - **There is nothing to breathe**, just as [on the Moon](Moon.md#on-the-moon). Crops and trees need air, too.
 - **You are light**, but not as light as on the Moon: a good half of your weight, and you may fall 4 blocks further.
-- There are days and nights. The sun is small, so a Solar Panel gives **at most 100 W**, half as much as at home, and a Moon Panel nothing. There is no wind and no rain, only a [dust storm](#dust-storms) now and then, and beds explode.
+- There are days and nights. The sun is small, so a Solar Panel gives **at most 50 W**, half as much as at home, and a Moon Panel nothing. There is no wind and no rain, only a [dust storm](#dust-storms) now and then, and beds explode.
 - No monsters.
 
 Most of it is a **desert**, wide and flat, with craters, table mountains and long, winding **canyons**. At the bottom of the canyons lies **ice**. Break it and you have water, and an [Electrolyzer](Electricity.md#machines) makes oxygen out of that.

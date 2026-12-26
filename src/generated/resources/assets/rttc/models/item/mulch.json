@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "rttc:item/dart"
+    "layer0": "rttc:item/mulch"
   }
 }

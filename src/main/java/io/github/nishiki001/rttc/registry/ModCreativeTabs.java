@@ -68,8 +68,8 @@ public final class ModCreativeTabs {
                         ModBlocks.MAGLEV_FEEDER, ModBlocks.CABLE_CAR_STATION, ModBlocks.CABLE_PYLON, ModItems.STEEL_ROPE, ModBlocks.ZIP_POST, ModItems.ZIP_ROPE,
                         ModItems.HANG_GLIDER, ModBlocks.LAUNCH_PAD, ModBlocks.ROAD_LINE, ModBlocks.FINISH_LINE, ModBlocks.RACE_POST, ModBlocks.ROAD_ARROW,
                         ModBlocks.ROAD_CROSSING, ModBlocks.ROAD_PARKING, ModBlocks.FUEL_PUMP, ModBlocks.ASPHALT, ModBlocks.ASPHALT_SLAB, ModBlocks.STREET_LAMP);
-                case BUILDING -> List.of(ModBlocks.SLEEPING_BAG, ModBlocks.HAMMOCK, ModBlocks.LASER_PROJECTOR, ModBlocks.STAR_PROJECTOR, ModBlocks.FOUNTAIN_JET, ModBlocks.DART_BOARD,
-                        ModBlocks.DRAUGHTS_TABLE, ModBlocks.ORRERY, ModBlocks.BOWLING_PINS, ModBlocks.GOLF_HOLE, ModBlocks.BRAZIER, ModBlocks.CUPBOARD, ModBlocks.WIND_CHIMES,
+                case BUILDING -> List.of(ModBlocks.SLEEPING_BAG, ModBlocks.HAMMOCK, ModBlocks.LASER_PROJECTOR, ModBlocks.STAR_PROJECTOR, ModBlocks.FOUNTAIN_JET,
+                        ModBlocks.DRAUGHTS_TABLE, ModBlocks.ORRERY, ModBlocks.GOLF_HOLE, ModBlocks.BRAZIER, ModBlocks.CUPBOARD, ModBlocks.WIND_CHIMES,
                         ModBlocks.PRESENT, ModBlocks.SHOWCASE, ModBlocks.AQUARIUM, ModBlocks.NEON_SIGN, ModBlocks.SKY_SIGN, ModBlocks.PHONOGRAPH, ModBlocks.SPEAKER,
                         ModBlocks.TOY_RAILS, ModBlocks.DISPLAY_BOARD, ModBlocks.MAP_BOARD, ModBlocks.NOTICE_BOARD, ModBlocks.STATION_CLOCK, ModBlocks.CUCKOO_CLOCK,
                         ModBlocks.TOWER_BELL, ModBlocks.KEYPAD, ModBlocks.HOURGLASS, ModBlocks.GARLAND_HOOK, ModItems.STRING_LIGHTS, ModItems.BUNTING, ModBlocks.WHISTLE,
@@ -242,15 +242,11 @@ public final class ModCreativeTabs {
         out.accept(ModItems.EMPTY_BALLOON.get());
         out.accept(ModItems.BALLOON.get());
         out.accept(ModItems.KITE.get());
-        out.accept(ModItems.DART_BOARD.get());
         out.accept(ModItems.DRAUGHTS_TABLE.get());
         out.accept(ModItems.TELESCOPE.get());
         out.accept(ModItems.PERISCOPE.get());
         out.accept(ModItems.PERISCOPE_TUBE.get());
         out.accept(ModItems.ORRERY.get());
-        out.accept(ModItems.DART.get());
-        out.accept(ModItems.BOWLING_PINS.get());
-        out.accept(ModItems.BOWLING_BALL.get());
         List.of(ModItems.GOLF_CLUB, ModItems.GOLF_BALL, ModItems.GOLF_HOLE, ModItems.GOLF_GREEN, ModItems.LAWN).forEach(out::accept);
         out.accept(ModItems.CONFETTI.get());
         out.accept(ModItems.FLARE.get());
@@ -357,6 +353,7 @@ public final class ModCreativeTabs {
         out.accept(ModItems.PANCAKES.get());
         ModItems.TIMBER.forEach(out::accept);
         out.accept(ModItems.FRUIT_SALAD.get());
+        out.accept(ModItems.MULCH.get());
         out.accept(ModItems.FERTILIZER.get());
         out.accept(ModItems.RADAR.get());
         out.accept(ModItems.PAINT_SPRAYER.get());

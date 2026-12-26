@@ -124,10 +124,9 @@ public final class RTTCJeiPlugin implements IModPlugin {
         registration.addItemStackInfo(ModItems.TELESCOPE.toStack(), KeyNames.translate("jei.rttc.telescope"));
         registration.addItemStackInfo(List.of(ModItems.PERISCOPE.toStack(), ModItems.PERISCOPE_TUBE.toStack()), Component.translatable("jei.rttc.periscope"));
         registration.addItemStackInfo(List.of(ModItems.WRAPPING_PAPER.toStack(), ModItems.PRESENT.toStack()), KeyNames.translate("jei.rttc.present"));
+        registration.addItemStackInfo(ModItems.MULCH.toStack(), KeyNames.translate("jei.rttc.mulch"));
         registration.addItemStackInfo(ModItems.DRAUGHTS_TABLE.toStack(), KeyNames.translate("jei.rttc.draughts_table"));
-        registration.addItemStackInfo(List.of(ModItems.DART_BOARD.toStack(), ModItems.DART.toStack()), KeyNames.translate("jei.rttc.dart_board"));
         registration.addItemStackInfo(List.of(ModItems.GOLF_CLUB.toStack(), ModItems.GOLF_BALL.toStack(), ModItems.GOLF_HOLE.toStack(), ModItems.GOLF_GREEN.toStack()), KeyNames.translate("jei.rttc.golf"));
-        registration.addItemStackInfo(List.of(ModItems.BOWLING_PINS.toStack(), ModItems.BOWLING_BALL.toStack()), KeyNames.translate("jei.rttc.bowling"));
         registration.addItemStackInfo(new ItemStack(ModBlocks.WINCH.get()), KeyNames.translate("jei.rttc.winch"));
         registration.addItemStackInfo(new ItemStack(ModBlocks.CONVEYOR_BELT.get()), KeyNames.translate("jei.rttc.conveyor_belt"));
         registration.addItemStackInfo(new ItemStack(ModBlocks.TRIP_HAMMER.get()), KeyNames.translate("jei.rttc.trip_hammer"));

@@ -55,7 +55,7 @@ You need **21 Treated Planks, 8 Hardened Glass, 2 Fluid Hatches, 1 Item Hatch, 1
 
 - Water goes in and ethanol comes out through any Fluid Hatch, plants go in through the Item Hatch or its screen. The hatches can be in any place of the bottom and top layer except the middle of the bottom.
 - Ethanol also makes **rocket fuel**, in a [Refinery](Oil.md#refinery): two buckets for one.
-- Every 2 buckets of ethanol leave a **[Fertilizer](Farming.md#fertilizer)**. Pipes take it out of an Item Hatch, for example back to the Cultivator.
+- Every 250 mB of ethanol leave a **Mulch**. An [Extractor Pipe](Pipes.md#taking-things-out) takes it out of an Item Hatch, for example back to the Cultivator, which uses it as it is. Four make a [Fertilizer](Farming.md#fertilizer).
 
 ## Biodiesel
 
@@ -74,7 +74,7 @@ One [Cultivator](Farming.md#cultivator) can feed one Refinery, and that one dies
 2. One [Extractor Pipe](Pipes.md#taking-things-out) at an Item Hatch takes all of it out. A **Diamond Pipe** sends the rapeseed into the Seed Press, and the wheat with its seeds goes on to the Fermenter.
 3. **Burn the ethanol that is too much.** A quarter of wheat makes twice what the refinery needs. If nothing uses it, the Fermenter fills up after an hour, the wheat stays in the pipe, and the rapeseed behind it can't get through. **Two Combustion Generators** at the Fermenter use it up, and their 4 kW run the press, the Fermenter and the refinery.
 
-The Fermenter's fertilizer makes the field grow faster still.
+The Fermenter's mulch makes the field grow faster still.
 
 ## Combustion Generator
 

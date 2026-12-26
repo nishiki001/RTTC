@@ -691,20 +691,21 @@ Progress:
 - [ ] Ordering: next to "send it to me", a way to have it sent to a chosen chest.
 - [x] Tanning Agent is called Sawdust and is a weak fuel.
 - [ ] Undercrate and slowness for heavy crates are good; the Undercrate maybe later, behind steel.
-- [ ] Solar Panel weaker: 200 W is much beside a Dynamo. Beehives and the Grand Apiary too fast. Pump and quarry speed: check.
+- [x] Solar Panel weaker: 200 W is much beside a Dynamo. Beehives and the Grand Apiary too fast.
+- [ ] Pump and quarry speed: check.
 - [ ] Core Laser: coloured focus lenses choose the ore, as in MineFactory Reloaded, instead of a sample.
-- [ ] Fermenter leaves mulch, a fertilizer.
-- [ ] Evaporator: mirrors stack up to 4 layers instead of standing around it.
-- [ ] Cultivator: the larger, the larger its field.
-- [ ] Lightning Tower: in a thunderstorm it is struck for sure, every so often between a least and a longest time.
-- [ ] Superconducting Cable shows the nitrogen in it.
+- [x] Fermenter leaves mulch, a fertilizer.
+- [x] Evaporator: mirrors stack up to 4 layers instead of standing around it.
+- [x] Cultivator: the larger, the larger its field.
+- [x] Lightning Tower: in a thunderstorm it is struck for sure, every so often between a least and a longest time.
+- [x] Superconducting Cable shows the nitrogen in it.
 - [x] Reactor and cooling: say clearly that steam comes out, that the turbine gives back water and what the Cooling Tower is for.
-- [ ] Sodium is a dust, not an ingot.
+- [x] Sodium is a dust, not an ingot.
 - [ ] Water turbine: controller at the front, wheel on one side, shaft on the other.
 - [ ] Space Elevator is for items mostly, the Warp Gate for people: what is each for, beside the Ender Crate and Ender Tank?
 - [ ] Life Support against Oxygen Vent, Tesla Coil against Sentry Gun, Brazier against Lighthouse: each needs its reason or price.
 - [x] The flight to Mars takes longer.
-- [ ] Bowling and darts go away.
+- [x] Bowling and darts go away.
 - [ ] Progression and balance once over: is the Dynamo early enough, is every step reachable?
 
 **4. Looks**

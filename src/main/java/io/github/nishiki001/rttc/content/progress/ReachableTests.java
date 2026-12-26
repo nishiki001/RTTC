@@ -163,6 +163,7 @@ public final class ReachableTests {
         step(List.of(built(ModBlocks.BLAST_FURNACE.get()), Items.IRON_INGOT, ModItems.COKE), ModItems.STEEL_INGOT);
         step(List.of(ModBlocks.TREE_TAP, Items.GLASS_BOTTLE), ModItems.MAPLE_SYRUP);
         step(List.of(ModBlocks.RECYCLER), ModItems.SCRAP);
+        step(List.of(built(ModBlocks.FERMENTER.get()), Items.WHEAT), ModItems.MULCH);
         step(List.of(ModItems.TIN_CAN, Items.BREAD), ModItems.CANNED_FOOD);
         step(List.of(ModItems.IRON_PLATE, Items.STONE), ModItems.COVER);
         step(List.of(ModBlocks.COFFEE_MACHINE, ModItems.CUP, ModItems.ROASTED_COFFEE_BEANS), ModItems.COFFEE);

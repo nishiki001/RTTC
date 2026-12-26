@@ -4,8 +4,8 @@ import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.electric.ElectricTests;
 import io.github.nishiki001.rttc.content.oil.DieselTank;
 import io.github.nishiki001.rttc.content.oil.FluidGeneratorBlockEntity;
-import io.github.nishiki001.rttc.registry.Liquid;
 import io.github.nishiki001.rttc.content.oil.RefineryBlockEntity;
+import io.github.nishiki001.rttc.registry.Liquid;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModItems;
@@ -60,7 +60,7 @@ public final class BiofuelTests {
         });
     }
 
-    /** 65 mB from a wheat, and a fertilizer from every 2 buckets that comes out of the item hatch. */
+    /** 65 mB from a wheat, and mulch from every quarter of a bucket that comes out of the item hatch. */
     @GameTest(template = "empty", timeoutTicks = 200)
     public static void fermenterMakesEthanol(GameTestHelper h) {
         ElectricTests.build(h, AT, ModBlocks.FERMENTER.get());
@@ -76,8 +76,8 @@ public final class BiofuelTests {
             for (int made = 100; made < FermenterBlockEntity.REST; made += FermenterBlockEntity.AMOUNT) {
                 fermenter.made(FermenterBlockEntity.AMOUNT);
             }
-            h.assertTrue(items.insertItem(1, new ItemStack(ModItems.FERTILIZER.get()), true).getCount() == 1, "nobody puts fertilizer in");
-            h.assertTrue(items.extractItem(1, 64, false).is(ModItems.FERTILIZER), "a fertilizer for 2 buckets");
+            h.assertTrue(items.insertItem(1, new ItemStack(ModItems.MULCH.get()), true).getCount() == 1, "nobody puts mulch in");
+            h.assertTrue(items.extractItem(1, 64, false).is(ModItems.MULCH), "mulch");
             h.succeed();
         });
     }

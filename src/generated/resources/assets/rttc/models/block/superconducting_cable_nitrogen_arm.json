@@ -10,7 +10,7 @@
           "texture": "#metal"
         },
         "north": {
-          "texture": "#front"
+          "texture": "#metal"
         },
         "south": {
           "texture": "#metal"
@@ -23,20 +23,20 @@
         }
       },
       "from": [
-        1,
-        1,
-        14
+        5.1,
+        5.1,
+        0
       ],
       "to": [
-        15,
-        15,
-        16
+        10.9,
+        10.9,
+        5.1
       ]
     }
   ],
+  "render_type": "minecraft:translucent",
   "textures": {
-    "front": "rttc:block/dart_board",
-    "metal": "rttc:block/dart_board_side",
+    "metal": "rttc:block/superconducting_cable_nitrogen",
     "particle": "#metal"
   }
 }

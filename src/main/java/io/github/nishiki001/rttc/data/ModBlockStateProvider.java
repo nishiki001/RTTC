@@ -32,7 +32,6 @@ import io.github.nishiki001.rttc.content.field.LightEmitterBlock;
 import io.github.nishiki001.rttc.content.food.PizzaBlock;
 import io.github.nishiki001.rttc.content.food.PopcornMachineBlock;
 import io.github.nishiki001.rttc.content.freezer.CryostatBlock;
-import io.github.nishiki001.rttc.content.games.BowlingPinsBlockEntity;
 import io.github.nishiki001.rttc.content.gauge.CuckooClockBlock;
 import io.github.nishiki001.rttc.content.gauge.GaugeBlock;
 import io.github.nishiki001.rttc.content.gauge.StationClockBlock;
@@ -89,6 +88,7 @@ import io.github.nishiki001.rttc.content.wood.Wood;
 import io.github.nishiki001.rttc.electric.CableBlock;
 import io.github.nishiki001.rttc.electric.ElectricMachineBlock;
 import io.github.nishiki001.rttc.electric.FacingElectricBlock;
+import io.github.nishiki001.rttc.electric.SuperconductingCableBlock;
 import io.github.nishiki001.rttc.hearth.HearthBlock;
 import io.github.nishiki001.rttc.kinetic.ClutchBlock;
 import io.github.nishiki001.rttc.kinetic.DirectionalMachineBlock;
@@ -259,7 +259,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
         laserProjector();
         lights();
         trampoline();
-        games();
         golf();
         sofa();
         sleepingBag();
@@ -1386,7 +1385,16 @@ public class ModBlockStateProvider extends BlockStateProvider {
         box(middle, "#glass", 5, 5, 5, 11, 11, 11);
         box(arm, "#metal", 6.5F, 6.5F, 0, 9.5F, 9.5F, 6.5F);
         box(arm, "#glass", 5, 5, 0, 11, 11, 5);
-        arms(getMultipartBuilder(ModBlocks.SUPERCONDUCTING_CABLE.get()).part().modelFile(middle).addModel().end(), arm);
+        BlockModelBuilder nitrogen = part("superconducting_cable_nitrogen", "superconducting_cable_nitrogen").renderType("translucent"), along = part("superconducting_cable_nitrogen_arm", "superconducting_cable_nitrogen").renderType("translucent");
+        box(nitrogen, "#metal", 5.1F, 5.1F, 5.1F, 10.9F, 10.9F, 10.9F);
+        box(along, "#metal", 5.1F, 5.1F, 0, 10.9F, 10.9F, 5.1F);
+        MultiPartBlockStateBuilder cable = getMultipartBuilder(ModBlocks.SUPERCONDUCTING_CABLE.get()).part().modelFile(middle).addModel().end();
+        arms(cable, arm);
+        cable.part().modelFile(nitrogen).addModel().condition(SuperconductingCableBlock.COLD, true).end();
+        for (Direction side : Direction.values()) {
+            int x = side == Direction.UP ? 270 : side == Direction.DOWN ? 90 : 0, y = side.getAxis().isVertical() ? 0 : ((int) side.toYRot() + 180) % 360;
+            cable.part().modelFile(along).rotationX(x).rotationY(y).addModel().condition(PipeBlock.PROPERTY_BY_DIRECTION.get(side), true).condition(SuperconductingCableBlock.COLD, true).end();
+        }
     }
 
     private void cable(Block block, String name, int radius) {
@@ -2150,28 +2158,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     /** A pad along each edge that isn't shared with another one, and a leg in each corner between two of those. */
-    /** The renderer draws the pins and the ball. */
-    private void games() {
-        BlockModelBuilder board = part("dart_board", "dart_board_side").texture("front", modLoc("block/dart_board"));
-        board.element().from(1, 1, 14).to(15, 15, 16).allFaces((face, builder) -> builder.texture(face == Direction.NORTH ? "#front" : "#metal")).end();
-        directional(ModBlocks.DART_BOARD.get(), board);
-        BlockModelBuilder mat = part("bowling_pins", "treated_planks");
-        box(mat, "#metal", 0, 0, 0, 16, 0.5F, 16);
-        horizontalBlock(ModBlocks.BOWLING_PINS.get(), state -> mat);
-        pin(models().withExistingParent("bowling_pin", mcLoc("block/block")), 8, 8);
-        BlockModelBuilder item = part("bowling_pins_item", "treated_planks");
-        box(item, "#metal", 0, 0, 0, 16, 0.5F, 16);
-        for (int row = 0; row < BowlingPinsBlockEntity.ROWS; row++) {
-            for (int pin = 0; pin <= row; pin++) {
-                pin(item, 8 + (float) BowlingPinsBlockEntity.across(row, pin) * 16, (float) BowlingPinsBlockEntity.deep(row) * 16);
-            }
-        }
-        BlockModelBuilder ball = part("bowling_ball", "bowling_ball");
-        box(ball, "#metal", 4, 5, 5, 12, 11, 11);
-        box(ball, "#metal", 5, 4, 5, 11, 12, 11);
-        box(ball, "#metal", 5, 5, 4, 11, 11, 12);
-    }
-
     /** A green, and one with a cup and a flag. */
     private void golf() {
         simpleBlockWithItem(ModBlocks.GOLF_GREEN.get(), models().cubeBottomTop("golf_green", mcLoc("block/dirt"), mcLoc("block/dirt"), modLoc("block/golf_green")));
@@ -2206,14 +2192,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
         largeBox(hole, "#pole", 7.5F, 8, 7.5F, 8.5F, top, 8.5F);
         hole.element().from(8.5F, top - 6, 7.8F).to(15.5F, top, 8.2F).allFaces((face, builder) -> builder.uvs(0, 0, 7, 6).texture("#flag").tintindex(0)).end();
         return hole;
-    }
-
-    /** Standing here, 9 pixels high. */
-    private void pin(BlockModelBuilder model, float x, float z) {
-        model.texture("white", mcLoc("block/white_wool")).texture("red", mcLoc("block/red_wool")).texture("particle", "#white");
-        box(model, "#white", x - 1.25F, 0, z - 1.25F, x + 1.25F, 5, z + 1.25F);
-        box(model, "#red", x - 0.75F, 5, z - 0.75F, x + 0.75F, 6.5F, z + 0.75F);
-        box(model, "#white", x - 1, 6.5F, z - 1, x + 1, 9, z + 1);
     }
 
     private void trampoline() {

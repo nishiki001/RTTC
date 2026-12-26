@@ -23,19 +23,20 @@
         }
       },
       "from": [
-        0,
-        0,
-        0
+        5.1,
+        5.1,
+        5.1
       ],
       "to": [
-        16,
-        0.5,
-        16
+        10.9,
+        10.9,
+        10.9
       ]
     }
   ],
+  "render_type": "minecraft:translucent",
   "textures": {
-    "metal": "rttc:block/treated_planks",
+    "metal": "rttc:block/superconducting_cable_nitrogen",
     "particle": "#metal"
   }
 }

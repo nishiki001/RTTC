@@ -12,6 +12,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.level.block.Block;
@@ -104,6 +105,17 @@ public final class LightningTests {
     @GameTest(template = "empty")
     public static void towersShareTheSky(GameTestHelper h) {
         h.assertTrue(LightningTowerBlockEntity.interval(-50) == 45 && LightningTowerBlockEntity.interval(100) == 35 && LightningTowerBlockEntity.interval(999) == 25, "seconds between strikes");
+        h.setBlock(AT, ModBlocks.LIGHTNING_TOWER.get());
+        LightningTowerBlockEntity tower = h.getBlockEntity(AT);
+        RandomSource random = RandomSource.create(3);
+        double interval = LightningTowerBlockEntity.interval(tower.tip().getY() - h.getLevel().getSeaLevel());
+        for (int strike = 0; strike < 50; strike++) {
+            int seconds = 1;
+            while (!tower.isDue(random)) {
+                seconds++;
+            }
+            h.assertTrue(seconds >= interval / 2 - 1 && seconds <= interval * 1.5 + 1, "always comes, and never at once, but took " + seconds);
+        }
         BlockPos high = new BlockPos(0, 100, 0), low = new BlockPos(40, 90, 40), faraway = new BlockPos(64, 90, 0), same = new BlockPos(5, 100, 5);
         h.assertTrue(LightningTowers.isHigher(high, low) && !LightningTowers.isHigher(low, high) && !LightningTowers.isHigher(high, faraway), "the lower one gets nothing if it is near");
         h.assertTrue(LightningTowers.isHigher(high, same) != LightningTowers.isHigher(same, high), "one of two equal ones works");

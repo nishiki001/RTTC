@@ -22,6 +22,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.level.block.state.BlockState;
@@ -55,6 +56,8 @@ public class LightningTowerBlockEntity extends ElectricBlockEntity implements De
     private double coils; // the part of a strike that they keep
     private boolean standing;
     private int left; // ticks of the burst
+    /** Seconds of thunderstorm until the next strike, or 0 if nobody has thrown the dice yet. */
+    private int next;
 
     public LightningTowerBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.LIGHTNING_TOWER.get(), pos, state, new EnergyStore(STRIKE[STRIKE.length - 1], WATTS / 20.0));
@@ -126,12 +129,29 @@ public class LightningTowerBlockEntity extends ElectricBlockEntity implements De
             }
             level.blockEntityChanged(this.worldPosition);
         }
-        if (Math.floorMod(level.getGameTime() + this.worldPosition.hashCode(), SECOND) == 0 && Planet.hasLightning(level) && problem() == null && level.random.nextDouble() < 1 / interval()) {
+        if (Math.floorMod(level.getGameTime() + this.worldPosition.hashCode(), SECOND) == 0 && Planet.hasLightning(level) && problem() == null && isDue(level.random)) {
             LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level);
             bolt.moveTo(Vec3.atBottomCenterOf(tip().above()));
             bolt.setVisualOnly(true); // the rod takes it, nothing burns
             level.addFreshEntity(bolt);
         }
+    }
+
+    /** Called once a second. For sure after a while, but nobody knows when. */
+    boolean isDue(RandomSource random) {
+        if (this.next <= 0) {
+            this.next = Mth.nextInt(random, shortest(interval()), longest(interval()));
+        }
+        level.blockEntityChanged(this.worldPosition);
+        return --this.next == 0;
+    }
+
+    static int shortest(double interval) {
+        return (int) Math.round(interval / 2);
+    }
+
+    static int longest(double interval) {
+        return (int) Math.round(interval * 1.5);
     }
 
     /** Something hit its tip. */
@@ -153,7 +173,7 @@ public class LightningTowerBlockEntity extends ElectricBlockEntity implements De
     public Component describe() {
         String problem = problem();
         return problem != null ? Component.translatable("message.rttc.lightning_tower." + problem, LightningTowers.SHADOW)
-                : Component.translatable("message.rttc.lightning_tower." + (Planet.hasLightning(this.level) ? "storm" : "calm"), Math.round(interval()),
+                : Component.translatable("message.rttc.lightning_tower." + (Planet.hasLightning(this.level) ? "storm" : "calm"), shortest(interval()), longest(interval()),
                         String.format(Locale.ROOT, "%.1f", STRIKE[size()] * this.coils / 1_000_000));
     }
 
@@ -167,6 +187,7 @@ public class LightningTowerBlockEntity extends ElectricBlockEntity implements De
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         tag.putInt("left", this.left);
+        tag.putInt("next", this.next);
         tag.putInt("size", size());
     }
 
@@ -174,6 +195,7 @@ public class LightningTowerBlockEntity extends ElectricBlockEntity implements De
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         this.left = tag.getInt("left");
+        this.next = tag.getInt("next");
         this.sizes.setCurrent(tag.getInt("size"));
     }
 }

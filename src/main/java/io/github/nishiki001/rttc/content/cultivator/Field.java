@@ -13,7 +13,7 @@ public record Field(BlockPos middle, Direction back, int size) {
     public static final int QUARTERS = 4;
     private static final int TREES = 4; // a tree every so many places
     /** By size: where the first one stands, out and along. As many as possible, none of them too close to one of the next quarter or to the tower. */
-    private static final int[][] FIRST_TREE = {{3, 2}, {1, 3}, {2, 2}};
+    private static final int[][] FIRST_TREE = {{3, 2}, {2, 2}, {2, 2}};
     private static final int[] TURNS = {1, 0, 2, 3};
 
     public static Field of(BlockPos controller, Direction facing, int size) {
@@ -28,7 +28,7 @@ public record Field(BlockPos middle, Direction back, int size) {
 
     /** In blocks, from one side to the other. */
     public static int width(int size) {
-        return 12 + 3 * size;
+        return 8 + 7 * size;
     }
 
     private boolean isEven() {

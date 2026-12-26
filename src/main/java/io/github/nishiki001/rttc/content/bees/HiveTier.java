@@ -4,7 +4,7 @@ import java.util.Arrays;
 
 /** Homes for bees: how many swarms and frames go in, how many stacks of combs, and how many flowers' visits a comb takes. */
 public enum HiveTier {
-    BEEHOUSE(1, 0, 24, 5, 2, 1, 2), APIARY(1, 1, 18, 5, 2, 2, 3), BEE_TOWER(2, 3, 18, 5, 2, 2, 3, 2), GRAND_APIARY(4, 6, 18, 8, 4, 3, 4, 3);
+    BEEHOUSE(1, 0, 48, 5, 2, 1, 2), APIARY(1, 1, 36, 5, 2, 2, 3), BEE_TOWER(2, 3, 36, 5, 2, 2, 3, 2), GRAND_APIARY(4, 6, 45, 8, 4, 3, 4, 3);
 
     public final int swarms, frames, outputs, effort;
     /** How far bees fly to flowers and to other hives. */

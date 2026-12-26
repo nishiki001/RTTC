@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_coal": {
+    "has_mulch": {
       "conditions": {
         "items": [
           {
-            "items": "#minecraft:coals"
+            "items": "rttc:mulch"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "rttc:bowling_ball"
+        "recipe": "rttc:fertilizer_from_mulch"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_coal"
+      "has_mulch"
     ]
   ],
   "rewards": {
     "recipes": [
-      "rttc:bowling_ball"
+      "rttc:fertilizer_from_mulch"
     ]
   }
 }

@@ -1,12 +1,12 @@
 package io.github.nishiki001.rttc.content.cultivator;
 
-import io.github.nishiki001.rttc.electric.ElectricPort;
-import io.github.nishiki001.rttc.electric.EnergyHatchOwner;
 import io.github.nishiki001.rttc.content.farming.Trees;
 import io.github.nishiki001.rttc.content.fluid.SavedTank;
 import io.github.nishiki001.rttc.content.fluid.TankAccess;
 import io.github.nishiki001.rttc.electric.ElectricBlockEntity;
+import io.github.nishiki001.rttc.electric.ElectricPort;
 import io.github.nishiki001.rttc.electric.EnergyHatchBlockEntity;
+import io.github.nishiki001.rttc.electric.EnergyHatchOwner;
 import io.github.nishiki001.rttc.electric.EnergyStore;
 import io.github.nishiki001.rttc.kinetic.Digging;
 import io.github.nishiki001.rttc.machine.Described;
@@ -14,6 +14,7 @@ import io.github.nishiki001.rttc.multiblock.HatchBlockEntity;
 import io.github.nishiki001.rttc.multiblock.HatchedMultiblock;
 import io.github.nishiki001.rttc.network.BlockNetworks;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
+import io.github.nishiki001.rttc.registry.ModItems;
 import it.unimi.dsi.fastutil.longs.LongArrayList;
 import java.util.ArrayList;
 import java.util.List;
@@ -70,6 +71,8 @@ public class CultivatorBlockEntity extends ElectricBlockEntity implements Hatche
     public static final int CAPACITY = 8 * FluidType.BUCKET_VOLUME;
     /** So many places grow better with one fertilizer. */
     static final int FED = 100;
+    /** So many mulch are worth one fertilizer, in the grid as well. */
+    public static final int MULCHES = 4;
     private static final int LEAVES = 4; // at once
     private static final int BEES = 6000; // ticks for which they help after they were seen
     static final int DATA_ENERGY = 0, DATA_WATER = 1, DATA_STATE = 2, DATA_FED = 3, DATA_WIDTH = 4, DATA_PROBLEMS = 5, DATA_PICKED = 6, DATA_PLANS = 7, DATA_SIZE = DATA_PLANS + Field.QUARTERS;
@@ -358,8 +361,9 @@ public class CultivatorBlockEntity extends ElectricBlockEntity implements Hatche
         if (this.level.getGameTime() - this.beesSeen < BEES) {
             growth++;
         }
-        if (this.fed == 0 && !this.items.extractItem(CultivatorInventory.FERTILIZER, 1, false).isEmpty()) {
-            this.fed = fertilizerLasts();
+        if (this.fed == 0) {
+            ItemStack eaten = this.items.extractItem(CultivatorInventory.FERTILIZER, 1, false);
+            this.fed = eaten.isEmpty() ? 0 : eaten.is(ModItems.MULCH) ? fertilizerLasts() / MULCHES : fertilizerLasts();
         }
         if (this.fed > 0) {
             this.fed--;

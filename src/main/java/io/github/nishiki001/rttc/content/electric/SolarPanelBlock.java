@@ -24,7 +24,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public class SolarPanelBlock extends Block implements Described.ByPlace {
     public static final int HEIGHT = 6;
     /** At noon, and under a full moon; without clouds. */
-    public static final int WATTS = 200, MOON_WATTS = 400;
+    public static final int WATTS = 100, MOON_WATTS = 200;
     private static final double RAIN = 0.3, NEW_MOON = 0.4;
     private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, HEIGHT, 16);
 

@@ -36,11 +36,11 @@ A **Lightning Rod** goes on the very top. The coils are the same as in an [alter
 
 Only in a **thunderstorm**, and only with **free sky** above the tip. The higher the tip, the more often:
 
-| Tip above the sea | One strike about every |
+| Tip above the sea | A strike comes for sure after |
 |---|---|
-| 0 blocks | 45 s |
-| 100 blocks | 35 s |
-| 200 blocks or more | 25 s |
+| 0 blocks | 23 to 68 s |
+| 100 blocks | 18 to 53 s |
+| 200 blocks or more | 13 to 38 s |
 
 So a hill is a good place. Within **64 blocks only the highest tower** draws lightning; a second one next to it gets nothing. A [Storm Rocket](Weather-Rockets.md) brings a storm when you need one, and a [weather station](Weather-Rockets.md#weather-station) says when the next one comes.
 
@@ -64,7 +64,7 @@ So a hill is a good place. Within **64 blocks only the highest tower** draws lig
 | Neodymium Dust | Moon Crystal | Neodymium Dust |
 | Hardened Glass | Hardened Glass | Hardened Glass |
 
-**Carries up to 20 MW and loses nothing, but only while it is cold.** It connects only to Lightning Towers, [Energy Hatches](Electricity.md#energy-hatch), Cryostats and [Line Transformers](Electricity.md#line-transformer) with the best coils, never to other cables or machines. Right-click it with an empty hand to see whether it is too warm. A warm one carries nothing, but it doesn't break.
+**Carries up to 20 MW and loses nothing, but only while it is cold.** It connects only to Lightning Towers, [Energy Hatches](Electricity.md#energy-hatch), Cryostats and [Line Transformers](Electricity.md#line-transformer) with the best coils, never to other cables or machines. While it is cold you see the **nitrogen in it**, pale blue around the alloy. A warm one is empty and carries nothing, but it doesn't break.
 
 It is kept cold by **liquid nitrogen**, which is made out of air:
 
@@ -132,7 +132,7 @@ You can mix the cells, and replace them one at a time. While one is missing, not
 | | | |
 |---|---|---|
 | Steel Plate | Copper Coil | Steel Plate |
-| Sodium | Sodium | Sodium |
+| Sodium Dust | Sodium Dust | Sodium Dust |
 | Steel Plate | Circuit | Steel Plate |
 
 **Lithium Cell**
@@ -151,7 +151,7 @@ You can mix the cells, and replace them one at a time. While one is missing, not
 | Titanium Plate | Lithium Cell | Titanium Plate |
 | | Niobium Plate | |
 
-Sodium and lithium come out of an **Electrolyzer** (100 V, 2 kW, 10 seconds): a bucket of **brine** gives 2 **Sodium**, a block of Clay gives 1 **Lithium**. It also takes liquids by bucket or [fluid pipe](Pipes.md#fluid-pipes): a bucket of **water** gives 1000 mB of **oxygen** for an [Oxygen Vent](Moon.md#oxygen-vent) (as does a block of [Moon Dust](Moon.md#on-the-moon), which gives 1 Moon Rock and 250 mB), and a bucket of **Lunar Solution** makes [titanium](Titanium.md#from-moon-dust-to-an-ingot). Oxygen is pushed into tanks and fluid pipes next to it, and excess escapes if the tank is full. With the button on its screen it keeps the **deuterium** in the water instead, 20 mB out of a bucket, for the [fusion reactor](Fusion.md).
+Sodium and lithium come out of an **Electrolyzer** (100 V, 2 kW, 10 seconds): a bucket of **brine** gives 2 **Sodium Dust**, a block of Clay gives 1 **Lithium**. It also takes liquids by bucket or [fluid pipe](Pipes.md#fluid-pipes): a bucket of **water** gives 1000 mB of **oxygen** for an [Oxygen Vent](Moon.md#oxygen-vent) (as does a block of [Moon Dust](Moon.md#on-the-moon), which gives 1 Moon Rock and 250 mB), and a bucket of **Lunar Solution** makes [titanium](Titanium.md#from-moon-dust-to-an-ingot). Oxygen is pushed into tanks and fluid pipes next to it, and excess escapes if the tank is full. With the button on its screen it keeps the **deuterium** in the water instead, 20 mB out of a bucket, for the [fusion reactor](Fusion.md).
 
 ### Evaporator
 
@@ -172,12 +172,12 @@ Sodium and lithium come out of an **Electrolyzer** (100 V, 2 kW, 10 seconds): a 
 | Glass | Glass |
 | Iron Plate | Iron Plate |
 
-It is 5 x 5 blocks: a floor of Adobe Bricks with the Evaporator in the middle of one side, a Fluid Hatch in the middle of the opposite side for the water, and one or two at the other sides for the brine. On top of its edge goes a rim of 16 Mirrors. Right-click it, and it shows what is missing.
+It is 5 x 5 blocks: a floor of Adobe Bricks with the Evaporator in the middle of one side, a Fluid Hatch in the middle of the opposite side for the water, and one or two at the other sides for the brine. On top of its edge goes a rim of 16 Mirrors, and **up to four more rims** on top of that one. Right-click it, and it shows what is missing.
 
-- **The sun** makes **50 mB** of brine a second, by day, under the open sky and when it doesn't rain.
-- **Fire, lava, magma or a lit campfire under the middle** of the floor makes **25 mB** a second at any time. Both together make 75.
+- **The sun** makes **50 mB** of brine a second for each rim of mirrors, by day, under the open sky and when it doesn't rain.
+- **Fire, lava, magma or a lit campfire under the middle** of the floor makes **25 mB** a second at any time. Both add up.
 
-So a day of sun is enough for about 30 buckets, or 60 sodium.
+So a day of sun is enough for about 30 buckets with one rim, or 60 Sodium Dust, and for 150 buckets with all five.
 
 ### The Electrolyzer
 

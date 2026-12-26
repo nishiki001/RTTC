@@ -185,6 +185,7 @@ Works by hand like bone meal, but there is more of it:
 
 | Makes | From |
 |---|---|
+| 1 Fertilizer | 4 Mulch, which a [Fermenter](Biofuel.md#fermenter) leaves |
 | 4 Fertilizer | 2 Bone Meal, a Coal or Charcoal, a Dirt |
 | 8 Fertilizer | 2 Bone Meal, a [Saltpetre](Bees.md), a Dirt |
 
@@ -272,8 +273,8 @@ That makes 8 **Greenhouse Glass**. Any other glass block does as well.
 | Tower | Field | Waxed Adobe Bricks and hatches | Diffusers | Places it looks at |
 |---|---|---|---|---|
 | 3×3 | **15×15** | 33 | 8 | 5 a second |
-| 4×4 | **18×18** | 55 | 12 | 7.5 a second |
-| 5×5 | **21×21** | 81 | 16 | 10 a second |
+| 4×4 | **22×22** | 55 | 12 | 10 a second |
+| 5×5 | **29×29** | 81 | 16 | 15 a second |
 
 ![The three sizes](images/cultivator_sizes.png)
 
@@ -310,7 +311,7 @@ That makes 8 **Greenhouse Glass**. Any other glass block does as well.
 ### Make it grow faster
 
 - **Water:** without it, plants only grow as fast as usual.
-- **[Fertilizer](#fertilizer):** twice the help of water alone. One is enough for 100 plants.
+- **[Fertilizer](#fertilizer):** twice the help of water alone. One is enough for 100 plants, and a Mulch for 25.
 - **[Bees](Bees.md):** a busy hive that stands in a quarter with a plan helps the whole field.
 - **Modules** go into the tower in place of bricks, like hatches:
 
@@ -318,7 +319,7 @@ That makes 8 **Greenhouse Glass**. Any other glass block does as well.
 |---|---|
 | Hygrometer | half the water |
 | Acidity Sensor | every fertilizer lasts twice as long |
-| Cultivator Motor | 5 more places a second. A 3×3 tower can use one, larger ones two |
+| Cultivator Motor | 2.5 more places a second. A 3×3 tower can use one, larger ones two |
 
 **Hold a Wrench** to see where the quarters are. A faster tower needs more power and water: while things grow it takes about 500 W for every 5 places a second, and up to six times as much while it harvests and plants a lot.
 

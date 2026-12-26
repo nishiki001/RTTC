@@ -11,9 +11,9 @@ import io.github.nishiki001.rttc.machine.TwoHigh;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModItems;
 import io.github.nishiki001.rttc.registry.ModRecipes;
+import java.util.EnumSet;
 import java.util.List;
 import java.util.Map;
-import java.util.EnumSet;
 import java.util.Set;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
@@ -470,6 +470,7 @@ public final class BeeTests {
     @GameTest(template = EMPTY)
     public static void hiveSurvivesAReload(GameTestHelper h) {
         flower(h, new BlockPos(3, 2, 3), Blocks.DANDELION);
+        flower(h, new BlockPos(4, 2, 3), Blocks.POPPY);
         HiveBlockEntity one = hive(h, ONE, ModBlocks.BEEHOUSE.get(), BeeBreed.MEADOW), home = hive(h, HOME, ModBlocks.BEEHOUSE.get());
         hive(h, TWO, ModBlocks.BEEHOUSE.get(), BeeBreed.FOREST);
         work(h, one, HiveBlockEntity.BROOD - 1);

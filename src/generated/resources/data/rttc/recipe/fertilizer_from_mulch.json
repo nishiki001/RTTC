@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "rttc:mulch"
+    },
+    {
+      "item": "rttc:mulch"
+    },
+    {
+      "item": "rttc:mulch"
+    },
+    {
+      "item": "rttc:mulch"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:fertilizer"
+  }
+}

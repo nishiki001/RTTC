@@ -54,6 +54,16 @@ public class EvaporatorTests {
         }).thenWaitUntil(() -> h.assertTrue(h.getLevel().canSeeSky(h.absolutePos(middle.above())), "sun")).thenExecute(() -> before[0] = out.getFluidInTank(0).getAmount()).thenExecuteAfter(20, () -> {
             int made = out.getFluidInTank(0).getAmount() - before[0];
             h.assertTrue(made == EvaporatorBlockEntity.FIRE + EvaporatorBlockEntity.SUN, "sun and fire make " + made);
+            BlockPos.betweenClosed(middle.offset(-2, 2, -2), middle.offset(2, 3, 2)).forEach(pos -> {
+                if (Math.max(Math.abs(pos.getX() - middle.getX()), Math.abs(pos.getZ() - middle.getZ())) == 2) {
+                    h.setBlock(pos, ModBlocks.MIRROR.get());
+                }
+            });
+            h.setBlock(middle.offset(2, 3, 2), Blocks.AIR); // so the third one doesn't count
+            before[0] = out.getFluidInTank(0).getAmount();
+        }).thenExecuteAfter(20, () -> {
+            int made = out.getFluidInTank(0).getAmount() - before[0];
+            h.assertTrue(made == EvaporatorBlockEntity.FIRE + 2 * EvaporatorBlockEntity.SUN, "two rims of mirrors make " + made);
             h.setBlock(fire, Blocks.AIR);
             h.getLevel().setDayTime(18000);
             before[0] = out.getFluidInTank(0).getAmount();

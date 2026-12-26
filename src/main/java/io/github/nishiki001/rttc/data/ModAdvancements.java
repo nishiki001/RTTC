@@ -1,22 +1,20 @@
 package io.github.nishiki001.rttc.data;
 
-import io.github.nishiki001.rttc.content.bees.BeeBreed;
-import io.github.nishiki001.rttc.content.moon.Planet;
-import io.github.nishiki001.rttc.content.moon.Moon;
-import io.github.nishiki001.rttc.content.moon.Rocket;
-import io.github.nishiki001.rttc.registry.ModTriggers;
-import net.minecraft.advancements.critereon.LocationPredicate;
-import net.minecraft.advancements.critereon.PlayerTrigger;
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.content.bees.BeeBreed;
+import io.github.nishiki001.rttc.content.moon.Moon;
+import io.github.nishiki001.rttc.content.moon.Planet;
+import io.github.nishiki001.rttc.content.moon.Rocket;
+import io.github.nishiki001.rttc.content.pipe.PipeMaterial;
 import io.github.nishiki001.rttc.content.storage.ChestMetal;
 import io.github.nishiki001.rttc.content.storage.CrateMaterial;
 import io.github.nishiki001.rttc.content.worldgen.Ruins;
 import io.github.nishiki001.rttc.multiblock.MultiblockTrigger;
-import io.github.nishiki001.rttc.content.pipe.PipeMaterial;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModItems;
 import io.github.nishiki001.rttc.registry.ModTags;
+import io.github.nishiki001.rttc.registry.ModTriggers;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -34,7 +32,9 @@ import net.minecraft.advancements.critereon.EntityPredicate;
 import net.minecraft.advancements.critereon.InventoryChangeTrigger;
 import net.minecraft.advancements.critereon.ItemPredicate;
 import net.minecraft.advancements.critereon.ItemUsedOnLocationTrigger;
+import net.minecraft.advancements.critereon.LocationPredicate;
 import net.minecraft.advancements.critereon.LootTableTrigger;
+import net.minecraft.advancements.critereon.PlayerTrigger;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.network.chat.Component;
 import net.minecraft.tags.ItemTags;
@@ -195,7 +195,6 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 goal("loading_station", "steel", ModBlocks.LOADING_STATION, MultiblockTrigger.finished(ModBlocks.LOADING_STATION.get()), "Freight Expectations", "Build a loading station over your rails"),
                 goal("water_tower", "steel", ModBlocks.WATER_TOWER, MultiblockTrigger.finished(ModBlocks.WATER_TOWER.get()), "Watering Hole", "Build a water tower beside your rails"),
                 task("woodworking_bench", "iron", ModBlocks.WOODWORKING_BENCH, placed(ModBlocks.WOODWORKING_BENCH.get()), "Mind the Splinters", "Set up a woodworking bench and mix your planks"),
-                task("bowling", "iron", ModItems.BOWLING_BALL, has(ModItems.BOWLING_BALL), "The Dude Abides", "Make a bowling ball"),
                 task("golf", "iron", ModItems.GOLF_CLUB, has(ModItems.GOLF_CLUB), "Fore!", "Make a golf club"),
                 task("trampoline", "iron", ModItems.TRAMPOLINE, has(ModItems.TRAMPOLINE), "Boing", "Make a trampoline"),
                 task("laser_projector", "iron", ModItems.LASER_PROJECTOR, has(ModItems.LASER_PROJECTOR), "Saturday Night", "Make a laser projector for the disco"),

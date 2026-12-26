@@ -115,8 +115,6 @@ import io.github.nishiki001.rttc.content.freezer.CryostatBlock;
 import io.github.nishiki001.rttc.content.freezer.FreezerBlock;
 import io.github.nishiki001.rttc.content.freezer.MelterBlock;
 import io.github.nishiki001.rttc.content.fusion.FusionReactorBlock;
-import io.github.nishiki001.rttc.content.games.BowlingPinsBlock;
-import io.github.nishiki001.rttc.content.games.DartBoardBlock;
 import io.github.nishiki001.rttc.content.games.DraughtsTableBlock;
 import io.github.nishiki001.rttc.content.games.GolfHoleBlock;
 import io.github.nishiki001.rttc.content.gauge.CuckooClockBlock;
@@ -279,8 +277,8 @@ import io.github.nishiki001.rttc.content.workbench.WorkbenchBlock;
 import io.github.nishiki001.rttc.content.zipline.ZipPostBlock;
 import io.github.nishiki001.rttc.electric.CableBlock;
 import io.github.nishiki001.rttc.electric.ElectricMachineBlock;
-import io.github.nishiki001.rttc.electric.ElectricPort;
 import io.github.nishiki001.rttc.electric.EnergyHatchBlock;
+import io.github.nishiki001.rttc.electric.SuperconductingCableBlock;
 import io.github.nishiki001.rttc.hearth.AirHatchBlock;
 import io.github.nishiki001.rttc.kinetic.ClutchBlock;
 import io.github.nishiki001.rttc.kinetic.GearboxBlock;
@@ -528,7 +526,6 @@ public final class ModBlocks {
     public static final DeferredBlock<HotTubBlock> HOT_TUB = ModRegistries.BLOCKS.register("hot_tub", () -> new HotTubBlock(treatedWood().strength(1).noOcclusion()));
     public static final DeferredBlock<SaunaStoveBlock> SAUNA_STOVE = ModRegistries.BLOCKS.register("sauna_stove", () -> new SaunaStoveBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3).requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion()));
     public static final DeferredBlock<SmokeMachineBlock> SMOKE_MACHINE = ModRegistries.BLOCKS.register("smoke_machine", () -> new SmokeMachineBlock(electricMachine()));
-    public static final DeferredBlock<DartBoardBlock> DART_BOARD = ModRegistries.BLOCKS.register("dart_board", () -> new DartBoardBlock(treatedWood().strength(1).noOcclusion().pushReaction(PushReaction.DESTROY)));
     public static final DeferredBlock<LighthouseBlock> LIGHTHOUSE = ModRegistries.BLOCKS.register("lighthouse", () -> new LighthouseBlock(sheetMetal().noOcclusion().lightLevel(state -> state.getValue(LighthouseBlock.LIT) ? 15 : 0)));
     public static final DeferredBlock<BrazierBlock> BRAZIER = ModRegistries.BLOCKS.register("brazier", () -> new BrazierBlock(sheetMetal().noOcclusion().lightLevel(state -> state.getValue(BrazierBlock.LIT) ? BrazierBlock.LIGHT : 0)));
     public static final DeferredBlock<StreetLampBlock> STREET_LAMP = ModRegistries.BLOCKS.register("street_lamp", () -> new StreetLampBlock(sheetMetal().noOcclusion().lightLevel(state -> state.getValue(StreetLampBlock.LIT) ? StreetLampBlock.LIGHT : 0)));
@@ -541,7 +538,6 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> GOLF_GREEN = ModRegistries.BLOCKS.registerSimpleBlock("golf_green", BlockBehaviour.Properties.of().mapColor(MapColor.GRASS).strength(0.6F).sound(SoundType.GRASS));
     public static final DeferredBlock<GolfHoleBlock> GOLF_HOLE = ModRegistries.BLOCKS.registerBlock("golf_hole", GolfHoleBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.GRASS).strength(0.6F).sound(SoundType.GRASS).noOcclusion());
-    public static final DeferredBlock<BowlingPinsBlock> BOWLING_PINS = ModRegistries.BLOCKS.register("bowling_pins", () -> new BowlingPinsBlock(treatedWood().strength(1).noOcclusion().noCollission()));
     public static final DeferredBlock<ArcadeMachineBlock> ARCADE_MACHINE = ModRegistries.BLOCKS.register("arcade_machine", () -> new ArcadeMachineBlock(electricMachine().noOcclusion().pushReaction(PushReaction.BLOCK).lightLevel(state -> 7)));
     public static final DeferredBlock<FountainJetBlock> FOUNTAIN_JET = ModRegistries.BLOCKS.register("fountain_jet",
             () -> new FountainJetBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(2).sound(SoundType.COPPER).noOcclusion().lightLevel(state -> FountainJetBlock.height(state) > 0 ? 12 : 0)));
@@ -737,8 +733,8 @@ public final class ModBlocks {
     public static final DeferredBlock<SearchlightBlock> SEARCHLIGHT = ModRegistries.BLOCKS.register("searchlight", () -> new SearchlightBlock(electricMachine().noOcclusion().lightLevel(state -> state.getValue(SearchlightBlock.LIT) ? 12 : 0)));
     public static final DeferredBlock<LandMineBlock> LAND_MINE = ModRegistries.BLOCKS.register("land_mine",
             () -> new LandMineBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(0.5F).sound(SoundType.METAL).noOcclusion().noCollission().pushReaction(PushReaction.DESTROY)));
-    public static final DeferredBlock<CableBlock> SUPERCONDUCTING_CABLE = ModRegistries.BLOCKS.register("superconducting_cable",
-            () -> new CableBlock(true, ElectricPort.SUPERCONDUCTING, cable().sound(SoundType.GLASS)));
+    public static final DeferredBlock<SuperconductingCableBlock> SUPERCONDUCTING_CABLE = ModRegistries.BLOCKS.register("superconducting_cable",
+            () -> new SuperconductingCableBlock(cable().sound(SoundType.GLASS)));
     public static final DeferredBlock<AirCompressorBlock> AIR_COMPRESSOR = ModRegistries.BLOCKS.register("air_compressor", () -> new AirCompressorBlock(electricMachine()));
     public static final DeferredBlock<CryostatBlock> CRYOSTAT = ModRegistries.BLOCKS.register("cryostat", () -> new CryostatBlock(electricMachine()));
     public static final DeferredBlock<ElectricMachineBlock> ELECTROLYZER = ModRegistries.BLOCKS.register("electrolyzer",

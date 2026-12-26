@@ -27,10 +27,10 @@ A Bee Smoker is good for 64 nests. Charcoal does instead of coal.
 
 | | Swarms | Frames | Stacks of combs | A comb with 1 kind of flower | with 5 kinds |
 |---|---|---|---|---|---|
-| Beehouse | 1 | none | 3 | 4 minutes | 50 seconds |
-| Apiary | 1 | 1 | 5 | 3 minutes | 40 seconds |
-| Bee Tower | 2 | 3 | 7 | 3 minutes for each swarm | 40 seconds |
-| [Grand Apiary](#grand-apiary) | 4 | 6 | 10 | 3 minutes for each swarm | 40 seconds |
+| Beehouse | 1 | none | 3 | 8 minutes | 1 minute 40 |
+| Apiary | 1 | 1 | 5 | 6 minutes | 1 minute 15 |
+| Bee Tower | 2 | 3 | 7 | 6 minutes for each swarm | 1 minute 15 |
+| [Grand Apiary](#grand-apiary) | 4 | 6 | 10 | 7½ minutes for each swarm | 1 minute 35 |
 
 **Beehouse**
 

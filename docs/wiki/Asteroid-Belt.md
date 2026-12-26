@@ -21,7 +21,7 @@ The rocket is back **after about 15 minutes**, with 48 to 80 Asteroid Stone and 
 - **You weigh a tenth.** A jump goes 7 blocks up, and with a run-up far enough for most gaps. You may fall 40 blocks further than at home.
 - **You can't fall to your death.** If you drop out at the bottom, your line pulls you back to the rocket that you came with. That costs 2 hearts. If the rocket is gone, you wake up at home. Things that you drop are lost, though.
 - A [grappling hook](Gear.md#grappling-hook) or a [jetpack](Gear.md#jetpack) makes it easy. Between two rocks where you go often, a [zip line](Zip-Line.md) or a [cable car](Cable-Car.md) is quicker.
-- There is nothing to breathe, no weather and no wind, and there are no monsters. It is always noon, but the sun is far away: a Solar Panel gives **50 W**.
+- There is nothing to breathe, no weather and no wind, and there are no monsters. It is always noon, but the sun is far away: a Solar Panel gives **25 W**.
 
 ## The Rocks
 

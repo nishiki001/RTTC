@@ -57,6 +57,73 @@
       "when": {
         "east": "true"
       }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/superconducting_cable_nitrogen"
+      },
+      "when": {
+        "cold": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/superconducting_cable_nitrogen_arm",
+        "x": 90
+      },
+      "when": {
+        "cold": "true",
+        "down": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/superconducting_cable_nitrogen_arm",
+        "x": 270
+      },
+      "when": {
+        "cold": "true",
+        "up": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/superconducting_cable_nitrogen_arm"
+      },
+      "when": {
+        "cold": "true",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/superconducting_cable_nitrogen_arm",
+        "y": 180
+      },
+      "when": {
+        "cold": "true",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/superconducting_cable_nitrogen_arm",
+        "y": 270
+      },
+      "when": {
+        "cold": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/superconducting_cable_nitrogen_arm",
+        "y": 90
+      },
+      "when": {
+        "cold": "true",
+        "east": "true"
+      }
     }
   ]
 }

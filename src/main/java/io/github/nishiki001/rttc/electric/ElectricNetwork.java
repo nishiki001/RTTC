@@ -272,7 +272,17 @@ public final class ElectricNetwork extends BlockNetwork {
         return this.cooling;
     }
 
-    private boolean isWarm() {
+    /** A cryostat has cooled it: its pieces fill with nitrogen, as many of them at a time as are not. */
+    public void showNitrogen() {
+        for (int i = 0; i < this.parts.size() && !isWarm(); i++) {
+            BlockPos pos = BlockPos.of(this.parts.getLong(i));
+            if (loadedState(pos) instanceof BlockState state && state.getBlock() instanceof SuperconductingCableBlock cable) {
+                cable.fill(this.level, pos, state);
+            }
+        }
+    }
+
+    boolean isWarm() {
         return this.cooling != null && this.cooling.kelvin(this.level.getGameTime()) >= Cooling.CRITICAL;
     }
 

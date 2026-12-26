@@ -74,8 +74,6 @@ import io.github.nishiki001.rttc.content.freezer.CryostatBlockEntity;
 import io.github.nishiki001.rttc.content.freezer.FreezerBlockEntity;
 import io.github.nishiki001.rttc.content.freezer.MelterBlockEntity;
 import io.github.nishiki001.rttc.content.fusion.FusionReactorBlockEntity;
-import io.github.nishiki001.rttc.content.games.BowlingPinsBlockEntity;
-import io.github.nishiki001.rttc.content.games.DartBoardBlockEntity;
 import io.github.nishiki001.rttc.content.games.DraughtsTableBlockEntity;
 import io.github.nishiki001.rttc.content.games.GolfHoleBlockEntity;
 import io.github.nishiki001.rttc.content.gauge.CuckooClockBlockEntity;
@@ -644,13 +642,9 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(PresentBlockEntity::new, ModBlocks.PRESENT.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DraughtsTableBlockEntity>> DRAUGHTS_TABLE = ModRegistries.BLOCK_ENTITY_TYPES.register("draughts_table",
             () -> BlockEntityType.Builder.of(DraughtsTableBlockEntity::new, ModBlocks.DRAUGHTS_TABLE.get()).build(null));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DartBoardBlockEntity>> DART_BOARD = ModRegistries.BLOCK_ENTITY_TYPES.register("dart_board",
-            () -> BlockEntityType.Builder.of(DartBoardBlockEntity::new, ModBlocks.DART_BOARD.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GolfHoleBlockEntity>> GOLF_HOLE = ModRegistries.BLOCK_ENTITY_TYPES.register("golf_hole",
             () -> BlockEntityType.Builder.of(GolfHoleBlockEntity::new, ModBlocks.GOLF_HOLE.get()).build(null));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BowlingPinsBlockEntity>> BOWLING_PINS = ModRegistries.BLOCK_ENTITY_TYPES.register("bowling_pins",
-            () -> BlockEntityType.Builder.of(BowlingPinsBlockEntity::new, ModBlocks.BOWLING_PINS.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CablePostBlockEntity>> CABLE_POST = ModRegistries.BLOCK_ENTITY_TYPES.register("cable_post",
             () -> BlockEntityType.Builder.of(CablePostBlockEntity::create, ModBlocks.CABLE_CAR_STATION.get(), ModBlocks.CABLE_PYLON.get()).build(null));

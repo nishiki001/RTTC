@@ -111,11 +111,9 @@ public final class RTTCClient {
             e.registerEntityRenderer(ModEntities.LIFT_CAGE.get(), LiftCageRenderer::new);
             e.registerEntityRenderer(ModEntities.BALLOON.get(), GasBalloonRenderer::new);
             e.registerEntityRenderer(ModEntities.CABLE_CAR.get(), CableCarRenderer::new);
-            e.registerEntityRenderer(ModEntities.DART.get(), DartRenderer::new);
             e.registerEntityRenderer(ModEntities.GOLF_BALL.get(), GolfBallRenderer::new);
             e.registerEntityRenderer(ModEntities.KITE.get(), KiteRenderer::new);
             e.registerEntityRenderer(ModEntities.FLARE.get(), FlareRenderer::new);
-            e.registerEntityRenderer(ModEntities.BOWLING_BALL.get(), BowlingBallRenderer::new);
             e.registerEntityRenderer(ModEntities.TUBE_RIDE.get(), NoopRenderer::new);
             e.registerEntityRenderer(ModEntities.ROCKET_SEAT.get(), NoopRenderer::new);
             e.registerEntityRenderer(ModEntities.GRAPPLE_HOOK.get(), GrappleHookRenderer::new);
@@ -140,7 +138,6 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.WEATHER_STATION.get(), WeatherStationRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.STATION_CLOCK.get(), StationClockRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.CUCKOO_CLOCK.get(), CuckooClockRenderer::new);
-            e.registerBlockEntityRenderer(ModBlockEntities.BOWLING_PINS.get(), context -> new BowlingPinsRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.CABLE_POST.get(), context -> new CablePostRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.ZIP_POST.get(), context -> new RopeRenderer<>(LiftCageRenderer.ROPE));
             e.registerBlockEntityRenderer(ModBlockEntities.LASER_PROJECTOR.get(), context -> new LaserProjectorRenderer());
@@ -331,8 +328,6 @@ public final class RTTCClient {
             e.register(GolfBallRenderer.BALL);
             e.register(KiteRenderer.KITE);
             e.register(KiteRenderer.BOW);
-            e.register(BowlingBallRenderer.BALL);
-            e.register(BowlingPinsRenderer.PIN);
             e.register(LaidTableRenderer.CUP);
             e.register(LaidTableRenderer.DRINK);
             e.register(GasBalloonRenderer.BALLOON);

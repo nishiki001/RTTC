@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "rttc:sodium"
+            "items": "rttc:sodium_dust"
           }
         ]
       },

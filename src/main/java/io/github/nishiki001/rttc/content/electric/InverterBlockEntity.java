@@ -19,7 +19,7 @@ import net.minecraft.world.level.block.state.BlockState;
 /** Gives the cables what the panels make that touch it. */
 public class InverterBlockEntity extends ElectricBlockEntity implements Described {
     /** The most that gets through: 50 solar panels. */
-    public static final int WATTS = 10_000;
+    public static final int WATTS = 5_000;
 
     public final StorePort port = new StorePort(this, ElectricPort.Role.SOURCE, Voltage.LOW, this.energy, true);
     private final Outlets outlets = new Outlets(this);

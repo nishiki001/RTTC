@@ -1,16 +1,16 @@
 package io.github.nishiki001.rttc.data;
 
-import io.github.nishiki001.rttc.content.cover.CoverRecipe;
-import io.github.nishiki001.rttc.content.electric.ImplodingRecipe;
-import io.github.nishiki001.rttc.content.news.PrintingRecipe;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.bees.BeeBreed;
 import io.github.nishiki001.rttc.content.bees.CentrifugingRecipe;
 import io.github.nishiki001.rttc.content.bronze.AlloyingRecipe;
 import io.github.nishiki001.rttc.content.builder.BlueprintCopyingRecipe;
+import io.github.nishiki001.rttc.content.cover.CoverRecipe;
+import io.github.nishiki001.rttc.content.cultivator.CultivatorBlockEntity;
 import io.github.nishiki001.rttc.content.electric.CopyingRecipe;
 import io.github.nishiki001.rttc.content.electric.ElectricSmeltingRecipe;
 import io.github.nishiki001.rttc.content.electric.ElectrolyzingRecipe;
+import io.github.nishiki001.rttc.content.electric.ImplodingRecipe;
 import io.github.nishiki001.rttc.content.electric.MaceratingRecipe;
 import io.github.nishiki001.rttc.content.electric.PressingRecipe;
 import io.github.nishiki001.rttc.content.farming.CanningRecipe;
@@ -18,6 +18,7 @@ import io.github.nishiki001.rttc.content.fluid.TankMaterial;
 import io.github.nishiki001.rttc.content.kinetic.MillingRecipe;
 import io.github.nishiki001.rttc.content.kinetic.SawingRecipe;
 import io.github.nishiki001.rttc.content.leather.TanningRecipe;
+import io.github.nishiki001.rttc.content.news.PrintingRecipe;
 import io.github.nishiki001.rttc.content.orchard.Fruit;
 import io.github.nishiki001.rttc.content.orchard.Timber;
 import io.github.nishiki001.rttc.content.pipe.PipeMaterial;
@@ -649,14 +650,6 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_plate", has(ModTags.IRON_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.LASER_PROJECTOR).pattern("PGP").pattern("RLR").pattern("PPP").define('P', ModTags.IRON_PLATES).define('G', Tags.Items.GLASS_BLOCKS).define('R', Tags.Items.DUSTS_REDSTONE).define('L', Items.REDSTONE_LAMP)
                 .unlockedBy("has_lamp", has(Items.REDSTONE_LAMP)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.DART_BOARD).pattern("SRS").pattern("GPG").pattern("SRS").define('S', Tags.Items.STRINGS).define('R', Tags.Items.DYES_RED).define('G', Tags.Items.DYES_GREEN)
-                .define('P', ItemTags.PLANKS).unlockedBy("has_string", has(Tags.Items.STRINGS)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.DART, 3).pattern("N").pattern("S").pattern("F").define('N', Tags.Items.NUGGETS_IRON).define('S', Tags.Items.RODS_WOODEN).define('F', Tags.Items.FEATHERS)
-                .unlockedBy("has_board", has(ModItems.DART_BOARD)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.BOWLING_PINS).pattern("PWP").pattern("PRP").pattern("PPP").define('P', ItemTags.PLANKS).define('W', Tags.Items.DYES_WHITE).define('R', Tags.Items.DYES_RED)
-                .unlockedBy("has_ball", has(ModItems.BOWLING_BALL)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.BOWLING_BALL).pattern(" C ").pattern("CDC").pattern(" C ").define('C', ItemTags.COALS).define('D', Tags.Items.DYES_BLUE)
-                .unlockedBy("has_coal", has(ItemTags.COALS)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.GOLF_CLUB).pattern("  L").pattern(" S ").pattern("II ").define('L', Tags.Items.LEATHERS).define('S', Tags.Items.RODS_WOODEN).define('I', Tags.Items.INGOTS_IRON)
                 .unlockedBy("has_iron", has(Tags.Items.INGOTS_IRON)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.GOLF_BALL).pattern("SLS").pattern("LSL").pattern("SLS").define('L', Tags.Items.LEATHERS).define('S', Tags.Items.STRINGS)
@@ -1207,6 +1200,7 @@ public class ModRecipeProvider extends RecipeProvider {
         for (Fruit fruit : Fruit.values()) {
             ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.FRUIT_SAPLINGS.get(fruit)).requires(Items.OAK_SAPLING).requires(fruit.item()).unlockedBy("has_fruit", has(fruit.item())).save(output);
         }
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.FERTILIZER).requires(ModItems.MULCH, CultivatorBlockEntity.MULCHES).unlockedBy("has_mulch", has(ModItems.MULCH)).save(output, RTTC.id("fertilizer_from_mulch"));
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.FERTILIZER, 4).requires(Items.BONE_MEAL, 2).requires(ItemTags.COALS).requires(ItemTags.DIRT).unlockedBy("has_bone_meal", has(Items.BONE_MEAL)).save(output);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.FERTILIZER, 8).requires(Items.BONE_MEAL, 2).requires(ModItems.SALTPETRE).requires(ItemTags.DIRT).unlockedBy("has_saltpetre", has(ModItems.SALTPETRE)).save(output, RTTC.id("fertilizer_from_saltpetre"));
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.PASSENGER_TUBE, 8).pattern("GGG").pattern("P P").pattern("GGG").define('G', Tags.Items.GLASS_BLOCKS_COLORLESS).define('P', ModTags.BRONZE_PLATES)

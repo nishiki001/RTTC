@@ -76,6 +76,7 @@ public class CryostatBlockEntity extends BlockEntity implements Panelled, Descri
             if (cost > 0 && this.tank.getFluidAmount() >= cost) {
                 this.tank.drain(cost, IFluidHandler.FluidAction.EXECUTE);
                 cable.cooling().cool(now, STEP);
+                cable.showNitrogen();
             }
         }
         if (time % SAMPLE == 0) {

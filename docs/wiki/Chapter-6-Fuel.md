@@ -12,7 +12,7 @@
 | It lasts | 300 to 1000 buckets, then you look for the next one | for ever |
 | Engines and cars | diesel | biodiesel, just as good |
 | **Rocket fuel** | 1 bucket of kerosene for 1 | 2 buckets of ethanol for 1 |
-| You also get | tar for asphalt, gas for boilers | fertilizer |
+| You also get | tar for asphalt, gas for boilers | mulch for fertilizer |
 
 Take whichever is closer to your home. You can always build the other one later, and both go into the same tanks.
 

@@ -10,11 +10,11 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /** What is in the walls of a complete tower. {@code size} is from 1 to 3. */
 record Tower(int size, int motors, boolean hygrometer, boolean aciditySensor, List<BlockPos> hatches) {
-    /** Visits of the field in this many ticks: a larger one is faster by itself, and so are motors. Never more than one in a tick. */
+    /** Visits of the field in this many ticks: a larger one is faster by itself, because it has more to do, and motors help. Never more than one in a tick. */
     static final int INTERVAL = 8;
 
     int speed() {
-        return 1 + this.size + 2 * this.motors;
+        return 2 * this.size + this.motors;
     }
 
     /** More do nothing. */

@@ -70,7 +70,7 @@ public class CultivatorInventory extends ItemStackHandler {
 
     @Override
     public boolean isItemValid(int slot, ItemStack stack) {
-        return slot < Field.QUARTERS ? Plan.of(stack.getItem()) != null : slot == FERTILIZER && stack.is(ModItems.FERTILIZER);
+        return slot < Field.QUARTERS ? Plan.of(stack.getItem()) != null : slot == FERTILIZER && (stack.is(ModItems.FERTILIZER) || stack.is(ModItems.MULCH));
     }
 
     /** What the machine has got: first to where it is planted, then to the rest. Returns what has no room. */

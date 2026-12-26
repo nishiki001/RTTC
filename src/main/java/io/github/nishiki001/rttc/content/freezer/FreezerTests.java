@@ -5,6 +5,7 @@ import io.github.nishiki001.rttc.content.fluid.TankAccess;
 import io.github.nishiki001.rttc.electric.Cooling;
 import io.github.nishiki001.rttc.electric.ElectricNetwork;
 import io.github.nishiki001.rttc.electric.ElectricNetworks;
+import io.github.nishiki001.rttc.electric.SuperconductingCableBlock;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import net.minecraft.core.BlockPos;
@@ -112,6 +113,8 @@ public final class FreezerTests {
         cryostat.inlet.fill(new FluidStack(ModFluids.LIQUID_NITROGEN, 1000), IFluidHandler.FluidAction.EXECUTE);
         h.runAfterDelay(400, () -> {
             h.assertTrue(cryostat.kelvin() < Cooling.COLDEST + 2, "should be cold, is " + cryostat.kelvin());
+            h.assertTrue(h.getBlockState(left).getValue(SuperconductingCableBlock.COLD) && !h.getBlockState(beside).getValue(SuperconductingCableBlock.COLD), "one sees the nitrogen in the cold one");
+            h.assertTrue(ElectricNetworks.at(h.getLevel(), h.absolutePos(left)) == cable, "and it is still the same cable");
             h.setBlock(right, Blocks.AIR);
         });
         h.runAfterDelay(425, () -> {

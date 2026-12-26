@@ -73,7 +73,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.DIRT).add(ModBlocks.LAWN.get());
         tag(BlockTags.ANIMALS_SPAWNABLE_ON).add(ModBlocks.LAWN.get());
         tag(ModTags.MOWN).add(Blocks.SHORT_GRASS, Blocks.TALL_GRASS, Blocks.FERN, Blocks.LARGE_FERN);
-        tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.SPEAKER.get(), ModBlocks.SKY_SIGN.get(), ModBlocks.ORRERY.get(), ModBlocks.DART_BOARD.get(), ModBlocks.HOT_TUB.get(), ModBlocks.DRAUGHTS_TABLE.get(), ModBlocks.BOWLING_PINS.get(), ModBlocks.RADIO.get(), ModBlocks.ZIP_POST.get());
+        tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.SPEAKER.get(), ModBlocks.SKY_SIGN.get(), ModBlocks.ORRERY.get(), ModBlocks.HOT_TUB.get(), ModBlocks.DRAUGHTS_TABLE.get(), ModBlocks.RADIO.get(), ModBlocks.ZIP_POST.get());
         ModItems.FACTORY.forEach(item -> tag(BlockTags.MINEABLE_WITH_PICKAXE).add(item.get().getBlock()));
         ModBlocks.SHEETS.forEach(sheet -> {
             tag(BlockTags.STAIRS).add(sheet.stairs().get());

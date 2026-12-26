@@ -163,7 +163,7 @@ The **Orbital Dock** stands on the Moon, on Mars or in the asteroid belt. It is 
 - **There is nothing to breathe.** After 15 seconds you begin to lose health. There is air for 8 blocks around your rocket, around a running [life support](#life-support), inside a closed room with an [oxygen vent](#oxygen-vent), in a charged [Eclipse Suit](Gear.md#eclipse-suit) (helmet and chestplate, 33 minutes on one tank of oxygen), and in a diving helmet for as long as it lasts. The helmet fills up again where there is air.
 - A potion of Water Breathing or a Turtle Shell doesn't help: there is nothing to breathe in the water, either.
 - **Everything alive is light**: you jump more than twice as high, and may fall 8 blocks further. Moon boots come on top of that.
-- The sun always shines, so a Solar Panel always gives 200 W, a Moon Panel nothing. There is no wind for a windmill, and beds explode.
+- The sun always shines, so a Solar Panel always gives 100 W, a Moon Panel nothing. There is no wind for a windmill, and beds explode.
 - **Crops and trees only grow where there is air**, and bone meal does nothing without it, so build a [greenhouse](Farming.md#greenhouse), or put a life support or an oxygen vent next to them. A life support only runs while somebody is within 12 blocks, and so do your crops.
 - No monsters.
 
@@ -205,7 +205,7 @@ There is canned food, coffee, circuits, steel plates and batteries, and always o
 | Circuit | Machine Casing | Circuit |
 | Steel Plate | Battery | Steel Plate |
 
-Any leaves will do. It makes air for 8 blocks around it, on the Moon and under water. **300 W at 100 V**, but only while somebody is near, and it stores enough for a minute. Two Solar Panels and an [Inverter](Electricity.md#inverter) keep it going.
+Any leaves will do. It makes air for 8 blocks around it, on the Moon and under water. **300 W at 100 V**, but only while somebody is near, and it stores enough for a minute. Three Solar Panels and an [Inverter](Electricity.md#inverter) keep it going.
 
 ### Oxygen Vent
 

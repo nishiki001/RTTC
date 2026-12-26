@@ -1,18 +1,18 @@
 package io.github.nishiki001.rttc.data;
 
 import com.google.common.collect.Iterables;
-import io.github.nishiki001.rttc.registry.Liquid;
-import java.util.stream.Stream;
-import net.minecraft.world.item.BlockItem;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.orchard.Fruit;
 import io.github.nishiki001.rttc.content.pipe.Kind;
+import io.github.nishiki001.rttc.registry.Liquid;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModItems;
 import java.util.List;
+import java.util.stream.Stream;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.client.model.generators.ItemModelBuilder;
@@ -122,6 +122,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.INSULATED_COPPER_CABLE.get());
         basicItem(ModItems.SUPERCONDUCTING_CABLE.get());
         basicItem(ModItems.SODIUM.get());
+        basicItem(ModItems.MULCH.get());
         basicItem(ModItems.LITHIUM.get());
         basicItem(ModItems.COPPER_COIL.get());
         basicItem(ModItems.BATTERY.get());
@@ -220,15 +221,11 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.CONFETTI.get());
         basicItem(ModItems.FLARE.get()).texture("layer1", modLoc("item/flare_head"));
         basicItem(ModItems.ARCADE_MACHINE.get());
-        basicItem(ModItems.DART.get());
-        simpleBlockItem(ModBlocks.DART_BOARD.get());
         simpleBlockItem(ModBlocks.DRAUGHTS_TABLE.get());
-        withExistingParent("bowling_pins", modLoc("block/bowling_pins_item"));
         withExistingParent("robot_arm", modLoc("block/robot_arm_item"));
         basicItem(ModItems.GOLF_BALL.get());
         handheldItem(ModItems.GOLF_CLUB.get());
         withExistingParent("golf_hole", modLoc("block/golf_hole_item"));
-        withExistingParent("bowling_ball", modLoc("block/bowling_ball"));
         basicItem(ModItems.PIZZA.get());
         basicItem(ModItems.HANG_GLIDER.get());
         basicItem(ModItems.RAW_PIZZA.get());
