@@ -7,6 +7,8 @@ import io.github.nishiki001.rttc.content.bees.CentrifugeBlockEntity;
 import io.github.nishiki001.rttc.content.bees.GrandApiaryBlockEntity;
 import io.github.nishiki001.rttc.content.bees.HiveBlock;
 import io.github.nishiki001.rttc.content.bees.HiveBlockEntity;
+import io.github.nishiki001.rttc.content.belt.ConveyorBeltBlock;
+import io.github.nishiki001.rttc.content.belt.InclinedBeltBlock;
 import io.github.nishiki001.rttc.content.biofuel.FermenterBlockEntity;
 import io.github.nishiki001.rttc.content.biofuel.SeedPressBlockEntity;
 import io.github.nishiki001.rttc.content.bronze.CrucibleBlockEntity;
@@ -796,6 +798,8 @@ public final class ModBlockEntities {
             event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, type.get(), (vent, side) -> side == vent.getBlockState().getValue(OxygenVentBlock.FACING) ? null : vent.inlet);
         }
         event.registerBlockEntity(ElectricPort.CAPABILITY, MOON_FIELD.get(), (field, side) -> field.port);
+        event.registerBlock(Capabilities.ItemHandler.BLOCK, (level, pos, state, entity, side) -> ConveyorBeltBlock.inlet(level, pos, side), ModBlocks.CONVEYOR_BELT.get());
+        event.registerBlock(Capabilities.ItemHandler.BLOCK, (level, pos, state, entity, side) -> InclinedBeltBlock.inlet(level, pos, state, side), ModBlocks.INCLINED_BELT.get());
         event.registerBlock(Capabilities.ItemHandler.BLOCK, (level, pos, state, entity, side) -> level instanceof ServerLevel server ? new InvWrapper(EnderChannels.of(server).items(state.getValue(EnderBlock.COLOUR))) : null, ModBlocks.ENDER_CRATE.get());
         event.registerBlock(Capabilities.FluidHandler.BLOCK, (level, pos, state, entity, side) -> level instanceof ServerLevel server ? EnderChannels.of(server).fluid(state.getValue(EnderBlock.COLOUR)) : null, ModBlocks.ENDER_TANK.get());
         event.registerBlockEntity(ElectricPort.CAPABILITY, LIGHTNING_TOWER.get(), (tower, side) -> tower.port);

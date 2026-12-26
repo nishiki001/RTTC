@@ -1,19 +1,19 @@
 package io.github.nishiki001.rttc.data;
 
-import io.github.nishiki001.rttc.content.orchard.Timber;
-import io.github.nishiki001.rttc.registry.ModBlocks;
-import org.apache.commons.lang3.StringUtils;
-import net.minecraft.world.item.DyeColor;
-import java.util.stream.Stream;
-import java.util.stream.Collectors;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.fluid.TankMaterial;
+import io.github.nishiki001.rttc.content.orchard.Timber;
 import io.github.nishiki001.rttc.content.storage.ChestMetal;
 import io.github.nishiki001.rttc.content.storage.CrateMaterial;
 import io.github.nishiki001.rttc.kinetic.KineticMaterial;
+import io.github.nishiki001.rttc.registry.ModBlocks;
 import java.util.Locale;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 import net.minecraft.data.PackOutput;
+import net.minecraft.world.item.DyeColor;
 import net.neoforged.neoforge.common.data.LanguageProvider;
+import org.apache.commons.lang3.StringUtils;
 
 /** en_us. The only source of assets/rttc/lang/en_us.json (no hand-written copy). */
 public class ModLanguageProvider extends LanguageProvider {
@@ -1052,6 +1052,9 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.carrier_motor.stuck", "%s at %s, %s, %s can't be moved");
         add("message.rttc.carrier_motor.in_the_way", "%s at %s, %s, %s is in the way");
         add("message.rttc.carrier_motor.not_loaded", "It can't go on: nobody is near the land there");
+        add("message.rttc.carrier_motor.against", "%s at %s, %s, %s pulls the other way");
+        add("message.rttc.carrier_motor.stays", "Without a signal: stands still");
+        add("message.rttc.carrier_motor.returns", "Without a signal: comes back");
         add("message.rttc.carrier_motor.turn", "Turn around");
         add("jei.rttc.carrier_frame", "Frames hold on to each other and to every block that touches them, but not to natural ground. A Carrier Motor among them moves everything together, up to 512 blocks, with what is inside.");
         add("jei.rttc.carrier_rail", "The bar that a Carrier Motor slides along. It has to touch the side of the motor all the way, and stays where it is. Place one at the end of another to go on. Works upwards, too.");
@@ -1435,7 +1438,8 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.launch_pad", "Launch Pad");
         add("message.rttc.flood_gate.off", "Shut by a redstone signal");
         add("message.rttc.flood_gate.empty", "Waits for a bucket of something to pour out");
-        add("message.rttc.flood_gate.full", "Everything below is full");
+        add("message.rttc.flood_gate.full", "Everything below it is full, up to %s blocks to each side");
+        add("message.rttc.flood_gate.blocked", "%s is right below it and in the way");
         add("message.rttc.flood_gate.working", "Pours out %s");
         add("message.rttc.launch_pad.strength", "Strength: %s of %s");
         add("jei.rttc.flood_gate", "Pours what pipes bring into the hole below it, block after block from the bottom up, 16 blocks to each side. A redstone signal shuts it.");
@@ -1693,6 +1697,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.zip_line.full", "No more ropes fit on this post");
         add("message.rttc.zip_line.no_rope", "It needs a rope to another post");
         add("message.rttc.zip_line.only_down", "You can only slide down");
+        add("message.rttc.zip_line.look", "Look along the rope that you want to take");
         add("message.rttc.zip_line.too_far", "The other end isn't loaded");
         add("message.rttc.zip_line.busy", "Not now");
         add("jei.rttc.zip_rope", "Click one Zip Line Post, then another one up to 64 blocks away. Right-click the higher post with an empty hand to slide down the rope. Sneak to let go.");
@@ -2223,7 +2228,8 @@ public class ModLanguageProvider extends LanguageProvider {
         }
         add("message.rttc.pump.no_water", "It must stand right over water or another liquid");
         add("message.rttc.pump.forbidden", "It isn't allowed to take blocks away here");
-        add("message.rttc.pump.no_room", "Nothing next to it has room for more");
+        add("message.rttc.pump.no_room", "What it pumps into is full. It goes on when there is room");
+        add("message.rttc.pump.alone", "Connect a pipe or a tank to its side or top");
         add("message.rttc.pump.draining", "Draining %s blocks a second, %s left");
         add("message.rttc.pump.dry", "No water below it to drain");
         add("message.rttc.pump.open", "The water goes on too far. Close it off first");

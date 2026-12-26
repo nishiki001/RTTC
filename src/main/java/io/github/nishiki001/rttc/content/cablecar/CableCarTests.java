@@ -87,12 +87,17 @@ public final class CableCarTests {
         CableCarStationBlockEntity station = build(h);
         power(h);
         Cow[] cows = new Cow[5];
+        CableCar[] other = new CableCar[1];
+        double[] fastest = new double[1];
         for (int i = 0; i < cows.length; i++) {
             cows[i] = h.spawnWithNoFreeWill(EntityType.COW, START.offset(i - 2, -2, -2));
         }
-        h.runAfterDelay(30, () -> {
+        h.startSequence().thenWaitUntil(() -> {
+            other[0] = h.<CableCarStationBlockEntity>getBlockEntity(END).waiting();
+            h.assertTrue(station.waiting() != null && other[0] != null, "one should wait at each end");
+        }).thenExecute(() -> {
             CableCar car = station.waiting();
-            h.assertTrue(car != null && station.demand() == 0, "an empty one should wait");
+            h.assertTrue(station.demand() == 0, "an empty one should wait");
             for (int i = 0; i < 4; i++) {
                 h.assertTrue(car.board(cows[i]), "room for cow " + i);
             }
@@ -100,13 +105,16 @@ public final class CableCarTests {
             h.assertTrue(station.demand() == CableCarStationBlockEntity.POWER, "needs power now");
             h.startSequence().thenWaitUntil(() -> h.assertTrue(station.waiting() != car, "should leave")).thenExecute(() -> car.speed = 0.001) // as if the wheel had only just begun to turn
                     .thenWaitUntil(() -> h.assertTrue(h.relativeVec(car.position()).y > START.getY() - 0.5 && station.waiting() != car, "should go up, is at " + h.relativeVec(car.position()) + (car.stuck ? ", stuck" : ""))).thenWaitUntil(() -> {
-                h.assertTrue(car.speed > 0.1, "should be as fast as the wheel by now, is at " + car.speed);
-                h.assertTrue(car.isRemoved() && !cows[0].isPassenger(), "should have arrived, is at " + h.relativeVec(car.position()));
+                fastest[0] = Math.max(fastest[0], car.speed);
+                h.assertTrue(!cows[0].isPassenger(), "should have arrived, is at " + h.relativeVec(car.position()));
                 for (int i = 0; i < 4; i++) {
                     Vec3 place = h.relativeVec(cows[i].position());
                     h.assertTrue(place.distanceTo(END.below(2).getBottomCenter()) < 5 && cows[i].getHealth() == cows[i].getMaxHealth(), "cow " + i + " should be there, is at " + place);
                 }
-                h.assertTrue(station.demand() == 0 && station.waiting() != null, "rests again, with a new one");
+                CableCarStationBlockEntity end = h.getBlockEntity(END);
+                h.assertTrue(station.demand() == 0 && end.waiting() == car && station.waiting() == other[0] && other[0] != null && !other[0].isRemoved(), "the two have changed places");
+                h.assertTrue(fastest[0] > 0.1, "should have become as fast as the wheel, was at " + fastest[0]);
+                h.assertTrue(h.getLevel().getEntitiesOfClass(CableCar.class, h.getBounds().move(0, 60, 0).inflate(40, 8, 8)).size() == 2, "and there are no others");
             }).thenExecute(() -> clear(h)).thenSucceed();
         });
     }
@@ -188,7 +196,7 @@ public final class CableCarTests {
                     }
                     ChunkPos home = new ChunkPos(h.absolutePos(start));
                     alone[0] += level.getChunkSource().getChunkNow(home.x, home.z) == null ? 1 : 0;
-                    h.assertTrue(car[0].isRemoved(), "still on its way at " + h.relativeVec(car[0].position()));
+                    h.assertTrue(!cow[0].isPassenger(), "still on its way at " + h.relativeVec(car[0].position()));
                 })
                 .thenExecute(() -> {
                     Vec3 place = h.relativeVec(cow[0].position());

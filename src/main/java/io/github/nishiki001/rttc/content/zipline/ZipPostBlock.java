@@ -6,6 +6,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -17,10 +18,13 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import org.jetbrains.annotations.Nullable;
 
-/** Holds up to four ropes, see {@link io.github.nishiki001.rttc.rope.RopeItem}. Right-click it to slide down the one you look along. */
+/** Holds up to four ropes, see {@link io.github.nishiki001.rttc.rope.RopeItem}. Right-click it to slide down the one you look along. Whoever slides past goes on along the one they look along. */
 public class ZipPostBlock extends BaseEntityBlock {
     public static final MapCodec<ZipPostBlock> CODEC = simpleCodec(ZipPostBlock::new);
+    /** The cosine of the angle within which somebody looks along a rope: 50 degrees. */
+    private static final double ALONG = 0.64;
     private static final VoxelShape SHAPE = box(6, 0, 6, 10, 16, 10);
 
     public ZipPostBlock(Properties properties) {
@@ -62,20 +66,31 @@ public class ZipPostBlock extends BaseEntityBlock {
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
-    /** Returns why not, or null. */
-    static String ride(ServerLevel level, ZipPostBlockEntity post, Player player) {
-        Vec3 look = player.getLookAngle();
-        BlockPos from = post.getBlockPos(), best = null;
-        double closest = -2;
+    /** The other end of the rope that somebody looks along, however far up or down they look. Null if it isn't clear which one they mean. */
+    @Nullable
+    static BlockPos lookedAlong(ZipPostBlockEntity post, LivingEntity rider) {
+        Vec3 look = Vec3.directionFromRotation(0, rider.getYRot());
+        BlockPos best = null;
+        double closest = ALONG;
         for (BlockPos other : post.others()) {
-            double along = Vec3.atLowerCornerOf(other.subtract(from)).normalize().dot(look);
-            if (other.getY() <= from.getY() && along > closest) {
+            BlockPos way = other.subtract(post.getBlockPos());
+            double along = new Vec3(way.getX(), 0, way.getZ()).normalize().dot(look);
+            if (along > closest) {
                 closest = along;
                 best = other;
             }
         }
+        return best;
+    }
+
+    /** Returns why not, or null. */
+    static String ride(ServerLevel level, ZipPostBlockEntity post, Player player) {
+        BlockPos from = post.getBlockPos(), best = post.others().size() == 1 ? post.others().getFirst() : lookedAlong(post, player);
         if (best == null) {
-            return post.others().isEmpty() ? "no_rope" : "only_down";
+            return post.others().isEmpty() ? "no_rope" : "look";
+        }
+        if (best.getY() > from.getY()) {
+            return "only_down";
         }
         if (BlockNetworks.loadedChunk(level, best) == null) {
             return "too_far";

@@ -49,7 +49,7 @@ public class PumpBlockEntity extends BlockEntity implements Panelled, KineticMac
     /** How long it waits when it may take none at all. */
     private static final int REST = 200;
     /** In mB each time, at 1 rad/s. It waits until there is room for that much. */
-    public static final int STROKE = 500;
+    public static final int STROKE = 250;
     /** How deep the hose goes, how far to the sides it gets liquids, and how many blocks it looks at for that. */
     public static final int HOSE = 128, REACH = 32, MOST = 4096;
 
@@ -62,7 +62,7 @@ public class PumpBlockEntity extends BlockEntity implements Panelled, KineticMac
     /** Taken from the world, but not pushed out yet. */
     private FluidStack drawn = FluidStack.EMPTY;
     private int hose; // blocks of air below it; also on the client
-    private boolean liquid, room;
+    private boolean liquid, room, connected;
     private long lastTick, forbiddenUntil;
     private boolean allowed = true; // to take any of the sources it has listed
     private Fluid listed = Fluids.EMPTY; // what the sources are
@@ -82,7 +82,7 @@ public class PumpBlockEntity extends BlockEntity implements Panelled, KineticMac
     @Nullable
     @Override
     public Component problem() {
-        return isForbidden() ? Component.translatable("message.rttc.pump." + (this.draining && this.open ? "open" : "forbidden")) : !this.liquid ? Component.translatable("message.rttc.pump." + (this.draining ? "dry" : "no_water")) : !this.room ? Component.translatable("message.rttc.pump.no_room") : null;
+        return isForbidden() ? Component.translatable("message.rttc.pump." + (this.draining && this.open ? "open" : "forbidden")) : !this.liquid ? Component.translatable("message.rttc.pump." + (this.draining ? "dry" : "no_water")) : !this.room ? Component.translatable("message.rttc.pump." + (this.connected ? "no_room" : "alone")) : null;
     }
 
     /** How much it pumps. */
@@ -277,8 +277,10 @@ public class PumpBlockEntity extends BlockEntity implements Panelled, KineticMac
     @Nullable
     private IFluidHandler findRoom(ServerLevel level, Fluid fluid) {
         FluidStack stroke = new FluidStack(fluid, STROKE);
+        this.connected = false;
         for (Direction side : Direction.values()) {
             IFluidHandler tank = side == Direction.DOWN ? null : this.tanks.at(level, side);
+            this.connected |= tank != null;
             if (tank != null && tank.fill(stroke.copy(), IFluidHandler.FluidAction.SIMULATE) == STROKE) {
                 return tank;
             }

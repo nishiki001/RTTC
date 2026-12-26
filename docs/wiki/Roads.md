@@ -98,6 +98,7 @@ For races against each other, and for tracks where no paint holds: **water, rail
 
 - **Right-click** a post, or give it a redstone pulse. Three red lights, a green one, and everybody within 15 blocks races.
 - **Sneak and right-click** for more rounds, up to 9.
+- With a [finish line](#race-track) painted between the posts they are one: same times, same display board.
 - Each round must lead at least 16 blocks away from the gate.
 - Whoever comes home hears the place and the time. The gate keeps the best eight rounds, and a linked [display board](Control-Room.md#display-board) shows them.
 

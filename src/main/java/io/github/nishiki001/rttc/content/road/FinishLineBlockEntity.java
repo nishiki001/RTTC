@@ -56,6 +56,9 @@ public class FinishLineBlockEntity extends BlockEntity implements Reading.Source
 
     private final Map<UUID, Lap> laps = new HashMap<>();
     private final BestList best = BestList.fewest();
+    /** Of a race gate around this line. Who races there isn't on a lap of their own as well. */
+    @Nullable
+    private FinishLineBlockEntity race;
 
     public FinishLineBlockEntity(BlockPos pos, BlockState state) {
         this(ModBlockEntities.FINISH_LINE.get(), pos, state);
@@ -70,16 +73,30 @@ public class FinishLineBlockEntity extends BlockEntity implements Reading.Source
     }
 
     public final List<BestList.Entry> best() {
-        return this.best.entries();
+        return book().best.entries();
+    }
+
+    /** Where the times are written down. */
+    protected FinishLineBlockEntity book() {
+        return this;
+    }
+
+    public final void joins(FinishLineBlockEntity race) {
+        this.race = race;
     }
 
     /** The clock starts when the player has left the line. */
     void touch(ServerPlayer player) {
+        boolean raced = this.race != null && !this.race.isRemoved();
+        if (raced && this.race.isOnLap(player.getUUID())) {
+            this.laps.remove(player.getUUID());
+            return;
+        }
         Lap lap = this.laps.get(player.getUUID());
         if (lap != null && lap.away) {
             finish(player, lap);
         }
-        if (lap == null) {
+        if (lap == null && !raced) {
             player.displayClientMessage(Component.translatable("message.rttc.finish_line.go"), true);
         }
         start(player);
@@ -99,10 +116,11 @@ public class FinishLineBlockEntity extends BlockEntity implements Reading.Source
     }
 
     private void finish(ServerPlayer player, Lap lap) {
-        int ticks = (int) (this.level.getGameTime() - lap.start), place = this.best.add(player, ticks);
+        int ticks = (int) (this.level.getGameTime() - lap.start), place = book().best.add(player, ticks);
+        book().setChanged();
         String name = player.getGameProfile().getName();
         BlockPos pos = player.blockPosition();
-        player.displayClientMessage(Component.translatable("message.rttc.finish_line.lap", time(ticks), time(this.best.entries().getFirst().score())), true);
+        player.displayClientMessage(Component.translatable("message.rttc.finish_line.lap", time(ticks), time(best().getFirst().score())), true);
         this.level.playSound(null, pos, SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.PLAYERS, 1, place == 0 ? 2 : 1);
         if (place == 0) {
             for (Player other : this.level.players()) {
@@ -203,7 +221,7 @@ public class FinishLineBlockEntity extends BlockEntity implements Reading.Source
             return new Reading(0, "--", Component.translatable("message.rttc.finish_line.nobody"));
         }
         BestList.Entry best = first.best().getFirst();
-        return first.best.reading(Component.translatable("message.rttc.finish_line.fastest", best.name(), time(best.score())), FinishLineBlockEntity::time);
+        return first.book().best.reading(Component.translatable("message.rttc.finish_line.fastest", best.name(), time(best.score())), FinishLineBlockEntity::time);
     }
 
     /** Laps too: on a long track the line isn't loaded all the time. */

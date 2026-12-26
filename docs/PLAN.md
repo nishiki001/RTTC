@@ -667,14 +667,14 @@ Progress:
 - [x] Nothing pushes items or liquids out by itself, except pumps: Air Compressor, Crystal Vat, Matter Fabricator, item and fluid hatches. That is what the extractor pipe is for.
 
 **2. Bugs**
-- [ ] Hopper doesn't put anything on the Conveyor Belt.
-- [ ] Flood Gate says that everything below is full, and the pump that nothing next to it has room, though a pipe is connected. Then it suddenly worked.
+- [x] Hopper doesn't put anything on the Conveyor Belt.
+- [x] Flood Gate says that everything below is full, and the pump that nothing next to it has room, though a pipe is connected. Then it suddenly worked.
 - [ ] Shaft of the steam engine and the shaft to the Saw turn in opposite directions (Hot Spring station).
-- [ ] Refinery: the liquid drawn inside is shifted by one block. Hatch at the back though there is one at the side.
-- [ ] Zip line: goes through blocks; a second trolley appears at the post and stays; which way it takes at a fork is unreliable.
-- [ ] Carrier Frame gets stuck when both directions are on.
+- [x] Refinery: the liquid drawn inside is shifted by one block. Hatch at the back though there is one at the side.
+- [x] Zip line: goes through blocks; a second trolley appears at the post and stays; which way it takes at a fork is unreliable. (The second trolley was the cable car: two cabins change places now.)
+- [x] Carrier Frame gets stuck when both directions are on.
 - [ ] Mars: the small return rocket at the landing place sends you home at a click. It should be the rocket you came with: it lands with you, needs fuel, and flies back.
-- [ ] Two race posts for one track count separately (finish line and start post).
+- [x] Two race posts for one track count separately (finish line and start post).
 - [ ] Brewing Vat says "Empty, holds 16" while it shows liquid.
 - [ ] Steam Turbine asks for a "large boiler" when it runs on a reactor, and shows "Empty 0 of 1 buckets".
 - [ ] Light bridge and air curtain break like glass.

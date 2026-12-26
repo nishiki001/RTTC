@@ -206,7 +206,9 @@ Stands **right over a source block** of water and fills what is next to it or ab
 isn't used up. It needs 200 Nm while it works, so a water wheel will do.
 
 The water may also be deeper down: the pump lowers a **hose** through the air below it, up to 128 blocks. It pumps other liquids too, like lava or [oil](Oil.md), but **those it takes away**, block after block, up to 32
-blocks to each side: a bucket a second at 1 rad/s.
+blocks to each side.
+
+It pumps **500 mB a second for every rad/s**, so 2 buckets a second with a steam engine. Its screen shows how much.
 
 ### Draining
 
@@ -232,7 +234,7 @@ Nothing else takes water away for good. **Drain It Dry** on the pump's screen do
 
 - It fills everything connected with the block below it, up to **16 blocks to each side**, and never higher than right below itself. Make sure the hole has walls.
 - It needs no power. A **redstone signal shuts it**.
-- Its screen shows how much it pumps: 1000 mB a second for every rad/s. When all is full, it looks again after 10 seconds, then less and less often, at least every 3 minutes.
+- When all is full, it looks again every 10 seconds, or at once when you click it.
 - In the Nether it takes no water.
 
 ## Steam Drill

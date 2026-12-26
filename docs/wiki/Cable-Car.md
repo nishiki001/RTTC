@@ -43,7 +43,7 @@ The rope tells you if something is wrong:
 
 ## Ride
 
-An empty cabin **always waits at both stations**. Right-click it to get in. It leaves after 5 seconds, so the others can get in, too: there is room for four.
+There are **two cabins, one at each station**. Right-click yours to get in. It leaves after 5 seconds, so the others can get in, too: there is room for four. The cabin at the other end leaves at the same moment and passes you on the way, so afterwards there is one at each end again.
 
 - **5 blocks a second** for each rad/s of the shaft, up to 15: a water wheel is slow, a steam engine as fast as it gets.
 - Once it is on its way, it arrives, whatever happens to the power.

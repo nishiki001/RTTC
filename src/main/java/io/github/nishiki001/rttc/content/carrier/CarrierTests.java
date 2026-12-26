@@ -55,7 +55,8 @@ public final class CarrierTests {
     }
 
     private static boolean step(GameTestHelper h, BlockPos motor) {
-        return h.<CarrierMotorBlockEntity>getBlockEntity(motor).step(h.getLevel());
+        CarrierMotorBlockEntity entity = h.getBlockEntity(motor);
+        return entity.step(h.getLevel(), entity.getBlockState().getValue(CarrierMotorBlock.FACING));
     }
 
     /** A barrel with something in it, a double chest by one half, and a door by one half. Nothing drops. */
@@ -144,6 +145,33 @@ public final class CarrierTests {
             h.assertTrue(button.is(Blocks.STONE_BUTTON) && !button.getValue(ButtonBlock.POWERED), "the button has jumped out");
             double pigAt = pig.getX() - h.absolutePos(MOTOR).getX();
             h.assertTrue(pigAt > 3 && pigAt < 4 && pig.getY() >= h.absolutePos(FRAME).getY() + 0.9, "the pig rode along, to " + pigAt);
+            h.succeed();
+        });
+    }
+
+    /** One motor is enough for a gate: there with a signal, back without one. Another one that pulls the other way stops both. */
+    @GameTest(template = EMPTY, batch = "carrier_back", timeoutTicks = 300)
+    public static void motorComesBack(GameTestHelper h) {
+        motor(h).comeBack(true);
+        h.setBlock(MOTOR.west(), Blocks.STONE);
+        h.setBlock(MOTOR.east(4), Blocks.STONE);
+        BlockPos lever = MOTOR.above(), other = FRAME.south();
+        h.setBlock(lever, Blocks.LEVER.defaultBlockState().setValue(LeverBlock.FACE, AttachFace.FLOOR));
+        h.runAfterDelay(4, () -> h.pullLever(lever));
+        h.runAfterDelay(90, () -> {
+            h.assertBlockPresent(ModBlocks.CARRIER_MOTOR.get(), MOTOR.east(3));
+            h.setBlock(other.east(3), ModBlocks.CARRIER_MOTOR.get().defaultBlockState().setValue(CarrierMotorBlock.FACING, Direction.WEST));
+            h.setBlock(other.east(3).above(), Blocks.REDSTONE_BLOCK);
+            h.assertTrue(problem(h, MOTOR.east(3)) == Carried.Problem.AGAINST, "two that pull against each other");
+        });
+        h.runAfterDelay(140, () -> {
+            h.assertBlockPresent(ModBlocks.CARRIER_MOTOR.get(), MOTOR.east(3));
+            h.setBlock(other.east(3).above(), Blocks.AIR);
+            h.setBlock(other.east(3), Blocks.AIR);
+            h.pullLever(lever.east(3));
+        });
+        h.runAfterDelay(230, () -> {
+            h.assertBlockPresent(ModBlocks.CARRIER_MOTOR.get(), MOTOR);
             h.succeed();
         });
     }

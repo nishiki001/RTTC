@@ -57,7 +57,7 @@ final class Carried {
     /** The players see it slide first, see {@link #show}. */
     private static final int QUIET = Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_SUPPRESS_DROPS | Block.UPDATE_MOVE_BY_PISTON;
 
-    enum Problem { NO_RAIL, END_OF_RAIL, TOO_MANY, STUCK, IN_THE_WAY, NOT_LOADED }
+    enum Problem { NO_RAIL, END_OF_RAIL, TOO_MANY, STUCK, IN_THE_WAY, NOT_LOADED, AGAINST }
 
     /** Why it can't move, and because of which block. */
     record Obstacle(Problem problem, @Nullable BlockPos at) {
@@ -78,9 +78,9 @@ final class Carried {
 
     static Carried find(ServerLevel level, BlockPos motor, Direction way) {
         Carried carried = new Carried(way);
-        carried.obstacle = carried.gather(level, motor);
+        carried.obstacle = lookForRail(level, motor, way); // first: it is quick, and a motor may stand at the end of its rail for days
         if (carried.obstacle == null) {
-            carried.obstacle = lookForRail(level, motor, way);
+            carried.obstacle = carried.gather(level, motor);
         }
         if (carried.obstacle == null) {
             carried.obstacle = carried.lookAhead(level);
@@ -123,6 +123,9 @@ final class Carried {
                 }
                 if (!canMove(level, pos, state)) {
                     return new Obstacle(Problem.STUCK, pos);
+                }
+                if (level.getBlockEntity(pos) instanceof CarrierMotorBlockEntity other && other.heading() == this.way.getOpposite()) {
+                    return new Obstacle(Problem.AGAINST, pos);
                 }
                 this.blocks.add(pos);
                 if (isFrame(state)) {

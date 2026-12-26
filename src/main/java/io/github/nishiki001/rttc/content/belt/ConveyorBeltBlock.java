@@ -25,6 +25,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Moves whatever lies or stands on it, and puts items into the inventory at its end. Belts pass the power of a shaft on to each other.
@@ -101,15 +102,25 @@ public class ConveyorBeltBlock extends KineticBlock {
         return below.getFriction(level, ground, entity) * below.getBlock().getSpeedFactor();
     }
 
+    /** For hoppers, pipes and machines. */
+    @Nullable
+    public static IItemHandler inlet(Level level, BlockPos pos, @Nullable Direction side) {
+        return BeltInlet.of(level, pos, HEIGHT, side);
+    }
+
+    private static boolean isBelt(BlockState state) {
+        return state.getBlock() instanceof ConveyorBeltBlock || state.getBlock() instanceof InclinedBeltBlock;
+    }
+
     /** Whoever stands still on it gets this fast, in blocks a tick. */
     static void push(Level level, BlockPos ground, Direction ahead, double speed, Entity entity) {
         double push = speed / (kept(level, ground, entity) * DRAG) - speed;
         entity.setDeltaMovement(entity.getDeltaMovement().add(ahead.getStepX() * push, 0, ahead.getStepZ() * push));
     }
 
-    /** Returns whether there is an inventory at all. */
+    /** Returns whether there is an inventory at all. The next belt is none: things glide on to it by themselves. */
     static boolean insert(ServerLevel level, BlockPos pos, Direction side, ItemEntity item) {
-        IItemHandler inventory = KineticNetworks.loadedChunk(level, pos) == null ? null : level.getCapability(Capabilities.ItemHandler.BLOCK, pos, side);
+        IItemHandler inventory = KineticNetworks.loadedChunk(level, pos) == null || isBelt(level.getBlockState(pos)) ? null : level.getCapability(Capabilities.ItemHandler.BLOCK, pos, side);
         if (inventory == null || item.isRemoved()) {
             return false;
         }

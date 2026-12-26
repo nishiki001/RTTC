@@ -433,7 +433,7 @@ public final class SteamTests {
             }
             h.setBlock(pump.below(), Blocks.WATER);
         });
-        h.runAfterDelay(80, () -> {
+        h.runAfterDelay(110, () -> {
             h.assertTrue(filled.tank.getFluidAmount() == 4000, "should be full, got " + filled.tank.getFluidAmount());
             h.assertTrue(h.<PumpBlockEntity>getBlockEntity(pump).demand() == 0, "should rest when there is no room");
             h.assertBlockPresent(Blocks.WATER, pump.below());

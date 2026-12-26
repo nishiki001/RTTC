@@ -39,7 +39,7 @@
 - A step takes **10 J for each block**, so 100 blocks need 1 kW. The motor stores 20 kJ, runs on 100 V, and moves up to **512 blocks**. An [accumulator](Electricity.md#accumulator) with a cable to the motor can come along, too.
 - Frames **don't hold on to natural ground**: dirt, stone, sand, ores, logs and leaves. So you can build on the ground, and nothing gets torn out.
 - Who stands on it rides along. Plants and water in front give way.
-- **Two motors** on the same rail that point in opposite directions go there and back, each with its own signal. A [Step Controller](Logic.md#step-controller) can switch between them. To stop before the end of the rail, let a [Watcher](Logic.md#watcher) look for a certain block.
+- **There and back:** press **Without a signal** on the motor's screen, and it comes back when the signal ends, to the other end of the rail. So one motor and one lever are enough for a gate. To stop before the end of the rail, let a [Watcher](Logic.md#watcher) look for a certain block.
 
 ## When It Doesn't Move
 
@@ -48,6 +48,7 @@ Right-click the motor. It says which block is the reason, and where, and that bl
 - **The rail ends**, or there is none that touches the motor from the side and goes the way of the arrow. Only the motor needs it, the frames don't.
 - **Something solid is in the way.** It never breaks anything by itself. [Block Breakers](Water-Power.md#block-breaker-and-block-placer) in front can do that.
 - **It can't be moved:** large machines of many blocks and their hatches, [power lines](Electricity.md#power-lines) and other ropes, and what is linked to a place, such as a [quarry](Electricity.md#quarry), a [relay](Electricity.md#relay) or a [World Anchor](Gear.md#world-anchor). A piston that is out can't, either.
+- **Two motors pull against each other.** Switch one of them off.
 - **Links are lost:** a workbench or display board that was linked to a chest on the frames looks for it at the old place. Link it again.
 - **The land there isn't loaded.** It waits until somebody comes near.
 
@@ -55,7 +56,7 @@ Cables, pipes and shafts let go of their neighbours when they leave, and connect
 
 ## Ideas
 
-- **A gate:** iron blocks **in front of** the wall, frames behind them, and the rail behind those, exactly as long as the gate slides. It needs one motor for each direction. Keep the frames one block away from the wall, or they take the wall along.
+- **A gate:** iron blocks **in front of** the wall, frames behind them, and the rail behind those, exactly as long as the gate slides. One motor that comes back without a signal opens and shuts it. Keep the frames one block away from the wall, or they take the wall along.
 
 ![The gate from behind](images/carrier_gate.png)
 

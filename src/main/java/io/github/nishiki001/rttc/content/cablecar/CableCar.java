@@ -29,7 +29,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.EntityMountEvent;
 
-/** A cabin for four. It waits at its station until somebody gets in, rides over all pylons to the other end, and is gone. */
+/** A cabin for four. It waits at its station until somebody gets in or the one at the other end leaves, rides over all pylons to the other end, and waits there. */
 public class CableCar extends Carrier {
     /** From the rope down to the bottom, how wide it is, and how high without what it hangs on. */
     public static final double HANGS = 2.75, WIDTH = 1.9, HEIGHT = 2.1;
@@ -42,6 +42,8 @@ public class CableCar extends Carrier {
     /** How far from the cabin there may be a floor to get out on. */
     private static final int REACH = 3;
     private BlockPos station = BlockPos.ZERO, from = BlockPos.ZERO, to = BlockPos.ZERO;
+    /** The station that turns the rope now: where somebody got in, not always the one it came from. */
+    private BlockPos drive = BlockPos.ZERO;
     private double way = DOCK;
     double speed;
     private int wait = WAIT;
@@ -75,11 +77,7 @@ public class CableCar extends Carrier {
     @Override
     protected void serverTick(ServerLevel level) {
         if (this.away) {
-            if (isVehicle()) {
-                ride(level);
-            } else {
-                discard();
-            }
+            ride(level);
             return;
         }
         if (!(level.getBlockEntity(this.station) instanceof CableCarStationBlockEntity home) || home.waiting() != this) {
@@ -89,15 +87,49 @@ public class CableCar extends Carrier {
         } else if (--this.wait <= 0) {
             this.speed = home.cabinSpeed();
             if (this.speed > 0) {
-                this.away = true;
-                home.leaves(this);
-                level.playSound(null, this, SoundEvents.BELL_BLOCK, SoundSource.NEUTRAL, 1, 1);
+                leave(level, home, home);
+                CableCarStationBlockEntity other = home.otherEnd(level);
+                if (other != null && other.waiting() != null && !other.waiting().isRemoved()) {
+                    home.expect(other.waiting());
+                    other.expect(this);
+                    other.waiting().leave(level, other, home);
+                }
             } else if (this.wait % SECOND == 0) {
                 tell(Component.translatable("message.rttc.cable_car.no_power", CableCarStationBlockEntity.POWER));
             }
         } else if (this.wait % SECOND == 0) {
             tell(Component.translatable("message.rttc.cable_car.leaves", this.wait / SECOND, PLACES - getPassengers().size()));
         }
+    }
+
+    private void leave(ServerLevel level, CableCarStationBlockEntity home, CableCarStationBlockEntity drive) {
+        this.speed = drive.cabinSpeed();
+        this.drive = drive.getBlockPos();
+        this.away = true;
+        home.leaves(this);
+        level.playSound(null, this, SoundEvents.BELL_BLOCK, SoundSource.NEUTRAL, 1, 1);
+    }
+
+    boolean isOnItsWayFrom(BlockPos station) {
+        return !isRemoved() && this.away && this.station.equals(station);
+    }
+
+    /** Everybody gets out, and it waits for the way back. */
+    private void arrive(CableCarStationBlockEntity end) {
+        this.over = true;
+        letEverybodyOut();
+        if (!end.takesIn(this)) {
+            discard();
+            return;
+        }
+        this.to = this.from;
+        this.from = this.station = end.getBlockPos();
+        this.way = DOCK;
+        this.speed = 0;
+        this.wait = WAIT;
+        this.away = this.over = false;
+        this.before.clear();
+        hang(CablePostBlockEntity.lane(level(), this.from, this.to));
     }
 
     private void tell(Component message) {
@@ -110,6 +142,9 @@ public class CableCar extends Carrier {
 
     private void ride(ServerLevel level) {
         if (BlockNetworks.loadedChunk(level, this.to) == null) {
+            if (!isVehicle()) {
+                discard();
+            }
             return; // it will be soon: the riders are on their way there
         }
         if (!(level.getBlockEntity(this.to) instanceof CablePostBlockEntity end) || !end.leadsTo(this.from)) {
@@ -117,7 +152,7 @@ public class CableCar extends Carrier {
             return;
         }
         RopeLine lane = CablePostBlockEntity.lane(level, this.from, this.to);
-        if (BlockNetworks.loadedChunk(level, this.station) != null && level.getBlockEntity(this.station) instanceof CableCarStationBlockEntity home) {
+        if (BlockNetworks.loadedChunk(level, this.drive) != null && level.getBlockEntity(this.drive) instanceof CableCarStationBlockEntity home) {
             this.speed = Math.max(this.speed, home.cabinSpeed()); // the wheel may have just begun to turn when it left
         }
         double next = this.way + this.speed, length = lane.length();
@@ -126,19 +161,22 @@ public class CableCar extends Carrier {
             if (this.tickCount % SECOND == 0) {
                 tell(Component.translatable("message.rttc.cable_car.stuck"));
             }
+            if (!isVehicle()) {
+                discard();
+            }
             return;
         }
         this.way = next;
-        if (end instanceof CableCarStationBlockEntity && this.way >= length - DOCK) {
+        if (end instanceof CableCarStationBlockEntity last && this.way >= length - DOCK) {
             this.way = length - DOCK;
             hang(lane);
             level.playSound(null, this, SoundEvents.BELL_BLOCK, SoundSource.NEUTRAL, 1, 1.2F);
-            close();
+            arrive(last);
             return;
         }
         if (this.way >= length) {
-            BlockPos last = this.from;
-            BlockPos after = end.others().stream().filter(pos -> !pos.equals(last)).findFirst().orElse(null);
+            BlockPos before = this.from;
+            BlockPos after = end.others().stream().filter(pos -> !pos.equals(before)).findFirst().orElse(null);
             if (after == null) { // the line ends in the air
                 close();
                 return;
@@ -158,12 +196,16 @@ public class CableCar extends Carrier {
     /** Everybody gets out, and it is gone. */
     void close() {
         this.over = true;
+        letEverybodyOut();
+        discard();
+    }
+
+    private void letEverybodyOut() {
         for (Entity rider : List.copyOf(getPassengers())) {
             if (rider instanceof LivingEntity living) {
                 letGo(living);
             }
         }
-        discard();
     }
 
     @Override

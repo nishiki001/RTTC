@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.content.race;
 
 import io.github.nishiki001.rttc.content.race.RacePostBlock.Lamp;
+import io.github.nishiki001.rttc.content.road.FinishLineBlock;
 import io.github.nishiki001.rttc.content.road.FinishLineBlockEntity;
 import io.github.nishiki001.rttc.machine.Described;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
@@ -38,6 +39,10 @@ public class RacePostBlockEntity extends FinishLineBlockEntity implements Descri
     @Nullable
     private BlockPos partner;
     private int rounds = 1;
+    /** A finish line that is painted between the posts, and whether this gate has looked for one. Then both have the same list of times. */
+    @Nullable
+    private FinishLineBlockEntity painted;
+    private boolean looked;
     private boolean powered;
     private int countdown;
     private long begun;
@@ -84,6 +89,20 @@ public class RacePostBlockEntity extends FinishLineBlockEntity implements Descri
     }
 
     @Override
+    protected FinishLineBlockEntity book() {
+        if (this.painted == null || this.painted.isRemoved()) {
+            this.painted = null;
+            for (BlockPos pos : BlockPos.betweenClosed(this.worldPosition.below(), last().above())) {
+                if (this.level.isLoaded(pos) && this.level.getBlockState(pos).getBlock() instanceof FinishLineBlock line) {
+                    this.painted = line.first(this.level, pos, this.level.getBlockState(pos));
+                    break;
+                }
+            }
+        }
+        return this.painted == null ? this : this.painted;
+    }
+
+    @Override
     protected BlockPos last() {
         return this.partner == null ? this.worldPosition : this.partner;
     }
@@ -118,6 +137,7 @@ public class RacePostBlockEntity extends FinishLineBlockEntity implements Descri
         if (keeper.isRunning()) {
             return Component.translatable("message.rttc.race.running");
         }
+        keeper.looked = false;
         keeper.countdown = COUNT + 1;
         keeper.tick((ServerLevel) this.level);
         return Component.translatable("message.rttc.race.rounds", keeper.rounds);
@@ -148,6 +168,10 @@ public class RacePostBlockEntity extends FinishLineBlockEntity implements Descri
 
     /** Runs only while a race does. */
     void tick(ServerLevel level) {
+        if (!this.looked) { // at the start, or after loading in the middle of a race
+            this.looked = true;
+            book().joins(this);
+        }
         if (this.countdown == 0) {
             watch(level);
             this.racers.keySet().removeIf(player -> !isOnLap(player));

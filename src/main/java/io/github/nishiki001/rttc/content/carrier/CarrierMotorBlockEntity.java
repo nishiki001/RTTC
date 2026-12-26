@@ -30,6 +30,8 @@ public class CarrierMotorBlockEntity extends ElectricBlockEntity implements Desc
 
     public final StorePort port = new StorePort(this, ElectricPort.Role.MACHINE, Voltage.LOW, this.energy, true);
     private int wait;
+    /** Whether it goes back to where it came from without a signal, instead of standing still. */
+    private boolean returns;
     /** What the players only see sliding so far. */
     @Nullable
     private Carried sliding;
@@ -49,17 +51,29 @@ public class CarrierMotorBlockEntity extends ElectricBlockEntity implements Desc
         }
         if (this.wait > 0) {
             this.wait--;
-        } else if (this.level.hasNeighborSignal(this.worldPosition)) {
-            this.wait = INTERVAL - 1;
-            step((ServerLevel) this.level);
-        } else {
-            this.wait = LOOK_INTERVAL;
+            return;
+        }
+        Direction way = heading();
+        this.wait = way == null ? LOOK_INTERVAL : INTERVAL - 1;
+        if (way != null) {
+            step((ServerLevel) this.level, way);
         }
     }
 
+    /** Where it wants to go now, or null to stand still. */
+    @Nullable
+    Direction heading() {
+        Direction facing = getBlockState().getValue(CarrierMotorBlock.FACING);
+        return this.level.hasNeighborSignal(this.worldPosition) ? facing : this.returns ? facing.getOpposite() : null;
+    }
+
+    private Direction nextWay() {
+        Direction way = heading();
+        return way == null ? getBlockState().getValue(CarrierMotorBlock.FACING) : way;
+    }
+
     /** Returns whether everything has moved. Then this block entity is gone, and another one is at the new place. */
-    boolean step(ServerLevel level) {
-        Direction way = getBlockState().getValue(CarrierMotorBlock.FACING);
+    boolean step(ServerLevel level, Direction way) {
         Carried carried = Carried.find(level, this.worldPosition, way);
         double needs = carried.blocks().size() * JOULES;
         if (carried.obstacle() != null) {
@@ -108,12 +122,18 @@ public class CarrierMotorBlockEntity extends ElectricBlockEntity implements Desc
     }
 
     private Component look(ServerLevel level) {
-        Carried carried = Carried.find(level, this.worldPosition, getBlockState().getValue(CarrierMotorBlock.FACING));
+        Carried carried = Carried.find(level, this.worldPosition, nextWay());
         int blocks = carried.blocks().size();
         if (carried.obstacle() != null) {
             return carried.obstacle().text(level);
         }
         return Component.translatable("message.rttc.carrier_motor." + (this.energy.energy() < blocks * JOULES ? "no_power" : "ready"), blocks, blocks * JOULES);
+    }
+
+    void comeBack(boolean returns) {
+        this.returns = returns;
+        this.description = null;
+        setChanged();
     }
 
     void turnAround() {
@@ -125,17 +145,20 @@ public class CarrierMotorBlockEntity extends ElectricBlockEntity implements Desc
     public void panel(Panel panel) {
         super.panel(panel);
         panel.button(() -> Component.translatable("message.rttc.carrier_motor.turn"), player -> turnAround());
+        panel.button(() -> Component.translatable("message.rttc.carrier_motor." + (this.returns ? "returns" : "stays")), player -> comeBack(!this.returns));
     }
 
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         tag.putInt("wait", this.wait);
+        tag.putBoolean("returns", this.returns);
     }
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         this.wait = tag.getInt("wait");
+        this.returns = tag.getBoolean("returns");
     }
 }

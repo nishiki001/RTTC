@@ -34,8 +34,8 @@ public class FloodGateBlockEntity extends BlockEntity implements Described {
     /** The places of one layer. */
     private static final int[] FAR_FIRST = IntStream.range(0, LAYER).boxed().sorted(Comparator.comparingInt(FloodGateBlockEntity::far).reversed()).mapToInt(Integer::intValue).toArray();
     private static final int INTERVAL = 10, BUCKETS = 4;
-    /** How long it waits when there is nothing left to fill: longer each time, because a full lake mostly stays full. */
-    private static final int REST = 200, LONGEST_REST = 3200;
+    /** How long it waits when there is nothing left to fill. A change right below it, or somebody who asks, wakes it up. */
+    private static final int REST = 200;
     /** After so many blocks it looks again, because somebody may have built something in there. */
     private static final int FRESH = 64;
     /** So many places where it may not put anything, like in protected land, it skips in one go. */
@@ -48,7 +48,7 @@ public class FloodGateBlockEntity extends BlockEntity implements Described {
     private final LongArrayList places = new LongArrayList();
     private Fluid listed = Fluids.EMPTY; // what the places are for
     private long restsUntil;
-    private int rest = REST, placed;
+    private int placed;
 
     public FloodGateBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.FLOOD_GATE.get(), pos, state);
@@ -86,7 +86,6 @@ public class FloodGateBlockEntity extends BlockEntity implements Described {
             }
             if (Digging.place(level, pos, block(fluid))) {
                 this.placed++;
-                this.rest = REST;
                 this.tank.drain(FluidType.BUCKET_VOLUME, IFluidHandler.FluidAction.EXECUTE);
                 level.playSound(null, this.worldPosition, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 0.3F, 0.8F);
                 return;
@@ -94,9 +93,12 @@ public class FloodGateBlockEntity extends BlockEntity implements Described {
             refused++;
         }
         if (this.places.isEmpty()) {
-            this.restsUntil = now + this.rest;
-            this.rest = Math.min(LONGEST_REST, 2 * this.rest);
+            this.restsUntil = now + REST;
         }
+    }
+
+    void wake() {
+        this.restsUntil = 0;
     }
 
     /** Air, plants and the like, and what only flows there. */
@@ -172,12 +174,19 @@ public class FloodGateBlockEntity extends BlockEntity implements Described {
         return x * x + z * z;
     }
 
+    /** Whether nothing can get out below it. */
+    private boolean isShut(Fluid fluid) {
+        BlockState below = this.level.getBlockState(this.worldPosition.below());
+        return !isRoom(below, fluid) && !isSame(below, fluid);
+    }
+
     @Override
     public Component describe() {
         FluidStack fluid = this.tank.getFluid();
         return this.level.hasNeighborSignal(this.worldPosition) ? Component.translatable("message.rttc.flood_gate.off")
                 : fluid.getAmount() < FluidType.BUCKET_VOLUME ? Component.translatable("message.rttc.flood_gate.empty")
-                : this.level.getGameTime() < this.restsUntil ? Component.translatable("message.rttc.flood_gate.full")
+                : isShut(fluid.getFluid()) ? Component.translatable("message.rttc.flood_gate.blocked", this.level.getBlockState(this.worldPosition.below()).getBlock().getName())
+                : this.level.getGameTime() < this.restsUntil ? Component.translatable("message.rttc.flood_gate.full", REACH)
                 : Component.translatable("message.rttc.flood_gate.working", fluid.getHoverName());
     }
 

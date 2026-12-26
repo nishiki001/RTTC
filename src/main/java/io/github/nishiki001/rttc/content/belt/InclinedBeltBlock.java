@@ -36,6 +36,8 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.EntityCollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.neoforged.neoforge.items.IItemHandler;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * A {@link ConveyorBeltBlock} that rises by one block, up or down. The next one of a slope lies diagonally above it. Whoever stands on it climbs steps
@@ -227,8 +229,8 @@ public class InclinedBeltBlock extends KineticBlock {
         Vec3 fromMiddle = item.position().subtract(Vec3.atBottomCenterOf(pos));
         double along = fromMiddle.x * uphill.getStepX() + fromMiddle.z * uphill.getStepZ() + 0.5; // from 0 to 1
         double height = part.height(along + (ahead == uphill ? speed : -speed)) + OVER;
-        double gone = ahead == uphill ? along : 1 - along;
-        if (gone > AT_END && !isSlope(level.getBlockState(ahead == uphill ? above(pos, uphill) : below(pos, uphill)), uphill)) {
+        double gone = ahead == uphill ? along : 1 - along; // it must know the end one tick before
+        if (gone + speed > AT_END && !isSlope(level.getBlockState(ahead == uphill ? above(pos, uphill) : below(pos, uphill)), uphill)) {
             BlockPos next = pos.relative(ahead);
             boolean full = level instanceof ServerLevel server && ConveyorBeltBlock.insert(server, next, ahead.getOpposite(), item);
             // no higher than what is there, or fast ones would fly over it; and if that is full, they wait in front of it
@@ -240,6 +242,12 @@ public class InclinedBeltBlock extends KineticBlock {
         double toMiddle = Mth.clamp(-(uphill.getAxis() == Direction.Axis.X ? fromMiddle.z : fromMiddle.x), -speed, speed);
         double x = uphill.getAxis() == Direction.Axis.X ? ahead.getStepX() * speed : toMiddle, z = uphill.getAxis() == Direction.Axis.X ? toMiddle : ahead.getStepZ() * speed;
         item.setDeltaMovement(x / kept, (up + GRAVITY) / AIR, z / kept);
+    }
+
+    /** For hoppers, pipes and machines. */
+    @Nullable
+    public static IItemHandler inlet(Level level, BlockPos pos, BlockState state, @Nullable Direction side) {
+        return BeltInlet.of(level, pos, state.getValue(PART).height(0.5) + OVER, side);
     }
 
     /** Sneaking turns the whole slope around. */

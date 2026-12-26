@@ -20,10 +20,14 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.HopperBlock;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
+import net.minecraft.world.level.block.entity.HopperBlockEntity;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.items.IItemHandler;
 
 @GameTestHolder(RTTC.MODID)
 @PrefixGameTestTemplate(false)
@@ -65,6 +69,29 @@ public final class BeltTests {
             h.assertTrue(h.<ChestBlockEntity>getBlockEntity(chest).countItem(Items.COBBLESTONE) == 20, "all of it should be in the chest");
             h.assertEntityNotPresent(EntityType.ITEM);
             h.succeed();
+        });
+    }
+
+    /** A hopper above a flat belt and one beside a slope. Belts take one thing after the other, and a hopper below still takes what lies on them. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void hoppersFillBelts(GameTestHelper h) {
+        BlockPos start = new BlockPos(1, 2, 3), slope = start.east(), chest = slope.east();
+        belt(h, start, Direction.EAST);
+        h.setBlock(slope, ModBlocks.INCLINED_BELT.get().defaultBlockState().setValue(InclinedBeltBlock.FACING, Direction.EAST).setValue(InclinedBeltBlock.PART, InclinedBeltBlock.Part.FOOT));
+        h.setBlock(chest, Blocks.CHEST);
+        h.setBlock(start.above(), Blocks.HOPPER);
+        h.setBlock(slope.north(), Blocks.HOPPER.defaultBlockState().setValue(HopperBlock.FACING, Direction.SOUTH));
+        IItemHandler belt = h.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, h.absolutePos(start), Direction.UP);
+        ItemStack stone = new ItemStack(Items.STONE);
+        h.assertTrue(belt.insertItem(0, stone, false).isEmpty() && belt.insertItem(0, stone, false).getCount() == 1 && belt.insertItem(0, stone, true).getCount() == 1, "takes one, and the next one later");
+        h.assertTrue(h.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, h.absolutePos(start), Direction.DOWN) == null, "not from below");
+        h.<HopperBlockEntity>getBlockEntity(start.above()).setItem(0, new ItemStack(Items.COBBLESTONE, 5));
+        h.<HopperBlockEntity>getBlockEntity(slope.north()).setItem(0, new ItemStack(Items.DIRT, 5));
+        TestPower.turn(h, start);
+        h.succeedWhen(() -> {
+            ChestBlockEntity filled = h.getBlockEntity(chest);
+            h.assertTrue(filled.countItem(Items.COBBLESTONE) == 5 && filled.countItem(Items.DIRT) == 5 && filled.countItem(Items.STONE) == 1,
+                    "all should be up in the chest, not " + filled.countItem(Items.COBBLESTONE) + " and " + filled.countItem(Items.DIRT));
         });
     }
 

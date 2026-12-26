@@ -59,7 +59,7 @@ public class FinishLineBlock extends RoadMarkingBlock implements EntityBlock {
     }
 
     @Nullable
-    FinishLineBlockEntity first(Level level, BlockPos pos, BlockState state) {
+    public FinishLineBlockEntity first(Level level, BlockPos pos, BlockState state) {
         return level.getBlockEntity(end(level, pos, state, along(state).getOpposite())) instanceof FinishLineBlockEntity line ? line : null;
     }
 

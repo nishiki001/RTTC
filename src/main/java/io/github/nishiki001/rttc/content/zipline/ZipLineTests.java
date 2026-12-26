@@ -1,22 +1,23 @@
 package io.github.nishiki001.rttc.content.zipline;
 
-import io.github.nishiki001.rttc.machine.Carrier;
-import io.github.nishiki001.rttc.rope.RopeItem;
-import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.machine.Carrier;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModEntities;
 import io.github.nishiki001.rttc.registry.ModItems;
+import io.github.nishiki001.rttc.rope.RopeItem;
+import java.util.List;
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.level.block.IronBarsBlock;
-import net.minecraft.world.level.GameType;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Cow;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.IronBarsBlock;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -130,6 +131,8 @@ public final class ZipLineTests {
             h.assertTrue(tie(h, rope, other).equals("tied"), "should take rope " + i);
         }
         h.assertTrue(tie(h, rope, LOW).equals("full") && rope.getCount() == 9 - ZipPostBlockEntity.MOST, "no more");
+        h.assertTrue("look".equals(ZipPostBlock.ride(h.getLevel(), low, player)), "it isn't clear which one");
+        player.setYRot(135);
         h.assertTrue("only_down".equals(ZipPostBlock.ride(h.getLevel(), low, player)), "not up");
         h.succeed();
     }
@@ -147,6 +150,32 @@ public final class ZipLineTests {
         h.succeedWhen(() -> {
             h.assertTrue(seat.isRemoved(), "should have stopped");
             h.assertTrue(h.relativeVec(rider.position()).z < 4.5, "in front of the pane, is at " + h.relativeVec(rider.position()));
+        });
+    }
+
+    /** Three posts in a bend: whoever looks along the next rope goes on without a stop, and whoever looks elsewhere gets off. At a crossing it must be clear which one they mean. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void zipLineGoesOnWhereYouLook(GameTestHelper h) {
+        BlockPos start = new BlockPos(0, 6, 1), bend = new BlockPos(6, 5, 1), end = new BlockPos(6, 4, 7);
+        ItemStack rope = new ItemStack(ModItems.ZIP_ROPE.get(), 2);
+        ZipPostBlockEntity first = post(h, start), middle = post(h, bend);
+        middle.tie(first, rope.split(1));
+        middle.tie(post(h, end), rope.split(1));
+        Cow stays = h.spawnWithNoFreeWill(EntityType.COW, start), goes = h.spawnWithNoFreeWill(EntityType.COW, start);
+        stays.setYRot(-90); // east
+        goes.setYRot(0); // south
+        h.assertTrue(ZipPostBlock.lookedAlong(middle, goes).equals(h.absolutePos(end)) && ZipPostBlock.lookedAlong(middle, stays) == null, "only along a rope");
+        goes.setXRot(80);
+        h.assertTrue(ZipPostBlock.lookedAlong(middle, goes) != null, "however far down they look");
+        for (Cow cow : List.of(stays, goes)) {
+            ZipSeat seat = new ZipSeat(h.getLevel(), h.absolutePos(start), h.absolutePos(bend));
+            h.getLevel().addFreshEntity(seat);
+            cow.setPos(seat.position());
+            cow.startRiding(seat, true);
+        }
+        h.succeedWhen(() -> {
+            h.assertTrue(!stays.isPassenger() && !goes.isPassenger(), "still riding");
+            h.assertTrue(stays.blockPosition().closerThan(h.absolutePos(bend), 6) && goes.blockPosition().closerThan(h.absolutePos(end), 6), "at " + h.relativePos(stays.blockPosition()) + " and " + h.relativePos(goes.blockPosition()));
         });
     }
 

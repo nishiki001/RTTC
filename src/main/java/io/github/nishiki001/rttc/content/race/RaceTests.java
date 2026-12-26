@@ -3,6 +3,8 @@ package io.github.nishiki001.rttc.content.race;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.gauge.Reading;
 import io.github.nishiki001.rttc.content.race.RacePostBlock.Lamp;
+import io.github.nishiki001.rttc.content.road.FinishLineBlock;
+import io.github.nishiki001.rttc.content.road.FinishLineBlockEntity;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import java.util.function.DoubleConsumer;
 import net.minecraft.core.BlockPos;
@@ -89,6 +91,39 @@ public final class RaceTests {
                     BlockPos first = gate.getBlockPos().equals(h.absolutePos(LEFT)) ? LEFT : RIGHT, other = first == LEFT ? RIGHT : LEFT;
                     h.setBlock(first, Blocks.AIR);
                     h.assertTrue(((RacePostBlockEntity) h.getBlockEntity(other)).best().size() == 1, "the other post keeps the times");
+                    h.succeed();
+                });
+    }
+
+    /** A finish line between the posts: a race counts once, and both show the same times. */
+    @GameTest(template = EMPTY, timeoutTicks = 300, batch = "laps_painted")
+    public static void raceUsesThePaintedLine(GameTestHelper h) {
+        RacePostBlockEntity gate = post(h, LEFT, Direction.NORTH);
+        post(h, RIGHT, Direction.NORTH);
+        for (int x = 2; x < 6; x++) {
+            h.setBlock(new BlockPos(x, 1, 3), Blocks.STONE);
+            h.setBlock(new BlockPos(x, 2, 3), ModBlocks.FINISH_LINE.get().defaultBlockState().setValue(FinishLineBlock.FACING, Direction.NORTH));
+        }
+        FinishLineBlockEntity line = h.getBlockEntity(new BlockPos(2, 2, 3));
+        ServerPlayer player = h.makeMockServerPlayerInLevel();
+        player.setNoGravity(true);
+        DoubleConsumer to = z -> {
+            player.setPos(h.absoluteVec(new Vec3(3.5, 2, z)));
+            if (z == 3.5) {
+                BlockPos at = h.absolutePos(new BlockPos(3, 2, 3));
+                h.getLevel().getBlockState(at).entityInside(h.getLevel(), at, player); // nobody moves this player
+            }
+        };
+        to.accept(5);
+        gate.begin();
+        h.startSequence()
+                .thenWaitUntil(() -> h.assertTrue(lamp(h, LEFT) == Lamp.GREEN, "green"))
+                .thenExecute(() -> to.accept(3.5)).thenIdle(2)
+                .thenExecute(() -> to.accept(25)).thenIdle(12)
+                .thenExecute(() -> to.accept(6)).thenIdle(2).thenExecute(() -> to.accept(3.5)).thenIdle(12)
+                .thenExecute(() -> {
+                    h.getLevel().getServer().getPlayerList().remove(player);
+                    h.assertTrue(line.best().size() == 1 && gate.best().equals(line.best()), "one lap in one list, not " + line.best() + " and " + gate.best());
                     h.succeed();
                 });
     }

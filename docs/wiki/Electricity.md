@@ -564,7 +564,7 @@ It is a chamber of 5 x 5 x 5 blocks:
 
 - **Machine Casings** for the edges, **Glass** or Reinforced Glass for the walls, **Reactor Casings** in floor and roof with a **Copper Winding** in the middle of both.
 - Power comes in at an [Energy Hatch](#energy-hatch) in place of a casing in the edge of its floor. At an **Item Hatch** there an [Extractor Pipe](Pipes.md#taking-things-out) takes the copies out.
-- **Every round costs 4 MJ**, and more power makes it faster: 50 seconds with the 80 kW of a [steam turbine](Nuclear.md#steam-turbine), 4 seconds with **1 MW**, the most that it takes. Ordinary cables carry up to 200 kW to each terminal, superconducting cable all of it.
+- **Every round costs 4 MJ**, and more power makes it faster: 50 seconds with the 80 kW of a [steam turbine](Nuclear.md#steam-turbine), 4 seconds with **1 MW**, the most that it takes. Ordinary cables carry up to 200 kW to each hatch, superconducting cable all of it.
 - One round gives:
 
 | Copies | How many |

@@ -28,7 +28,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
@@ -45,10 +44,9 @@ public class RobotArmBlockEntity extends ElectricBlockEntity implements Describe
     private static final int WANTED = 5;
     /** How often it looks for something to do. More often at a belt, where things go by. */
     private static final int LOOK = 10, LOOK_AT_BELT = 4;
-    private static final double BELT_TOP = 0.55;
 
-    /** Where it can take or put things: an inventory, or a belt if that is null. */
-    private record Place(BlockPos pos, @Nullable IItemHandler inventory) {}
+    /** Where it can take or put things. From a belt it takes what lies there. */
+    private record Place(BlockPos pos, IItemHandler inventory, boolean belt) {}
 
     public final StorePort port = new StorePort(this, ElectricPort.Role.MACHINE, Voltage.LOW, this.energy, true);
     /** Pictures of what it takes; without any it takes everything. */
@@ -126,8 +124,8 @@ public class RobotArmBlockEntity extends ElectricBlockEntity implements Describe
                 return null;
             }
             IItemHandler inventory = level.getCapability(Capabilities.ItemHandler.BLOCK, pos, side.getOpposite());
-            if (inventory != null || level.getBlockState(pos).getBlock() instanceof ConveyorBeltBlock) {
-                return new Place(pos, inventory);
+            if (inventory != null) {
+                return new Place(pos, inventory, level.getBlockState(pos).getBlock() instanceof ConveyorBeltBlock);
             }
         }
         return null;
@@ -138,23 +136,23 @@ public class RobotArmBlockEntity extends ElectricBlockEntity implements Describe
     }
 
     /** How many of them can be put down there now. */
-    private static int room(ServerLevel level, Place to, ItemStack stack) {
-        return to.inventory == null ? on(level, to.pos).isEmpty() ? stack.getCount() : 0 : stack.getCount() - ItemHandlerHelper.insertItemStacked(to.inventory, stack.copy(), true).getCount();
+    private static int room(Place to, ItemStack stack) {
+        return stack.getCount() - ItemHandlerHelper.insertItemStacked(to.inventory, stack.copy(), true).getCount();
     }
 
     private void pickUp(ServerLevel level) {
         Direction facing = getBlockState().getValue(RobotArmBlock.FACING);
         Place from = place(level, facing.getOpposite()), to = from == null ? null : place(level, facing);
-        this.atBelt = from != null && from.inventory == null;
+        this.atBelt = from != null && from.belt;
         if (to == null) {
             return;
         }
         this.behind = from.pos.distManhattan(this.worldPosition);
         this.ahead = to.pos.distManhattan(this.worldPosition);
-        if (from.inventory == null) {
+        if (from.belt) {
             for (ItemEntity item : on(level, from.pos)) {
                 ItemStack stack = item.getItem();
-                int room = SortingCardItem.lets(this.wanted, stack) ? room(level, to, stack) : 0;
+                int room = SortingCardItem.lets(this.wanted, stack) ? room(to, stack) : 0;
                 if (room > 0) {
                     this.held = stack.copyWithCount(room);
                     if (room == stack.getCount()) {
@@ -169,7 +167,7 @@ public class RobotArmBlockEntity extends ElectricBlockEntity implements Describe
         }
         for (int slot = 0; slot < from.inventory.getSlots(); slot++) {
             ItemStack stack = from.inventory.extractItem(slot, from.inventory.getStackInSlot(slot).getMaxStackSize(), true);
-            int room = SortingCardItem.lets(this.wanted, stack) ? room(level, to, stack) : 0;
+            int room = SortingCardItem.lets(this.wanted, stack) ? room(to, stack) : 0;
             if (room > 0) {
                 this.held = from.inventory.extractItem(slot, room, false);
                 return;
@@ -179,17 +177,11 @@ public class RobotArmBlockEntity extends ElectricBlockEntity implements Describe
 
     private void putDown(ServerLevel level) {
         Place to = place(level, getBlockState().getValue(RobotArmBlock.FACING));
-        int room = to == null ? 0 : room(level, to, this.held);
+        int room = to == null ? 0 : room(to, this.held);
         if (room == 0) {
             return;
         }
-        if (to.inventory == null) {
-            Vec3 at = Vec3.atBottomCenterOf(to.pos);
-            level.addFreshEntity(new ItemEntity(level, at.x, at.y + BELT_TOP, at.z, this.held, 0, 0, 0));
-            this.held = ItemStack.EMPTY;
-        } else {
-            this.held = ItemHandlerHelper.insertItemStacked(to.inventory, this.held, false);
-        }
+        this.held = ItemHandlerHelper.insertItemStacked(to.inventory, this.held, false);
         setChanged();
     }
 

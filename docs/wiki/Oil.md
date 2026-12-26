@@ -14,7 +14,7 @@ A well holds between **300 and 1000 buckets**, and then it is empty. There is al
 2. Turn it. It needs 200 Nm, and far from home a [windmill](Wind-Power.md) does that by itself.
 3. Give it a place to put the oil: a big [tank](Tanks.md), or [pipes](Pipes.md#fluid-pipes) to a [tank cart](Trains.md) at a station.
 
-The pump lowers its hose while the oil sinks, and takes everything down to the last block. A bucket a second at 1 rad/s, 4 with steam. If it says that there is nothing below it, it isn't over the shaft.
+The pump lowers its hose while the oil sinks, and takes everything down to the last block. Half a bucket a second at 1 rad/s, 2 buckets with a steam engine. If it says that there is nothing below it, it isn't over the shaft.
 
 Oil is thick and flows slowly. Don't fall in: you see nothing.
 

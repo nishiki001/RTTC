@@ -35,6 +35,17 @@ public class FloodGateBlock extends Block implements EntityBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        return Described.use(level, pos, player);
+        InteractionResult result = Described.use(level, pos, player);
+        if (level.getBlockEntity(pos) instanceof FloodGateBlockEntity gate) {
+            gate.wake();
+        }
+        return result;
+    }
+
+    @Override
+    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos from, boolean moved) {
+        if (from.equals(pos.below()) && level.getBlockEntity(pos) instanceof FloodGateBlockEntity gate) {
+            gate.wake();
+        }
     }
 }

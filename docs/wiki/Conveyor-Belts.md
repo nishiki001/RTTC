@@ -15,6 +15,7 @@ A belt of leather between treated planks. It carries dropped items, animals, mon
 | Steam engine, beam engine | 4 blocks/s |
 
 - At its end a belt puts items into the chest or machine in front of it. What doesn't fit waits on the belt.
+- A **hopper**, a [pipe](Pipes.md) or any machine lays things onto a belt, from above or from the side, one stack after the other. A hopper below a belt takes them off again.
 - A saw, millstone or trip hammer that faces a belt lays its results onto it.
 - Sneak to stand still on a running belt.
 

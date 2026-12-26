@@ -54,8 +54,16 @@ public class ZipSeat extends Carrier {
         this.speed = Mth.clamp(this.speed * DRAG + slope * PULL, SLOWEST, FASTEST);
         this.way += this.speed;
         if (this.way >= length - 1) { // the post is in the way
-            setPos(place(Math.max(0, length - 1) / length));
-            letGo(rider);
+            BlockPos next = ZipPostBlock.lookedAlong(post, rider);
+            if (next == null || next.equals(this.from) || next.getY() > this.to.getY()) {
+                setPos(place(Math.max(0, length - 1) / length));
+                letGo(rider);
+                return;
+            }
+            this.from = this.to;
+            this.to = next;
+            this.way = 0;
+            setPos(place(0));
             return;
         }
         Vec3 next = place(this.way / length), last = place(Math.max(1, this.way - this.speed) / length);
