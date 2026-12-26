@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.machine;
 
 import io.github.nishiki001.rttc.electric.EnergyStore;
+import io.github.nishiki001.rttc.electric.SpeedCards;
 import io.github.nishiki001.rttc.kinetic.KineticNetwork;
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
 import java.util.ArrayList;
@@ -53,7 +54,7 @@ public final class Panel {
 
     final List<Gauge> gauges = new ArrayList<>();
     final List<Supplier<Lines>> graphs = new ArrayList<>();
-    final List<Place> inputs = new ArrayList<>(), outputs = new ArrayList<>();
+    final List<Place> inputs = new ArrayList<>(), cards = new ArrayList<>(), outputs = new ArrayList<>();
     final List<Pictures> pictures = new ArrayList<>();
     final List<Button> buttons = new ArrayList<>();
     final List<Number> numbers = new ArrayList<>();
@@ -130,6 +131,14 @@ public final class Panel {
 
     public Panel out(IItemHandlerModifiable items, int slot) {
         this.outputs.add(new Place(items, slot));
+        return this;
+    }
+
+    /** At the right. */
+    public Panel cards(SpeedCards cards) {
+        for (int slot = 0; slot < cards.getSlots(); slot++) {
+            this.cards.add(new Place(cards, slot));
+        }
         return this;
     }
 

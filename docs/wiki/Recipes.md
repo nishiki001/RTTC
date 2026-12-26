@@ -468,6 +468,14 @@ You get the bucket back. Stairs and slabs are made like other wooden ones.
 | Tin Ingot | Treated Planks | Tin Ingot |
 | Copper Cable | Redstone Dust | Copper Cable |
 
+**Speed Card**
+
+| | | |
+|---|---|---|
+| Redstone Dust | Gold Ingot | Redstone Dust |
+| Gold Ingot | Circuit | Gold Ingot |
+| Redstone Dust | Gold Ingot | Redstone Dust |
+
 **2 Steel Casings:** 4 Steel Plates in a square. The big generators and the strong boiler are made of them.
 
 **Machine Casing** (2)
@@ -859,14 +867,6 @@ Each **Nova Suit** piece upgrades the Eclipse piece in the middle and keeps its 
 | Steel Plate | Circuit | Steel Plate |
 | Electric Furnace | Machine Casing | Electric Furnace |
 | Steel Plate | Circuit | Steel Plate |
-
-**Electrolysis Hall**
-
-| | | |
-|---|---|---|
-| Titanium Plate | Circuit | Titanium Plate |
-| Electrolyzer | Machine Casing | Electrolyzer |
-| Titanium Plate | Circuit | Titanium Plate |
 
 **Matter Fabricator**
 

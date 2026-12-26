@@ -41,7 +41,6 @@ import io.github.nishiki001.rttc.content.electric.ChargingPadBlockEntity;
 import io.github.nishiki001.rttc.content.electric.DynamoBlockEntity;
 import io.github.nishiki001.rttc.content.electric.ElectricFurnaceBlockEntity;
 import io.github.nishiki001.rttc.content.electric.ElectricityMeterBlockEntity;
-import io.github.nishiki001.rttc.content.electric.ElectrolysisHallBlockEntity;
 import io.github.nishiki001.rttc.content.electric.ElectrolyzerBlockEntity;
 import io.github.nishiki001.rttc.content.electric.FillerBlockEntity;
 import io.github.nishiki001.rttc.content.electric.InverterBlock;
@@ -359,8 +358,6 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(CrystalVatBlockEntity::new, ModBlocks.CRYSTAL_VAT.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<InductionSpireBlockEntity>> INDUCTION_SPIRE = ModRegistries.BLOCK_ENTITY_TYPES.register("induction_spire",
             () -> BlockEntityType.Builder.of(InductionSpireBlockEntity::new, ModBlocks.INDUCTION_SPIRE.get()).build(null));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ElectrolysisHallBlockEntity>> ELECTROLYSIS_HALL = ModRegistries.BLOCK_ENTITY_TYPES.register("electrolysis_hall",
-            () -> BlockEntityType.Builder.of(ElectrolysisHallBlockEntity::new, ModBlocks.ELECTROLYSIS_HALL.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WarpGateBlockEntity>> WARP_GATE = ModRegistries.BLOCK_ENTITY_TYPES.register("warp_gate",
             () -> BlockEntityType.Builder.of(WarpGateBlockEntity::new, ModBlocks.WARP_GATE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CoreLaserBlockEntity>> CORE_LASER = ModRegistries.BLOCK_ENTITY_TYPES.register("core_laser",

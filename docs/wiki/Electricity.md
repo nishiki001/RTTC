@@ -160,6 +160,21 @@ them from every side.
 | **Electric Lamp** | 40 W | | Light level 15. A redstone signal turns it off |
 | **Electric Motor** | up to 5 kW | | Turns a shaft at its front with **1000 Nm at 4 rad/s**, half as much as a steam engine. With less to do it uses less |
 
+### Speed Cards
+
+**Makes a machine faster.** The first five machines of the table above have three slots at the right of their screens, and so have the [Seed Press](Biofuel.md), the [Freezer](#freezer), the Melter and the Air Compressor. Put a **Speed Card** into each, with a shift-click:
+
+![A macerator with two Speed Cards](images/speed_cards.png)
+
+| Cards | Speed | Power | Energy for each item |
+|---|---|---|---|
+| 1 | 2 times | 2 times | the same |
+| 2 | 3 times | 4 times | a third more |
+| 3 | 4 times | 8 times | twice as much |
+
+- An Electrolyzer with three of them wants 16 kW. Look at the gauge: if the [cable](#cables) can't bring that much, it only gets as fast as the power that arrives.
+- Pipes and hoppers leave the cards alone. Break the machine, and you get them back.
+
 **Power Switch:** a piece of cable that you cut and connect again with a right-click. A redstone signal cuts it, too.
 
 ### Filler
@@ -452,22 +467,6 @@ It is 7 blocks wide, 7 deep and 7 high:
 - It has 4 slots for what goes in and works on one after the other. If there is no room for what one of them makes, it goes on with the next.
 - **Don't climb into it.** While it works it burns everybody who stands in the bowl.
 
-## Electrolysis Hall
-
-**Twenty electrolyzers in one**, with a bath behind glass. While it works its electrodes glow, and bubbles rise along them.
-
-![The bath with its electrodes of gold and steel](images/electrolysis_hall.png)
-
-It is 7 blocks wide, 5 deep and 5 high:
-
-![Electrolysis Hall](images/structures/electrolysis_hall.png)
-
-- **Machine Casings** for the edges and the roof, **Smooth Stone** under the bath, **Glass** or Reinforced Glass for the walls, and four electrodes that hang into the bath: two of **Block of Gold** on the left and two of **Block of Steel** on the right, each 2 blocks long.
-- It splits the same things as an [Electrolyzer](#machines), and each round takes the same 20 kJ. With **40 kW**, the most that it takes, that makes **2 rounds a second**.
-- **Water gives both gases at once**, so there is no button. Seen from the front, **oxygen** comes out at the **left** side of the roof and **deuterium** at the **right**. Put a **Fluid Hatch** there in place of a casing. A gas that nobody takes escapes, and it only stops when both are full.
-- Everything else goes into the edge of its floor: a [Bank Terminal](Lightning.md#bank-terminal) for power, a **Fluid Hatch** for what it splits, and an **Item Hatch** for clay and Moon Dust. The Item Hatch also hands out what it makes.
-- What lies in its slot goes first, then the bath.
-
 ## From the ground
 
 ### Sulphur
@@ -484,7 +483,7 @@ A Sulphur, a [Saltpetre](Bees.md) and a coal or charcoal make **4 Gunpowder**.
 
 **Bauxite** is red earth with pale grains. It lies in big lumps in hot lands: deserts, jungles and savannas, between height 50 and 95. Many of them show as red patches in the sand, in the grass or on a cliff. You need any pickaxe.
 
-An [Electrolyzer](#machines) or an [Electrolysis Hall](#electrolysis-hall) turns a Bauxite into an **Aluminium Ingot**. That takes 20 kJ, seven times as much as an [Electric Furnace](#machines) needs for an iron ingot. Ingots become plates and blocks as usual.
+An [Electrolyzer](#machines) turns a Bauxite into an **Aluminium Ingot**. That takes 20 kJ, seven times as much as an [Electric Furnace](#machines) needs for an iron ingot. Ingots become plates and blocks as usual.
 
 It is light, so it makes [power lines](#power-lines) that hang over **128 blocks** instead of 48.
 

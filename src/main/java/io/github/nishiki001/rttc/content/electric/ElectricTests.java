@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.electric;
 
+import io.github.nishiki001.rttc.content.freezer.AirCompressorBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.SawBlockEntity;
 import io.github.nishiki001.rttc.content.moon.Planet;
 import com.google.gson.JsonParser;
@@ -11,6 +12,7 @@ import io.github.nishiki001.rttc.content.nuclear.TurbineRotor;
 import io.github.nishiki001.rttc.content.pipe.PipeShapeBlock;
 import io.github.nishiki001.rttc.electric.ElectricPort;
 import io.github.nishiki001.rttc.kinetic.TestPower;
+import io.github.nishiki001.rttc.machine.PanelMenu;
 import io.github.nishiki001.rttc.registry.ModRecipes;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.ChunkPos;
@@ -46,7 +48,7 @@ import net.minecraft.core.component.DataComponents;
 import java.util.List;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.GameType;
-import io.github.nishiki001.rttc.electric.ElectricMenu;
+import io.github.nishiki001.rttc.electric.SpeedCards;
 import io.github.nishiki001.rttc.rope.RopeEnd;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
@@ -78,6 +80,7 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
 
 @GameTestHolder(RTTC.MODID)
 @PrefixGameTestTemplate(false)
@@ -169,15 +172,74 @@ public final class ElectricTests {
         place(h, at, ModBlocks.MACERATOR.get());
         MaceratorBlockEntity macerator = h.getBlockEntity(at);
         Player player = h.makeMockPlayer(GameType.SURVIVAL);
-        ElectricMenu menu = (ElectricMenu) macerator.createMenu(1, player.getInventory(), player);
-        h.assertTrue(menu.hasExtra() && menu.slots.size() == 3 + 36 && !menu.getSlot(2).mayPlace(new ItemStack(ModItems.COBALT_DUST.get())), "should have a slot for it");
+        PanelMenu menu = new PanelMenu(1, player.getInventory(), macerator);
+        int extra = 1 + SpeedCards.SLOTS + 1;
+        h.assertTrue(menu.slots.size() == extra + 1 + 36 && !menu.getSlot(extra).mayPlace(new ItemStack(ModItems.COBALT_DUST.get())), "should have a slot for it");
         macerator.setItem(OUTPUT + 1, new ItemStack(ModItems.NEODYMIUM_DUST.get()));
         macerator.setItem(INPUT, new ItemStack(Items.RAW_IRON));
         h.runAfterDelay(30, () -> {
             h.assertTrue(macerator.port.received() == 0, "the slot is taken by something else");
-            menu.quickMoveStack(player, 2);
+            menu.quickMoveStack(player, extra);
             h.assertTrue(macerator.getItem(OUTPUT + 1).isEmpty() && player.getInventory().contains(new ItemStack(ModItems.NEODYMIUM_DUST.get())), "should be taken out");
             h.succeedWhen(() -> h.assertTrue(macerator.getItem(OUTPUT).is(ModItems.CRUSHED_IRON.get()), "should go on"));
+        });
+    }
+
+    /** Three times as fast with two cards, for four times the power. Players put them in with a shift-click, pipes can't, and they drop with the machine. */
+    @GameTest(template = EMPTY, timeoutTicks = 240)
+    public static void speedCards(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 2, 3);
+        place(h, at, ModBlocks.MACERATOR.get());
+        MaceratorBlockEntity macerator = h.getBlockEntity(at);
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        player.getInventory().setItem(9, new ItemStack(ModItems.SPEED_CARD.get(), 2));
+        PanelMenu menu = new PanelMenu(1, player.getInventory(), macerator);
+        int mine = menu.slots.size() - 36;
+        menu.quickMoveStack(player, mine);
+        menu.quickMoveStack(player, mine);
+        h.assertTrue(player.getInventory().isEmpty() && macerator.cards().speed() == 3 && macerator.cards().power() == 4, "both cards should be in, one in each slot");
+        IItemHandler pipes = h.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, h.absolutePos(at), Direction.UP);
+        h.assertTrue(ItemHandlerHelper.insertItem(pipes, new ItemStack(ModItems.SPEED_CARD.get()), true).getCount() == 1, "a pipe should not put one in");
+        for (int slot = 0; slot < pipes.getSlots(); slot++) {
+            h.assertFalse(pipes.getStackInSlot(slot).is(ModItems.SPEED_CARD), "a pipe should not see them");
+        }
+        macerator.setItem(INPUT, new ItemStack(Items.RAW_GOLD, 3));
+        double[] given = new double[1];
+        h.onEachTick(() -> {
+            double joules = macerator.port.wanted();
+            macerator.port.give(joules, 0);
+            given[0] += joules;
+        });
+        h.runAfterDelay(MaceratorBlockEntity.TICKS + 5, () -> {
+            h.assertTrue(macerator.getItem(INPUT).isEmpty() && macerator.getItem(OUTPUT).getCount() == 6, "three in the time of one: " + macerator.getItem(OUTPUT));
+            double one = MaceratorBlockEntity.WATTS / 20.0 * MaceratorBlockEntity.TICKS, most = 2 * 4 * MaceratorBlockEntity.WATTS / 20.0;
+            h.assertTrue(given[0] >= 4 * one - 1 && given[0] <= 4 * one + most + 1, "each takes 4/3 of the energy, altogether " + given[0]);
+            h.setBlock(at, Blocks.AIR);
+            h.assertItemEntityCountIs(ModItems.SPEED_CARD.get(), at, 2, 2);
+            h.succeed();
+        });
+    }
+
+    /** Four times as fast needs an energy store of eight times the size, also after a reload. */
+    @GameTest(template = EMPTY)
+    public static void speedCardsAreSaved(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 2, 3);
+        place(h, at, ModBlocks.AIR_COMPRESSOR.get());
+        AirCompressorBlockEntity compressor = h.getBlockEntity(at);
+        double small = compressor.energy.capacity();
+        for (int slot = 0; slot < SpeedCards.SLOTS; slot++) {
+            compressor.cards().setStackInSlot(slot, new ItemStack(ModItems.SPEED_CARD.get()));
+        }
+        compressor.energy.set(Double.MAX_VALUE);
+        var tag = compressor.saveWithoutMetadata(h.getLevel().registryAccess());
+        AirCompressorBlockEntity loaded = new AirCompressorBlockEntity(h.absolutePos(at), compressor.getBlockState());
+        loaded.loadWithComponents(tag, h.getLevel().registryAccess());
+        h.assertTrue(loaded.cards().speed() == 4 && loaded.energy.energy() == 8 * small, "should have its cards and energy, has " + loaded.energy.energy());
+        loaded.cards().setStackInSlot(0, ItemStack.EMPTY);
+        h.assertTrue(loaded.energy.energy() == 4 * small, "what has no room without a card is gone");
+        h.runAfterDelay(22, () -> {
+            h.assertTrue(compressor.outlet.getFluidInTank(0).getAmount() >= 4 * AirCompressorBlockEntity.AIR, "four times the air, not " + compressor.outlet.getFluidInTank(0).getAmount());
+            h.succeed();
         });
     }
 

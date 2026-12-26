@@ -1476,24 +1476,6 @@ front("electrolyzer_front", electrolyzer(False))
 front("electrolyzer_front_on", electrolyzer(True))
 
 
-def hall(lit):
-    """A round window: gold on the left, steel on the right, and what rises from them."""
-    def pixel(x, y):
-        away = (x - 7.5) ** 2 + (y - 7.5) ** 2
-        if away > 42:
-            return None
-        if away > 28:
-            return shade(TITANIUM, 0.85 if x + y < 15 else 0.45)
-        if x in (5, 10) and y < 11:
-            return (226, 186, 70) if x == 5 else (150, 154, 164)
-        if y < 5:
-            return (22, 26, 32)
-        if lit and (x * 3 + y * 5) % 7 == 0:
-            return (232, 250, 255)
-        return shade(ICE, 0.65 if lit else 0.25)
-    return pixel
-
-
 def induction(lit):
     """The coil with its ring, and arcs on both sides."""
     def pixel(x, y):
@@ -1515,8 +1497,6 @@ def induction(lit):
 
 front("induction_spire_front", induction(False))
 front("induction_spire_front_on", induction(True))
-front("electrolysis_hall_front", hall(False))
-front("electrolysis_hall_front_on", hall(True))
 
 
 def arc_furnace(lit):

@@ -7,9 +7,7 @@ import io.github.nishiki001.rttc.content.moon.Planet;
 import io.github.nishiki001.rttc.electric.ElectricProcessorBlockEntity;
 import io.github.nishiki001.rttc.electric.Voltage;
 import io.github.nishiki001.rttc.kinetic.Neighbours;
-import io.github.nishiki001.rttc.machine.Described;
 import io.github.nishiki001.rttc.machine.Panel;
-import io.github.nishiki001.rttc.machine.Panelled;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModRecipes;
@@ -36,7 +34,7 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
  * Splits items or liquids into what they are made of: metals that no fire gets out of them, and oxygen. Out of water it can keep the deuterium instead. Never
  * both, or two gases would get into the same pipe.
  */
-public class ElectrolyzerBlockEntity extends ElectricProcessorBlockEntity implements Panelled, Described {
+public class ElectrolyzerBlockEntity extends ElectricProcessorBlockEntity {
     public static final int WATTS = 2000, TICKS = 200, OUTPUTS = 2;
     public static final int CAPACITY = 4 * FluidType.BUCKET_VOLUME;
     private static final int INTERVAL = 20;
@@ -76,7 +74,7 @@ public class ElectrolyzerBlockEntity extends ElectricProcessorBlockEntity implem
     }
 
     /** What it doesn't keep any more escapes. */
-    void keepDeuterium(boolean deuterium) {
+    public void keepDeuterium(boolean deuterium) {
         this.keepsDeuterium = deuterium;
         this.tank.setFluid(FluidStack.EMPTY);
         setChanged();
@@ -130,18 +128,10 @@ public class ElectrolyzerBlockEntity extends ElectricProcessorBlockEntity implem
     }
 
     @Override
-    public Component describe() {
-        return !isWorking() ? Component.translatable("gui.rttc.electric.idle", WATTS)
-                : this.port.received() == 0 ? Component.translatable("gui.rttc.electric.no_power", WATTS)
-                : Component.translatable("gui.rttc.electric.power", this.port.received(), WATTS, (int) Math.round(this.port.loss() * 100));
-    }
-
-    @Override
     public void panel(Panel panel) {
-        panel.gauge(Panel.Look.ENERGY, () -> (double) this.port.received() / WATTS, this::describe)
-                .tank(this.liquid)
+        super.panel(panel);
+        panel.tank(this.liquid)
                 .tank(this.tank)
-                .machine(this, this::progress)
                 .button(() -> Component.translatable("gui.rttc.electrolyzer." + (this.keepsDeuterium ? "deuterium" : "oxygen")), player -> keepDeuterium(!this.keepsDeuterium));
     }
 
@@ -160,5 +150,4 @@ public class ElectrolyzerBlockEntity extends ElectricProcessorBlockEntity implem
         this.tank.readFromNBT(registries, tag.getCompound("tank"));
         this.liquid.readFromNBT(registries, tag.getCompound("liquid"));
     }
-
-    /** Liquid goes in, gas comes out, on every side. */}
+}

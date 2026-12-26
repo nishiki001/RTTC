@@ -3,8 +3,8 @@ package io.github.nishiki001.rttc.content.freezer;
 import io.github.nishiki001.rttc.content.fluid.SavedTank;
 import io.github.nishiki001.rttc.content.fluid.TankAccess;
 import io.github.nishiki001.rttc.electric.ElectricBlockEntity;
-import io.github.nishiki001.rttc.electric.ElectricPort;
 import io.github.nishiki001.rttc.electric.EnergyStore;
+import io.github.nishiki001.rttc.electric.SpeedCards;
 import io.github.nishiki001.rttc.electric.StorePort;
 import io.github.nishiki001.rttc.electric.Voltage;
 import io.github.nishiki001.rttc.kinetic.Ejector;
@@ -31,7 +31,7 @@ import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 /** A bucket of water becomes ice, a bucket of lava obsidian, and compressed air liquid nitrogen. Works once a second. */
-public class FreezerBlockEntity extends ElectricBlockEntity implements Described {
+public class FreezerBlockEntity extends ElectricBlockEntity implements Described, SpeedCards.Holder {
     public static final int WATTS = 800;
     /** For one block. */
     public static final int SECONDS = 5;
@@ -39,7 +39,8 @@ public class FreezerBlockEntity extends ElectricBlockEntity implements Described
     public static final int NITROGEN = 200;
     private static final int INTERVAL = 20, BUCKETS = 8;
 
-    public final StorePort port = new StorePort(this, ElectricPort.Role.MACHINE, Voltage.LOW, this.energy, true);
+    private final SpeedCards cards = new SpeedCards(this, this.energy);
+    public final StorePort port = this.cards.port(Voltage.LOW);
     final SavedTank tank = new SavedTank(this, BUCKETS * FluidType.BUCKET_VOLUME, f -> f.is(Fluids.WATER) || f.is(Fluids.LAVA) || f.is(ModFluids.COMPRESSED_AIR));
     private final SavedTank nitrogen = new SavedTank(this, 4 * FluidType.BUCKET_VOLUME, f -> f.is(ModFluids.LIQUID_NITROGEN));
     private final Neighbours<IFluidHandler> tanks = new Neighbours<>(this, Capabilities.FluidHandler.BLOCK);
@@ -63,15 +64,21 @@ public class FreezerBlockEntity extends ElectricBlockEntity implements Described
     }
 
     void second(ServerLevel level) {
+        this.nitrogen.push(level, this.tanks, getBlockState().getValue(FreezerBlock.FACING));
+        for (int i = 0; i < this.cards.speed(); i++) {
+            work(level);
+        }
+    }
+
+    private void work(ServerLevel level) {
         if (!this.made.isEmpty()) {
             this.made = this.ejector.eject(level, getBlockState().getValue(FreezerBlock.FACING), this.made);
             setChanged();
         }
-        this.nitrogen.push(level, this.tanks, getBlockState().getValue(FreezerBlock.FACING));
         if (problem() != null) {
             return;
         }
-        this.energy.use(WATTS);
+        this.energy.use(cost());
         if (coolsAir()) {
             this.tank.drain(NITROGEN, IFluidHandler.FluidAction.EXECUTE);
             this.nitrogen.fill(new FluidStack(ModFluids.LIQUID_NITROGEN, NITROGEN), IFluidHandler.FluidAction.EXECUTE);
@@ -94,7 +101,17 @@ public class FreezerBlockEntity extends ElectricBlockEntity implements Described
 
     @Nullable
     private String problem() {
-        return !this.made.isEmpty() || coolsAir() && this.nitrogen.getSpace() < NITROGEN ? "full" : this.tank.getFluidAmount() < (coolsAir() ? NITROGEN : FluidType.BUCKET_VOLUME) ? "empty" : this.energy.energy() < WATTS ? "no_power" : null;
+        return !this.made.isEmpty() || coolsAir() && this.nitrogen.getSpace() < NITROGEN ? "full" : this.tank.getFluidAmount() < (coolsAir() ? NITROGEN : FluidType.BUCKET_VOLUME) ? "empty" : this.energy.energy() < cost() ? "no_power" : null;
+    }
+
+    @Override
+    public SpeedCards cards() {
+        return this.cards;
+    }
+
+    /** In J, for a second's work. */
+    private double cost() {
+        return WATTS * this.cards.cost();
     }
 
     @Override
@@ -106,6 +123,7 @@ public class FreezerBlockEntity extends ElectricBlockEntity implements Described
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
+        this.cards.save(tag, registries);
         tag.put("tank", this.tank.writeToNBT(registries, new CompoundTag()));
         tag.put("nitrogen", this.nitrogen.writeToNBT(registries, new CompoundTag()));
         tag.put("made", this.made.saveOptional(registries));
@@ -115,6 +133,7 @@ public class FreezerBlockEntity extends ElectricBlockEntity implements Described
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
+        this.cards.load(tag, registries);
         this.tank.readFromNBT(registries, tag.getCompound("tank"));
         this.nitrogen.readFromNBT(registries, tag.getCompound("nitrogen"));
         this.made = ItemStack.parseOptional(registries, tag.getCompound("made"));
@@ -124,6 +143,7 @@ public class FreezerBlockEntity extends ElectricBlockEntity implements Described
     @Override
     public void panel(Panel panel) {
         super.panel(panel);
+        panel.cards(this.cards);
         panel.tank(this.tank);
         panel.tank(this.nitrogen);
     }

@@ -4,6 +4,7 @@ import io.github.nishiki001.rttc.registry.ModMenus;
 import java.util.Arrays;
 import java.util.List;
 import java.util.function.Supplier;
+import javax.annotation.Nullable;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -29,6 +30,7 @@ public final class PanelMenu extends MachineMenu {
     /** Wider than WIDTH if it shows a lot. */
     public final int imageWidth;
     public final int gauges, graphs, buttons, numbers, gaugesX, arrowX, firstPicture, ownSlots, imageHeight;
+    private final int firstCard, firstOutput;
     private final BlockEntity machine;
     private final Player player;
     private final Panel panel = new Panel();
@@ -50,15 +52,18 @@ public final class PanelMenu extends MachineMenu {
         this.buttons = this.panel.buttons.size();
         this.numbers = this.panel.numbers.size();
         int in = columns(this.panel.inputs), out = columns(this.panel.outputs), pictures = this.panel.pictures.stream().mapToInt(group -> 18 * columns(group.places()) + GAP).sum(), arrow = this.panel.progress == null ? 0 : ARROW_W + GAP;
-        int slots = 18 * (in + out) + arrow + (in > 0 && out > 0 ? GAP : 0) + pictures;
+        int cards = this.panel.cards.isEmpty() ? 0 : GAP + 18 * columns(this.panel.cards), slots = 18 * (in + out) + arrow + (in > 0 && out > 0 ? GAP : 0) + pictures + cards;
         int shown = this.gauges * GAUGE_PITCH + this.graphs * GRAPH_PITCH + (this.gauges > 0 && slots > 0 ? GAP : 0);
         this.imageWidth = Math.max(WIDTH, shown + slots + 2 * GAP);
         int x = (this.imageWidth - shown - slots) / 2;
         this.gaugesX = x + (GAUGE_PITCH - GAUGE_W) / 2;
         x += shown;
         boolean client = inventory.player.level().isClientSide;
-        Container copies = new SimpleContainer(this.panel.inputs.size() + this.panel.outputs.size() + this.panel.pictures.stream().mapToInt(group -> group.places().size()).sum());
+        Container copies = new SimpleContainer(this.panel.inputs.size() + this.panel.cards.size() + this.panel.outputs.size() + this.panel.pictures.stream().mapToInt(group -> group.places().size()).sum());
         addPlaces(this.panel.inputs, copies, client, true, x);
+        this.firstCard = this.slots.size();
+        addPlaces(this.panel.cards, copies, client, true, x + slots - 18 * columns(this.panel.cards));
+        this.firstOutput = this.slots.size();
         x += 18 * in + (in > 0 ? GAP : 0);
         this.arrowX = this.panel.progress == null ? -1 : x;
         addPlaces(this.panel.outputs, copies, client, false, x + arrow);
@@ -70,7 +75,7 @@ public final class PanelMenu extends MachineMenu {
         }
         this.ownSlots = this.slots.size();
         this.imageHeight = TOP + HEIGHT + TEXT + BUTTONS * (buttonRows() + (this.numbers > 0 ? 1 : 0)) + PLAYER;
-        addPlayerSlots(inventory, this.panel.inputs.size(), 8 + (this.imageWidth - WIDTH) / 2, this.imageHeight - 82);
+        addPlayerSlots(inventory, this.firstOutput, 8 + (this.imageWidth - WIDTH) / 2, this.imageHeight - 82);
     }
 
     /** Where a graph begins, right of the gauges. */
@@ -94,9 +99,14 @@ public final class PanelMenu extends MachineMenu {
         return slot.index >= this.firstPicture && slot.index < this.ownSlots;
     }
 
-    /** What an empty one is for. */
-    public Component pictureText(Slot slot) {
-        return group(slot.index).text();
+    public boolean isCard(Slot slot) {
+        return slot.index >= this.firstCard && slot.index < this.firstOutput;
+    }
+
+    /** What an empty one is for, if that needs words. */
+    @Nullable
+    public Component hint(Slot slot) {
+        return isPicture(slot) ? group(slot.index).text() : isCard(slot) ? Component.translatable("gui.rttc.panel.card") : null;
     }
 
     private Panel.Pictures group(int slot) {

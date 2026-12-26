@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_electrolyzer": {
+    "has_circuit": {
       "conditions": {
         "items": [
           {
-            "items": "rttc:electrolyzer"
+            "items": "rttc:circuit"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "rttc:electrolysis_hall"
+        "recipe": "rttc:speed_card"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_electrolyzer"
+      "has_circuit"
     ]
   ],
   "rewards": {
     "recipes": [
-      "rttc:electrolysis_hall"
+      "rttc:speed_card"
     ]
   }
 }

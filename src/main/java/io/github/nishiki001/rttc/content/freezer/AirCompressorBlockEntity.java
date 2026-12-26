@@ -3,8 +3,8 @@ package io.github.nishiki001.rttc.content.freezer;
 import io.github.nishiki001.rttc.content.fluid.SavedTank;
 import io.github.nishiki001.rttc.content.fluid.TankAccess;
 import io.github.nishiki001.rttc.electric.ElectricBlockEntity;
-import io.github.nishiki001.rttc.electric.ElectricPort;
 import io.github.nishiki001.rttc.electric.EnergyStore;
+import io.github.nishiki001.rttc.electric.SpeedCards;
 import io.github.nishiki001.rttc.electric.StorePort;
 import io.github.nishiki001.rttc.electric.Voltage;
 import io.github.nishiki001.rttc.kinetic.Neighbours;
@@ -24,13 +24,14 @@ import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 /** Once a second it presses some air together and sends it into every tank and pipe next to it. */
-public class AirCompressorBlockEntity extends ElectricBlockEntity implements Described {
+public class AirCompressorBlockEntity extends ElectricBlockEntity implements Described, SpeedCards.Holder {
     public static final int WATTS = 800;
     /** In mB a second, as much as a freezer cools down. */
     public static final int AIR = FreezerBlockEntity.NITROGEN;
     private static final int INTERVAL = 20;
 
-    public final StorePort port = new StorePort(this, ElectricPort.Role.MACHINE, Voltage.LOW, this.energy, true);
+    private final SpeedCards cards = new SpeedCards(this, this.energy);
+    public final StorePort port = this.cards.port(Voltage.LOW);
     private final SavedTank tank = new SavedTank(this, 4 * FluidType.BUCKET_VOLUME, f -> f.is(ModFluids.COMPRESSED_AIR));
     public final IFluidHandler outlet = TankAccess.drainOnly(this.tank);
     private final Neighbours<IFluidHandler> tanks = new Neighbours<>(this, Capabilities.FluidHandler.BLOCK);
@@ -48,38 +49,51 @@ public class AirCompressorBlockEntity extends ElectricBlockEntity implements Des
     }
 
     void second(ServerLevel level) {
-        if (problem() == null) {
-            this.energy.use(WATTS);
+        for (int i = 0; i < this.cards.speed() && problem() == null; i++) {
+            this.energy.use(cost());
             this.tank.fill(new FluidStack(ModFluids.COMPRESSED_AIR, AIR), IFluidHandler.FluidAction.EXECUTE);
         }
         this.tank.push(level, this.tanks);
     }
 
     private String problem() {
-        return this.tank.getSpace() < AIR ? "full" : this.energy.energy() < WATTS ? "no_power" : null;
+        return this.tank.getSpace() < AIR ? "full" : this.energy.energy() < cost() ? "no_power" : null;
+    }
+
+    @Override
+    public SpeedCards cards() {
+        return this.cards;
+    }
+
+    /** In J, for a second's work. */
+    private double cost() {
+        return WATTS * this.cards.cost();
     }
 
     @Override
     public Component describe() {
         String problem = problem();
-        return Component.translatable("message.rttc.air_compressor." + (problem == null ? "running" : problem), AIR, WATTS);
+        return Component.translatable("message.rttc.air_compressor." + (problem == null ? "running" : problem), AIR * this.cards.speed(), WATTS * this.cards.power());
     }
 
     @Override
     public void panel(Panel panel) {
         super.panel(panel);
+        panel.cards(this.cards);
         panel.tank(this.tank);
     }
 
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
+        this.cards.save(tag, registries);
         tag.put("tank", this.tank.writeToNBT(registries, new CompoundTag()));
     }
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
+        this.cards.load(tag, registries);
         this.tank.readFromNBT(registries, tag.getCompound("tank"));
     }
 }

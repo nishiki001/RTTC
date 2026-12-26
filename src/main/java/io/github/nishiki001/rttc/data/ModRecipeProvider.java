@@ -494,6 +494,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern(" C ").pattern("CIC").pattern(" C ")
                 .define('C', ModItems.COPPER_CABLE).define('I', Tags.Items.INGOTS_IRON)
                 .unlockedBy("has_cable", has(ModItems.COPPER_CABLE)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.SPEED_CARD).pattern("RGR").pattern("GCG").pattern("RGR").define('R', Tags.Items.DUSTS_REDSTONE)
+                .define('G', Tags.Items.INGOTS_GOLD).define('C', ModItems.CIRCUIT).unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.CIRCUIT)
                 .pattern("CRC").pattern("TPT").pattern("CRC")
                 .define('C', ModItems.COPPER_CABLE).define('R', Tags.Items.DUSTS_REDSTONE).define('T', ModTags.TIN_INGOTS).define('P', ModItems.TREATED_PLANKS)
@@ -917,8 +919,6 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('E', ModBlocks.ELECTRIC_FURNACE).define('M', ModItems.MACHINE_CASING).unlockedBy("has_electric_furnace", has(ModBlocks.ELECTRIC_FURNACE)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.CRYSTAL_VAT).pattern("SCS").pattern("AMA").pattern("SCS").define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT)
                 .define('A', ModItems.MOON_CRYSTAL).define('M', ModItems.MACHINE_CASING).unlockedBy("has_moon_crystal", has(ModItems.MOON_CRYSTAL)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.ELECTROLYSIS_HALL).pattern("TCT").pattern("EME").pattern("TCT").define('T', ModTags.TITANIUM_PLATES).define('C', ModItems.CIRCUIT)
-                .define('E', ModBlocks.ELECTROLYZER).define('M', ModItems.MACHINE_CASING).unlockedBy("has_electrolyzer", has(ModBlocks.ELECTROLYZER)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.AIR_COMPRESSOR).pattern("SPS").pattern("WMW").pattern(" C ").define('S', ModTags.STEEL_PLATES).define('P', Items.PISTON).define('W', ModBlocks.WINDING).define('M', ModItems.MACHINE_CASING).define('C', ModItems.CIRCUIT)
                 .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.CRYOSTAT).pattern("SGS").pattern("XTX").pattern("SGS").define('X', ModItems.SUPERCONDUCTING_CABLE).define('S', ModTags.TITANIUM_PLATES).define('G', ModBlocks.HARDENED_GLASS).define('T', ModBlocks.FLUID_HATCH)

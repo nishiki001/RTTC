@@ -67,13 +67,7 @@ public class ElectricMachineBlock extends FacingElectricBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (level.getBlockEntity(pos) instanceof Panelled) {
-            return Panelled.open(level, pos, player);
-        }
-        if (!level.isClientSide && level.getBlockEntity(pos) instanceof ElectricProcessorBlockEntity machine) {
-            player.openMenu(machine, buffer -> buffer.writeByte(machine.getContainerSize()));
-        }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return Panelled.open(level, pos, player);
     }
 
     @Override

@@ -21,7 +21,6 @@ import io.github.nishiki001.rttc.content.storage.ChestMetal;
 import io.github.nishiki001.rttc.content.storage.MetalChestMenu;
 import io.github.nishiki001.rttc.content.wood.WoodworkingMenu;
 import io.github.nishiki001.rttc.content.workbench.WorkbenchMenu;
-import io.github.nishiki001.rttc.electric.ElectricMenu;
 import io.github.nishiki001.rttc.machine.PanelMenu;
 import java.util.EnumMap;
 import java.util.Locale;
@@ -48,10 +47,6 @@ public final class ModMenus {
 
     /** Of every simple machine. */
     public static final DeferredHolder<MenuType<?>, MenuType<PanelMenu>> PANEL = ModRegistries.MENU_TYPES.register("panel", () -> IMenuTypeExtension.create(PanelMenu::new));
-
-    /** Of every electric machine with one input and one output. */
-    public static final DeferredHolder<MenuType<?>, MenuType<ElectricMenu>> ELECTRIC_MACHINE =
-            ModRegistries.MENU_TYPES.register("electric_machine", () -> IMenuTypeExtension.create(ElectricMenu::new));
 
     public static final DeferredHolder<MenuType<?>, MenuType<AccumulatorMenu>> ACCUMULATOR =
             ModRegistries.MENU_TYPES.register("accumulator", () -> new MenuType<>(AccumulatorMenu::new, FeatureFlags.VANILLA_SET));

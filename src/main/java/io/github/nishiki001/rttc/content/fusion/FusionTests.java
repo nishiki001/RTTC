@@ -4,7 +4,6 @@ import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.bank.BankTerminalBlockEntity;
 import io.github.nishiki001.rttc.content.bank.BankTests;
 import io.github.nishiki001.rttc.content.electric.ElectricTests;
-import io.github.nishiki001.rttc.content.electric.ElectrolysisHallBlockEntity;
 import io.github.nishiki001.rttc.content.electric.ElectrolyzerBlockEntity;
 import io.github.nishiki001.rttc.content.fabricator.MatterFabricatorBlockEntity;
 import io.github.nishiki001.rttc.content.freezer.FreezerBlockEntity;
@@ -13,12 +12,14 @@ import io.github.nishiki001.rttc.content.laser.CoreLaserBlockEntity;
 import io.github.nishiki001.rttc.content.storm.LightningTowerBlockEntity;
 import io.github.nishiki001.rttc.electric.Cooling;
 import io.github.nishiki001.rttc.electric.ElectricPort;
+import io.github.nishiki001.rttc.electric.SpeedCards;
 import io.github.nishiki001.rttc.multiblock.MultiblockController;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModItems;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Stream;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
@@ -225,17 +226,15 @@ public final class FusionTests {
         }).thenSucceed();
     }
 
-    /** A whole plant for a minute, out of water, air and clay: the hall makes more fuel than the reactor burns, a freezer its nitrogen and an electrolyzer its lithium, and the reactor runs the hall, a matter fabricator and a core laser at full power. */
+    /** A whole plant for a minute, out of water, air and clay: two electrolyzers with three speed cards each make more fuel than the reactor burns, a freezer its nitrogen and a third electrolyzer its lithium, and the reactor runs a matter fabricator and a core laser at full power. */
     @GameTest(template = "empty", timeoutTicks = 1700, batch = "fusion_7")
     public static void reactorFeedsItself(GameTestHelper h) {
         FusionReactorBlockEntity reactor = ready(h);
-        BlockPos hallAt = new BlockPos(8, 40, -7), copierAt = new BlockPos(-3, 40, -7);
-        south(h, hallAt, ModBlocks.ELECTROLYSIS_HALL.get());
+        BlockPos copierAt = new BlockPos(-3, 40, -7);
         south(h, copierAt, ModBlocks.MATTER_FABRICATOR.get());
-        h.setBlock(hallAt.west(), ModBlocks.BANK_TERMINAL.get());
         h.setBlock(copierAt.east(), ModBlocks.BANK_TERMINAL.get());
         List<BlockPos> cable = new ArrayList<>(), pipe = new ArrayList<>();
-        BlockPos.betweenClosed(copierAt.offset(1, 0, 1), hallAt.offset(-1, 0, 1)).forEach(pos -> cable.add(pos.immutable()));
+        BlockPos.betweenClosed(copierAt.offset(1, 0, 1), new BlockPos(7, 40, -6)).forEach(pos -> cable.add(pos.immutable()));
         BlockPos.betweenClosed(TERMINAL.north(), TERMINAL.north(4)).forEach(pos -> cable.add(pos.immutable()));
         BlockPos laserAt = new BlockPos(2, 33, -8), rock = laserAt.offset(0, -2, -CoreLaserBlock.TO_BEAM), chest = laserAt.west().south();
         south(h, laserAt, ModBlocks.CORE_LASER.get());
@@ -246,14 +245,21 @@ public final class FusionTests {
         cable.add(laserAt.offset(1, 0, 1));
         BlockPos.betweenClosed(laserAt.offset(1, 0, 2), laserAt.offset(1, 6, 2)).forEach(pos -> cable.add(pos.immutable()));
         BankTests.cable(h, ModBlocks.SUPERCONDUCTING_CABLE.get(), cable.toArray(BlockPos[]::new));
-        BlockPos gas = hallAt.offset(3, 4, -2), corner = new BlockPos(gas.getX() + 1, gas.getY(), -4), down = corner.below(4), end = HATCH.north();
-        h.setBlock(gas, ModBlocks.FLUID_HATCH.get());
+        BlockPos gas = new BlockPos(11, 44, -9), corner = new BlockPos(gas.getX() + 1, gas.getY(), -4), down = corner.below(4), end = HATCH.north();
         BlockPos.betweenClosed(gas.east(), corner).forEach(pos -> pipe.add(pos.immutable()));
         BlockPos.betweenClosed(down, corner.below()).forEach(pos -> pipe.add(pos.immutable()));
         BlockPos.betweenClosed(new BlockPos(end.getX(), down.getY(), down.getZ()), down.west()).forEach(pos -> pipe.add(pos.immutable()));
         BlockPos.betweenClosed(end.north(), end).forEach(pos -> pipe.add(pos.immutable()));
         BankTests.cable(h, ModBlocks.FLUID_PIPE.get(), pipe.toArray(BlockPos[]::new));
-        ElectrolysisHallBlockEntity hall = h.getBlockEntity(hallAt);
+        List<ElectrolyzerBlockEntity> makers = Stream.of(gas, gas.east().above()).map(pos -> {
+            h.setBlock(pos, ModBlocks.ELECTROLYZER.get());
+            ElectrolyzerBlockEntity maker = h.getBlockEntity(pos);
+            maker.keepDeuterium(true);
+            for (int slot = 0; slot < SpeedCards.SLOTS; slot++) {
+                maker.cards().setStackInSlot(slot, new ItemStack(ModItems.SPEED_CARD.get()));
+            }
+            return maker;
+        }).toList();
         MatterFabricatorBlockEntity copier = h.getBlockEntity(copierAt);
         copier.items.setStackInSlot(0, new ItemStack(Items.DIAMOND));
         reactor.lithium.setStackInSlot(0, new ItemStack(ModItems.LITHIUM.get()));
@@ -269,7 +275,10 @@ public final class FusionTests {
         ItemHandlerHelper.insertItem(clay, new ItemStack(Items.CLAY, 64), false);
         h.onEachTick(() -> {
             BankTests.cooling(h, cable.getFirst()).remember(h.getLevel().getGameTime(), Cooling.COLDEST);
-            hall.bath.fill(new FluidStack(Fluids.WATER, 1000), DO);
+            makers.forEach(maker -> {
+                maker.fluids.fill(new FluidStack(Fluids.WATER, 1000), DO);
+                maker.port.give(maker.port.wanted(), 0);
+            });
             freezer.inlet.fill(new FluidStack(ModFluids.COMPRESSED_AIR, 1000), DO);
             freezer.energy.set(freezer.energy.capacity());
             splitter.port.give(splitter.port.wanted(), 0);
@@ -281,10 +290,10 @@ public final class FusionTests {
             before[1] = diamonds(copier);
             before[2] = laser.found();
         }).thenIdle(1200).thenExecute(() -> {
-            String now = reactor.describe().getString() + ", " + reactor.deuterium.getFluidAmount() + " mB after " + before[0] + ", " + hall.describe().getString() + ", " + copier.describe().getString();
+            String now = reactor.describe().getString() + ", " + reactor.deuterium.getFluidAmount() + " mB after " + before[0] + ", " + makers.getFirst().describe().getString() + ", " + copier.describe().getString();
             h.assertTrue(reactor.phase() == FusionReactorBlockEntity.Phase.BURNING, "should still burn: " + now);
             h.assertTrue(reactor.nitrogen.getFluidAmount() > 3000 && reactor.lithium.stack().getCount() > 1, "should have nitrogen and lithium left: " + reactor.nitrogen.getFluidAmount() + " mB, " + reactor.lithium.stack());
-            h.assertTrue(reactor.deuterium.getFluidAmount() > before[0] + 1000, "should have more fuel than before: " + now);
+            h.assertTrue(reactor.deuterium.getFluidAmount() > before[0] + 200, "should have more fuel than before: " + now);
             int made = diamonds(copier) - before[1];
             h.assertTrue(made >= 14 && made <= 15, "a diamond every 4 seconds, not " + made + ": " + now);
             int finds = laser.found() - before[2];

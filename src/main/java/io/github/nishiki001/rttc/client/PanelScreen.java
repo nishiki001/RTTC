@@ -30,7 +30,7 @@ public class PanelScreen extends MachineScreen<PanelMenu> {
     private static final int GAUGE_Y = PanelMenu.TOP + 2, ARROW_H = 17, ARROW_Y = PanelMenu.TOP + (PanelMenu.HEIGHT - ARROW_H) / 2;
     private static final int FRAME = 0xFF39404C, EMPTY = 0xFF20242C, TITLE = 0x404040, TEXT = 0x20242C;
     private static final int MARK = 0xFFF0D060, GRID = 10, GRID_COLOR = 0xFF2E343E;
-    private static final int PICTURE = 0x503070C0;
+    private static final int PICTURE = 0x503070C0, CARD = 0x50D08020;
     private static final float SMALL = 0.75F;
     private static final int MARGIN = 8, LINE = 9, LINES = 3, BUTTON_H = 18, NUMBER_H = 16, DIGITS = 8;
 
@@ -117,8 +117,8 @@ public class PanelScreen extends MachineScreen<PanelMenu> {
                 g.renderTooltip(this.font, shown.gauges().get(i).text(), mouseX, mouseY);
             }
         }
-        if (this.hoveredSlot != null && this.menu.isPicture(this.hoveredSlot) && !this.hoveredSlot.hasItem()) {
-            g.renderTooltip(this.font, this.font.split(this.menu.pictureText(this.hoveredSlot), PanelMenu.WIDTH), mouseX, mouseY);
+        if (this.hoveredSlot != null && !this.hoveredSlot.hasItem() && this.menu.hint(this.hoveredSlot) != null) {
+            g.renderTooltip(this.font, this.font.split(this.menu.hint(this.hoveredSlot), PanelMenu.WIDTH), mouseX, mouseY);
         }
         for (int i = 0; shown != null && i < this.menu.graphs; i++) {
             if (isHovering(this.menu.graphX(i), GAUGE_Y, PanelMenu.GRAPH_W, PanelMenu.GAUGE_H, mouseX, mouseY)) {
@@ -163,8 +163,8 @@ public class PanelScreen extends MachineScreen<PanelMenu> {
         g.blitSprite(BACKGROUND, x, y, this.imageWidth, this.imageHeight);
         for (Slot slot : this.menu.slots) {
             g.blitSprite(SLOT, x + slot.x - 1, y + slot.y - 1, 18, 18);
-            if (this.menu.isPicture(slot)) {
-                g.fill(x + slot.x, y + slot.y, x + slot.x + 16, y + slot.y + 16, PICTURE);
+            if (this.menu.isPicture(slot) || this.menu.isCard(slot)) {
+                g.fill(x + slot.x, y + slot.y, x + slot.x + 16, y + slot.y + 16, this.menu.isCard(slot) ? CARD : PICTURE);
             }
         }
         PanelPayload shown = this.menu.shown();

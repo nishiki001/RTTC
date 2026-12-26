@@ -115,6 +115,9 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.block_breaker", "Block Breaker");
         add("block.rttc.block_placer", "Block Placer");
         add("block.rttc.mechanical_hand", "Mechanical Hand");
+        add("item.rttc.speed_card", "Speed Card");
+        add("jei.rttc.speed_card", "Goes into one of the three slots at the right of an electric machine's screen: macerator, electric furnace, plate press, electrolyzer, recycler, seed press, freezer, melter and air compressor. One makes it twice as fast, two three times, three four times. Each doubles the power that it takes.");
+        add("gui.rttc.panel.card", "For a Speed Card: faster, but each doubles the power that it takes");
         add("item.rttc.sorting_card", "Sorting Card");
         add("item.rttc.sorting_card.of", "Sorting Card: %s");
         add("item.rttc.sorting_card.tooltip", "Right-click to change, then put it into a filter");
@@ -208,7 +211,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.aluminium_block", "Block of Aluminium");
         add("item.rttc.aluminium_line", "Aluminium Line");
         add("jei.rttc.aluminium_line", "A power line for spans of up to 128 blocks instead of 48. It goes on the same insulators, and both kinds may meet there.");
-        add("jei.rttc.bauxite", "Red earth in deserts, jungles and other hot lands, near the surface. An Electrolyzer or an Electrolysis Hall makes aluminium out of it.");
+        add("jei.rttc.bauxite", "Red earth in deserts, jungles and other hot lands, near the surface. An Electrolyzer makes aluminium out of it.");
         add("jei.rttc.titanium_pile", "Comes out of an Electrolyzer with Lunar Solution. Four make Titanium Dust.");
         add("jei.rttc.neodymium_pile", "Sometimes comes out of an Electrolyzer with Lunar Solution. Four make Neodymium Dust.");
         add("jei.rttc.titanium_dust", "Made from four Small Piles of Titanium Dust. Smelt it into a Titanium Ingot.");
@@ -1921,7 +1924,6 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.arc_furnace.running", "Smelting with %s kW");
         add("message.rttc.terminal_machine.no_terminal", "Needs a Bank Terminal in its floor");
         add("message.rttc.terminal_machine.no_power", "Needs power");
-        add("block.rttc.electrolysis_hall", "Electrolysis Hall");
         add("block.rttc.crystal_vat", "Crystal Vat");
         add("message.rttc.crystal_vat.empty", "Needs a seed: quartz, an amethyst shard or a Moon Crystal");
         add("message.rttc.crystal_vat.no_rock", "Needs Moon Rock");
@@ -1932,9 +1934,6 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.sulphur_ore", "Sulphur Ore");
         add("item.rttc.sulphur", "Sulphur");
         add("jei.rttc.sulphur", "From Sulphur Ore in the Nether, most of it near the lava. With saltpetre and coal it becomes gunpowder.");
-        add("jei.rttc.electrolysis_hall", "Does the work of twenty Electrolyzers, up to 2 rounds a second with 40 kW. Water gives it both gases at once: oxygen comes out at the left side of its roof and deuterium at the right, seen from the front. Power, liquids and items go in at the edge of its floor.");
-        add("message.rttc.electrolysis_hall.empty", "Needs water or something else to split");
-        add("message.rttc.electrolysis_hall.running", "Splitting with %s kW");
         add("block.rttc.core_laser", "Core Laser");
         add("block.rttc.laser_lens", "Laser Lens");
         add("jei.rttc.core_laser", "Burns a narrow shaft down to bedrock and then brings up ore from below it, forever. Every find takes 500 kJ: 4 in a second with 2 MW. What there is depends on the dimension. With an ore in its slot it finds more of that. Power goes in through Bank Terminals, ore comes out of Item Hatches.");

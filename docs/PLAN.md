@@ -649,8 +649,9 @@ Progress:
 - [x] 3a. Fluid pipes of stone, bronze, gold, titanium and a sorting one of diamond, with limits. Also fixed: a cable car that left while its engine was still starting crept along all the way
 - [x] 3b. Obsidian, Redstone and Choosing Extractor Pipe; the Item Collector is gone
 - [x] 4. Request pipes; Quantum Storage, Store Desk and Storage Tablet are gone
-- [ ] 5. Upgrade cards (Electrolysis Hall goes), covers, electric sword
-- [ ] 6. Implosion Compressor, marble, basalt, creative tabs, Seed Press and Export Depot as one block, dam screen
+- [x] 5a. Speed Cards; the Electrolysis Hall is gone
+- [ ] 5b. Covers, electric sword
+- [ ] 6. Implosion Compressor, marble, basalt, creative tabs, Seed Press and Export Depot as one block, dam screen (the Seed Press is one block already)
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

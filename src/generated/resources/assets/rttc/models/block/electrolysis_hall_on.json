@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/orientable",
-  "textures": {
-    "front": "rttc:block/electrolysis_hall_front_on",
-    "side": "rttc:block/machine_casing",
-    "top": "rttc:block/machine_casing"
-  }
-}

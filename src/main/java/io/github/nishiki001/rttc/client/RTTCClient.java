@@ -78,7 +78,6 @@ public final class RTTCClient {
             e.register(ModMenus.STEAM_CRUCIBLE.get(), CrucibleScreen::steam);
             e.register(ModMenus.BLAST_FURNACE.get(), BlastFurnaceScreen::new);
             e.register(ModMenus.SORTING_PIPE.get(), SortingPipeScreen::new);
-            e.register(ModMenus.ELECTRIC_MACHINE.get(), ElectricScreen::new);
             e.register(ModMenus.PANEL.get(), PanelScreen::new);
             ModMenus.HIVES.values().forEach(menu -> e.register(menu.get(), HiveScreen::new));
             e.register(ModMenus.ACCUMULATOR.get(), AccumulatorScreen::new);
@@ -182,7 +181,6 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.LOADING_STATION.get(), LoadingStationRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.FUSION_REACTOR.get(), FusionReactorRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.ARC_FURNACE.get(), ArcFurnaceRenderer::new);
-            e.registerBlockEntityRenderer(ModBlockEntities.ELECTROLYSIS_HALL.get(), ElectrolysisHallRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.INDUCTION_SPIRE.get(), InductionSpireRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.MATTER_FABRICATOR.get(), MatterFabricatorRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.WARP_GATE.get(), WarpGateRenderer::new);

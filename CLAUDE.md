@@ -44,9 +44,9 @@ The mod must be fast, free of bugs and uniform.
   Shared helpers there: `Neighbours` (inventories and tanks next to a block), `Ejector` (output at the front), `MachineFilling` (right-click with items),
   `Spin`, `AirSupply`. Machines on steam use `content/steam/SteamSupply`.
 - `electric/`: cables and everything on them. A block offers an `ElectricPort` capability (usually a `StorePort` on an `EnergyStore`), and a source or storage runs its `Outlets` every tick. A machine
-  that turns one item into another extends `ElectricProcessorBlockEntity`; block, menu and screen are shared. Energy is in joules a tick inside, watts for the player.
+  that turns one item into another extends `ElectricProcessorBlockEntity`; block and screen are shared. Slots for Speed Cards are `SpeedCards`, for any machine. Energy is in joules a tick inside, watts for the player.
 - Large electric machines (fabricator, elevator, fusion) take power through a Bank Terminal in their wall and items or liquids through hatches: the controller's block entity
-  implements `content/bank/TerminalOwner` and `multiblock/HatchedMultiblock`, and `MultiblockWatch` looks at the shape. One that works in rounds for so much energy each (fabricator, electrolysis hall, arc furnace) extends `content/bank/TerminalMachineBlockEntity`. A shape check never loads chunks: what a player calls from afar uses `MultiblockPattern.load` first.
+  implements `content/bank/TerminalOwner` and `multiblock/HatchedMultiblock`, and `MultiblockWatch` looks at the shape. One that works in rounds for so much energy each (fabricator, arc furnace) extends `content/bank/TerminalMachineBlockEntity`. A shape check never loads chunks: what a player calls from afar uses `MultiblockPattern.load` first.
 - `content/cultivator/`: the big farm. `Plan` says what an item becomes, `FieldWork` is one visit to one place, `Field` the geometry, `Tower` what is in its walls.
 - `content/manual/`: the wiki in the game. It only knows the Markdown that the pages use; a table without a header is a recipe. A picture in `images/structures/`
   is named after a multiblock's controller, and the game draws it in 3D instead.

@@ -5,9 +5,7 @@ import io.github.nishiki001.rttc.content.fluid.TankAccess;
 import io.github.nishiki001.rttc.electric.ElectricProcessorBlockEntity;
 import io.github.nishiki001.rttc.electric.Voltage;
 import io.github.nishiki001.rttc.kinetic.Neighbours;
-import io.github.nishiki001.rttc.machine.Described;
 import io.github.nishiki001.rttc.machine.Panel;
-import io.github.nishiki001.rttc.machine.Panelled;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import java.util.List;
@@ -15,7 +13,6 @@ import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.ItemStack;
@@ -27,7 +24,7 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.items.wrapper.InvWrapper;
 
 /** Presses oil out of seeds, and gives it to the pipes and tanks around it. */
-public class SeedPressBlockEntity extends ElectricProcessorBlockEntity implements Panelled, Described {
+public class SeedPressBlockEntity extends ElectricProcessorBlockEntity {
     public static final int WATTS = 500, TICKS = 10;
     private static final int INTERVAL = 20;
 
@@ -68,15 +65,14 @@ public class SeedPressBlockEntity extends ElectricProcessorBlockEntity implement
     }
 
     @Override
-    public Component describe() {
-        return !isWorking() ? Component.translatable("gui.rttc.electric.idle", WATTS)
-                : this.port.received() == 0 ? Component.translatable("gui.rttc.electric.no_power", WATTS)
-                : Component.translatable("gui.rttc.electric.power", this.port.received(), WATTS, (int) Math.round(this.port.loss() * 100));
+    public void panel(Panel panel) {
+        super.panel(panel);
+        panel.tank(this.oil);
     }
 
     @Override
-    public void panel(Panel panel) {
-        panel.gauge(Panel.Look.ENERGY, () -> (double) this.port.received() / WATTS, this::describe).in(new InvWrapper(this), INPUT).progress(this::progress).tank(this.oil);
+    protected void slots(Panel panel) {
+        panel.in(new InvWrapper(this), INPUT).progress(this::progress);
     }
 
     @Override

@@ -178,12 +178,13 @@ public abstract class RecipeMachineBlockEntity extends BlockEntity implements Wo
             level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, done), top.x, top.y + 0.1, top.z, 8, 0.2, 0.05, 0.2, 0.05);
         }
         level.playSound(null, this.worldPosition, this.sound, SoundSource.BLOCKS, 0.5F, 1.0F);
-        this.progress = 0;
+        this.progress = Math.min(this.progress - this.work, this.work); // a fast one is done in the middle of a tick
         if (other) {
             takeOther();
         } else {
             input.shrink(made.needed);
             if (input.isEmpty()) {
+                this.progress = 0;
                 this.made = null;
             }
             finished(level, done);
