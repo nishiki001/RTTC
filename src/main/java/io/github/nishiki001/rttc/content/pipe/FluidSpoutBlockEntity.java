@@ -241,6 +241,6 @@ public class FluidSpoutBlockEntity extends BlockEntity implements ElectricBlock.
 
     @Override
     public Panel.Skin skin() {
-        return Panel.Skin.WOOD;
+        return Panel.Skin.BRONZE;
     }
 }

@@ -2289,7 +2289,7 @@
   "message.rttc.electricity_meter.voltage": "The cable behind it has more volts",
   "message.rttc.ender_tank": "%s: %s of %s mB",
   "message.rttc.ender_tank.empty": "Empty",
-  "message.rttc.energy_hatch.no_machine": "Belongs in the wall of a large electric machine",
+  "message.rttc.energy_hatch.no_machine": "Belongs in the wall of a large electric machine, and connects when that is switched on",
   "message.rttc.energy_hatch.running": "%s V and up to %s kW for ordinary cables, no limit for superconducting ones",
   "message.rttc.energy_hatch.waits": "The machine around it isn't complete, or doesn't run",
   "message.rttc.engraver.binding": "Puts it on. %s points left",

@@ -10,6 +10,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.util.Mth;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -129,7 +130,7 @@ public class CrateBlockEntity extends BlockEntity implements Reading.Source {
 
     @Override
     public Reading reading() {
-        return Reading.of("crate", this.content.count(), this.content.isEmpty() ? 0 : capacity());
+        return Reading.of("crate", this.content.count(), this.content.isEmpty() ? ((CrateBlock) getBlockState().getBlock()).material.stacks * Item.DEFAULT_MAX_STACK_SIZE : capacity());
     }
 
     @Override

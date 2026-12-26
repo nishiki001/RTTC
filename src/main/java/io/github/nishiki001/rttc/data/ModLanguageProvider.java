@@ -252,7 +252,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.battery_bank.incomplete", "Something of the battery bank is missing");
         add("message.rttc.energy_hatch.running", "%s V and up to %s kW for ordinary cables, no limit for superconducting ones");
         add("message.rttc.energy_hatch.waits", "The machine around it isn't complete, or doesn't run");
-        add("message.rttc.energy_hatch.no_machine", "Belongs in the wall of a large electric machine");
+        add("message.rttc.energy_hatch.no_machine", "Belongs in the wall of a large electric machine, and connects when that is switched on");
         add("tooltip.rttc.battery_bank", "Holds %s kJ");
         add("jei.rttc.air_compressor", "Presses 200 mB of air a second together, for a Freezer. It keeps 4 buckets until a Fluid Extractor Pipe takes them. It needs 100 V and 800 W.");
         add("jei.rttc.cryostat", "A piece of superconducting cable in liquid nitrogen: the cable goes in at one end and out at the other, and pipes connect to the other sides. It keeps the whole cable cold and takes 1 mB a second for each block of it, more while it cools down.");

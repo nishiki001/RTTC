@@ -1,4 +1,4 @@
-"""The looks that R41 asks for: a palm on the Mechanical Hand, soft Niobium-Tin Coils, a calm Relay, and the Diesel Engine in steel with its cylinders."""
+"""Run after kinetic.py, electric.py and oil.py. The looks that R41 asks for: a palm on the Mechanical Hand, soft Niobium-Tin Coils, a calm Relay, and the Diesel Engine in steel with its cylinders."""
 from pathlib import Path
 import math
 
