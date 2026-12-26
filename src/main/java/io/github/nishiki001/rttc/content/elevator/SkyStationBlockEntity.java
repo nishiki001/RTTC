@@ -1,16 +1,15 @@
 package io.github.nishiki001.rttc.content.elevator;
 
-import io.github.nishiki001.rttc.electric.EnergyHatchBlockEntity;
-import io.github.nishiki001.rttc.electric.EnergyHatchOwner;
 import io.github.nishiki001.rttc.content.moon.Moon;
 import io.github.nishiki001.rttc.content.teleport.Linkable;
 import io.github.nishiki001.rttc.electric.ElectricBlock;
+import io.github.nishiki001.rttc.electric.EnergyHatchBlockEntity;
+import io.github.nishiki001.rttc.electric.EnergyHatchOwner;
 import io.github.nishiki001.rttc.electric.EnergyStore;
 import io.github.nishiki001.rttc.machine.Described;
 import io.github.nishiki001.rttc.machine.Panel;
 import io.github.nishiki001.rttc.machine.Panelled;
 import io.github.nishiki001.rttc.multiblock.HatchedMultiblock;
-import io.github.nishiki001.rttc.multiblock.ItemHatchBlockEntity;
 import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import io.github.nishiki001.rttc.multiblock.MultiblockWatch;
 import it.unimi.dsi.fastutil.HashCommon;
@@ -116,9 +115,6 @@ public abstract class SkyStationBlockEntity extends BlockEntity implements Panel
             board(level, middle);
         } else {
             this.boarding = 0;
-        }
-        if (this.whole && level.getBlockEntity(hatch(state.getValue(SkyStationBlock.FACING).getCounterClockWise())) instanceof ItemHatchBlockEntity hatch) {
-            hatch.push(level, inventory -> ItemHatchBlockEntity.move(this.received, inventory, LOAD) > 0);
         }
         if (state.getValue(SkyStationBlock.LIT) != open) {
             level.setBlockAndUpdate(this.worldPosition, state.setValue(SkyStationBlock.LIT, open));

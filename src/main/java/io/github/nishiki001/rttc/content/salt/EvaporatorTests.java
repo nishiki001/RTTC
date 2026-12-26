@@ -37,6 +37,7 @@ public class EvaporatorTests {
         ElectricTests.build(h, at, ModBlocks.EVAPORATOR.get());
         h.setBlock(outside, ModBlocks.TANKS.get(TankMaterial.GLASS).get());
         h.setBlock(roof, Blocks.STONE);
+        ElectricTests.carry(h, middle.east(EvaporatorBlock.RADIUS), outside);
         IFluidHandler in = tank(h, middle.south(EvaporatorBlock.RADIUS)), side = tank(h, middle.east(EvaporatorBlock.RADIUS)), out = tank(h, outside);
         h.assertTrue(side.fill(new FluidStack(Fluids.WATER, 1000), IFluidHandler.FluidAction.EXECUTE) == 0, "no water into the side");
         int[] before = new int[1];
@@ -75,6 +76,7 @@ public class EvaporatorTests {
         BlockPos there = h.absolutePos(pipe);
         h.getLevel().setBlockAndUpdate(there, Block.updateFromNeighbourShapes(ModBlocks.FLUID_PIPE.get().defaultBlockState(), h.getLevel(), there));
         ElectrolyzerBlockEntity electrolyzer = h.getBlockEntity(pipe.east());
+        ElectricTests.carry(h, pipe.west(), pipe);
         h.onEachTick(() -> electrolyzer.port.give(ElectrolyzerBlockEntity.WATTS / 20.0, 0));
         h.assertTrue(tank(h, middle.south(EvaporatorBlock.RADIUS)).fill(new FluidStack(Fluids.WATER, 4000), IFluidHandler.FluidAction.EXECUTE) == 4000, "room for the water");
         IItemHandler out = h.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, h.absolutePos(pipe.east()), Direction.DOWN);

@@ -22,7 +22,7 @@ Sometimes in **tall grass**, like flax seeds and rice. It grows like wheat, in y
 | Circuit | Machine Casing | Circuit |
 | Iron Plate | Glass Tank | Iron Plate |
 
-Presses two seeds a second with **500 W at 100 V**. The **plant oil** goes into the pipes and tanks next to it, or into a bucket.
+Presses two seeds a second with **500 W at 100 V**. A [Fluid Extractor Pipe](Pipes.md#taking-things-out) or a bucket takes the **plant oil** out.
 
 | Seed | Plant oil |
 |---|---|
@@ -62,7 +62,7 @@ You need **21 Treated Planks, 8 Hardened Glass, 2 Fluid Hatches, 1 Item Hatch, 1
 A [Refinery](Oil.md#refinery) makes 50 mB of **biodiesel** a second out of **40 mB of plant oil and 10 mB of ethanol**, with **2 kW**. It is the same one that makes rocket fuel: right-click it and press the button **Makes: Rocket Fuel**, and it says Biodiesel.
 
 - **Plant oil and ethanol** go in at the left. Both can come through one pipe.
-- **Biodiesel** comes out at the back.
+- **Biodiesel** is taken out at the right.
 
 **Biodiesel is as good as diesel**: in [diesel engines](Oil.md#diesel-engine), [fuel pumps](Roads.md), cars and diesel locomotives. You can fill one into a tank that has the other. One Refinery keeps one diesel engine at full power: 48 kW for about one rapeseed a second and ten wheat a minute.
 

@@ -55,7 +55,7 @@ To add a level later, take the beam off the top and go on building there.
 - **Oil** goes into the hatch at the back of the bottom layer.
 - **Steam** goes into a hatch at a side of the bottom layer, left or right. One small [boiler](Steam.md#boiler) with a [fluid pipe](Pipes.md#fluid-pipes) on top makes enough for the tallest tower.
 - The power goes into the Energy Hatch, which can take the place of any outer Machine Casing.
-- **Each product** comes out of the hatch of its own level, into the pipes or tanks there. Tar is the lowest one. A hatch can be **on any side**: put it in the place of any outer Machine Casing of that layer, also more than one. A bucket works too, but not for the gas.
+- **Each product** waits at the hatch of its own level for a [Fluid Extractor Pipe](Pipes.md#taking-things-out). Tar is the lowest one. A hatch can be **on any side**: put it in the place of any outer Machine Casing of that layer, also more than one. A bucket works too, but not for the gas.
 - Through the glass you see how much of each there is, up to 8 buckets.
 - **Tar that has no room is burnt off** at the top, so you can ignore it. When anything else is full, the tower **stops**, because a well doesn't last forever. With the button on its screen you can have it **burn off** whatever has no room instead. Then it goes on as long as it has room for one of its products.
 
@@ -71,7 +71,7 @@ Turns **kerosene into rocket fuel**, a bucket into a bucket, 50 mB a second. **[
 | `M E M` | `G M G` | `M M M` |
 | `H R H` | `G M G` | `M M M` |
 
-- **Kerosene or ethanol** goes in at the left when you look at its front, and **rocket fuel** comes out at the right.
+- **Kerosene or ethanol** goes in at the left when you look at its front, and a [Fluid Extractor Pipe](Pipes.md#taking-things-out) takes the **rocket fuel** out at the right.
 - It needs **4 kW**, at the Energy Hatch in its back.
 - With the **button on its screen** it makes [biodiesel](Biofuel.md#biodiesel) out of plant oil and a little ethanol instead. That empties the tanks of whatever the other fuel needed.
 

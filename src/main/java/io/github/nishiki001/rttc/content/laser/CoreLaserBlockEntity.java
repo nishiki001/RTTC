@@ -1,10 +1,10 @@
 package io.github.nishiki001.rttc.content.laser;
 
 import io.github.nishiki001.rttc.RTTC;
-import io.github.nishiki001.rttc.electric.EnergyHatchBlockEntity;
-import io.github.nishiki001.rttc.electric.EnergyHatchOwner;
 import io.github.nishiki001.rttc.electric.ElectricBlockEntity;
 import io.github.nishiki001.rttc.electric.ElectricPort;
+import io.github.nishiki001.rttc.electric.EnergyHatchBlockEntity;
+import io.github.nishiki001.rttc.electric.EnergyHatchOwner;
 import io.github.nishiki001.rttc.electric.EnergyStore;
 import io.github.nishiki001.rttc.kinetic.Digging;
 import io.github.nishiki001.rttc.machine.Described;
@@ -12,7 +12,6 @@ import io.github.nishiki001.rttc.machine.Panel;
 import io.github.nishiki001.rttc.machine.TakeOnly;
 import io.github.nishiki001.rttc.multiblock.HatchBlockEntity;
 import io.github.nishiki001.rttc.multiblock.HatchedMultiblock;
-import io.github.nishiki001.rttc.multiblock.ItemHatchBlockEntity;
 import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import io.github.nishiki001.rttc.multiblock.MultiblockWatch;
 import io.github.nishiki001.rttc.network.BlockNetworks;
@@ -62,7 +61,6 @@ public class CoreLaserBlockEntity extends ElectricBlockEntity implements Hatched
     private static final int FALL = 64;
     /** Without a find or a block for so long, in ticks, it isn't lit any more. */
     private static final int FADE = 120;
-    private static final int STACKS = 4;
     private static final float HURTS = 8;
     private static final ItemStack TOOL = new ItemStack(Items.DIAMOND_PICKAXE);
     /** The sample, then what it has found. */
@@ -147,9 +145,6 @@ public class CoreLaserBlockEntity extends ElectricBlockEntity implements Hatched
     }
 
     private void work(ServerLevel level, long time) {
-        if (time % SECOND == 0) {
-            push(level);
-        }
         if (this.bedrock && time % CHECK == 0) {
             this.bedrock = isClear(level);
         }
@@ -272,15 +267,6 @@ public class CoreLaserBlockEntity extends ElectricBlockEntity implements Hatched
             }
         }
         return true;
-    }
-
-    private void push(ServerLevel level) {
-        CoreLaserBlock.PATTERN.forEach(this.worldPosition, facing(), (pos, part) -> {
-            if (part.optional() && level.getBlockEntity(pos) instanceof ItemHatchBlockEntity hatch) {
-                hatch.push(level, inventory -> ItemHatchBlockEntity.move(this.outside, inventory, STACKS) > 0);
-            }
-        });
-        this.full = isFull();
     }
 
     /** Nobody should stand in it. */

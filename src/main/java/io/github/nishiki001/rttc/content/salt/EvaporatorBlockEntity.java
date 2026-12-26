@@ -7,7 +7,6 @@ import io.github.nishiki001.rttc.electric.ElectricBlock;
 import io.github.nishiki001.rttc.machine.Described;
 import io.github.nishiki001.rttc.machine.Panel;
 import io.github.nishiki001.rttc.machine.Panelled;
-import io.github.nishiki001.rttc.multiblock.FluidHatchBlockEntity;
 import io.github.nishiki001.rttc.multiblock.HatchedMultiblock;
 import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
@@ -60,7 +59,6 @@ public class EvaporatorBlockEntity extends BlockEntity implements Panelled, Hatc
                 this.water.drain(made * WATER, IFluidHandler.FluidAction.EXECUTE);
                 this.brine.fill(new FluidStack(ModFluids.BRINE.source, made), IFluidHandler.FluidAction.EXECUTE);
             }
-            push(level, state);
         }
         BlockState next = state.setValue(EvaporatorBlock.LIT, works).setValue(EvaporatorBlock.FILLED, filled);
         if (next != state) {
@@ -74,16 +72,6 @@ public class EvaporatorBlockEntity extends BlockEntity implements Panelled, Hatc
         boolean sun = level.dimensionType().hasSkyLight() && level.isDay() && level.canSeeSky(pan) && !level.isRainingAt(pan);
         boolean fire = BlockPos.betweenClosedStream(middle.offset(-1, -1, -1), middle.offset(1, -1, 1)).anyMatch(pos -> HotTubBlock.warms(level.getBlockState(pos)));
         return (sun ? SUN : 0) + (fire ? FIRE : 0);
-    }
-
-    private void push(ServerLevel level, BlockState state) {
-        BlockPos middle = EvaporatorBlock.middle(state, this.worldPosition);
-        Direction side = state.getValue(EvaporatorBlock.FACING).getClockWise();
-        for (int way = -EvaporatorBlock.RADIUS; way <= EvaporatorBlock.RADIUS; way += 2 * EvaporatorBlock.RADIUS) {
-            if (!this.brine.isEmpty() && level.getBlockEntity(middle.relative(side, way)) instanceof FluidHatchBlockEntity hatch) {
-                hatch.push(level, this.brine);
-            }
-        }
     }
 
     @Override

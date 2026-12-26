@@ -85,7 +85,7 @@ With [cooling water](#cooling-tower) every rotor makes a quarter more.
 **A quarter more power from the same steam**, for up to **four steam turbines**. It is 7 blocks wide, 8 high and hollow, and takes 108 blocks of concrete, light gray or white. It needs no power.
 
 1. **Water** goes into the Fluid Hatch at the back of its foot, 400 mB a second for four turbines.
-2. **Cooling water** comes out of the hatches at the left and right. One of them is enough: the other one can be concrete.
+2. A [Fluid Extractor Pipe](Pipes.md#taking-things-out) takes the **cooling water** out of the hatch at the left or right. One of them is enough: the other one can be concrete.
 3. Swap one of the **corners** of the turbine, beside its front block or at the other end at the same height, for a Fluid Hatch, and lay a pipe there. A turbine takes 100 mB a second.
 
 | Rotor | Without | With cooling water |

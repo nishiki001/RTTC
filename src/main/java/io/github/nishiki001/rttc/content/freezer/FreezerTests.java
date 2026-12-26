@@ -1,24 +1,29 @@
 package io.github.nishiki001.rttc.content.freezer;
 
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.content.fluid.TankAccess;
 import io.github.nishiki001.rttc.electric.Cooling;
 import io.github.nishiki001.rttc.electric.ElectricNetwork;
 import io.github.nishiki001.rttc.electric.ElectricNetworks;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.items.IItemHandler;
 
 @GameTestHolder(RTTC.MODID)
 @PrefixGameTestTemplate(false)
@@ -28,38 +33,39 @@ public final class FreezerTests {
     private FreezerTests() {}
 
     private static void work(GameTestHelper h, FreezerBlockEntity freezer, Fluid fluid) {
-        freezer.inlet.fill(new FluidStack(fluid, 1000), IFluidHandler.FluidAction.EXECUTE);
+        freezer.fluids.fill(new FluidStack(fluid, 1000), IFluidHandler.FluidAction.EXECUTE);
         for (int i = 0; i <= FreezerBlockEntity.SECONDS; i++) {
             freezer.energy.set(2 * FreezerBlockEntity.WATTS);
             freezer.second(h.getLevel());
         }
     }
 
-    /** Into a chest, and it waits while there is a wall. */
+    /** One stack stays inside for pipes and hoppers, and what doesn't stack with it waits. */
     @GameTest(template = "empty")
     public static void freezesWaterAndLava(GameTestHelper h) {
         h.setBlock(FRONT, Blocks.CHEST);
         h.setBlock(PLACE, ModBlocks.FREEZER.get());
         FreezerBlockEntity freezer = h.getBlockEntity(PLACE);
-        freezer.inlet.fill(new FluidStack(Fluids.WATER, 1000), IFluidHandler.FluidAction.EXECUTE);
+        freezer.fluids.fill(new FluidStack(Fluids.WATER, 1000), IFluidHandler.FluidAction.EXECUTE);
         freezer.second(h.getLevel());
-        h.assertTrue(freezer.inlet.fill(new FluidStack(Fluids.LAVA, 1000), IFluidHandler.FluidAction.SIMULATE) == 0, "one at a time");
-        freezer.inlet.fill(new FluidStack(Fluids.WATER, 1000), IFluidHandler.FluidAction.EXECUTE);
+        h.assertTrue(freezer.fluids.fill(new FluidStack(Fluids.LAVA, 1000), IFluidHandler.FluidAction.SIMULATE) == 0, "one at a time");
+        freezer.fluids.fill(new FluidStack(Fluids.WATER, 1000), IFluidHandler.FluidAction.EXECUTE);
         work(h, freezer, Fluids.EMPTY);
         work(h, freezer, Fluids.EMPTY);
-        ChestBlockEntity chest = h.getBlockEntity(FRONT);
-        h.assertTrue(chest.countItem(Items.ICE) == 2, "should be ice, there are " + chest.countItem(Items.ICE));
-        h.assertTrue(freezer.inlet.getFluidInTank(0).isEmpty(), "a bucket each");
+        IItemHandler outlet = h.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, h.absolutePos(PLACE), Direction.DOWN);
+        h.assertTrue(outlet.getStackInSlot(0).is(Items.ICE) && outlet.getStackInSlot(0).getCount() == 2, "should be ice, there is " + outlet.getStackInSlot(0));
+        h.assertTrue(h.<ChestBlockEntity>getBlockEntity(FRONT).isEmpty(), "and stay inside");
+        h.assertTrue(outlet.insertItem(0, new ItemStack(Items.ICE), true).getCount() == 1, "nobody puts ice in");
+        h.assertTrue(freezer.fluids.getFluidInTank(0).isEmpty(), "a bucket each");
         work(h, freezer, Fluids.LAVA);
-        h.assertContainerContains(FRONT, Items.OBSIDIAN);
-        h.setBlock(FRONT, Blocks.STONE);
-        work(h, freezer, Fluids.WATER);
-        work(h, freezer, Fluids.WATER);
-        h.assertTrue(freezer.made().is(Items.ICE) && freezer.inlet.getFluidInTank(0).getAmount() == 1000, "should wait");
+        h.assertTrue(freezer.fluids.getFluidInTank(0).getAmount() == 1000 && outlet.getStackInSlot(0).is(Items.ICE), "obsidian should wait for the ice");
+        outlet.extractItem(0, 64, false);
+        work(h, freezer, Fluids.EMPTY);
+        h.assertTrue(outlet.getStackInSlot(0).is(Items.OBSIDIAN), "and come then");
         h.succeed();
     }
 
-    /** From the compressor through the freezer into the cryostat, side by side and without pipes; and it waits when nobody takes it. */
+    /** From the compressor through the freezer into the cryostat, with somebody who carries it: nothing goes anywhere by itself. */
     @GameTest(template = "empty", timeoutTicks = 150)
     public static void airBecomesNitrogen(GameTestHelper h) {
         BlockPos air = PLACE.south();
@@ -69,17 +75,24 @@ public final class FreezerTests {
         AirCompressorBlockEntity compressor = h.getBlockEntity(air);
         FreezerBlockEntity freezer = h.getBlockEntity(PLACE);
         CryostatBlockEntity cryostat = h.getBlockEntity(FRONT);
-        compressor.second(h.getLevel());
-        h.assertTrue(freezer.inlet.getFluidInTank(0).isEmpty(), "no power");
+        compressor.second();
+        h.assertTrue(compressor.outlet.getFluidInTank(0).isEmpty(), "no power");
+        for (int i = 0; i < 30; i++) {
+            compressor.energy.set(2 * AirCompressorBlockEntity.WATTS);
+            compressor.second();
+        }
+        h.assertTrue(compressor.energy.energy() == 2 * AirCompressorBlockEntity.WATTS && compressor.outlet.getFluidInTank(0).getAmount() == 4000, "the compressor waits when it is full");
+        h.assertTrue(freezer.fluids.getFluidInTank(0).isEmpty(), "and sends nothing next door");
         for (int i = 0; i < 130; i++) {
             compressor.energy.set(2 * AirCompressorBlockEntity.WATTS);
             freezer.energy.set(2 * FreezerBlockEntity.WATTS);
-            compressor.second(h.getLevel());
+            compressor.second();
+            TankAccess.move(compressor.outlet, freezer.fluids, 1000, false);
             freezer.second(h.getLevel());
+            TankAccess.move(freezer.fluids, cryostat.inlet, 1000, false);
         }
         h.assertTrue(cryostat.inlet.getFluidInTank(0).is(ModFluids.LIQUID_NITROGEN) && cryostat.inlet.getFluidInTank(0).getAmount() == 4000, "should be full");
-        h.assertTrue(freezer.made().isEmpty() && freezer.energy.energy() == 2 * FreezerBlockEntity.WATTS, "and the freezer waits");
-        h.assertTrue(compressor.energy.energy() == 2 * AirCompressorBlockEntity.WATTS && freezer.inlet.getFluidInTank(0).getAmount() == 8000, "and so does the compressor");
+        h.assertTrue(freezer.energy.energy() == 2 * FreezerBlockEntity.WATTS, "and the freezer waits");
         h.succeed();
     }
 

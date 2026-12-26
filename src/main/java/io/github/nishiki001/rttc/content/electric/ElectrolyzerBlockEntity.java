@@ -6,7 +6,6 @@ import io.github.nishiki001.rttc.content.fluid.TankAccess;
 import io.github.nishiki001.rttc.content.moon.Planet;
 import io.github.nishiki001.rttc.electric.ElectricProcessorBlockEntity;
 import io.github.nishiki001.rttc.electric.Voltage;
-import io.github.nishiki001.rttc.kinetic.Neighbours;
 import io.github.nishiki001.rttc.machine.Panel;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import io.github.nishiki001.rttc.registry.ModFluids;
@@ -25,7 +24,6 @@ import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
-import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
@@ -37,7 +35,6 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 public class ElectrolyzerBlockEntity extends ElectricProcessorBlockEntity {
     public static final int WATTS = 2000, TICKS = 200, OUTPUTS = 2;
     public static final int CAPACITY = 4 * FluidType.BUCKET_VOLUME;
-    private static final int INTERVAL = 20;
     /** In mB out of a bucket of water. That of Mars really is about five times as rich. */
     public static final int DEUTERIUM = 20, DEUTERIUM_ON_MARS = 5 * DEUTERIUM;
 
@@ -51,7 +48,6 @@ public class ElectrolyzerBlockEntity extends ElectricProcessorBlockEntity {
         }
     };
     public final IFluidHandler fluids = SeveralTanks.of(TankAccess.fillOnly(this.liquid), TankAccess.drainOnly(this.tank));
-    private final Neighbours<IFluidHandler> tanks = new Neighbours<>(this, Capabilities.FluidHandler.BLOCK);
     private final ElectrolyzingFluids fluidRecipes = new ElectrolyzingFluids();
     private boolean keepsDeuterium;
 
@@ -116,14 +112,6 @@ public class ElectrolyzerBlockEntity extends ElectricProcessorBlockEntity {
             this.tank.fill(new FluidStack(ModFluids.DEUTERIUM, deuteriumIn(this.level)), IFluidHandler.FluidAction.EXECUTE);
         } else if (recipe.oxygen() > 0) {
             this.tank.fill(new FluidStack(ModFluids.OXYGEN, recipe.oxygen()), IFluidHandler.FluidAction.EXECUTE);
-        }
-    }
-
-    @Override
-    public void serverTick() {
-        super.serverTick();
-        if (!this.tank.isEmpty() && Math.floorMod(this.level.getGameTime() + this.worldPosition.hashCode(), INTERVAL) == 0) {
-            this.tank.push((ServerLevel) this.level, this.tanks);
         }
     }
 

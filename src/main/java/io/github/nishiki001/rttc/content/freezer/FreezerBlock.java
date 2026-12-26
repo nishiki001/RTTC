@@ -48,7 +48,7 @@ public class FreezerBlock extends FacingElectricBlock {
     @Override
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
         if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof FreezerBlockEntity freezer) {
-            Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), freezer.made());
+            Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), freezer.out.getStackInSlot(0));
         }
         super.onRemove(state, level, pos, newState, movedByPiston);
     }

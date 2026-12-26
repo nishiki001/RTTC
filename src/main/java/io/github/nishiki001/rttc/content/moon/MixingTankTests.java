@@ -1,6 +1,5 @@
 package io.github.nishiki001.rttc.content.moon;
 
-import io.github.nishiki001.rttc.electric.EnergyHatchBlockEntity;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.electric.ElectricTests;
 import io.github.nishiki001.rttc.content.fluid.TankAccess;
@@ -8,6 +7,7 @@ import io.github.nishiki001.rttc.content.fluid.TankBlockEntity;
 import io.github.nishiki001.rttc.content.fluid.TankMaterial;
 import io.github.nishiki001.rttc.content.oil.RefiningBlockEntity;
 import io.github.nishiki001.rttc.electric.ElectricPort;
+import io.github.nishiki001.rttc.electric.EnergyHatchBlockEntity;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModItems;
@@ -16,12 +16,12 @@ import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.entity.HopperBlockEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HopperBlock;
+import net.minecraft.world.level.block.entity.HopperBlockEntity;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -59,6 +59,7 @@ public final class MixingTankTests {
         MixingTankBlockEntity tank = build(h);
         BlockPos rightHatch = AT.south().east(), itemHatch = AT.south().above(3), out = rightHatch.east();
         h.setBlock(out, ModBlocks.TANKS.get(TankMaterial.COPPER).get());
+        ElectricTests.carry(h, rightHatch, out);
         h.assertTrue(h.getLevel().getCapability(ElectricPort.CAPABILITY, h.absolutePos(AT), Direction.WEST) == null, "cables don't connect to the controller");
         h.assertTrue(fluids(h, rightHatch).fill(new FluidStack(Fluids.WATER, 500), IFluidHandler.FluidAction.EXECUTE) == 500, "water goes in");
         h.assertTrue(items(h, itemHatch).insertItem(0, new ItemStack(ModItems.MOON_DUST.get(), 2), false).isEmpty(), "dust goes in");
@@ -73,7 +74,7 @@ public final class MixingTankTests {
             FluidStack made = h.<TankBlockEntity>getBlockEntity(out).tank.getFluid();
             h.assertTrue(tank.energy.energy() == 0 && tank.water.getFluidAmount() == 300, "2 seconds of work, water left " + tank.water.getFluidAmount());
             h.assertTrue(tank.input.stack().getCount() == 1, "one Moon Dust used so far, left " + tank.input.stack().getCount());
-            h.assertTrue(made.is(ModFluids.LUNAR_SOLUTION.source) && made.getAmount() == 200 && tank.product.isEmpty(), "200 mB pushed out, got " + made);
+            h.assertTrue(made.is(ModFluids.LUNAR_SOLUTION.source) && made.getAmount() == 200 && tank.product.isEmpty(), "200 mB taken out, got " + made);
             h.assertFalse(h.getBlockState(AT).getValue(MixingTankBlock.LIT), "stops without power");
             h.assertTrue(h.<EnergyHatchBlockEntity>getBlockEntity(AT.south(2)).port().store() == tank.energy, "and waits for it at the hatch");
             powered[0] = true;

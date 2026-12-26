@@ -66,6 +66,7 @@ public final class CoreLaserTests {
     public static void coreLaserBoresAndFinds(GameTestHelper h) {
         CoreLaserBlockEntity laser = build(h);
         h.setBlock(CHEST, Blocks.CHEST);
+        ElectricTests.carry(h, HATCH, CHEST);
         EnergyHatchBlockEntity terminal = h.getBlockEntity(TERMINAL);
         h.onEachTick(() -> {
             if (terminal.superPort().store() != null) {

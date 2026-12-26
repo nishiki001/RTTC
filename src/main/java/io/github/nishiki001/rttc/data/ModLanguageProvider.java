@@ -251,12 +251,12 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.energy_hatch.waits", "The machine around it isn't complete, or doesn't run");
         add("message.rttc.energy_hatch.no_machine", "Belongs in the wall of a large electric machine");
         add("tooltip.rttc.battery_bank", "Holds %s kJ");
-        add("jei.rttc.air_compressor", "Presses 200 mB of air a second into the tanks and fluid pipes next to it, for a Freezer. It needs 100 V and 800 W.");
+        add("jei.rttc.air_compressor", "Presses 200 mB of air a second together, for a Freezer. It keeps 4 buckets until a Fluid Extractor Pipe takes them. It needs 100 V and 800 W.");
         add("jei.rttc.cryostat", "A piece of superconducting cable in liquid nitrogen: the cable goes in at one end and out at the other, and pipes connect to the other sides. It keeps the whole cable cold and takes 1 mB a second for each block of it, more while it cools down.");
-        add("jei.rttc.superconducting_cable", "Carries up to 20 MW and loses nothing, but only while a Cryostat keeps it cold. It connects only to Lightning Towers, Energy Hatchs and Cryostats.");
-        add("jei.rttc.battery_bank", "Stores the power of a whole thunderstorm. A Sodium Cell holds 1 MJ, a Lithium Cell 4 MJ and a Niobium Cell 16 MJ, and there are three sizes with 18, 36 or 54 of them. Cables connect to the Energy Hatchs in its floor.");
+        add("jei.rttc.superconducting_cable", "Carries up to 20 MW and loses nothing, but only while a Cryostat keeps it cold. It connects only to Lightning Towers, Energy Hatches and Cryostats.");
+        add("jei.rttc.battery_bank", "Stores the power of a whole thunderstorm. A Sodium Cell holds 1 MJ, a Lithium Cell 4 MJ and a Niobium Cell 16 MJ, and there are three sizes with 18, 36 or 54 of them. Cables connect to the Energy Hatches in its floor.");
         add("block.rttc.matter_fabricator", "Matter Fabricator");
-        add("jei.rttc.matter_fabricator", "A chamber of glass that makes copies of what floats in it, out of nothing but electricity. The original isn't used up. A round takes 4 MJ, however long that takes: 4 seconds with 1 MW, 50 seconds with 80 kW. Power comes in at Energy Hatchs in its floor. It knows ores, gems and other things from the ground, but nothing that burns.");
+        add("jei.rttc.matter_fabricator", "A chamber of glass that makes copies of what floats in it, out of nothing but electricity. The original isn't used up. A round takes 4 MJ, however long that takes: 4 seconds with 1 MW, 50 seconds with 80 kW. Power comes in at Energy Hatches in its floor. It knows ores, gems and other things from the ground, but nothing that burns.");
         add("message.rttc.matter_fabricator.empty", "Put in what it should copy");
         add("message.rttc.matter_fabricator.nothing", "Can't copy %s");
         add("message.rttc.matter_fabricator.running", "Copying with %s kW");
@@ -434,7 +434,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.warp_gate.blocked", "Something is in the way at the other end");
         add("block.rttc.orbital_dock", "Orbital Dock");
         add("message.rttc.linking_tool.not_fitting", "These two don't belong together");
-        add("jei.rttc.space_elevator", "A tower that presses a tunnel of plasma up into space and sends items and people through it, up to an Orbital Dock on the Moon, on Mars or in the asteroid belt, and back. 40 MJ open the tunnel, 1 MW holds it, and a load of up to 9 stacks each way takes 4 MJ and goes every 5 seconds. Items go in at the left and come out at the right. Give it power through Energy Hatchs in the edge of its floor.");
+        add("jei.rttc.space_elevator", "A tower that presses a tunnel of plasma up into space and sends items and people through it, up to an Orbital Dock on the Moon, on Mars or in the asteroid belt, and back. 40 MJ open the tunnel, 1 MW holds it, and a load of up to 9 stacks each way takes 4 MJ and goes every 5 seconds. Items go in at the left and come out at the right. Give it power through Energy Hatches in the edge of its floor.");
         add("jei.rttc.orbital_dock", "The other end of a Space Elevator, for the Moon, Mars or the asteroid belt. Link the two with a Linking Tool. Items go in at the left and come out at the right. It needs no power, but the open sky above it. With an Energy Hatch in the edge of its floor it brings up to 1 MW from home.");
         add("gui.rttc.space_elevator.open", "Open Tunnel");
         add("gui.rttc.space_elevator.close", "Close Tunnel");
@@ -701,7 +701,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.cultivator", "Goes into the wall of a tower, which looks after the field around it. Towers of 3×3, 4×4 and 5×5 have fields of 15×15, 18×18 and 21×21, and larger ones work faster. Put a seed or a sapling into each quarter: it tills, plants, harvests, plants again, fells trees and picks fruit. It needs an Energy Hatch with 100 V. Water in a Fluid Hatch makes things grow faster, and fertilizer helps even more. Hold a Wrench to see the field.");
         add("jei.rttc.diffuser", "The fourth layer of a Cultivator: a ring of these, and nothing else. Water comes out of them.");
         add("jei.rttc.energy_hatch", "Power for every large machine goes through one of these, in place of a casing or brick in its wall: in, or out of a Battery Bank or Fusion Reactor. Up to 200 kW through ordinary cables, with 100 or 1000 V as you choose on its screen, and everything at once through superconducting ones.");
-        add("jei.rttc.item_hatch", "Goes into the wall of a Cultivator, in place of a brick. Pipes and hoppers bring seeds and fertilizer in and take the harvest out here.");
+        add("jei.rttc.item_hatch", "Goes into the wall of a Cultivator, in place of a brick. Pipes and hoppers bring seeds and fertilizer in and take the harvest out here. Other large machines have one, too. Nothing comes out by itself: use an Extractor Pipe.");
         add("jei.rttc.hygrometer", "Goes into the wall of a Cultivator in place of any of its bricks, but not between the Diffusers. Then it needs half the water.");
         add("jei.rttc.acidity_sensor", "Goes into the wall of a Cultivator in place of any of its bricks, but not between the Diffusers. Then every fertilizer lasts twice as long.");
         add("jei.rttc.cultivator_motor", "Goes into the wall of a Cultivator in place of any of its bricks, but not between the Diffusers. It adds as much speed as a 3×3 tower has without one, and takes more power and water. A 3×3 tower uses one of them, larger ones two.");
@@ -1035,9 +1035,9 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.neon_sign", "Use a named Name Tag to write, and a dye to change the colour");
         add("jei.rttc.neon_sign", "Hang it on a wall. A Name Tag that was named in an anvil writes on it, a dye changes the colour, and you keep the tag. Redstone puts it out.");
         add("block.rttc.freezer", "Freezer");
-        add("jei.rttc.freezer", "Makes ice out of a bucket of water, or obsidian out of a bucket of lava, in 5 seconds with 100 V and 800 W. Out of compressed air it makes liquid nitrogen. It all comes out at the front.");
+        add("jei.rttc.freezer", "Makes ice out of a bucket of water, or obsidian out of a bucket of lava, in 5 seconds with 100 V and 800 W. Out of compressed air it makes liquid nitrogen. It keeps what it makes until a hopper or extractor pipe takes it.");
         add("message.rttc.freezer.running", "Running. Inside: %s of %s mB");
-        add("message.rttc.freezer.full", "No room in front");
+        add("message.rttc.freezer.full", "Nobody has taken what it made");
         add("message.rttc.freezer.empty", "Needs water, lava or compressed air");
         add("message.rttc.freezer.no_power", "Needs 800 W with 100 V. Inside: %s of %s mB");
         add("block.rttc.melter", "Melter");
@@ -1060,7 +1060,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.melter.empty", "Needs ice, snow or stone");
         add("message.rttc.melter.full", "The tank must be emptied first");
         add("message.rttc.melter.no_power", "Needs 4 kW with 100 V");
-        add("jei.rttc.melter", "Melts ice to water in 2 seconds, packed ice to 9 buckets in 18, and stone, cobblestone, netherrack, obsidian or moon rock to a bucket of lava in 50. 4 kW at 100 V. The liquid flows into pipes and tanks on any side.");
+        add("jei.rttc.melter", "Melts ice to water in 2 seconds, packed ice to 9 buckets in 18, and stone, cobblestone, netherrack, obsidian or moon rock to a bucket of lava in 50. 4 kW at 100 V. A Fluid Extractor Pipe takes the liquid out on any side.");
         add("block.rttc.monster_machine", "Monster Machine");
         add("jei.rttc.monster_machine", "Put in what a monster drops, and it makes 4 of them out of each item, one in 4 seconds. Needs 1000 V and 16 kW. A redstone signal stops it.");
         add("message.rttc.monster_machine.running", "Next: %s");
@@ -1092,7 +1092,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.engraver.mending", "Mends. %s points left");
         add("message.rttc.engraver.nothing_to_mend", "Needs a worn tool, weapon or piece of armour");
         add("block.rttc.brewing_vat", "Brewing Vat");
-        add("jei.rttc.brewing_vat", "Brews potions by the bucket. Show it up to 4 ingredients with the pictures, in the order of a brewing stand: it does all the steps by itself, and one of each makes 4 bottles. Fluid pipes take the potion away at the left and right, and it fills glass bottles and arrows, too. 1 kW at 100 V.");
+        add("jei.rttc.brewing_vat", "Brews potions by the bucket. Show it up to 4 ingredients with the pictures, in the order of a brewing stand: it does all the steps by itself, and one of each makes 4 bottles. A Fluid Extractor Pipe takes the potion out at the left or right, and it fills glass bottles and arrows, too. 1 kW at 100 V.");
         add("gui.rttc.brewing_vat.wanted", "The recipe: click with each ingredient, in order, for example nether wart, sugar, redstone");
         add("message.rttc.brewing_vat.brewing", "Brews %s");
         add("message.rttc.brewing_vat.no_recipe", "Click the blue slots with the ingredients, in order. Nether wart is almost always the first");
@@ -1917,7 +1917,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.export_depot.full", "Complete! Make room for the reward");
         add("message.rttc.export_depot.wanted", "Rank %s. %s%% is here, worth %s emeralds");
         add("block.rttc.terraformer", "Terraformer");
-        add("jei.rttc.terraformer", "Gives the land around it another climate: the biome, with its rain or snow, and the natural ground. What you have built or planted stays. It takes 1 MJ for each 4 x 4 blocks, through Energy Hatchs in its lowest layer, and is done when it has been everywhere once.");
+        add("jei.rttc.terraformer", "Gives the land around it another climate: the biome, with its rain or snow, and the natural ground. What you have built or planted stays. It takes 1 MJ for each 4 x 4 blocks, through Energy Hatches in its lowest layer, and is done when it has been everywhere once.");
         add("gui.rttc.terraformer.off", "Off");
         add("gui.rttc.terraformer.meadow", "Meadow");
         add("gui.rttc.terraformer.forest", "Forest");
@@ -1961,7 +1961,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.sulphur", "From Sulphur Ore in the Nether, most of it near the lava. With saltpetre and coal it becomes gunpowder.");
         add("block.rttc.core_laser", "Core Laser");
         add("block.rttc.laser_lens", "Laser Lens");
-        add("jei.rttc.core_laser", "Burns a narrow shaft down to bedrock and then brings up ore from below it, forever. Every find takes 500 kJ: 4 in a second with 2 MW. What there is depends on the dimension. With an ore in its slot it finds more of that. Power goes in through Energy Hatchs, ore comes out of Item Hatches.");
+        add("jei.rttc.core_laser", "Burns a narrow shaft down to bedrock and then brings up ore from below it, forever. Every find takes 500 kJ: 4 in a second with 2 MW. What there is depends on the dimension. With an ore in its slot it finds more of that. Power goes in through Energy Hatches, ore comes out of Item Hatches.");
         add("message.rttc.core_laser.obstacle", "%s in the way at height %s");
         add("message.rttc.core_laser.nothing", "There is nothing below here");
         add("message.rttc.core_laser.no_terminal", "Needs an Energy Hatch in its lowest layer");
@@ -1969,7 +1969,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.core_laser.finding", "At work, %s finds so far");
         add("message.rttc.core_laser.boring", "Burning its way down, at height %s");
         add("block.rttc.fusion_reactor", "Fusion Reactor");
-        add("jei.rttc.fusion_reactor", "Makes 4 MW out of deuterium and lithium. To start it, press Ignite and send 8 MJ through its Energy Hatchs before the plasma cools down again: from a battery bank or a large lightning tower, through superconducting cables. It needs liquid nitrogen all the time. It can't explode.");
+        add("jei.rttc.fusion_reactor", "Makes 4 MW out of deuterium and lithium. To start it, press Ignite and send 8 MJ through its Energy Hatches before the plasma cools down again: from a battery bank or a large lightning tower, through superconducting cables. It needs liquid nitrogen all the time. It can't explode.");
         add("jei.rttc.titanium_shell", "The wall of a Fusion Reactor.");
         add("jei.rttc.fusion_coil", "Holds the plasma of a Fusion Reactor in its place.");
         add("gui.rttc.panel.plasma", "Plasma: %s million °C. The red line is at %s, where it begins to burn");
@@ -2038,7 +2038,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.evaporator.no_water", "Needs water, at its back");
         add("message.rttc.evaporator.cold", "Too cold: needs the sun above it or a fire below");
         add("block.rttc.mixing_tank", "Mixing Tank");
-        add("jei.rttc.mixing_tank", "Dissolves Moon Dust in water into Lunar Solution: 100 mB a second with 2 kW at 100 V. One Moon Dust makes 250 mB. Water goes in and Lunar Solution comes out through Fluid Hatches, Moon Dust goes in by hand or through an Item Hatch. Hatches may replace any casing in the bottom or top layer except the middle of the bottom.");
+        add("jei.rttc.mixing_tank", "Dissolves Moon Dust in water into Lunar Solution: 100 mB a second with 2 kW. One Moon Dust makes 250 mB. Water goes in and Lunar Solution comes out through Fluid Hatches, Moon Dust goes in by hand or through an Item Hatch. Hatches may replace any casing in the bottom or top layer except the middle of the bottom.");
         add("message.rttc.mixing_tank.running", "Making Lunar Solution");
         add("message.rttc.mixing_tank.no_water", "Needs water");
         add("message.rttc.mixing_tank.no_input", "Needs Moon Dust");
@@ -2078,9 +2078,9 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.plant_oil", "Plant Oil");
         add("block.rttc.biodiesel", "Biodiesel");
         add("block.rttc.seed_press", "Seed Press");
-        add("jei.rttc.seed_press", "Presses plant oil out of seeds: 50 mB from a rapeseed, 20 mB from wheat seeds, up to 100 mB from a sunflower. Two a second with 500 W at 100 V. The oil goes into pipes and tanks next to it.");
+        add("jei.rttc.seed_press", "Presses plant oil out of seeds: 50 mB from a rapeseed, 20 mB from wheat seeds, up to 100 mB from a sunflower. Two a second with 500 W at 100 V. A Fluid Extractor Pipe or a bucket takes the oil out.");
         add("block.rttc.fermenter", "Fermenter");
-        add("jei.rttc.fermenter", "Turns water and anything you could compost into ethanol, 50 mB a second with 1 kW at 100 V. Wheat makes 65 mB, bread 85 mB, seeds and saplings 30 mB. Every 2 buckets leave a fertilizer.");
+        add("jei.rttc.fermenter", "Turns water and anything you could compost into ethanol, 50 mB a second with 1 kW. Wheat makes 65 mB, bread 85 mB, seeds and saplings 30 mB. Every 2 buckets leave a fertilizer.");
         add("message.rttc.fermenter.running", "Making ethanol");
         add("message.rttc.fermenter.no_water", "Needs water");
         add("message.rttc.fermenter.no_input", "Needs crops or other plants");
@@ -2093,7 +2093,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.plant_oil_bucket", "Pressed out of seeds by a seed press. Burns in a combustion generator and in furnaces, or becomes biodiesel in a refinery.");
         add("jei.rttc.biodiesel_bucket", "Made in a refinery out of plant oil and ethanol. As good as diesel, for engines, cars and locomotives. The two can be mixed.");
         add("block.rttc.refinery", "Refinery");
-        add("jei.rttc.refinery", "Makes 50 mB a second at 100 V: rocket fuel out of as much kerosene or twice as much ethanol, with 4 kW, or biodiesel out of 4 parts plant oil and 1 part ethanol, with 2 kW. The button on its screen changes what it makes and empties its tanks. Everything goes in at the sides, either at either, and the fuel comes out at the back.");
+        add("jei.rttc.refinery", "Makes 50 mB a second: rocket fuel out of as much kerosene or twice as much ethanol, with 4 kW, or biodiesel out of 4 parts plant oil and 1 part ethanol, with 2 kW. The button on its screen changes what it makes and empties its tanks. Everything goes in at the left, the fuel is taken out at the right, and power goes into the Energy Hatch in its back.");
         add("message.rttc.refinery.running", "Making rocket fuel");
         add("message.rttc.refinery.no_kerosene", "Needs kerosene or ethanol");
         add("message.rttc.refinery.makes_biodiesel", "Making biodiesel");
@@ -2103,7 +2103,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("gui.rttc.refinery.makes", "Makes: %s");
         add("message.rttc.refinery.no_power", "Needs %s kW at the Energy Hatch in its back");
         add("block.rttc.distillation_tower", "Distillation Tower");
-        add("jei.rttc.distillation_tower", "Boils 100 mB of oil a second. It has one to four levels, and each one adds a product: tar, diesel, petroleum gas, kerosene. It needs 2, 4, 8 or 12 kW at 100 V, and 50 mB of steam a second for each level. In the lowest layer oil goes in at the back and steam at the sides, and each level has its own hatches, on any side.");
+        add("jei.rttc.distillation_tower", "Boils 100 mB of oil a second. It has one to four levels, and each one adds a product: tar, diesel, petroleum gas, kerosene. It needs 2, 4, 8 or 12 kW at an Energy Hatch in its lowest layer, and 50 mB of steam a second for each level. In the lowest layer oil goes in at the back and steam at the sides, and each level has its own hatches, on any side.");
         add("message.rttc.distillation_tower.running", "Running with %s levels and %s kW");
         add("message.rttc.distillation_tower.burning", "Running with %s levels and %s kW, and burning off what has no room");
         add("message.rttc.distillation_tower.no_oil", "Needs oil");

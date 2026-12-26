@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.content.potion;
 
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.content.fluid.TankAccess;
 import io.github.nishiki001.rttc.electric.FacingElectricBlock;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModItems;
@@ -114,14 +115,17 @@ public class PotionTests {
         BlockPos beside = AT.relative(vat.getBlockState().getValue(FacingElectricBlock.FACING).getClockWise());
         h.setBlock(beside, ModBlocks.VAPORIZER.get());
         VaporizerBlockEntity vaporizer = h.getBlockEntity(beside);
+        IFluidHandler side = vat.tank(vat.getBlockState().getValue(FacingElectricBlock.FACING).getClockWise());
         vat.potion.setFluid(PotionFluid.of(new PotionContents(Potions.HEALING), 500));
-        vat.second(h.getLevel());
+        TankAccess.move(side, vaporizer.tank, 1000, false);
         h.assertTrue(vaporizer.tank.isEmpty() && vat.potion.getFluidAmount() == 500, "nothing that heals at once");
         vat.potion.setFluid(PotionFluid.of(new PotionContents(Potions.SWIFTNESS), 500));
         vat.second(h.getLevel());
+        h.assertTrue(vaporizer.tank.isEmpty(), "nothing goes over by itself");
+        TankAccess.move(side, vaporizer.tank, 1000, false);
         h.assertTrue(vaporizer.tank.getFluidAmount() == 500 && vat.potion.isEmpty(), "swiftness goes over");
         vat.potion.setFluid(PotionFluid.of(new PotionContents(Potions.STRONG_SWIFTNESS), 500));
-        vat.second(h.getLevel());
+        TankAccess.move(side, vaporizer.tank, 1000, false);
         h.assertTrue(vaporizer.tank.getFluidAmount() == 500 && vat.potion.getFluidAmount() == 500, "and isn't mixed");
         h.succeed();
     }

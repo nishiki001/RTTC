@@ -23,7 +23,7 @@ This is the **Mixing Tank** block, the front of a multiblock **3 wide, 3 deep an
 | `M T M` | `G G G` | `M M M` |
 
 - Any Machine Casing in the bottom or top layer, **except the middle block of the bottom**, may be replaced with a hatch of any kind.
-- **Water** goes in and **Lunar Solution** comes out through every Fluid Hatch, with buckets or [fluid pipes](Pipes.md#fluid-pipes). It holds 8 buckets of each, and pushes Lunar Solution into pipes and tanks at its hatches.
+- **Water** goes in and **Lunar Solution** comes out through every Fluid Hatch, with buckets or [fluid pipes](Pipes.md#fluid-pipes). It holds 8 buckets of each, and a [Fluid Extractor Pipe](Pipes.md#taking-things-out) takes only Lunar Solution out.
 - **Moon Dust** goes in by hand on its screen, or with hoppers and [pipes](Pipes.md) through an Item Hatch.
 - Power goes into the Energy Hatch. It uses **2 kW** and turns **100 mB of water into 100 mB of Lunar Solution** every second. One block of Moon Dust is enough for **250 mB**.
 

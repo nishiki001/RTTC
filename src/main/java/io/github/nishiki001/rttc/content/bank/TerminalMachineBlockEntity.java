@@ -1,15 +1,14 @@
 package io.github.nishiki001.rttc.content.bank;
 
-import io.github.nishiki001.rttc.electric.EnergyHatchOwner;
-import io.github.nishiki001.rttc.electric.EnergyHatchBlockEntity;
 import io.github.nishiki001.rttc.electric.ElectricBlockEntity;
 import io.github.nishiki001.rttc.electric.ElectricPort;
+import io.github.nishiki001.rttc.electric.EnergyHatchBlockEntity;
+import io.github.nishiki001.rttc.electric.EnergyHatchOwner;
 import io.github.nishiki001.rttc.electric.EnergyStore;
 import io.github.nishiki001.rttc.machine.Described;
 import io.github.nishiki001.rttc.machine.TakeOnly;
 import io.github.nishiki001.rttc.multiblock.HatchBlockEntity;
 import io.github.nishiki001.rttc.multiblock.HatchedMultiblock;
-import io.github.nishiki001.rttc.multiblock.ItemHatchBlockEntity;
 import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import io.github.nishiki001.rttc.multiblock.MultiblockWatch;
 import it.unimi.dsi.fastutil.HashCommon;
@@ -45,7 +44,7 @@ public abstract class TerminalMachineBlockEntity extends ElectricBlockEntity imp
     /** What {@link #whileWorking} counts up to. */
     private static final int DAY = 80 * LOOK;
     /** How long it looks busy after it last was, and how many stacks go out through a hatch at once. */
-    private static final int FADE = 40, STACKS = 4;
+    private static final int FADE = 40;
 
     private final MultiblockPattern pattern;
     private final MultiblockWatch watch;
@@ -125,9 +124,6 @@ public abstract class TerminalMachineBlockEntity extends ElectricBlockEntity imp
 
     protected abstract void finish(ServerLevel level);
 
-    /** Whatever has to go out through other hatches than those for items. Once a second. */
-    protected void push(ServerLevel level, BlockPos pos) {}
-
     /** Every tick, whether it works or not. */
     protected void always(ServerLevel level, long time) {}
 
@@ -188,9 +184,6 @@ public abstract class TerminalMachineBlockEntity extends ElectricBlockEntity imp
             this.wants = lookInside(level);
         }
         this.energy.setOpen(this.wants);
-        if (this.whole && time % SECOND == 0) {
-            pushAll(level);
-        }
         always(level, time);
         if (!lit && (!this.wants || this.energy.energy() == 0)) {
             if (time % LOOK == 0) {
@@ -224,19 +217,6 @@ public abstract class TerminalMachineBlockEntity extends ElectricBlockEntity imp
             this.done = 0;
             finish(level);
         }
-    }
-
-    private void pushAll(ServerLevel level) {
-        this.pattern.forEach(this.worldPosition, facing(), (pos, part) -> {
-            if (!part.optional()) {
-                return;
-            }
-            if (level.getBlockEntity(pos) instanceof ItemHatchBlockEntity hatch) {
-                hatch.push(level, inventory -> ItemHatchBlockEntity.move(this.outputs, inventory, STACKS) > 0);
-            } else {
-                push(level, pos);
-            }
-        });
     }
 
     /** For {@link #describe}, once there is something to do: its own messages are at key. */

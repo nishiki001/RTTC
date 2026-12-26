@@ -8,7 +8,6 @@ import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import io.github.nishiki001.rttc.multiblock.MultiblockSizes;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import io.github.nishiki001.rttc.registry.ModFluids;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
 import java.util.stream.Stream;
@@ -64,8 +63,6 @@ public class DistillationTowerBlockEntity extends RefiningBlockEntity {
     private final IFluidHandler inlet = TankAccess.fillOnly(this.oil), steamInlet = TankAccess.fillOnly(this.steam);
     private final List<IFluidHandler> outlets = this.tanks.stream().<IFluidHandler>map(TankAccess::drainOnly).toList();
     private final MultiblockSizes sizes = new MultiblockSizes(DistillationTowerBlock.SIZES);
-    /** The hatches of each level, from the last look. */
-    private final List<List<BlockPos>> hatches = Stream.of(PRODUCTS).<List<BlockPos>>map(p -> new ArrayList<>()).toList();
     /** Whether it goes on when something has no room. Tar is always burnt off then, because hardly anybody needs that much. */
     private boolean burnsOff;
     private boolean burning;
@@ -115,15 +112,10 @@ public class DistillationTowerBlockEntity extends RefiningBlockEntity {
         if (this.sizes.look(level, this.worldPosition, getBlockState().getValue(DistillationTowerBlock.FACING)) != MultiblockPattern.Status.FORMED) {
             return false;
         }
-        for (int i = 0; i < PRODUCTS.length; i++) {
-            this.hatches.get(i).clear();
-        }
         findEnergyHatches(this.sizes.pattern(), getBlockState().getValue(DistillationTowerBlock.FACING));
         this.sizes.pattern().forEach(this.worldPosition, getBlockState().getValue(DistillationTowerBlock.FACING), (pos, part) -> {
-            int product = product(pos);
-            if (product >= 0 && level.getBlockEntity(pos) instanceof FluidHatchBlockEntity hatch) {
+            if (product(pos) >= 0 && level.getBlockEntity(pos) instanceof FluidHatchBlockEntity hatch) {
                 hatch.claim(level, this.worldPosition); // from up there it wouldn't find it
-                this.hatches.get(product).add(pos);
             }
         });
         return true;
@@ -148,22 +140,6 @@ public class DistillationTowerBlockEntity extends RefiningBlockEntity {
         for (int i = 0; i < levels(); i++) {
             this.burning |= this.tanks.get(i).fill(PRODUCTS[i].stack(), IFluidHandler.FluidAction.EXECUTE) < PRODUCTS[i].amount;
         }
-    }
-
-    @Override
-    protected boolean hasProducts() {
-        return this.tanks.stream().anyMatch(t -> !t.isEmpty());
-    }
-
-    @Override
-    protected boolean push(ServerLevel level) {
-        boolean taken = false;
-        for (int i = 0; i < levels(); i++) {
-            for (BlockPos hatch : this.hatches.get(i)) {
-                taken |= push(level, hatch, this.tanks.get(i));
-            }
-        }
-        return taken;
     }
 
     @Override

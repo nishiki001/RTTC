@@ -125,7 +125,7 @@ The **Orbital Dock** stands on the Moon, on Mars or in the asteroid belt. It is 
 2. **Link them** with a [Linking Tool](Electricity.md#linking-tool): right-click one, fly to the other, right-click that. Each tower has one dock.
 3. **Power** goes into the tower through [Energy Hatches](Electricity.md#energy-hatch) in place of casings in the edge of its floor. Superconducting cable carries the most.
 4. Press **Open Tunnel**.
-5. **Items** go in at the Item Hatch on the left and come out at the one on the right, at both ends, by [pipe](Pipes.md) or by hand in the screen.
+5. **Items** go in at the Item Hatch on the left and are taken out at the one on the right, at both ends, by [extractor pipe](Pipes.md#taking-things-out), hopper or by hand in the screen.
 
 | | Energy |
 |---|---|

@@ -7,7 +7,6 @@ import io.github.nishiki001.rttc.electric.EnergyStore;
 import io.github.nishiki001.rttc.electric.SpeedCards;
 import io.github.nishiki001.rttc.electric.StorePort;
 import io.github.nishiki001.rttc.electric.Voltage;
-import io.github.nishiki001.rttc.kinetic.Neighbours;
 import io.github.nishiki001.rttc.machine.Described;
 import io.github.nishiki001.rttc.machine.InputSlot;
 import io.github.nishiki001.rttc.machine.Panel;
@@ -21,7 +20,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
@@ -37,7 +35,6 @@ public class MelterBlockEntity extends ElectricBlockEntity implements Described,
     public final StorePort port = this.cards.port(Voltage.LOW);
     public final InputSlot in = new InputSlot(this, stack -> Melting.of(stack) != null);
     private final SavedTank tank = new SavedTank(this, BUCKETS * FluidType.BUCKET_VOLUME, fluid -> true);
-    private final Neighbours<IFluidHandler> tanks = new Neighbours<>(this, Capabilities.FluidHandler.BLOCK);
     /** For pipes and buckets. */
     public final IFluidHandler outlet = TankAccess.drainOnly(this.tank);
     private int done; // seconds
@@ -55,7 +52,6 @@ public class MelterBlockEntity extends ElectricBlockEntity implements Described,
     }
 
     void second(ServerLevel level) {
-        this.tank.push(level, this.tanks);
         for (int i = 0; i < this.cards.speed(); i++) {
             work(level);
         }

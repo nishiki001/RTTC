@@ -1,7 +1,6 @@
 package io.github.nishiki001.rttc.content.fusion;
 
 import io.github.nishiki001.rttc.RTTC;
-import io.github.nishiki001.rttc.electric.EnergyHatchBlockEntity;
 import io.github.nishiki001.rttc.content.bank.BankTests;
 import io.github.nishiki001.rttc.content.electric.ElectricTests;
 import io.github.nishiki001.rttc.content.electric.ElectrolyzerBlockEntity;
@@ -12,6 +11,7 @@ import io.github.nishiki001.rttc.content.laser.CoreLaserBlockEntity;
 import io.github.nishiki001.rttc.content.storm.LightningTowerBlockEntity;
 import io.github.nishiki001.rttc.electric.Cooling;
 import io.github.nishiki001.rttc.electric.ElectricPort;
+import io.github.nishiki001.rttc.electric.EnergyHatchBlockEntity;
 import io.github.nishiki001.rttc.electric.SpeedCards;
 import io.github.nishiki001.rttc.multiblock.MultiblockController;
 import io.github.nishiki001.rttc.registry.ModBlocks;
@@ -26,8 +26,8 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HopperBlock;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -279,10 +279,14 @@ public final class FusionTests {
                 maker.fluids.fill(new FluidStack(Fluids.WATER, 1000), DO);
                 maker.port.give(maker.port.wanted(), 0);
             });
-            freezer.inlet.fill(new FluidStack(ModFluids.COMPRESSED_AIR, 1000), DO);
+            freezer.fluids.fill(new FluidStack(ModFluids.COMPRESSED_AIR, 1000), DO);
             freezer.energy.set(freezer.energy.capacity());
             splitter.port.give(splitter.port.wanted(), 0);
         });
+        ElectricTests.carry(h, gas, gas.east());
+        ElectricTests.carry(h, gas.east().above(), gas.east());
+        ElectricTests.carry(h, freezerAt, FAR);
+        ElectricTests.carry(h, laserAt.west(), chest);
         CoreLaserBlockEntity laser = h.getBlockEntity(laserAt);
         int[] before = new int[3];
         h.startSequence().thenIdle(25).thenExecute(() -> burn(reactor)).thenIdle(200).thenExecute(() -> {

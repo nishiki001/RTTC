@@ -120,7 +120,7 @@ Two feet of 3 **Bronze Casings** each, with the rails between them, 3 blocks fro
 - It holds 64 buckets of one liquid and 9 stacks, so it can collect while no train is there.
 - **The blue slots are a filter.** Click one with an item, and only what is in the filter is loaded or unloaded; the item stays with you. A **full bucket** stands for its liquid, and a [tank](Tanks.md) with some of it for a gas. So a mixed train can bring coal to one stop, iron to the next and diesel to the last. Tell it to leave when it is **done**, not when it is empty.
 - Loading, it also gives locomotives their fuel and water. Unloading, it leaves them alone.
-- What it unloads goes by itself into the pipes, tanks and chests at its hatches.
+- What it unloads waits at its hatches: [extractor pipes](Pipes.md#taking-things-out) or hoppers take it away.
 - Put a **Station Rail** right under it. The first cart stops there, whichever way the train comes, and one cart under the crane is enough for the whole train.
   A few blocks further only works if trains always come from the same side: on a line that goes back and forth, they come home tail first and would stop beside it.
 

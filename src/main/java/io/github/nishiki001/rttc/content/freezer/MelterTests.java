@@ -1,7 +1,6 @@
 package io.github.nishiki001.rttc.content.freezer;
 
 import io.github.nishiki001.rttc.RTTC;
-import io.github.nishiki001.rttc.content.fluid.TankMaterial;
 import io.github.nishiki001.rttc.content.oil.FluidGeneratorBlock;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
@@ -10,9 +9,9 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -41,10 +40,8 @@ public class MelterTests {
         melter.in.setStackInSlot(0, new ItemStack(Items.COBBLESTONE, 2));
         run(h, melter, MelterBlockEntity.LAVA_SECONDS);
         h.assertTrue(melter.outlet.getFluidInTank(0).getAmount() == 1000 && melter.in.stack().getCount() == 2, "waits until the water is gone");
-        h.setBlock(AT.east(), ModBlocks.TANKS.get(TankMaterial.GLASS).get());
-        melter.second(h.getLevel());
-        h.setBlock(AT.east(), Blocks.AIR);
-        run(h, melter, MelterBlockEntity.LAVA_SECONDS - 2); // the first was the one in which the water went
+        melter.outlet.drain(1000, IFluidHandler.FluidAction.EXECUTE);
+        run(h, melter, MelterBlockEntity.LAVA_SECONDS - 1);
         h.assertTrue(melter.outlet.getFluidInTank(0).isEmpty(), "not yet");
         run(h, melter, 1);
         h.assertTrue(melter.outlet.getFluidInTank(0).is(Fluids.LAVA) && melter.in.stack().getCount() == 1, "lava");

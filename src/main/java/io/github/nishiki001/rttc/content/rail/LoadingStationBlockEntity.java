@@ -7,14 +7,12 @@ import io.github.nishiki001.rttc.electric.ElectricBlock;
 import io.github.nishiki001.rttc.machine.Described;
 import io.github.nishiki001.rttc.machine.Panel;
 import io.github.nishiki001.rttc.machine.Panelled;
-import io.github.nishiki001.rttc.multiblock.FluidHatchBlockEntity;
 import io.github.nishiki001.rttc.multiblock.HatchedMultiblock;
 import io.github.nishiki001.rttc.multiblock.ItemHatchBlockEntity;
 import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import io.github.nishiki001.rttc.registry.ModDataComponents;
 import java.util.List;
-import java.util.function.BiConsumer;
 import java.util.function.Predicate;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -48,8 +46,6 @@ public class LoadingStationBlockEntity extends BlockEntity implements ElectricBl
     private static final int INTERVAL = 10;
     /** What it moves each time: 8 buckets and 8 stacks a second. */
     static final int FLUID = 4 * FluidType.BUCKET_VOLUME, STACKS = 4;
-    /** While nobody around takes what it has unloaded, it asks again only after this many ticks. */
-    private static final int REST = 40;
     private static final int ARM_TICKS = 12;
 
     public final FluidTank tank = new SavedTank(this, CAPACITY, f -> true);
@@ -74,7 +70,6 @@ public class LoadingStationBlockEntity extends BlockEntity implements ElectricBl
     };
     private boolean unloads, working;
     private int carts;
-    private long nextPush;
     /** On the client: since when the arm goes up or down. */
     private long armSince = Long.MIN_VALUE / 2;
 
@@ -88,7 +83,6 @@ public class LoadingStationBlockEntity extends BlockEntity implements ElectricBl
 
     void setUnloads(boolean unloads) {
         this.unloads = unloads;
-        this.nextPush = 0;
         setChanged();
     }
 
@@ -99,13 +93,9 @@ public class LoadingStationBlockEntity extends BlockEntity implements ElectricBl
             return;
         }
         List<AbstractMinecart> train = Trains.standing(level, new AABB(this.worldPosition.relative(facing().getOpposite(), LoadingStationBlock.TO_RAILS)));
-        boolean pushes = this.unloads && level.getGameTime() >= this.nextPush && !isEmpty();
-        boolean whole = (pushes || !train.isEmpty()) && LoadingStationBlock.PATTERN.status(level, this.worldPosition, facing()) == MultiblockPattern.Status.FORMED;
+        boolean whole = !train.isEmpty() && LoadingStationBlock.PATTERN.status(level, this.worldPosition, facing()) == MultiblockPattern.Status.FORMED;
         this.carts = whole ? train.size() : 0;
         boolean moved = whole && !train.isEmpty() && (this.unloads ? unload(train) : load(train));
-        if (whole && pushes && !push(level)) {
-            this.nextPush = level.getGameTime() + REST;
-        }
         if (moved != this.working) {
             this.working = moved;
             level.sendBlockUpdated(this.worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
@@ -138,18 +128,6 @@ public class LoadingStationBlockEntity extends BlockEntity implements ElectricBl
             }
         }
         return all;
-    }
-
-    private boolean isEmpty() {
-        if (!this.tank.isEmpty()) {
-            return false;
-        }
-        for (int slot = 0; slot < SLOTS; slot++) {
-            if (!this.items.getStackInSlot(slot).isEmpty()) {
-                return false;
-            }
-        }
-        return true;
     }
 
     /** Also gives a locomotive its fuel and water. */
@@ -185,28 +163,6 @@ public class LoadingStationBlockEntity extends BlockEntity implements ElectricBl
             }
         }
         return fluid < FLUID || stacks < STACKS;
-    }
-
-    /** Into the pipes, tanks and chests around its hatches. */
-    private boolean push(ServerLevel level) {
-        boolean[] taken = {false};
-        forEachHatch((pos, part) -> {
-            BlockEntity hatch = level.getBlockEntity(pos);
-            if (hatch instanceof FluidHatchBlockEntity fluids && !this.tank.isEmpty()) {
-                taken[0] |= fluids.push(level, this.tank);
-            } else if (hatch instanceof ItemHatchBlockEntity items) {
-                taken[0] |= items.push(level, inventory -> ItemHatchBlockEntity.move(this.items, inventory, STACKS) > 0);
-            }
-        });
-        return taken[0];
-    }
-
-    private void forEachHatch(BiConsumer<BlockPos, MultiblockPattern.Part> action) {
-        LoadingStationBlock.PATTERN.forEach(this.worldPosition, facing(), (pos, part) -> {
-            if (part.optional()) {
-                action.accept(pos, part);
-            }
-        });
     }
 
     @Override

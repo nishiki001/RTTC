@@ -1,18 +1,15 @@
 package io.github.nishiki001.rttc.content.oil;
 
-import io.github.nishiki001.rttc.electric.EnergyHatchBlockEntity;
-import io.github.nishiki001.rttc.electric.EnergyHatchOwner;
-import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
-import net.minecraft.core.Direction;
 import io.github.nishiki001.rttc.electric.ElectricBlockEntity;
 import io.github.nishiki001.rttc.electric.ElectricPort;
+import io.github.nishiki001.rttc.electric.EnergyHatchBlockEntity;
+import io.github.nishiki001.rttc.electric.EnergyHatchOwner;
 import io.github.nishiki001.rttc.electric.EnergyStore;
-import io.github.nishiki001.rttc.electric.StorePort;
-import io.github.nishiki001.rttc.electric.Voltage;
 import io.github.nishiki001.rttc.machine.Described;
-import io.github.nishiki001.rttc.multiblock.FluidHatchBlockEntity;
 import io.github.nishiki001.rttc.multiblock.HatchedMultiblock;
+import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -27,18 +24,18 @@ import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import org.jetbrains.annotations.Nullable;
 
-/** A multiblock that turns liquids into others once a second, shows them in its windows and gives them to the pipes at its hatches. */
+/** A multiblock that turns liquids into others once a second, shows them in its windows, and keeps them until somebody takes them out of its hatches. */
 public abstract class RefiningBlockEntity extends ElectricBlockEntity implements HatchedMultiblock, EnergyHatchOwner, Described {
     private int energyHatches;
     private static final int INTERVAL = 20;
-    /** How long it waits when there is nothing to do and nobody has taken what is in it. */
-    private static final int REST = 200;
     public static final int CAPACITY = 8 * FluidType.BUCKET_VOLUME;
     /** As many different heights can be seen in the windows. */
     protected static final int STEPS = 32;
 
+    /** How often it looks at its walls when there is nothing to do. */
+    private static final int REST = 200;
     private boolean whole;
-    private long nextPush;
+    private long nextLook;
     private int shown; // what the clients know, as one number
 
     /** watts is the most it ever needs. */
@@ -61,11 +58,6 @@ public abstract class RefiningBlockEntity extends ElectricBlockEntity implements
     /** One second of it, when there is no {@link #problem}. */
     protected abstract void work();
 
-    protected abstract boolean hasProducts();
-
-    /** Whether somebody took any of its products. */
-    protected abstract boolean push(ServerLevel level);
-
     /** Changes with everything that a client can see. */
     protected abstract int look();
 
@@ -79,19 +71,16 @@ public abstract class RefiningBlockEntity extends ElectricBlockEntity implements
             return;
         }
         prepare();
-        boolean ready = problem() == null, pushes = hasProducts() && (ready || level.getGameTime() >= this.nextPush), starved = this.energy.energy() < watts();
-        boolean looks = ready || pushes || starved, whole = looks && isWhole(level); // starved: maybe there is an energy hatch now
-        if (looks) {
-            this.whole = whole;
+        // without power there may be an energy hatch now, and at rest there may be another level
+        if (problem() == null || this.energy.energy() < watts() || level.getGameTime() >= this.nextLook) {
+            this.whole = isWhole(level);
+            this.nextLook = level.getGameTime() + REST;
         }
-        boolean works = whole && problem() == null; // asked again: now it knows its size
+        boolean works = this.whole && problem() == null; // asked again: now it knows its size
         if (works) {
             this.energy.use(watts());
             work();
             setChanged();
-        }
-        if (whole && !push(level)) {
-            this.nextPush = level.getGameTime() + REST;
         }
         if (getBlockState().getValue(BlockStateProperties.LIT) != works) {
             level.setBlockAndUpdate(this.worldPosition, getBlockState().setValue(BlockStateProperties.LIT, works));
@@ -125,10 +114,6 @@ public abstract class RefiningBlockEntity extends ElectricBlockEntity implements
 
     protected static int step(FluidTank tank) {
         return Mth.positiveCeilDiv(tank.getFluidAmount() * STEPS, tank.getCapacity());
-    }
-
-    protected static boolean push(ServerLevel level, BlockPos hatch, FluidTank tank) {
-        return !tank.isEmpty() && level.isLoaded(hatch) && level.getBlockEntity(hatch) instanceof FluidHatchBlockEntity outlet && outlet.push(level, tank);
     }
 
     @Override

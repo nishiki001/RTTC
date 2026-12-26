@@ -50,7 +50,7 @@ The **[Fusion Reactor](Fusion.md)** is a ring, 21 blocks across. Most of the wor
 
 1. Deuterium from five electrolyzers with water, or two with three [Speed Cards](Electricity.md#speed-cards) each, lithium from clay, nitrogen from the freezer.
 2. Press **Ignite** while the full battery bank is connected.
-3. The pink line crosses the other one. It burns, and the same terminals now give power.
+3. The pink line crosses the other one. It burns, and the same Energy Hatches now give power.
 
 ## 6. And then?
 
@@ -61,6 +61,6 @@ The **[Fusion Reactor](Fusion.md)** is a ring, 21 blocks across. Most of the wor
 
 ## Usual mistakes
 
-- **It gets hot, but it doesn't light**: too little power at once. One terminal on an ordinary cable is never enough.
+- **It gets hot, but it doesn't light**: too little power at once. One Energy Hatch on an ordinary cable is never enough.
 - **The cable carries nothing**: it is too warm. A new one needs about 15 seconds.
 - **It went out**: its screen says what was missing.

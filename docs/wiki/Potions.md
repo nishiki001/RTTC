@@ -22,7 +22,7 @@ It needs **1 kW with 100 V**, water, and no blaze powder.
 
 **One of each ingredient and a bucket of water make a bucket of potion**, which is **four bottles**. Each ingredient takes 5 seconds.
 
-- **The potion comes out at the left and right**, into a [tank](Tanks.md), a pipe or a Vaporizer. Potions that aren't the same never mix.
+- **The potion waits at the left and right** for a [Fluid Extractor Pipe](Pipes.md#taking-things-out), which leads to a [tank](Tanks.md) or a Vaporizer. Potions that aren't the same never mix.
 - **Bottles and arrows:** put glass bottles in the last slot, and it fills one a second. Or put in arrows: a bottle's worth is enough for **8 tipped arrows**, without dragon's breath.
 - It knows every recipe that a brewing stand knows, those of other mods as well. Only gunpowder and dragon's breath don't work: they change the bottle and not the potion.
 - A redstone signal stops it.

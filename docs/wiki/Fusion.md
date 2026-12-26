@@ -57,24 +57,24 @@ The ring begins right behind the Fusion Reactor. In the **lowest layer**, on the
 | **Lithium** | 1 a minute | [Clay](Lightning.md#battery-cells) in an electrolyzer. A hopper or pipe has to take it from there to an Item Hatch |
 | **Liquid nitrogen** | 20 mB a second, also while it heats up | A [Freezer](Electricity.md#freezer) and an air compressor |
 
-Five electrolyzers keep it going, two with three [Speed Cards](Electricity.md#speed-cards) each, or a single one on Mars. They can hang on one pipe that also brings their water, but give the freezer a pipe of its own, or it fills up with water and makes ice. If nobody needs its power, it only simmers on a tenth of the deuterium and lithium.
+Five electrolyzers keep it going, two with three [Speed Cards](Electricity.md#speed-cards) each, or a single one on Mars. A [Fluid Extractor Pipe](Pipes.md#taking-things-out) takes the fuel out of them and the nitrogen out of the freezer. If nobody needs its power, it only simmers on a tenth of the deuterium and lithium.
 
 ## Lighting It
 
 The plasma has to reach **100 million °C**. That takes **8 MJ**, and quickly, because it loses a twentieth of its heat every second.
 
 1. Fill in a bucket of deuterium, 1200 mB of liquid nitrogen and a lithium.
-2. Press **Ignite**. Now the terminals take power, for a minute at most.
+2. Press **Ignite**. Now its Energy Hatches take power, for a minute at most.
 3. Send it everything you have:
    - from a [battery bank](Lightning.md#battery-bank) with 10 MJ in it, through a cold [superconducting cable](Lightning.md#superconducting-cable). It takes less than a second.
    - or from a strike in a large [lightning tower](Lightning.md), whatever its coils are made of, through the same kind of cable. Press Ignite before the strike.
-   - or through **three** terminals on ordinary cables of 1000 V, each with 200 kW. That takes about 25 seconds. With one or two it never gets hot enough.
+   - or through **three** Energy Hatches on ordinary cables of 1000 V, each with 200 kW. That takes about 25 seconds. With one or two it never gets hot enough.
 
 ![The graph on its screen: hot enough above the line](images/fusion_screen.png)
 
-When the pink line crosses the other one, the plasma burns by itself. **The same terminals now give power**, up to 200 kW each into ordinary cables, or 6 MW altogether into superconducting ones. So a battery bank that lights it gets everything back, and more. The reactor holds 20 MJ itself.
+When the pink line crosses the other one, the plasma burns by itself. **The same hatches now give power**, up to 200 kW each into ordinary cables, or 6 MW altogether into superconducting ones. So a battery bank that lights it gets everything back, and more. The reactor holds 20 MJ itself.
 
-A terminal starts with 100 V, like those of a bank. Right-click it for 1000 V before you connect ordinary cables.
+An [Energy Hatch](Electricity.md#energy-hatch) starts with 100 V. Set it to 1000 V on its screen before you connect ordinary cables.
 
 ## When It Goes Out
 

@@ -68,8 +68,8 @@ So a hill is a good place. Within **64 blocks only the highest tower** draws lig
 
 It is kept cold by **liquid nitrogen**, which is made out of air:
 
-1. An **Air Compressor** (100 V, 800 W) presses 200 mB of air a second into the tanks and [fluid pipes](Pipes.md#fluid-pipes) next to it.
-2. A [Freezer](Electricity.md#freezer) (100 V, 800 W) makes as much liquid nitrogen out of it. It comes out at the **front**.
+1. An **Air Compressor** (100 V, 800 W) presses 200 mB of air a second together. A [Fluid Extractor Pipe](Pipes.md#taking-things-out) takes it to the Freezer.
+2. A [Freezer](Electricity.md#freezer) (100 V, 800 W) makes as much liquid nitrogen out of it. Another extractor pipe takes that on.
 3. The **Cryostat** is a piece of the cable: **the cable goes in at one end and out at the other**. The nitrogen goes in at the other four sides. It keeps the whole cable cold and uses **1 mB a second for each block of cable**, all the time. So one compressor and one freezer are enough for 200 blocks.
 
 The three also work side by side without any pipes, as in the picture.

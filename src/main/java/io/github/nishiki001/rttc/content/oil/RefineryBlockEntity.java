@@ -100,16 +100,6 @@ public class RefineryBlockEntity extends RefiningBlockEntity {
     }
 
     @Override
-    protected boolean hasProducts() {
-        return !this.fuel.isEmpty();
-    }
-
-    @Override
-    protected boolean push(ServerLevel level) {
-        return push(level, RefineryBlock.rightHatch(this.worldPosition, facing()), this.fuel);
-    }
-
-    @Override
     protected int look() {
         return (step(this.raw) * (STEPS + 1) + step(this.ethanol)) * (STEPS + 1) + step(this.fuel);
     }

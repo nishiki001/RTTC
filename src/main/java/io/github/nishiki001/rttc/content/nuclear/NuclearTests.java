@@ -3,9 +3,9 @@ package io.github.nishiki001.rttc.content.nuclear;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.electric.ElectricTests;
 import io.github.nishiki001.rttc.content.electric.PowerTerminalBlockEntity;
+import io.github.nishiki001.rttc.content.fluid.TankMaterial;
 import io.github.nishiki001.rttc.content.steam.BoilerBlockEntity;
 import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
-import io.github.nishiki001.rttc.content.fluid.TankMaterial;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModDataComponents;
 import io.github.nishiki001.rttc.registry.ModFluids;
@@ -323,6 +323,7 @@ public final class NuclearTests {
         BlockPos at = new BlockPos(3, 1, 0), side = new BlockPos(6, 1, CoolingTowerBlock.RADIUS), outside = side.east();
         ElectricTests.build(h, at, ModBlocks.COOLING_TOWER.get());
         h.setBlock(outside, ModBlocks.TANKS.get(TankMaterial.GLASS).get());
+        ElectricTests.carry(h, side, outside);
         IFluidHandler in = tank(h, at.south(2 * CoolingTowerBlock.RADIUS)), out = tank(h, side), tank = tank(h, outside);
         FluidStack water = new FluidStack(Fluids.WATER, 1000);
         h.assertTrue(out.fill(water.copy(), IFluidHandler.FluidAction.EXECUTE) == 0, "no water into the outlet");
@@ -434,6 +435,7 @@ public final class NuclearTests {
         ElectricTests.build(h, tower, ModBlocks.COOLING_TOWER.get());
         pipes(h, new BlockPos(3, 6, 3), new BlockPos(first.getX() + 3 * (count - 1), 6, 3));
         pipes(h, first.offset(-1, 0, -1), new BlockPos(tower.getX() - CoolingTowerBlock.RADIUS - 1, first.getY(), first.getZ() - 1));
+        ElectricTests.carry(h, tower.offset(-CoolingTowerBlock.RADIUS, 0, CoolingTowerBlock.RADIUS), tower.offset(-CoolingTowerBlock.RADIUS - 1, 0, CoolingTowerBlock.RADIUS));
 
         double[] made = new double[count];
         int[] water = {0};

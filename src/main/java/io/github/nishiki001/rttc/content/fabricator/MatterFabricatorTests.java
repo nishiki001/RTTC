@@ -33,6 +33,7 @@ public final class MatterFabricatorTests {
         MatterFabricatorBlockEntity fabricator = build(h);
         h.setBlock(HATCH, ModBlocks.ITEM_HATCH.get());
         h.setBlock(HATCH.west(), Blocks.BARREL);
+        ElectricTests.carry(h, HATCH, HATCH.west());
         BarrelBlockEntity barrel = h.getBlockEntity(HATCH.west());
         fabricator.items.setStackInSlot(MatterFabricatorBlockEntity.SAMPLE, new ItemStack(Items.REDSTONE));
         double[] given = new double[1];

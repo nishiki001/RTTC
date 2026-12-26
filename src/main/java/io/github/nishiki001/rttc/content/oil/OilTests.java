@@ -1,7 +1,5 @@
 package io.github.nishiki001.rttc.content.oil;
 
-import io.github.nishiki001.rttc.electric.StorePort;
-import io.github.nishiki001.rttc.electric.EnergyHatchBlockEntity;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.electric.AlternatorBlock;
 import io.github.nishiki001.rttc.content.electric.ElectricTests;
@@ -9,6 +7,8 @@ import io.github.nishiki001.rttc.content.electric.PowerTerminalBlockEntity;
 import io.github.nishiki001.rttc.content.fluid.TankBlockEntity;
 import io.github.nishiki001.rttc.content.fluid.TankMaterial;
 import io.github.nishiki001.rttc.electric.ElectricPort;
+import io.github.nishiki001.rttc.electric.EnergyHatchBlockEntity;
+import io.github.nishiki001.rttc.electric.StorePort;
 import io.github.nishiki001.rttc.kinetic.KineticMaterial;
 import io.github.nishiki001.rttc.kinetic.KineticPart;
 import io.github.nishiki001.rttc.registry.ModBlocks;
@@ -98,6 +98,7 @@ public final class OilTests {
         BlockPos oil = TOWER.south(2), side = TOWER.south().west().above(8);
         h.setBlock(side, ModBlocks.FLUID_HATCH.get()); // a second one for kerosene
         h.setBlock(side.west(), ModBlocks.TANKS.get(TankMaterial.COPPER).get());
+        ElectricTests.carry(h, side, side.west());
         h.assertTrue(h.getLevel().getCapability(ElectricPort.CAPABILITY, h.absolutePos(TOWER), Direction.WEST) == null, "cables shouldn't connect to the front block");
         h.onEachTick(() -> tower.energy.set(tower.energy.capacity()));
         h.assertTrue(fluids(h, oil).fill(new FluidStack(Fluids.WATER, 1000), IFluidHandler.FluidAction.EXECUTE) == 0, "takes no water");
@@ -186,6 +187,7 @@ public final class OilTests {
         BlockPos at = new BlockPos(3, 1, 2), power = at.south(), left = at.east(), right = at.west(), wall = at.south().above(3);
         ElectricTests.build(h, at, ModBlocks.REFINERY.get());
         h.setBlock(right.west(), ModBlocks.TANKS.get(TankMaterial.COPPER).get());
+        ElectricTests.carry(h, right, right.west());
         RefineryBlockEntity refinery = h.getBlockEntity(at);
         h.assertTrue(fluids(h, left).fill(new FluidStack(ModFluids.DIESEL.source, 100), IFluidHandler.FluidAction.EXECUTE) == 0, "takes no diesel");
         h.assertTrue(fluids(h, left).fill(new FluidStack(ModFluids.KEROSENE.source, 120), IFluidHandler.FluidAction.EXECUTE) == 120, "takes kerosene");

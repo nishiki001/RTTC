@@ -6,7 +6,6 @@ import io.github.nishiki001.rttc.electric.ElectricBlock;
 import io.github.nishiki001.rttc.machine.Described;
 import io.github.nishiki001.rttc.machine.Panel;
 import io.github.nishiki001.rttc.machine.Panelled;
-import io.github.nishiki001.rttc.multiblock.FluidHatchBlockEntity;
 import io.github.nishiki001.rttc.multiblock.HatchedMultiblock;
 import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
@@ -34,7 +33,6 @@ public class CoolingTowerBlockEntity extends BlockEntity implements Panelled, Ha
 
     private final SavedTank water = new SavedTank(this, CAPACITY, f -> f.is(FluidTags.WATER));
     private final SavedTank cooled = new SavedTank(this, CAPACITY, f -> f.is(ModFluids.COOLING_WATER));
-    private boolean leftFirst;
     private final IFluidHandler inlet = TankAccess.fillOnly(this.water), outlet = TankAccess.drainOnly(this.cooled);
 
     public CoolingTowerBlockEntity(BlockPos pos, BlockState state) {
@@ -49,31 +47,17 @@ public class CoolingTowerBlockEntity extends BlockEntity implements Panelled, Ha
         ServerLevel level = (ServerLevel) this.level;
         BlockState state = getBlockState();
         boolean works = false;
-        boolean busy = !this.water.isEmpty() || !this.cooled.isEmpty();
+        boolean busy = !this.water.isEmpty() && this.cooled.getSpace() > 0;
         if (busy && CoolingTowerBlock.PATTERN.status(level, this.worldPosition, state.getValue(CoolingTowerBlock.FACING)) == MultiblockPattern.Status.FORMED) {
             int made = this.water.drain(Math.min(RATE, this.cooled.getSpace()), IFluidHandler.FluidAction.EXECUTE).getAmount();
             if (made > 0) {
                 this.cooled.fill(new FluidStack(ModFluids.COOLING_WATER, made), IFluidHandler.FluidAction.EXECUTE);
             }
-            works = made > 0 | push(level, state);
+            works = made > 0;
         }
         if (state.getValue(CoolingTowerBlock.LIT) != works) {
             level.setBlockAndUpdate(this.worldPosition, state.setValue(CoolingTowerBlock.LIT, works));
         }
-    }
-
-    /** Returns whether anybody took some. Each side is the first one every other time. */
-    private boolean push(ServerLevel level, BlockState state) {
-        this.leftFirst = !this.leftFirst;
-        Direction first = this.leftFirst ? state.getValue(CoolingTowerBlock.FACING).getClockWise() : state.getValue(CoolingTowerBlock.FACING).getCounterClockWise();
-        BlockPos middle = CoolingTowerBlock.middle(state, this.worldPosition);
-        boolean taken = false;
-        for (Direction side : new Direction[] {first, first.getOpposite()}) {
-            if (!this.cooled.isEmpty() && level.getBlockEntity(middle.relative(side, CoolingTowerBlock.RADIUS)) instanceof FluidHatchBlockEntity hatch) {
-                taken |= hatch.push(level, this.cooled);
-            }
-        }
-        return taken;
     }
 
     @Override

@@ -8,14 +8,13 @@ import io.github.nishiki001.rttc.electric.EnergyStore;
 import io.github.nishiki001.rttc.electric.FacingElectricBlock;
 import io.github.nishiki001.rttc.electric.StorePort;
 import io.github.nishiki001.rttc.electric.Voltage;
-import io.github.nishiki001.rttc.kinetic.Neighbours;
 import io.github.nishiki001.rttc.machine.Described;
 import io.github.nishiki001.rttc.machine.InputSlot;
 import io.github.nishiki001.rttc.machine.Panel;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import io.github.nishiki001.rttc.registry.ModFluids;
-import javax.annotation.Nullable;
 import it.unimi.dsi.fastutil.HashCommon;
+import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -33,7 +32,6 @@ import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.items.IItemHandler;
@@ -56,7 +54,6 @@ public class BrewingVatBlockEntity extends ElectricBlockEntity implements Descri
     public final SavedTank water = new SavedTank(this, CAPACITY, f -> f.is(FluidTags.WATER));
     final SavedTank potion = new SavedTank(this, CAPACITY, f -> f.is(ModFluids.POTION));
     private final IFluidHandler inlet = TankAccess.fillOnly(this.water), outlet = TankAccess.drainOnly(this.potion);
-    private final Neighbours<IFluidHandler> tanks = new Neighbours<>(this, Capabilities.FluidHandler.BLOCK);
     /** Pictures of the ingredients, in the order in which they go in. */
     final ItemStackHandler wanted = new ItemStackHandler(STEPS) {
         @Override
@@ -149,9 +146,6 @@ public class BrewingVatBlockEntity extends ElectricBlockEntity implements Descri
         if (this.potion.getFluidAmount() >= PotionFluid.BOTTLE && !this.vessels.stack().isEmpty()) {
             fillVessels();
         }
-        Direction right = getBlockState().getValue(FacingElectricBlock.FACING).getClockWise();
-        this.potion.push(level, this.tanks, right);
-        this.potion.push(level, this.tanks, right.getOpposite());
         String problem = problem();
         if (problem != null) {
             if (this.done > 0 && !problem.equals("no_power") && !problem.equals("stopped")) {

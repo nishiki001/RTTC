@@ -664,7 +664,7 @@ Progress:
 - [x] Liquids are in millibuckets everywhere: screens, looking at a block, right-click. "4 buckets", "0.8 of 0 buckets" (coffee and popcorn machine) and "16.0 of 16" go.
 - [ ] Boilers and reactor show steam as a tank of steam, not "Pressure 99%". Heat in degrees or explained, not a bare percentage. "4 buckets of water, 64 coal" has to be understandable.
 - [x] Electric multiblocks take power through a terminal or hatch in the wall, never through the controller: Distillation Tower, Refinery, Mixing Tank and any other. Geothermal Well as well: one way, not three.
-- [ ] Nothing pushes items or liquids out by itself, except pumps: Air Compressor, Crystal Vat, Matter Fabricator, item and fluid hatches. That is what the extractor pipe is for.
+- [x] Nothing pushes items or liquids out by itself, except pumps: Air Compressor, Crystal Vat, Matter Fabricator, item and fluid hatches. That is what the extractor pipe is for.
 
 **2. Bugs**
 - [ ] Hopper doesn't put anything on the Conveyor Belt.

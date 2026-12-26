@@ -21,6 +21,8 @@ Stone and bronze pipes don't connect to each other, so two lines can lie side by
 
 Hoppers can push into pipes too. Machines that throw their output out of the front put it into a pipe there: saw, millstone, trip hammer and steam drill.
 
+**Machines with electricity and large machines keep what they make** until an extractor pipe or a hopper takes it. Only pumps, and steam out of whatever makes it, go into a pipe by themselves.
+
 ## Taking things out
 
 ![The actuator drives the Extractor Pipe on the chest](images/item_pipes.png)

@@ -7,7 +7,6 @@ import io.github.nishiki001.rttc.electric.EnergyStore;
 import io.github.nishiki001.rttc.electric.SpeedCards;
 import io.github.nishiki001.rttc.electric.StorePort;
 import io.github.nishiki001.rttc.electric.Voltage;
-import io.github.nishiki001.rttc.kinetic.Neighbours;
 import io.github.nishiki001.rttc.machine.Described;
 import io.github.nishiki001.rttc.machine.Panel;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
@@ -16,14 +15,12 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
-/** Once a second it presses some air together and sends it into every tank and pipe next to it. */
+/** Once a second it presses some air together, as long as there is room in its tank. */
 public class AirCompressorBlockEntity extends ElectricBlockEntity implements Described, SpeedCards.Holder {
     public static final int WATTS = 800;
     /** In mB a second, as much as a freezer cools down. */
@@ -34,7 +31,6 @@ public class AirCompressorBlockEntity extends ElectricBlockEntity implements Des
     public final StorePort port = this.cards.port(Voltage.LOW);
     private final SavedTank tank = new SavedTank(this, 4 * FluidType.BUCKET_VOLUME, f -> f.is(ModFluids.COMPRESSED_AIR));
     public final IFluidHandler outlet = TankAccess.drainOnly(this.tank);
-    private final Neighbours<IFluidHandler> tanks = new Neighbours<>(this, Capabilities.FluidHandler.BLOCK);
 
     public AirCompressorBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.AIR_COMPRESSOR.get(), pos, state, new EnergyStore(WATTS * 2, WATTS / 10.0));
@@ -42,18 +38,16 @@ public class AirCompressorBlockEntity extends ElectricBlockEntity implements Des
 
     @Override
     public void serverTick() {
-        ServerLevel level = (ServerLevel) this.level;
-        if (Math.floorMod(level.getGameTime() + this.worldPosition.hashCode(), INTERVAL) == 0) {
-            second(level);
+        if (Math.floorMod(this.level.getGameTime() + this.worldPosition.hashCode(), INTERVAL) == 0) {
+            second();
         }
     }
 
-    void second(ServerLevel level) {
+    void second() {
         for (int i = 0; i < this.cards.speed() && problem() == null; i++) {
             this.energy.use(cost());
             this.tank.fill(new FluidStack(ModFluids.COMPRESSED_AIR, AIR), IFluidHandler.FluidAction.EXECUTE);
         }
-        this.tank.push(level, this.tanks);
     }
 
     private String problem() {

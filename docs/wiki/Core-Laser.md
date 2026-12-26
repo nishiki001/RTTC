@@ -25,7 +25,7 @@ It also takes 15 Machine Casings, 12 Steel Beams, 20 Titanium Shells, 11 Niobium
 In the lowest layer, put these in place of casings:
 
 - at least one **Energy Hatch** for the power. Each takes up to 200 kW from an ordinary cable, or everything at once from a [superconducting](Lightning.md#superconducting-cable) one. It starts with 100 V: its button changes that to 1000 V.
-- an **Item Hatch**. What it finds goes into the pipe or chest next to that. Without one it stays in the nine slots on its screen, and the laser stops as soon as there is something in each of them.
+- an **Item Hatch**. An [Extractor Pipe](Pipes.md#taking-things-out) or a hopper takes out there what the laser finds. It waits in the nine slots on its screen, and the laser stops as soon as there is something in each of them.
 
 ## The Shaft
 

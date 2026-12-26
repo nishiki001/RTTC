@@ -8,6 +8,9 @@ import io.github.nishiki001.rttc.registry.ModDataComponents;
 import io.github.nishiki001.rttc.registry.ModEntities;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModItems;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Stream;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
@@ -38,10 +41,6 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.neoforged.neoforge.items.IItemHandler;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.stream.Stream;
 
 import static io.github.nishiki001.rttc.content.rail.TrainTests.cart;
 import static io.github.nishiki001.rttc.content.rail.TrainTests.couple;
@@ -85,6 +84,7 @@ public final class LoadingStationTests {
         LoadingStationBlockEntity station = build(h);
         station.setUnloads(true);
         h.setBlock(ITEMS.west(), Blocks.CHEST);
+        ElectricTests.carry(h, ITEMS, ITEMS.west());
         TankCart oil = cart(h, ModEntities.TANK_CART.get(), 4.5, 3);
         MinecartChest chest = cart(h, EntityType.CHEST_MINECART, 2.9, 3);
         couple(h, chest);
@@ -198,6 +198,7 @@ public final class LoadingStationTests {
         port.setUnloads(true);
         port.wanted.setStackInSlot(0, ModFluids.DIESEL.bucket.toStack());
         h.setBlock(new BlockPos(18, HIGH, 1), Blocks.CHEST);
+        ElectricTests.carry(h, new BlockPos(19, HIGH, 1), new BlockPos(18, HIGH, 1));
 
         SteamLocomotive locomotive = up(h, ModEntities.LOCOMOTIVE.get(), 4.5);
         locomotive.fuel.insertItem(0, new ItemStack(Items.COAL, 20), false);

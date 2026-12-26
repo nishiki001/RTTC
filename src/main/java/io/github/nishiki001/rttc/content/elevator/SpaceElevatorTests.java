@@ -1,8 +1,8 @@
 package io.github.nishiki001.rttc.content.elevator;
 
 import io.github.nishiki001.rttc.RTTC;
-import io.github.nishiki001.rttc.electric.EnergyHatchBlockEntity;
 import io.github.nishiki001.rttc.content.electric.ElectricTests;
+import io.github.nishiki001.rttc.electric.EnergyHatchBlockEntity;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
@@ -60,6 +60,7 @@ public final class SpaceElevatorTests {
         h.assertTrue(out.insertItem(0, new ItemStack(Items.IRON_INGOT), false).getCount() == 1, "nothing goes in at the right");
         items(h, DOCK_MIDDLE.east(3)).insertItem(3, new ItemStack(Items.DIAMOND, 7), false);
         h.setBlock(DOCK_MIDDLE.west(3).above(), Blocks.CHEST);
+        ElectricTests.carry(h, DOCK_MIDDLE.west(3), DOCK_MIDDLE.west(3).above());
         tower.energy.set(tower.energy.capacity());
         h.startSequence().thenIdle(60).thenExecute(() -> {
             h.assertTrue(!h.getBlockState(TOWER).getValue(SkyStationBlock.LIT) && tower.energy.energy() == tower.energy.capacity(), "closed until somebody wants it open");

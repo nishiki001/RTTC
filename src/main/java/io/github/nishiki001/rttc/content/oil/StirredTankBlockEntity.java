@@ -4,11 +4,8 @@ import io.github.nishiki001.rttc.content.fluid.SavedTank;
 import io.github.nishiki001.rttc.kinetic.Spin;
 import io.github.nishiki001.rttc.machine.InputSlot;
 import io.github.nishiki001.rttc.machine.Panel;
-import io.github.nishiki001.rttc.multiblock.FluidHatchBlockEntity;
 import io.github.nishiki001.rttc.multiblock.HatchBlockEntity;
 import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -44,7 +41,6 @@ public abstract class StirredTankBlockEntity extends RefiningBlockEntity {
     /** On the client. */
     public final Spin spin = new Spin(12);
     private final IFluidHandler tanks = new Tanks();
-    private final List<BlockPos> hatches = new ArrayList<>();
     /** What is left of the last items, in mB. */
     private int left;
 
@@ -92,13 +88,9 @@ public abstract class StirredTankBlockEntity extends RefiningBlockEntity {
             return false;
         }
         findEnergyHatches(pattern, facing);
-        this.hatches.clear();
         pattern.forEach(this.worldPosition, facing, (pos, part) -> {
             if (level.getBlockEntity(pos) instanceof HatchBlockEntity<?> hatch) {
                 hatch.claim(level, this.worldPosition);
-                if (hatch instanceof FluidHatchBlockEntity) {
-                    this.hatches.add(pos);
-                }
             }
         });
         return true;
@@ -129,20 +121,6 @@ public abstract class StirredTankBlockEntity extends RefiningBlockEntity {
         this.water.drain(this.amount, IFluidHandler.FluidAction.EXECUTE);
         this.product.fill(new FluidStack(this.makes.get(), this.amount), IFluidHandler.FluidAction.EXECUTE);
         made(this.amount);
-    }
-
-    @Override
-    protected boolean hasProducts() {
-        return !this.product.isEmpty();
-    }
-
-    @Override
-    protected boolean push(ServerLevel level) {
-        boolean taken = false;
-        for (BlockPos hatch : this.hatches) {
-            taken |= push(level, hatch, this.product);
-        }
-        return taken;
     }
 
     @Override

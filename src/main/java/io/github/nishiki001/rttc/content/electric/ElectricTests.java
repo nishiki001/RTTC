@@ -1,56 +1,49 @@
 package io.github.nishiki001.rttc.content.electric;
 
-import io.github.nishiki001.rttc.content.freezer.AirCompressorBlockEntity;
-import io.github.nishiki001.rttc.content.kinetic.SawBlockEntity;
-import io.github.nishiki001.rttc.content.moon.Planet;
 import com.google.gson.JsonParser;
 import com.mojang.serialization.JsonOps;
+import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.field.ProjectorBlockEntity;
+import io.github.nishiki001.rttc.content.fluid.TankAccess;
 import io.github.nishiki001.rttc.content.fluid.TankBlockEntity;
 import io.github.nishiki001.rttc.content.fluid.TankMaterial;
+import io.github.nishiki001.rttc.content.freezer.AirCompressorBlockEntity;
+import io.github.nishiki001.rttc.content.gear.BatteryItem;
+import io.github.nishiki001.rttc.content.gear.WrenchItem;
+import io.github.nishiki001.rttc.content.kinetic.SawBlockEntity;
+import io.github.nishiki001.rttc.content.moon.Planet;
 import io.github.nishiki001.rttc.content.nuclear.TurbineRotor;
 import io.github.nishiki001.rttc.content.pipe.PipeShapeBlock;
-import io.github.nishiki001.rttc.electric.ElectricPort;
-import io.github.nishiki001.rttc.kinetic.TestPower;
-import io.github.nishiki001.rttc.machine.PanelMenu;
-import io.github.nishiki001.rttc.registry.ModRecipes;
-import net.minecraft.world.item.crafting.SingleRecipeInput;
-import net.minecraft.world.level.ChunkPos;
-import net.minecraft.world.level.levelgen.structure.BoundingBox;
-import io.github.nishiki001.rttc.content.gear.WrenchItem;
-import io.github.nishiki001.rttc.registry.ModAttachments;
-import io.github.nishiki001.rttc.rope.RopeItem;
-import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.content.scrap.RecyclerBlockEntity;
 import io.github.nishiki001.rttc.content.steam.BoilerBlockEntity;
 import io.github.nishiki001.rttc.electric.ElectricMachineBlock;
 import io.github.nishiki001.rttc.electric.ElectricNetwork;
 import io.github.nishiki001.rttc.electric.ElectricNetworks;
+import io.github.nishiki001.rttc.electric.ElectricPort;
 import io.github.nishiki001.rttc.electric.EnergyItem;
+import io.github.nishiki001.rttc.electric.SpeedCards;
 import io.github.nishiki001.rttc.electric.Voltage;
 import io.github.nishiki001.rttc.kinetic.FacingMachineBlock;
 import io.github.nishiki001.rttc.kinetic.KineticMaterial;
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
 import io.github.nishiki001.rttc.kinetic.KineticPart;
+import io.github.nishiki001.rttc.kinetic.TestPower;
+import io.github.nishiki001.rttc.machine.PanelMenu;
 import io.github.nishiki001.rttc.machine.RecipeMachineBlockEntity;
+import io.github.nishiki001.rttc.multiblock.ItemHatchBlockEntity;
 import io.github.nishiki001.rttc.multiblock.MultiblockController;
+import io.github.nishiki001.rttc.registry.ModAttachments;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModDataComponents;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModItems;
-import net.minecraft.core.BlockPos;
-import io.github.nishiki001.rttc.content.scrap.RecyclerBlockEntity;
-import io.github.nishiki001.rttc.content.gear.BatteryItem;
-import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.level.block.entity.DispenserBlockEntity;
-import net.minecraft.world.level.block.DispenserBlock;
-import net.minecraft.world.item.component.ItemContainerContents;
-import net.minecraft.core.component.DataComponents;
-import java.util.List;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.GameType;
-import io.github.nishiki001.rttc.electric.SpeedCards;
+import io.github.nishiki001.rttc.registry.ModRecipes;
 import io.github.nishiki001.rttc.rope.RopeEnd;
+import io.github.nishiki001.rttc.rope.RopeItem;
+import java.util.List;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
@@ -60,16 +53,25 @@ import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.animal.Pig;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.ItemContainerContents;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.DispenserBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -396,8 +398,7 @@ public final class ElectricTests {
         h.setBlock(at.east(), ModBlocks.TANKS.get(TankMaterial.GLASS).get());
         h.runAfterDelay(25, () -> {
             TankBlockEntity next = h.getBlockEntity(at.east());
-            h.assertTrue(next.tank.getFluid().is(ModFluids.OXYGEN) && next.tank.getFluidAmount() == ElectrolyzerBlockEntity.CAPACITY && electrolyzer.tank.isEmpty(),
-                    "should push oxygen into the tank next to it, got " + next.tank.getFluidAmount());
+            h.assertTrue(next.tank.isEmpty() && electrolyzer.tank.getFluidAmount() == ElectrolyzerBlockEntity.CAPACITY, "the oxygen should stay until a pipe takes it, " + next.tank.getFluidAmount() + " went next door");
             h.succeed();
         });
     }
@@ -695,6 +696,20 @@ public final class ElectricTests {
 
     private static IItemHandler items(GameTestHelper h, BlockPos pos, Direction side) {
         return h.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, h.absolutePos(pos), side);
+    }
+
+    /** Takes out of one block and puts it into the one next to it all the time, as an extractor pipe does: items and liquids. */
+    public static void carry(GameTestHelper h, BlockPos from, BlockPos to) {
+        ServerLevel level = h.getLevel();
+        BlockPos start = h.absolutePos(from), goal = h.absolutePos(to);
+        Direction out = Direction.getNearest(goal.getX() - start.getX(), goal.getY() - start.getY(), goal.getZ() - start.getZ());
+        h.onEachTick(() -> {
+            IItemHandler items = level.getCapability(Capabilities.ItemHandler.BLOCK, start, out), chest = level.getCapability(Capabilities.ItemHandler.BLOCK, goal, out.getOpposite());
+            if (items != null && chest != null) {
+                ItemHatchBlockEntity.move(items, chest, 1);
+            }
+            TankAccess.move(level.getCapability(Capabilities.FluidHandler.BLOCK, start, out), level.getCapability(Capabilities.FluidHandler.BLOCK, goal, out.getOpposite()), 1000, false);
+        });
     }
 
     public static void build(GameTestHelper h, BlockPos at, Block controller) {
