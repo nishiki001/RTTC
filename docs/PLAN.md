@@ -632,12 +632,12 @@ Numbers are those of the PDF. What isn't named here stays as it is.
 - Later, together and in detail: dam and water turbine (9), biofuel (14); maybe dredge (24)
 
 ### R40 Review against Tekkit (2026-12-25)
-Anton: Tekkit Classic is the main benchmark for the vibe, GregTech 4 the right kind of GregTech, GTNH not. The review (a PDF, not in the repo) has 15 numbered suggestions; **nothing of it is decided**, wait for the answer.
-- Change: painted Machine Casings and a white reactor (1), upgrade cards (2), merge what is the same twice (3), Fermenter, Mixing Tank and Terraformer as one block (4), two creative tabs (5)
-- Remove: Electrolysis Hall (6), Solar Tower (7), Particle Collider (8), leftovers (9), small things (10)
-- Add: covers (11), marble (12), electric sword (13)
-- Dam stays as it is (14), biofuel with half the machines (15)
-- Three versions: light (55 to 48 multiblocks), recommended (44), strict (33)
+Anton: Tekkit Classic is the main benchmark for the vibe, GregTech 4 the right kind of GregTech, GTNH not. Answer of 2026-12-26 to the review; **still a discussion, build nothing before a go.**
+- **Textures** (the main point): casings, coils and pipes are too soft and modern. Mock-ups shown; the direction is open. No painting of machines
+- Yes: upgrade cards, one large boiler (casings decide), refinery with the bio recipes, several creative tabs, covers, marble, basalt in the Overworld, electric sword, Implosion Compressor (Industrial TNT)
+- Remove: Electrolysis Hall (after the upgrade cards), Solar Tower, Particle Collider, Leaching Plant with the tripling, Atmosphere Spire, Supply Cannon, Chain Lift Rail, Hologram Table, Bumper Cars, Water Slide, Shooting Gallery
+- Don't touch: early game, Steam Bloomery and Crucible, Geothermal Well with Heat Exchanger, Terraformer, Robot Arm, Induction Spire. No minimap
+- Open: request pipes (as Logistics Pipes) instead of Quantum Storage and Store Desk; diamonds from coal; Fermenter big or one block; Mixing Tank (liked as it is); Arc Furnace; Dredge (endless clay, which fusion needs for lithium)
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs
