@@ -8,6 +8,7 @@ You can read these pages in the game: you get a **manual** with your first log (
 
 ## Where to begin
 
+- **First of all:** set the world type to **[Classic](Classic-World.md)** when you create your world. RTTC is meant to be played there. Other world types, the default one included, have not been tested.
 - **New here?** Read [1. Stone Age](Chapter-1-Stone-Age.md). Each chapter ends where the next one begins.
 - **Know your way?** [Progression](Progression.md) is the whole mod on one page.
 - **Looking for something?** Use the search at the top, or point at an item and press **H**. [Recipes](Recipes.md) has all recipes, also the vanilla ones that changed.

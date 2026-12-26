@@ -11,4 +11,4 @@ A few switches for whoever runs a server. They are in the file `config/rttc-serv
 
 1. Install a NeoForge server for Minecraft 1.21.1, version 21.1.267 or newer.
 2. Put the RTTC jar in its folder `mods`. Every player needs the same jar.
-3. For the old-style world, write `level-type=rttc\:classic` in `server.properties` **before the first start**. See [Classic World](Classic-World.md). Without it you get a normal world, and RTTC works there as well.
+3. Write `level-type=rttc\:classic` in `server.properties` **before the first start**. See [Classic World](Classic-World.md). RTTC is meant to be played in a Classic world. Without this line you get Minecraft's default world, which has not been tested.

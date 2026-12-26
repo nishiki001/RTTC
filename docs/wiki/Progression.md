@@ -2,7 +2,7 @@
 
 RTTC has eight ages. Each has a **chapter** that explains the idea behind it, what to build first, how the parts go together and what usually goes wrong. Read the one you are in, and look up the rest when you need it.
 
-For the old-style world, choose the world type **Classic** when you create it. See [Classic World](Classic-World.md).
+Choose the world type **Classic** when you create your world: RTTC is meant to be played there, and other types have not been tested. See [Classic World](Classic-World.md).
 In the game, the **RTTC tab of the advancements** (key L) shows the same way, step by step.
 
 | Chapter | The goal | What it takes from the one before |

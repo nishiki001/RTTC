@@ -1,7 +1,9 @@
 # Classic World
 
+**This is how RTTC is meant to be played.** Other world types, the default one included, have not been tested.
+
 A world type with terrain in the style of Minecraft Beta. On the Create New World screen, open the **World** tab and set
-the world type to **Classic**. RTTC also works in normal worlds.
+the world type to **Classic**.
 
 - **Plain copper.** Orange ore and ingots, and one copper block made of 9 ingots that never turns green. Cut, chiseled and
   waxed copper, grates, bulbs, doors and trapdoors can't be crafted.

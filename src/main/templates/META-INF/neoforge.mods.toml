@@ -48,6 +48,7 @@ authors="nishiki001"
 description='''
 A casual old-Minecraft tech mod: programmer art, lime grass,
 Beta-style worlds, steam, rails and electricity.
+Meant to be played in a world of the type Classic; other world types have not been tested.
 '''
 
 # The [[mixins]] block allows you to declare your mixin config to FML so that it gets loaded.
