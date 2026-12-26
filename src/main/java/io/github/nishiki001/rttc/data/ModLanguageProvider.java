@@ -2239,7 +2239,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("gui.rttc.pump.pump", "Only Pump");
         add("message.rttc.drill.depth", "%s blocks deep, %s ores so far");
         add("message.rttc.drill.done", "Finished at %s blocks deep, with %s ores. Take it down and build it somewhere else");
-        add("gui.rttc.hearth.steam", "Steam blows into the fire");
+        add("gui.rttc.hearth.steam", "Steam blows into the coal");
         add("gui.rttc.hearth.steam_ready", "Steam is ready");
         add("gui.rttc.hearth.no_steam", "No steam. It comes in through the fluid hatch at the back");
         add("gui.rttc.crucible.steam", "It takes a fire and steam");

@@ -515,7 +515,7 @@ public final class TrainTests {
         return bore;
     }
 
-    /** Through stone, over a gap, past water. */
+    /** Through stone, over a gap, past water, wherever its driver looks. */
     @GameTest(template = EMPTY, timeoutTicks = 600)
     public static void boreDigsTunnel(GameTestHelper h) {
         for (int y = Y; y < Y + 3; y++) {
@@ -527,6 +527,7 @@ public final class TrainTests {
         h.setBlock(new BlockPos(2, Y - 1, 3), Blocks.STONE);
         MinecartChest[] chest = new MinecartChest[1];
         TunnelBore bore = bore(h, chest, new ItemStack(Items.RAIL, 3), new ItemStack(Items.COBBLESTONE, 8));
+        h.runAfterDelay(20, () -> bore.start(WEST)); // its driver looks back
         h.succeedWhen(() -> {
             h.assertTrue(x(h, bore) > 4, "should have come through, is at " + x(h, bore) + ": " + bore.status().getString());
             h.assertTrue("message.rttc.tunnel_bore.no_rails".equals(((TranslatableContents) bore.status().getContents()).getKey()), "should have used all 3 rails and say so");

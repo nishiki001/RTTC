@@ -320,6 +320,8 @@ A locomotive with a big wheel of teeth. It drives on rails like any other, but *
 1. Couple at least one Minecart with Chest behind it, with **Rails** and some **Cobblestone, Stone or Dirt** in it.
 2. Give the bore coal and water, stand behind it, look where it should go, and start it like a locomotive.
 
+Once it runs it keeps its way, wherever you look. To turn it around, stop it first.
+
 - What it digs goes into the chest carts. When they are full, it waits.
 - It fills gaps under the rails and keeps water and lava out with the blocks from its carts.
 - It digs straight on and level, like an iron pickaxe. It stops at obsidian, bedrock and everything with something inside, such as chests and spawners.

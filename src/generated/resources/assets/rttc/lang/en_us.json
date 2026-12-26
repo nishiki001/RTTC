@@ -1281,7 +1281,7 @@
   "gui.rttc.hearth.no_fuel": "Needs %s",
   "gui.rttc.hearth.no_steam": "No steam. It comes in through the fluid hatch at the back",
   "gui.rttc.hearth.output_full": "Take the metal out first",
-  "gui.rttc.hearth.steam": "Steam blows into the fire",
+  "gui.rttc.hearth.steam": "Steam blows into the coal",
   "gui.rttc.hearth.steam_ready": "Steam is ready",
   "gui.rttc.induction_spire.charge": "Charge: %s of %s kJ",
   "gui.rttc.keypad.code": "Code?",

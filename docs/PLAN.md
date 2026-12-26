@@ -709,7 +709,7 @@ Progress:
 - [ ] Progression and balance once over: is the Dynamo early enough, is every step reachable?
 
 **4. Looks**
-- [ ] Progress arrow of the saw as a blade (only if something keeps a screen). Mechanical Hand: a palm at the front. Steam Whistle: new model. Niobium-tin coils like the other new coils, softer, like the old GregTech ones.
+- [x] Progress arrow of the saw as a blade (only if something keeps a screen). Mechanical Hand: a palm at the front. Steam Whistle: new model. Niobium-tin coils like the other new coils, softer, like the old GregTech ones.
 - [x] Diesel Engine: bulky and closed, with big cylinders on top. Big rocket: all of titanium, not only the lower half.
 - [x] Relay looks odd. Steam plume on the Distillation Tower is odd.
 

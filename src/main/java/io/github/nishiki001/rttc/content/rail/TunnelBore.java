@@ -85,6 +85,14 @@ public class TunnelBore extends SteamLocomotive {
         return getBoundingBox().inflate(1.5);
     }
 
+    /** Whoever drives it may look around: once it runs it keeps its way, or it would turn back into its own tunnel. */
+    @Override
+    void start(float yaw) {
+        if (!isRunning()) {
+            super.start(yaw);
+        }
+    }
+
     /** Every tick while it is the first of its train and wants to go on. Returns whether it has to stay where it is. */
     boolean dig(List<AbstractMinecart> train) {
         ServerLevel level = (ServerLevel) this.level();
