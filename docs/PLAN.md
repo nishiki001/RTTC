@@ -725,8 +725,8 @@ Progress:
 
 **One rule for all**
 - [x] Trip Hammer, Stamp Mill and all boilers don't push out by themselves. Millstone, Saw and the simple pump may.
-- [ ] Wind Turbine: electricity comes out at a hatch, not at the controller. Drill: its shaft goes to a place of its own.
-- [ ] Hatches take on the texture of the multiblock that they are part of.
+- [x] Wind Turbine: its shaft comes out of a Shaft Hatch, not of the controller. The Steam Drill takes its shaft the same way.
+- [x] Hatches take on the texture of the multiblock that they are part of.
 
 **Changes**
 - [x] Mechanical Actuator: no holes on its sides and back; a redstone signal stops it.

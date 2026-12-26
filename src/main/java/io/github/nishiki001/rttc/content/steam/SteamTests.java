@@ -16,6 +16,7 @@ import io.github.nishiki001.rttc.kinetic.KineticNetworks;
 import io.github.nishiki001.rttc.kinetic.KineticPart;
 import io.github.nishiki001.rttc.kinetic.KineticStatus;
 import io.github.nishiki001.rttc.kinetic.ProcessorBlockEntity;
+import io.github.nishiki001.rttc.kinetic.ShaftHatchBlock;
 import io.github.nishiki001.rttc.kinetic.TestPower;
 import io.github.nishiki001.rttc.multiblock.MultiblockController;
 import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
@@ -43,6 +44,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
@@ -564,12 +566,40 @@ public final class SteamTests {
         h.setBlock(BOILER.offset(lift), ModBlocks.BOILER.get());
         set(h, h.getBlockEntity(BOILER.offset(lift)), "steam", BoilerBlockEntity.FULL);
         h.setBlock(ENGINE.offset(lift), ModBlocks.STEAM_ENGINE.get().defaultBlockState().setValue(FacingMachineBlock.FACING, Direction.EAST));
-        h.setBlock(SHAFT.offset(lift), ModBlocks.SHAFTS.get(KineticMaterial.BRONZE).get().defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.X));
+        h.setBlock(SHAFT.offset(lift), ModBlocks.GEARBOXES.get(KineticMaterial.BRONZE).get());
         h.setBlock(HOLE.below(), Blocks.DIRT);
         h.setBlock(HOLE.below(2), Blocks.STONE);
         h.setBlock(HOLE.below(3), Blocks.BEDROCK);
         build(h, DRILL, Direction.NORTH, ModBlocks.DRILL.get());
+        h.setBlock(DRILL.west().south(), ModBlocks.SHAFT_HATCH.get().defaultBlockState().setValue(ShaftHatchBlock.FACING, Direction.NORTH)); // behind the gearbox beside the controller
         return h.getBlockEntity(DRILL);
+    }
+
+    /** A controller belongs to the shafts at its hatch, whichever of them was there first, and to none that touch it. */
+    @GameTest(template = EMPTY)
+    public static void shaftHatchesLeadToTheirController(GameTestHelper h) {
+        BlockPos hatch = DRILL.west().south(), shaft = hatch.north();
+        BlockState out = ModBlocks.SHAFT_HATCH.get().defaultBlockState().setValue(ShaftHatchBlock.FACING, Direction.NORTH);
+        build(h, DRILL, Direction.NORTH, ModBlocks.DRILL.get());
+        BlockState drill = h.getBlockState(DRILL);
+        h.setBlock(shaft, ModBlocks.GEARBOXES.get(KineticMaterial.BRONZE).get());
+        h.assertTrue(!sameShafts(h, DRILL, shaft), "a shaft beside the controller isn't connected");
+        h.assertTrue(status(h, DRILL).equals("message.rttc.shaft_hatch.missing"), "should say what it needs, got " + status(h, DRILL));
+        h.setBlock(hatch, out);
+        h.assertTrue(sameShafts(h, DRILL, shaft), "but through the hatch it is");
+        h.setBlock(DRILL, Blocks.AIR);
+        h.assertTrue(KineticNetworks.at(h.getLevel(), h.absolutePos(shaft)).size() == 2, "nobody is behind the hatch");
+        h.setBlock(DRILL, drill);
+        h.assertTrue(sameShafts(h, DRILL, shaft), "the hatch finds a new controller");
+        h.setBlock(hatch, out.setValue(ShaftHatchBlock.FACING, Direction.UP));
+        h.assertTrue(!sameShafts(h, DRILL, shaft) && sameShafts(h, DRILL, hatch), "only its opening connects");
+        h.setBlock(hatch, ModBlocks.BRONZE_CASING.get());
+        h.assertTrue(!sameShafts(h, DRILL, shaft), "and none without it");
+        h.succeed();
+    }
+
+    private static boolean sameShafts(GameTestHelper h, BlockPos a, BlockPos b) {
+        return KineticNetworks.at(h.getLevel(), h.absolutePos(a)) == KineticNetworks.at(h.getLevel(), h.absolutePos(b));
     }
 
     /** Alone in its batch, or it would take the ores of other tests. */

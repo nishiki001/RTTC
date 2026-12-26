@@ -2,13 +2,16 @@ package io.github.nishiki001.rttc.content.windpower;
 
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.kinetic.Wind;
+import io.github.nishiki001.rttc.kinetic.KineticMaterial;
 import io.github.nishiki001.rttc.kinetic.KineticPart;
+import io.github.nishiki001.rttc.kinetic.ShaftHatchBlock;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -60,6 +63,11 @@ public final class WindTurbineTests {
             h.getLevel().setRainLevel(0);
             h.assertTrue(storm == 0 && Math.abs(rain - most * 1.3) <= 20, "should brake in a storm and make more in the rain, made " + storm + " and " + rain);
 
+            h.setBlock(at.east(), ModBlocks.SHAFT_HATCH.get().defaultBlockState().setValue(ShaftHatchBlock.FACING, Direction.EAST));
+            h.setBlock(at.east(2), ModBlocks.SHAFTS.get(KineticMaterial.STEEL).get().defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.X));
+        }).thenIdle(25).thenExecute(() -> {
+            h.assertTrue(turbine.isWhole() && h.getBlockState(at.east(2)).getValue(KineticPart.TURNING), "should turn the shaft at its hatch");
+            h.setBlock(at.east(2), Blocks.AIR);
             h.setBlock(at.south().above(5), Blocks.AIR);
         }).thenIdle(25).thenExecute(() -> {
             h.assertTrue(!h.getBlockState(at).getValue(KineticPart.TURNING) && !turbine.isWhole(), "should stand still with a hole in its mast");

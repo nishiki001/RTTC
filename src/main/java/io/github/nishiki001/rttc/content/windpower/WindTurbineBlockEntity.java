@@ -4,6 +4,7 @@ import io.github.nishiki001.rttc.content.kinetic.WindRotor;
 import io.github.nishiki001.rttc.content.kinetic.WindmillBlockEntity;
 import io.github.nishiki001.rttc.content.moon.Planet;
 import io.github.nishiki001.rttc.kinetic.LargeRotorBlockEntity;
+import io.github.nishiki001.rttc.kinetic.ShaftHatchOwner;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -75,7 +76,8 @@ public class WindTurbineBlockEntity extends LargeRotorBlockEntity {
     @Nullable
     @Override
     public Component problem() {
-        return this.state.problem() != null ? this.state.problem() : this.storm ? Component.translatable("message.rttc.wind_turbine.storm") : null;
+        return this.state.problem() != null ? this.state.problem() : this.storm ? Component.translatable("message.rttc.wind_turbine.storm")
+                : ((ShaftHatchOwner) getBlockState().getBlock()).missingHatch(this.level, this.worldPosition, getBlockState());
     }
 
     @Nullable

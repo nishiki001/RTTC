@@ -1,7 +1,46 @@
 {
   "variants": {
-    "": {
+    "wall=adobe_bricks": {
+      "model": "rttc:block/fluid_hatch_adobe_bricks"
+    },
+    "wall=bronze_casing": {
       "model": "rttc:block/fluid_hatch"
+    },
+    "wall=encased_adobe_bricks": {
+      "model": "rttc:block/fluid_hatch_encased_adobe_bricks"
+    },
+    "wall=encased_fire_bricks": {
+      "model": "rttc:block/fluid_hatch_encased_fire_bricks"
+    },
+    "wall=fire_bricks": {
+      "model": "rttc:block/fluid_hatch_fire_bricks"
+    },
+    "wall=kiln_bricks": {
+      "model": "rttc:block/fluid_hatch_kiln_bricks"
+    },
+    "wall=light_gray_concrete": {
+      "model": "rttc:block/fluid_hatch_light_gray_concrete"
+    },
+    "wall=machine_casing": {
+      "model": "rttc:block/fluid_hatch_machine_casing"
+    },
+    "wall=reactor_casing": {
+      "model": "rttc:block/fluid_hatch_reactor_casing"
+    },
+    "wall=steel_casing": {
+      "model": "rttc:block/fluid_hatch_steel_casing"
+    },
+    "wall=titanium_shell": {
+      "model": "rttc:block/fluid_hatch_titanium_shell"
+    },
+    "wall=treated_planks": {
+      "model": "rttc:block/fluid_hatch_treated_planks"
+    },
+    "wall=waxed_adobe_bricks": {
+      "model": "rttc:block/fluid_hatch_waxed_adobe_bricks"
+    },
+    "wall=white_concrete": {
+      "model": "rttc:block/fluid_hatch_white_concrete"
     }
   }
 }

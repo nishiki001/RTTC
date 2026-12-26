@@ -427,7 +427,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         withExistingParent("steel_rail", mcLoc("item/generated")).texture("layer0", modLoc("block/steel_rail"));
         withExistingParent("rock_drill", mcLoc("item/handheld")).texture("layer0", modLoc("item/rock_drill"));
         withExistingParent("hammer", mcLoc("item/handheld")).texture("layer0", modLoc("item/hammer"));
-        for (String block : new String[] {"adobe_bricks", "bloomery", "air_hatch", "crucible", "crucible_lining", "bronze_casing", "encased_adobe_bricks", "encased_fire_bricks", "fluid_hatch",
+        for (String block : new String[] {"adobe_bricks", "bloomery", "air_hatch", "crucible", "crucible_lining", "bronze_casing", "encased_adobe_bricks", "encased_fire_bricks", "fluid_hatch", "shaft_hatch",
                 "steam_bloomery", "steam_crucible", "tin_ore", "deepslate_tin_ore", "kiln_bricks", "fire_bricks", "coke_oven", "blast_furnace", "steel_block", "titanium_block", "treated_planks",
                 "treated_stairs", "treated_slab", "asphalt", "asphalt_slab", "whistle"}) {
             withExistingParent(block, modLoc("block/" + block));

@@ -256,6 +256,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.ENCASED_ADOBE_BRICKS.get());
         dropSelf(ModBlocks.ENCASED_FIRE_BRICKS.get());
         dropSelf(ModBlocks.FLUID_HATCH.get());
+        dropSelf(ModBlocks.SHAFT_HATCH.get());
         add(ModBlocks.STEAM_BLOOMERY.get(), this::createNameableBlockEntityTable);
         add(ModBlocks.STEAM_CRUCIBLE.get(), this::createNameableBlockEntityTable);
         dropSelf(ModBlocks.KILN_BRICKS.get());

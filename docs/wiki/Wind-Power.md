@@ -47,7 +47,9 @@ Some heights with everything else perfect:
 | Windmill | Machine Casing | Windmill |
 | Steel Plate | Steel Shaft | Steel Plate |
 
-**As much as eight windmills: up to 5000 Nm at 2 rad/s.** The mast is **12, 18 or 24 blocks** of white concrete on a foot of 8 machine casings, with one more casing on the top. The blades come by themselves when it is whole, 13 blocks across, right above the front block. The shaft comes out of the front block, too.
+**As much as eight windmills: up to 5000 Nm at 2 rad/s.** The mast is **12, 18 or 24 blocks** of white concrete on a foot of 8 machine casings, with one more casing on the top. The blades come by themselves when it is whole, 13 blocks across, right above the front block.
+
+**The shaft comes out of a [Shaft Hatch](Recipes.md#shafts-and-machines)**: put one in the place of any casing at the edge of its foot, at the back or a side. Its opening looks at you when you place it.
 
 An [alternator](Electricity.md#alternator) makes **7.5 kW** of that with copper coils, and 9.8 kW with the best ones. Wind is free, so a single one is weak for its size: build a row of them. Bronze shafts carry 8000 Nm, steel ones more.
 

@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.multiblock;
 
 import com.google.common.collect.Sets;
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.registry.ModBlocks;
 import java.util.ArrayList;
 import java.util.IdentityHashMap;
 import java.util.List;
@@ -172,6 +173,32 @@ public final class MultiblockTests {
             }
         }
         h.assertTrue(wrong.isEmpty() && none.isEmpty(), "differ: " + wrong + ", nothing behind any: " + none + " of " + found);
+        h.succeed();
+    }
+
+    /** A hatch looks like the wall that it is in, whichever was there first, and follows when that changes. */
+    @GameTest(template = "empty")
+    public static void hatchesLookLikeTheirWall(GameTestHelper h) {
+        BlockPos hatch = new BlockPos(3, 2, 3);
+        for (Block block : List.of(ModBlocks.ENERGY_HATCH.get(), ModBlocks.FLUID_HATCH.get(), ModBlocks.ITEM_HATCH.get())) {
+            h.setBlock(hatch, block);
+            HatchWall own = h.getBlockState(hatch).getValue(HatchWall.WALL);
+            for (HatchWall wall : HatchWall.values()) {
+                h.setBlock(hatch.east(), wall.block());
+                h.setBlock(hatch.west(), wall.block());
+                h.setBlock(hatch.above(), Blocks.STONE);
+                h.assertBlockProperty(hatch, HatchWall.WALL, wall);
+            }
+            h.setBlock(hatch.above(), ModBlocks.MACHINE_CASING.get()); // one against two
+            h.assertBlockProperty(hatch, HatchWall.WALL, HatchWall.WHITE_CONCRETE);
+            h.setBlock(hatch.west(), Blocks.AIR);
+            h.setBlock(hatch.east(), Blocks.AIR);
+            h.assertBlockProperty(hatch, HatchWall.WALL, HatchWall.MACHINE_CASING);
+            h.setBlock(hatch.above(), Blocks.AIR);
+            h.assertBlockProperty(hatch, HatchWall.WALL, HatchWall.MACHINE_CASING);
+            h.assertTrue(own != HatchWall.WHITE_CONCRETE, "metal by itself");
+            h.setBlock(hatch, Blocks.AIR);
+        }
         h.succeed();
     }
 }

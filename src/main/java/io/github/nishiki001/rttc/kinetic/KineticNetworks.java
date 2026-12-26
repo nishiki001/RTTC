@@ -10,6 +10,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.LevelChunk;
 
 /**
  * All networks of one level, kept with the level but not saved: the blocks are the truth. A network is found when somebody asks for
@@ -83,13 +84,23 @@ public final class KineticNetworks extends SettlingNetworks<KineticNetwork> {
         return Strain.CREAKS;
     }
 
-    /** Belts on a slope are connected diagonally. */
+    /** Belts on a slope are connected diagonally, and shaft hatches with their controller. */
     @Override
     protected void changedFar(BlockPos pos) {
+        BlockState state = loadedState(pos);
+        if (state != null && state.getBlock() instanceof KineticPart part) {
+            part.farParts(pos, state, this::loadedState).forEach(this::dropAt);
+        }
         for (Direction side : Direction.Plane.HORIZONTAL) {
             dropAt(pos.relative(side).above());
             dropAt(pos.relative(side).below());
         }
+    }
+
+    @Nullable
+    private BlockState loadedState(BlockPos pos) {
+        LevelChunk chunk = loadedChunk(this.level, pos);
+        return chunk == null ? null : chunk.getBlockState(pos);
     }
 
     /** For {@link KineticPart} blocks. */

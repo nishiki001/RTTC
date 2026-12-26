@@ -72,6 +72,7 @@
     "rttc:block_placer",
     "rttc:mechanical_hand",
     "rttc:fan",
+    "rttc:shaft_hatch",
     "rttc:conveyor_belt",
     "rttc:inclined_belt",
     "rttc:iron_pipe",

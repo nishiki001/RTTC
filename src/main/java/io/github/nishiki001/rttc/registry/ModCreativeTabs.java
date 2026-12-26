@@ -57,7 +57,7 @@ public final class ModCreativeTabs {
                         ModItems.SPEED_CARD, ModBlocks.GREENHOUSE_GLASS, ModBlocks.WOODWORKING_BENCH, ModBlocks.DRAFTING_TABLE, ModBlocks.TREE_TAP, ModBlocks.ENDER_CRATE,
                         ModItems.REMOTE);
                 case POWER -> List.of(ModBlocks.WATER_WHEEL, ModBlocks.HORSE_MILL, ModBlocks.WINDMILL, ModBlocks.ACTUATOR, ModBlocks.BOILER, ModBlocks.SMOKESTACK, ModBlocks.STEAM_HOOD,
-                        ModBlocks.LARGE_BOILER, ModBlocks.STEAM_ENGINE, ModBlocks.BEAM_ENGINE, ModBlocks.PUMP, ModBlocks.FLUID_HATCH, ModBlocks.ITEM_HATCH,
+                        ModBlocks.LARGE_BOILER, ModBlocks.STEAM_ENGINE, ModBlocks.BEAM_ENGINE, ModBlocks.PUMP, ModBlocks.SHAFT_HATCH, ModBlocks.FLUID_HATCH, ModBlocks.ITEM_HATCH,
                         ModBlocks.ENERGY_HATCH, ModBlocks.FLUID_VALVE, ModBlocks.FLUID_SPOUT, ModBlocks.FLOOD_GATE, ModBlocks.THERMOPILE, ModBlocks.RELAY,
                         ModBlocks.LIGHTNING_TOWER, ModBlocks.POWER_POLE, ModItems.POWER_LINE, ModItems.ALUMINIUM_LINE, ModBlocks.ACCUMULATOR, ModBlocks.BATTERY_BANK,
                         ModBlocks.SWITCH, ModBlocks.ELECTRICITY_METER, ModBlocks.TRANSFORMER, ModBlocks.LINE_TRANSFORMER, ModBlocks.WINDING,
@@ -144,6 +144,7 @@ public final class ModCreativeTabs {
         out.accept(ModItems.ENCASED_ADOBE_BRICKS.get());
         out.accept(ModItems.BRONZE_CASING.get());
         out.accept(ModItems.FLUID_HATCH.get());
+        out.accept(ModItems.SHAFT_HATCH.get());
         out.accept(ModItems.SIDING.get());
         out.accept(ModItems.FLOUR.get());
         ModItems.ITEM_PIPES.forEach(out::accept);

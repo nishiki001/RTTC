@@ -99,6 +99,7 @@ import io.github.nishiki001.rttc.kinetic.RotorBlock;
 import io.github.nishiki001.rttc.machine.HangingBlock;
 import io.github.nishiki001.rttc.machine.TwoHigh;
 import io.github.nishiki001.rttc.multiblock.FireboxBlock;
+import io.github.nishiki001.rttc.multiblock.HatchWall;
 import io.github.nishiki001.rttc.registry.Liquid;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModFluids;
@@ -219,7 +220,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(ModBlocks.BRONZE_CASING.get());
         simpleBlock(ModBlocks.ENCASED_ADOBE_BRICKS.get());
         simpleBlock(ModBlocks.ENCASED_FIRE_BRICKS.get());
-        simpleBlock(ModBlocks.FLUID_HATCH.get());
         simpleBlock(ModBlocks.KILN_BRICKS.get());
         simpleBlock(ModBlocks.FIRE_BRICKS.get());
         cokeOven();
@@ -2774,8 +2774,10 @@ public class ModBlockStateProvider extends BlockStateProvider {
         ModelFile off = models().orientable("cultivator", bricks, modLoc("block/cultivator_front"), bricks), on = models().orientable("cultivator_on", bricks, modLoc("block/cultivator_front_on"), bricks);
         horizontalBlock(ModBlocks.CULTIVATOR.get(), state -> state.getValue(CultivatorBlock.LIT) ? on : off);
         simpleBlock(ModBlocks.WAXED_ADOBE_BRICKS.get());
-        simpleBlock(ModBlocks.ENERGY_HATCH.get());
-        simpleBlock(ModBlocks.ITEM_HATCH.get());
+        for (DeferredBlock<? extends Block> hatch : List.of(ModBlocks.ENERGY_HATCH, ModBlocks.FLUID_HATCH, ModBlocks.ITEM_HATCH)) {
+            hatch(hatch);
+        }
+        shaftHatch();
         for (var block : List.of(ModBlocks.DIFFUSER, ModBlocks.HYGROMETER, ModBlocks.ACIDITY_SENSOR, ModBlocks.CULTIVATOR_MOTOR)) {
             String name = block.getId().getPath();
             simpleBlock(block.get(), models().cubeColumn(name, modLoc("block/" + name), bricks));
@@ -2837,6 +2839,34 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     /** For a model that faces north. */
+    /** The end of a shaft on one side, in whatever its wall is made of. */
+    private void shaftHatch() {
+        Map<HatchWall, ModelFile> models = new EnumMap<>(HatchWall.class);
+        for (HatchWall wall : HatchWall.values()) {
+            BlockModelBuilder model = models().withExistingParent(wall == HatchWall.BRONZE_CASING ? "shaft_hatch" : "shaft_hatch_" + wall.getSerializedName(), mcLoc("block/block")).renderType("cutout")
+                    .texture("wall", blockTexture(wall.block())).texture("opening", modLoc("block/shaft_hatch")).texture("particle", "#wall");
+            model.element().from(0, 0, 0).to(16, 16, 16).allFaces((face, builder) -> builder.texture("#wall").cullface(face)).end();
+            model.element().from(0, 0, 0).to(16, 16, 16).face(Direction.NORTH).texture("#opening").cullface(Direction.NORTH).end().end();
+            models.put(wall, model);
+        }
+        directional(ModBlocks.SHAFT_HATCH.get(), state -> models.get(state.getValue(HatchWall.WALL)), KineticPart.TURNING);
+    }
+
+    /** The opening of the hatch on whatever its wall is made of. */
+    private void hatch(DeferredBlock<? extends Block> hatch) {
+        String name = hatch.getId().getPath();
+        HatchWall own = hatch.get().defaultBlockState().getValue(HatchWall.WALL);
+        getVariantBuilder(hatch.get()).forAllStates(state -> {
+            HatchWall wall = state.getValue(HatchWall.WALL);
+            BlockModelBuilder model = models().withExistingParent(wall == own ? name : name + "_" + wall.getSerializedName(), mcLoc("block/block")).renderType("cutout")
+                    .texture("wall", blockTexture(wall.block())).texture("opening", modLoc("block/" + name)).texture("particle", "#wall");
+            for (String layer : new String[] {"#wall", "#opening"}) { // as grass blocks have it
+                model.element().from(0, 0, 0).to(16, 16, 16).allFaces((face, builder) -> builder.texture(layer).cullface(face)).end();
+            }
+            return ConfiguredModel.builder().modelFile(model).build();
+        });
+    }
+
     private void directional(Block block, ModelFile model) {
         directional(block, state -> model);
     }

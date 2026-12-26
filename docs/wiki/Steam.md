@@ -242,7 +242,7 @@ Nothing else takes water away for good. **Drain It Dry** on the pump's screen do
 Finds ores for you. It drills a hole down to bedrock and takes out **every ore up to 7 blocks to each side** of it, so a square of 15 x 15 blocks. The
 ground around the ores stays as it is. When it is done, take it down and build it somewhere else.
 
-You need **12 Bronze Casings, 12 Bronze Casing Walls, 1 Block of Iron and 1 Steam Drill block** ([recipes](Recipes.md#shafts-and-machines)). 6 Bronze Casings make 6 walls, like stone ones. `C` is Bronze Casing, `B` a Bronze
+You need **11 Bronze Casings, 1 Shaft Hatch, 12 Bronze Casing Walls, 1 Block of Iron and 1 Steam Drill block** ([recipes](Recipes.md#shafts-and-machines)). 6 Bronze Casings make 6 walls, like stone ones. `C` is Bronze Casing, `B` a Bronze
 Casing Wall, `I` the Block of Iron, `D` the Steam Drill block, which stands in front of the tower. `.` stays empty; a blank doesn't matter. From above:
 
 | Bottom | 2nd and 3rd layer | Top |
@@ -252,7 +252,7 @@ Casing Wall, `I` the Block of Iron, `D` the Steam Drill block, which stands in f
 | `C C C` | `B   B` | `B C B` |
 | `  D  ` | | |
 
-- It needs a shaft with **1000 Nm** from a steam engine at the side or top of the Steam Drill block.
+- It needs a shaft with **1000 Nm** from a steam engine. The shaft goes into a **Shaft Hatch**, which takes the place of any `C` in the bottom layer. Its opening looks at you when you place it.
 - What it digs comes out at the **front**: put a chest or a [pipe](Pipes.md) there. If there is no room, it waits.
 - It drills a block in 4 seconds and takes 3 seconds for each ore. Caves go faster.
 - Right-click it to see how deep it is and how many ores it has found.

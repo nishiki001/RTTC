@@ -285,6 +285,7 @@ import io.github.nishiki001.rttc.kinetic.ClutchBlock;
 import io.github.nishiki001.rttc.kinetic.GearboxBlock;
 import io.github.nishiki001.rttc.kinetic.KineticMaterial;
 import io.github.nishiki001.rttc.kinetic.ShaftBlock;
+import io.github.nishiki001.rttc.kinetic.ShaftHatchBlock;
 import io.github.nishiki001.rttc.multiblock.FluidHatchBlock;
 import io.github.nishiki001.rttc.multiblock.ItemHatchBlock;
 import java.util.EnumMap;
@@ -591,6 +592,7 @@ public final class ModBlocks {
     public static final DeferredBlock<CultivatorBlock> CULTIVATOR = ModRegistries.BLOCKS.register("cultivator", () -> new CultivatorBlock(electricMachine()));
     public static final DeferredBlock<Block> WAXED_ADOBE_BRICKS = waxed("waxed_adobe_bricks"), DIFFUSER = waxed("diffuser"),
             HYGROMETER = waxed("hygrometer"), ACIDITY_SENSOR = waxed("acidity_sensor"), CULTIVATOR_MOTOR = waxed("cultivator_motor");
+    public static final DeferredBlock<ShaftHatchBlock> SHAFT_HATCH = ModRegistries.BLOCKS.register("shaft_hatch", () -> new ShaftHatchBlock(steamMachine()));
     public static final DeferredBlock<ItemHatchBlock> ITEM_HATCH = ModRegistries.BLOCKS.register("item_hatch", () -> new ItemHatchBlock(steamMachine()));
 
     /** The walls of a Cultivator, with or without something in them. */

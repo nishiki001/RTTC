@@ -1,9 +1,10 @@
 package io.github.nishiki001.rttc.content.steam;
 
 import io.github.nishiki001.rttc.kinetic.GathererBlock;
-import io.github.nishiki001.rttc.multiblock.MultiblockController;
+import io.github.nishiki001.rttc.kinetic.ShaftHatchOwner;
 import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import io.github.nishiki001.rttc.registry.ModBlocks;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
@@ -14,24 +15,23 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
-/** Stands in front of a derrick, in which the drill goes down. What it digs comes out at the front. */
-public class DrillBlock extends GathererBlock implements MultiblockController {
+/** Stands in front of a derrick, in which the drill goes down. What it digs comes out at the front, and its shaft goes into a hatch at the foot of the derrick. */
+public class DrillBlock extends GathererBlock implements ShaftHatchOwner {
     public static final MultiblockPattern PATTERN = MultiblockPattern.builder()
-            .layer("BBB", "B.B", "BBB", " C ")
+            .layer("HHH", "H.H", "HHH", " C ")
             .layer("L L", " . ", "L L", "   ")
             .layer("L L", " . ", "L L", "   ")
             .layer("LBL", "BIB", "LBL", "   ")
-            .controller('C').block('B', ModBlocks.BRONZE_CASING).block('L', () -> ModBlocks.BRONZE_CASINGS.wall().get()).block('I', () -> Blocks.IRON_BLOCK).clear('.')
+            .controller('C').block('B', ModBlocks.BRONZE_CASING).wall('H', ModBlocks.BRONZE_CASING, List.of(ModBlocks.SHAFT_HATCH)).block('L', () -> ModBlocks.BRONZE_CASINGS.wall().get()).block('I', () -> Blocks.IRON_BLOCK).clear('.')
             .build();
 
     public DrillBlock(Properties properties) {
         super(properties);
     }
 
-    /** Also from above. */
     @Override
     public boolean connects(BlockState state, Direction side) {
-        return side != state.getValue(FACING);
+        return ShaftHatchOwner.super.connects(state, side);
     }
 
     /** The open middle of the derrick, over the hole. */

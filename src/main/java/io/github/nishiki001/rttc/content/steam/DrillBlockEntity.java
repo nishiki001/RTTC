@@ -5,6 +5,7 @@ import io.github.nishiki001.rttc.kinetic.GathererBlockEntity;
 import io.github.nishiki001.rttc.kinetic.KineticNetwork;
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
 import io.github.nishiki001.rttc.kinetic.KineticPart;
+import io.github.nishiki001.rttc.kinetic.ShaftHatchOwner;
 import io.github.nishiki001.rttc.kinetic.Spin;
 import io.github.nishiki001.rttc.machine.Panel;
 import io.github.nishiki001.rttc.machine.Panelled;
@@ -63,7 +64,7 @@ public class DrillBlockEntity extends GathererBlockEntity implements Panelled {
     public Component problem() {
         return this.tooSlow ? Component.translatable("message.rttc.kinetic.too_slow", SteamEngineBlockEntity.SPEED)
                 : this.done ? Component.translatable("message.rttc.drill.done", this.depth, this.found)
-                : super.problem();
+                : super.problem() != null ? super.problem() : ((ShaftHatchOwner) getBlockState().getBlock()).missingHatch(this.level, this.worldPosition, getBlockState());
     }
 
     @Nullable

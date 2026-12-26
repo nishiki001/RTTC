@@ -3,6 +3,7 @@ package io.github.nishiki001.rttc.client.multiblock;
 import com.mojang.blaze3d.platform.Lighting;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import io.github.nishiki001.rttc.multiblock.HatchWall;
 import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import java.util.HashMap;
 import java.util.Map;
@@ -52,6 +53,7 @@ public final class StructureView {
                 this.blocks.put(pos, part.block().get().defaultBlockState());
             }
         });
+        this.blocks.replaceAll((pos, there) -> there.hasProperty(HatchWall.WALL) ? HatchWall.fit(there, side -> this.blocks.get(pos.relative(side))) : there);
         BlockPos.MutableBlockPos min = new BlockPos.MutableBlockPos(), max = new BlockPos.MutableBlockPos();
         for (BlockPos pos : this.blocks.keySet()) {
             min.set(Math.min(min.getX(), pos.getX()), Math.min(min.getY(), pos.getY()), Math.min(min.getZ(), pos.getZ()));

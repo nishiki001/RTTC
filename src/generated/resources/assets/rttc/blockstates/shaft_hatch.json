@@ -1,0 +1,326 @@
+{
+  "variants": {
+    "facing=down,wall=adobe_bricks": {
+      "model": "rttc:block/shaft_hatch_adobe_bricks",
+      "x": 90
+    },
+    "facing=down,wall=bronze_casing": {
+      "model": "rttc:block/shaft_hatch",
+      "x": 90
+    },
+    "facing=down,wall=encased_adobe_bricks": {
+      "model": "rttc:block/shaft_hatch_encased_adobe_bricks",
+      "x": 90
+    },
+    "facing=down,wall=encased_fire_bricks": {
+      "model": "rttc:block/shaft_hatch_encased_fire_bricks",
+      "x": 90
+    },
+    "facing=down,wall=fire_bricks": {
+      "model": "rttc:block/shaft_hatch_fire_bricks",
+      "x": 90
+    },
+    "facing=down,wall=kiln_bricks": {
+      "model": "rttc:block/shaft_hatch_kiln_bricks",
+      "x": 90
+    },
+    "facing=down,wall=light_gray_concrete": {
+      "model": "rttc:block/shaft_hatch_light_gray_concrete",
+      "x": 90
+    },
+    "facing=down,wall=machine_casing": {
+      "model": "rttc:block/shaft_hatch_machine_casing",
+      "x": 90
+    },
+    "facing=down,wall=reactor_casing": {
+      "model": "rttc:block/shaft_hatch_reactor_casing",
+      "x": 90
+    },
+    "facing=down,wall=steel_casing": {
+      "model": "rttc:block/shaft_hatch_steel_casing",
+      "x": 90
+    },
+    "facing=down,wall=titanium_shell": {
+      "model": "rttc:block/shaft_hatch_titanium_shell",
+      "x": 90
+    },
+    "facing=down,wall=treated_planks": {
+      "model": "rttc:block/shaft_hatch_treated_planks",
+      "x": 90
+    },
+    "facing=down,wall=waxed_adobe_bricks": {
+      "model": "rttc:block/shaft_hatch_waxed_adobe_bricks",
+      "x": 90
+    },
+    "facing=down,wall=white_concrete": {
+      "model": "rttc:block/shaft_hatch_white_concrete",
+      "x": 90
+    },
+    "facing=east,wall=adobe_bricks": {
+      "model": "rttc:block/shaft_hatch_adobe_bricks",
+      "y": 90
+    },
+    "facing=east,wall=bronze_casing": {
+      "model": "rttc:block/shaft_hatch",
+      "y": 90
+    },
+    "facing=east,wall=encased_adobe_bricks": {
+      "model": "rttc:block/shaft_hatch_encased_adobe_bricks",
+      "y": 90
+    },
+    "facing=east,wall=encased_fire_bricks": {
+      "model": "rttc:block/shaft_hatch_encased_fire_bricks",
+      "y": 90
+    },
+    "facing=east,wall=fire_bricks": {
+      "model": "rttc:block/shaft_hatch_fire_bricks",
+      "y": 90
+    },
+    "facing=east,wall=kiln_bricks": {
+      "model": "rttc:block/shaft_hatch_kiln_bricks",
+      "y": 90
+    },
+    "facing=east,wall=light_gray_concrete": {
+      "model": "rttc:block/shaft_hatch_light_gray_concrete",
+      "y": 90
+    },
+    "facing=east,wall=machine_casing": {
+      "model": "rttc:block/shaft_hatch_machine_casing",
+      "y": 90
+    },
+    "facing=east,wall=reactor_casing": {
+      "model": "rttc:block/shaft_hatch_reactor_casing",
+      "y": 90
+    },
+    "facing=east,wall=steel_casing": {
+      "model": "rttc:block/shaft_hatch_steel_casing",
+      "y": 90
+    },
+    "facing=east,wall=titanium_shell": {
+      "model": "rttc:block/shaft_hatch_titanium_shell",
+      "y": 90
+    },
+    "facing=east,wall=treated_planks": {
+      "model": "rttc:block/shaft_hatch_treated_planks",
+      "y": 90
+    },
+    "facing=east,wall=waxed_adobe_bricks": {
+      "model": "rttc:block/shaft_hatch_waxed_adobe_bricks",
+      "y": 90
+    },
+    "facing=east,wall=white_concrete": {
+      "model": "rttc:block/shaft_hatch_white_concrete",
+      "y": 90
+    },
+    "facing=north,wall=adobe_bricks": {
+      "model": "rttc:block/shaft_hatch_adobe_bricks"
+    },
+    "facing=north,wall=bronze_casing": {
+      "model": "rttc:block/shaft_hatch"
+    },
+    "facing=north,wall=encased_adobe_bricks": {
+      "model": "rttc:block/shaft_hatch_encased_adobe_bricks"
+    },
+    "facing=north,wall=encased_fire_bricks": {
+      "model": "rttc:block/shaft_hatch_encased_fire_bricks"
+    },
+    "facing=north,wall=fire_bricks": {
+      "model": "rttc:block/shaft_hatch_fire_bricks"
+    },
+    "facing=north,wall=kiln_bricks": {
+      "model": "rttc:block/shaft_hatch_kiln_bricks"
+    },
+    "facing=north,wall=light_gray_concrete": {
+      "model": "rttc:block/shaft_hatch_light_gray_concrete"
+    },
+    "facing=north,wall=machine_casing": {
+      "model": "rttc:block/shaft_hatch_machine_casing"
+    },
+    "facing=north,wall=reactor_casing": {
+      "model": "rttc:block/shaft_hatch_reactor_casing"
+    },
+    "facing=north,wall=steel_casing": {
+      "model": "rttc:block/shaft_hatch_steel_casing"
+    },
+    "facing=north,wall=titanium_shell": {
+      "model": "rttc:block/shaft_hatch_titanium_shell"
+    },
+    "facing=north,wall=treated_planks": {
+      "model": "rttc:block/shaft_hatch_treated_planks"
+    },
+    "facing=north,wall=waxed_adobe_bricks": {
+      "model": "rttc:block/shaft_hatch_waxed_adobe_bricks"
+    },
+    "facing=north,wall=white_concrete": {
+      "model": "rttc:block/shaft_hatch_white_concrete"
+    },
+    "facing=south,wall=adobe_bricks": {
+      "model": "rttc:block/shaft_hatch_adobe_bricks",
+      "y": 180
+    },
+    "facing=south,wall=bronze_casing": {
+      "model": "rttc:block/shaft_hatch",
+      "y": 180
+    },
+    "facing=south,wall=encased_adobe_bricks": {
+      "model": "rttc:block/shaft_hatch_encased_adobe_bricks",
+      "y": 180
+    },
+    "facing=south,wall=encased_fire_bricks": {
+      "model": "rttc:block/shaft_hatch_encased_fire_bricks",
+      "y": 180
+    },
+    "facing=south,wall=fire_bricks": {
+      "model": "rttc:block/shaft_hatch_fire_bricks",
+      "y": 180
+    },
+    "facing=south,wall=kiln_bricks": {
+      "model": "rttc:block/shaft_hatch_kiln_bricks",
+      "y": 180
+    },
+    "facing=south,wall=light_gray_concrete": {
+      "model": "rttc:block/shaft_hatch_light_gray_concrete",
+      "y": 180
+    },
+    "facing=south,wall=machine_casing": {
+      "model": "rttc:block/shaft_hatch_machine_casing",
+      "y": 180
+    },
+    "facing=south,wall=reactor_casing": {
+      "model": "rttc:block/shaft_hatch_reactor_casing",
+      "y": 180
+    },
+    "facing=south,wall=steel_casing": {
+      "model": "rttc:block/shaft_hatch_steel_casing",
+      "y": 180
+    },
+    "facing=south,wall=titanium_shell": {
+      "model": "rttc:block/shaft_hatch_titanium_shell",
+      "y": 180
+    },
+    "facing=south,wall=treated_planks": {
+      "model": "rttc:block/shaft_hatch_treated_planks",
+      "y": 180
+    },
+    "facing=south,wall=waxed_adobe_bricks": {
+      "model": "rttc:block/shaft_hatch_waxed_adobe_bricks",
+      "y": 180
+    },
+    "facing=south,wall=white_concrete": {
+      "model": "rttc:block/shaft_hatch_white_concrete",
+      "y": 180
+    },
+    "facing=up,wall=adobe_bricks": {
+      "model": "rttc:block/shaft_hatch_adobe_bricks",
+      "x": 270
+    },
+    "facing=up,wall=bronze_casing": {
+      "model": "rttc:block/shaft_hatch",
+      "x": 270
+    },
+    "facing=up,wall=encased_adobe_bricks": {
+      "model": "rttc:block/shaft_hatch_encased_adobe_bricks",
+      "x": 270
+    },
+    "facing=up,wall=encased_fire_bricks": {
+      "model": "rttc:block/shaft_hatch_encased_fire_bricks",
+      "x": 270
+    },
+    "facing=up,wall=fire_bricks": {
+      "model": "rttc:block/shaft_hatch_fire_bricks",
+      "x": 270
+    },
+    "facing=up,wall=kiln_bricks": {
+      "model": "rttc:block/shaft_hatch_kiln_bricks",
+      "x": 270
+    },
+    "facing=up,wall=light_gray_concrete": {
+      "model": "rttc:block/shaft_hatch_light_gray_concrete",
+      "x": 270
+    },
+    "facing=up,wall=machine_casing": {
+      "model": "rttc:block/shaft_hatch_machine_casing",
+      "x": 270
+    },
+    "facing=up,wall=reactor_casing": {
+      "model": "rttc:block/shaft_hatch_reactor_casing",
+      "x": 270
+    },
+    "facing=up,wall=steel_casing": {
+      "model": "rttc:block/shaft_hatch_steel_casing",
+      "x": 270
+    },
+    "facing=up,wall=titanium_shell": {
+      "model": "rttc:block/shaft_hatch_titanium_shell",
+      "x": 270
+    },
+    "facing=up,wall=treated_planks": {
+      "model": "rttc:block/shaft_hatch_treated_planks",
+      "x": 270
+    },
+    "facing=up,wall=waxed_adobe_bricks": {
+      "model": "rttc:block/shaft_hatch_waxed_adobe_bricks",
+      "x": 270
+    },
+    "facing=up,wall=white_concrete": {
+      "model": "rttc:block/shaft_hatch_white_concrete",
+      "x": 270
+    },
+    "facing=west,wall=adobe_bricks": {
+      "model": "rttc:block/shaft_hatch_adobe_bricks",
+      "y": 270
+    },
+    "facing=west,wall=bronze_casing": {
+      "model": "rttc:block/shaft_hatch",
+      "y": 270
+    },
+    "facing=west,wall=encased_adobe_bricks": {
+      "model": "rttc:block/shaft_hatch_encased_adobe_bricks",
+      "y": 270
+    },
+    "facing=west,wall=encased_fire_bricks": {
+      "model": "rttc:block/shaft_hatch_encased_fire_bricks",
+      "y": 270
+    },
+    "facing=west,wall=fire_bricks": {
+      "model": "rttc:block/shaft_hatch_fire_bricks",
+      "y": 270
+    },
+    "facing=west,wall=kiln_bricks": {
+      "model": "rttc:block/shaft_hatch_kiln_bricks",
+      "y": 270
+    },
+    "facing=west,wall=light_gray_concrete": {
+      "model": "rttc:block/shaft_hatch_light_gray_concrete",
+      "y": 270
+    },
+    "facing=west,wall=machine_casing": {
+      "model": "rttc:block/shaft_hatch_machine_casing",
+      "y": 270
+    },
+    "facing=west,wall=reactor_casing": {
+      "model": "rttc:block/shaft_hatch_reactor_casing",
+      "y": 270
+    },
+    "facing=west,wall=steel_casing": {
+      "model": "rttc:block/shaft_hatch_steel_casing",
+      "y": 270
+    },
+    "facing=west,wall=titanium_shell": {
+      "model": "rttc:block/shaft_hatch_titanium_shell",
+      "y": 270
+    },
+    "facing=west,wall=treated_planks": {
+      "model": "rttc:block/shaft_hatch_treated_planks",
+      "y": 270
+    },
+    "facing=west,wall=waxed_adobe_bricks": {
+      "model": "rttc:block/shaft_hatch_waxed_adobe_bricks",
+      "y": 270
+    },
+    "facing=west,wall=white_concrete": {
+      "model": "rttc:block/shaft_hatch_white_concrete",
+      "y": 270
+    }
+  }
+}

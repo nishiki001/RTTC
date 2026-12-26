@@ -177,6 +177,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> BRONZE_CASING = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BRONZE_CASING);
     public static final DeferredItem<BlockItem> ENCASED_FIRE_BRICKS = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ENCASED_FIRE_BRICKS);
     public static final DeferredItem<BlockItem> ENCASED_ADOBE_BRICKS = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ENCASED_ADOBE_BRICKS);
+    public static final DeferredItem<BlockItem> SHAFT_HATCH = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SHAFT_HATCH);
     public static final DeferredItem<BlockItem> FLUID_HATCH = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.FLUID_HATCH);
     public static final DeferredItem<BlockItem> STEAM_BLOOMERY = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STEAM_BLOOMERY);
     public static final DeferredItem<BlockItem> STEAM_CRUCIBLE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STEAM_CRUCIBLE);

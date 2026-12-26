@@ -243,6 +243,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 .save(output);
         encased(output, ModItems.ADOBE_BRICKS, ModTags.BRONZE_PLATES, ModItems.ENCASED_ADOBE_BRICKS);
         encased(output, ModItems.FIRE_BRICKS, ModTags.STEEL_PLATES, ModItems.ENCASED_FIRE_BRICKS);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.SHAFT_HATCH).requires(ModItems.BRONZE_CASING).requires(ModBlocks.SHAFTS.get(KineticMaterial.IRON))
+                .unlockedBy("has_casing", has(ModItems.BRONZE_CASING)).save(output);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.FLUID_HATCH)
                 .requires(ModItems.BRONZE_CASING).requires(ModItems.FLUID_PIPE)
                 .unlockedBy("has_casing", has(ModItems.BRONZE_CASING))

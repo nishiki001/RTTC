@@ -102,6 +102,9 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.encased_adobe_bricks", "Bronze-Encased Adobe Bricks");
         add("block.rttc.encased_fire_bricks", "Steel-Encased Fire Bricks");
         add("block.rttc.fluid_hatch", "Fluid Hatch");
+        add("block.rttc.shaft_hatch", "Shaft Hatch");
+        add("message.rttc.shaft_hatch.missing", "Put a Shaft Hatch in the place of a casing at its foot, for the shaft");
+        add("jei.rttc.shaft_hatch", "Where a shaft goes into a large machine or comes out of it: the Steam Drill and the Wind Turbine. Put it in the place of any casing in the edge of their foot. The shaft connects to the side with the opening.");
         add("block.rttc.steam_bloomery", "Steam Bloomery");
         add("block.rttc.kiln_bricks", "Kiln Bricks");
         add("item.rttc.brick_dust", "Brick Dust");
@@ -394,7 +397,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.water_turbine", "Water Turbine");
         add("block.rttc.wind_turbine", "Wind Turbine");
         add("message.rttc.wind_turbine.storm", "Its brakes are on until the storm is over");
-        add("jei.rttc.wind_turbine", "Up to 5000 Nm at 2 rad/s, and a third more in the rain. In a thunderstorm it stands still. The mast can be 12, 18 or 24 blocks high, and the same wind blows for it as for a windmill: best at a height of 137, with free air around it and far away from others. A steel shaft leads from its front to an Alternator.");
+        add("jei.rttc.wind_turbine", "Up to 5000 Nm at 2 rad/s, and a third more in the rain. In a thunderstorm it stands still. The mast can be 12, 18 or 24 blocks high, and the same wind blows for it as for a windmill: best at a height of 137, with free air around it and far away from others. A steel shaft leads from the Shaft Hatch in its foot to an Alternator.");
         add("message.rttc.water_turbine.no_water", "There is no water behind the grates, or it works for another turbine");
         add("gui.rttc.water_turbine.lake", "Water that works for it: %s of %s blocks. A larger or deeper lake makes it stronger. Only what is above the foot of the wheel counts, and only for one turbine");
         add("gui.rttc.water_turbine.height", "Height of the lake: on average %s of %s blocks above the foot of the wheel. Raise the dam and fill it up to make it stronger");
@@ -2216,7 +2219,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.golden_pipe", "Carries items 5 blocks a second.");
         add("jei.rttc.diamond_pipe", "Sorts. Right-click it: what you put in the row of a colour goes to the side of that colour and nowhere else. Everything else goes to the sides whose rows are empty.");
         add("jei.rttc.mechanical_actuator", "Drives the extractor pipe at its mouth. Without one it takes items and fluids out of what its mouth touches and pushes them out at the other end. Needs a shaft. Sneak and right-click with an empty hand to choose the force: twice the power moves twice as much. A redstone signal stops it.");
-        add("jei.rttc.drill", "Drills a hole down to bedrock and takes out every ore up to 7 blocks to each side of it. The ground stays as it is. Needs a shaft with 1000 Nm from a steam engine and, at its front, a chest or pipe for the ores.");
+        add("jei.rttc.drill", "Drills a hole down to bedrock and takes out every ore up to 7 blocks to each side of it. The ground stays as it is. Needs a shaft with 1000 Nm from a steam engine at a Shaft Hatch in the foot of the derrick and, at its front, a chest or pipe for the ores.");
         add("jei.rttc.trip_hammer", "Hammers 3 ingots into 2 plates. Ingots go into the anvil, plates stay inside until a hopper or an extractor pipe takes them. Needs a shaft with 800 Nm from a steam engine at the back of the anvil.");
         add("jei.rttc.fluid_pipe", "Carries water, steam and other fluids to everything it touches, in equal shares. Pumps push into it, and boilers from below. The weakest pipe of a line decides how much it carries: stone 20 mB a tick, bronze 50, gold 200, titanium 1000. Stone and bronze don't connect to each other.");
         add("block.rttc.drill", "Steam Drill");
