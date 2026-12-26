@@ -44,7 +44,9 @@ public class CableCar extends Carrier {
     private BlockPos station = BlockPos.ZERO, from = BlockPos.ZERO, to = BlockPos.ZERO;
     private double way = DOCK, speed;
     private int wait = WAIT;
-    private boolean away, stuck, over;
+    private boolean away, over;
+    /** Something is in its way. */
+    boolean stuck;
     /** Where the riders stood before. */
     private final Map<UUID, Vec3> before = new HashMap<>();
 

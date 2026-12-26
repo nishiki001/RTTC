@@ -63,7 +63,7 @@ To add a level later, take the beam off the top and go on building there.
 
 ![Refinery](images/structures/refinery.png)
 
-Turns **kerosene into rocket fuel**, a bucket into a bucket, 50 mB a second. **[Ethanol](Biofuel.md#fermenter)** does as well, two buckets for one, so that a field can bring you to the Moon. A [rocket to the Moon](Moon.md) takes 16 buckets, or 32 for [the large one](Moon.md#the-large-rocket). You need **13 Machine Casings, 8 Hardened Glass, 3 Fluid Hatches and 1 Refinery block** ([recipes](Recipes.md#oil)).
+Turns **kerosene into rocket fuel**, a bucket into a bucket, 50 mB a second. **[Ethanol](Biofuel.md#fermenter)** does as well, two buckets for one, so that a field can bring you to the Moon. A [rocket to the Moon](Moon.md) takes 16 buckets, or 32 for [the large one](Moon.md#the-large-rocket). You need **12 Machine Casings, 8 Hardened Glass, 3 Fluid Hatches and 1 Refinery block** ([recipes](Recipes.md#oil)).
 `M` is Machine Casing, `G` Hardened Glass, `H` a Fluid Hatch, `R` the Refinery block, in the middle of the front. From above:
 
 | Bottom | 2nd and 3rd layer | Top |
@@ -71,8 +71,9 @@ Turns **kerosene into rocket fuel**, a bucket into a bucket, 50 mB a second. **[
 | `M H M` | `G M G` | `M M M` |
 | `H R H` | `G M G` | `M M M` |
 
-- **Kerosene or ethanol** goes in at the back, and **rocket fuel** comes out on both sides.
+- **Kerosene or ethanol** goes in at the sides, either at either, and **rocket fuel** comes out at the back.
 - It needs **4 kW with 100 V**. The cable goes to the Refinery block.
+- With the **button on its screen** it makes [biodiesel](Biofuel.md#biodiesel) out of plant oil and a little ethanol instead. That empties the tanks of whatever the other fuel needed.
 
 ## Diesel Engine
 
@@ -96,5 +97,5 @@ Turns **kerosene into rocket fuel**, a bucket into a bucket, 50 mB a second. **[
 
 - **Diesel Locomotive**: half as fast again as the steam locomotive, and it needs no water. See [Trains](Trains.md#diesel-locomotive).
 - **Asphalt**: 8 Gravel around a Tar Bucket make 8. You walk about **40 % faster** on it, also on its slabs. A [road car](Roads.md) is even faster.
-- **Petroleum Gas** heats a [large boiler](Steam.md#large-boilers) instead of coal. One tower makes just enough for a Large Bronze Boiler.
+- **Petroleum Gas** heats a [large boiler](Steam.md#large-boilers) instead of coal. One tower makes just enough for a large boiler of bronze.
 - Buckets also burn in furnaces: diesel and kerosene for 64 items, tar for 24.

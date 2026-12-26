@@ -4,8 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.oil.DieselEngineBlockEntity;
 import io.github.nishiki001.rttc.content.oil.DistillationTowerBlockEntity;
-import io.github.nishiki001.rttc.content.oil.RefiningBlockEntity;
-import java.util.function.Function;
+import io.github.nishiki001.rttc.content.oil.RefineryBlockEntity;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
@@ -23,24 +22,17 @@ final class OilRenderers {
     private OilRenderers() {}
 
     /** One liquid on the left, another one on the right. */
-    static final class Refinery<T extends RefiningBlockEntity> extends MovingPartRenderer<T> {
+    static final class Refinery extends MovingPartRenderer<RefineryBlockEntity> {
         private static final int WINDOWS = 2;
 
-        private final Function<T, FluidTank> left, right;
-
-        Refinery(Function<T, FluidTank> left, Function<T, FluidTank> right) {
-            this.left = left;
-            this.right = right;
-        }
-
         @Override
-        public void render(T refinery, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
+        public void render(RefineryBlockEntity refinery, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
             Direction facing = facing(refinery.getBlockState());
-            column(refinery, this.left.apply(refinery), facing.getClockWise(), pose, buffers);
-            column(refinery, this.right.apply(refinery), facing.getCounterClockWise(), pose, buffers);
+            column(refinery, refinery.raw.isEmpty() ? refinery.ethanol : refinery.raw, facing.getClockWise(), pose, buffers);
+            column(refinery, refinery.fuel, facing.getCounterClockWise(), pose, buffers);
         }
 
-        private void column(T refinery, FluidTank tank, Direction side, PoseStack pose, MultiBufferSource buffers) {
+        private void column(RefineryBlockEntity refinery, FluidTank tank, Direction side, PoseStack pose, MultiBufferSource buffers) {
             float level = WINDOWS * tank.getFluidAmount() / (float) tank.getCapacity();
             Direction back = facing(refinery.getBlockState()).getOpposite();
             for (int y = 0; y < level; y++) {
@@ -56,7 +48,7 @@ final class OilRenderers {
         }
 
         @Override
-        public AABB getRenderBoundingBox(T refinery) {
+        public AABB getRenderBoundingBox(RefineryBlockEntity refinery) {
             return new AABB(refinery.getBlockPos()).inflate(2, 0, 2).expandTowards(0, 3, 0);
         }
     }

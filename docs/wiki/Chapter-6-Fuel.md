@@ -27,12 +27,12 @@ Take whichever is closer to your home. You can always build the other one later,
 
 ## 1b. The field
 
-![Rapeseed, a fermenter and a bio refinery](images/biofuel.png)
+![Rapeseed, a fermenter and a refinery](images/biofuel.png)
 
 1. Sow **[rapeseed](Biofuel.md#rapeseed)**, from tall grass, and any other crop. A [Cultivator](Farming.md#cultivator) does the work, and a [greenhouse](Farming.md#greenhouse) makes it three times as fast.
 2. A **[Seed Press](Biofuel.md#seed-press)** makes plant oil out of the seeds.
 3. A **[Fermenter](Biofuel.md#fermenter)** makes ethanol out of everything else, and water.
-4. A **[Bio Refinery](Biofuel.md#bio-refinery)** makes biodiesel out of both.
+4. A **[Refinery](Biofuel.md#biodiesel)** makes biodiesel out of both, once you press the button on its screen.
 
 For a rocket you only need the fermenter: one makes 32 buckets of ethanol in 11 minutes.
 

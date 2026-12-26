@@ -253,11 +253,6 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern(" B ").pattern("B B").pattern("BCB").define('B', ModTags.BRONZE_PLATES).define('C', ModBlocks.BRONZE_CASING).unlockedBy("has_plate", has(ModTags.BRONZE_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModBlocks.SMOKESTACK, 4)
                 .pattern("B B").pattern("BPB").pattern("B B").define('B', Items.BRICK).define('P', ModTags.BRONZE_PLATES).unlockedBy("has_plate", has(ModTags.BRONZE_PLATES)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.STEEL_BOILER)
-                .pattern(" C ").pattern("CBC").pattern(" C ")
-                .define('C', ModItems.STEEL_CASING).define('B', ModBlocks.BOILER)
-                .unlockedBy("has_casing", has(ModItems.STEEL_CASING))
-                .save(output);
         steamHearth(output, ModItems.STEAM_BLOOMERY, ModItems.BLOOMERY);
         steamHearth(output, ModItems.STEAM_CRUCIBLE, ModItems.CRUCIBLE);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.PUMP.get())
@@ -564,7 +559,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_uranium", has(ModTags.RAW_URANIUM)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.REFINERY)
                 .pattern("SCS").pattern("GMG").pattern("SCS").define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT).define('G', ModBlocks.TANKS.get(TankMaterial.GLASS))
-                .define('M', ModItems.MACHINE_CASING).unlockedBy("has_kerosene", has(ModFluids.KEROSENE.bucket)).save(output);
+                .define('M', ModItems.MACHINE_CASING).unlockedBy("has_kerosene", has(ModFluids.KEROSENE.bucket)).unlockedBy("has_plant_oil", has(ModFluids.PLANT_OIL.bucket)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.DISTILLATION_TOWER)
                 .pattern("SCS").pattern("KMK").pattern("SPS").define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT).define('K', ModBlocks.TANKS.get(TankMaterial.COPPER))
                 .define('M', ModItems.MACHINE_CASING).define('P', ModItems.COPPER_COIL).unlockedBy("has_oil", has(ModFluids.OIL.bucket)).save(output);
@@ -1317,8 +1312,6 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('M', ModBlocks.MACHINE_CASING).define('T', ModBlocks.TANKS.get(TankMaterial.GLASS)).unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.FERMENTER).pattern("PCP").pattern("BMB").pattern("PCP").define('P', ModItems.TREATED_PLANKS).define('C', ModItems.CIRCUIT)
                 .define('B', Items.BARREL).define('M', ModBlocks.MACHINE_CASING).unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.BIO_REFINERY).pattern("SCS").pattern("OME").pattern("SCS").define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT)
-                .define('O', ModFluids.PLANT_OIL.bucket).define('E', ModFluids.ETHANOL.bucket).define('M', ModBlocks.MACHINE_CASING).unlockedBy("has_plant_oil", has(ModFluids.PLANT_OIL.bucket)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.COMBUSTION_GENERATOR).pattern("SPS").pattern("OMO").pattern("STS").define('S', ModTags.STEEL_PLATES).define('P', Items.PISTON).define('O', ModItems.COPPER_COIL)
                 .define('M', ModBlocks.MACHINE_CASING).define('T', ModBlocks.TANKS.get(TankMaterial.COPPER)).unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.TERRAFORMER).pattern("SNS").pattern("PMK").pattern("SCS").define('S', ModTags.STEEL_PLATES).define('N', Items.SNOW_BLOCK).define('P', ItemTags.SAPLINGS)

@@ -41,13 +41,11 @@ Put it on the vent. It gives **200 mB of steam a second, as much as a Boiler, wi
 
 ## Large Boilers
 
-![Large Bronze Boiler](images/structures/large_boiler.png)
+![Large Boiler](images/structures/large_boiler.png)
 
-![Large Steel Boiler](images/structures/steel_boiler.png)
+A tall kettle on a firebox, **3 wide, 3 deep and 4 high**. **What you build it of decides how strong it is.** So you can start with bronze and change the walls and the firebox for steel later; the block in front stays.
 
-A tall kettle on a firebox, in two sizes of power. Both are **3 wide, 3 deep and 4 high**.
-
-| | Large Bronze Boiler | Large Steel Boiler |
+| | Bronze | Steel |
 |---|---|---|
 | Steam for | **8** users, like 4 small boilers | **16** users, like 8 small boilers |
 | Burns the coal of | 3 small boilers | 5 small boilers |

@@ -5,6 +5,7 @@ import io.github.nishiki001.rttc.content.electric.ElectricTests;
 import io.github.nishiki001.rttc.content.oil.DieselTank;
 import io.github.nishiki001.rttc.content.oil.FluidGeneratorBlockEntity;
 import io.github.nishiki001.rttc.registry.Liquid;
+import io.github.nishiki001.rttc.content.oil.RefineryBlockEntity;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModItems;
@@ -99,9 +100,12 @@ public final class BiofuelTests {
 
     /** Four parts oil and one part ethanol, through either side. */
     @GameTest(template = "empty", timeoutTicks = 200)
-    public static void bioRefineryMakesBiodiesel(GameTestHelper h) {
-        ElectricTests.build(h, AT, ModBlocks.BIO_REFINERY.get());
-        BioRefineryBlockEntity refinery = h.getBlockEntity(AT);
+    public static void refineryMakesBiodiesel(GameTestHelper h) {
+        ElectricTests.build(h, AT, ModBlocks.REFINERY.get());
+        RefineryBlockEntity refinery = h.getBlockEntity(AT);
+        refinery.raw.setFluid(new FluidStack(ModFluids.KEROSENE.source, 40));
+        refinery.change();
+        h.assertTrue(refinery.raw.isEmpty(), "no kerosene in the way");
         refinery.energy.set(refinery.energy.capacity());
         IFluidHandler left = tank(h, AT.west()), right = tank(h, AT.east()), back = tank(h, AT.south());
         h.assertTrue(left.fill(new FluidStack(ModFluids.PLANT_OIL.source, 100), DO) == 100 && right.fill(new FluidStack(ModFluids.PLANT_OIL.source, 20), DO) == 20, "oil on both sides");
@@ -111,7 +115,7 @@ public final class BiofuelTests {
         h.runAfterDelay(100, () -> {
             FluidStack made = back.drain(1000, DO);
             h.assertTrue(made.is(ModFluids.BIODIESEL.source) && made.getAmount() == 150, "120 mB of oil are enough for 150 mB, got " + made);
-            h.assertTrue(refinery.oil.isEmpty() && refinery.ethanol.getFluidAmount() == 70, "with 30 mB of ethanol");
+            h.assertTrue(refinery.raw.isEmpty() && refinery.ethanol.getFluidAmount() == 70, "with 30 mB of ethanol");
             h.succeed();
         });
     }

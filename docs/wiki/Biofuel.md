@@ -6,7 +6,7 @@ Diesel from your own fields. A field, some water and a little power run engines,
 
 1. A **[Seed Press](#seed-press)** makes plant oil out of seeds, best out of **[rapeseed](#rapeseed)**.
 2. A **[Fermenter](#fermenter)** makes ethanol out of any crops and water.
-3. A **[Bio Refinery](#bio-refinery)** makes biodiesel out of both.
+3. A **[Refinery](#biodiesel)** makes biodiesel out of both.
 
 A small **[Combustion Generator](#combustion-generator)** burns all of them, so you can begin with only a seed press.
 
@@ -57,26 +57,18 @@ You need **22 Treated Planks, 8 Hardened Glass, 2 Fluid Hatches, 1 Item Hatch an
 - Ethanol also makes **rocket fuel**, in a [Refinery](Oil.md#refinery): two buckets for one.
 - Every 2 buckets of ethanol leave a **[Fertilizer](Farming.md#fertilizer)**. Pipes take it out of an Item Hatch, for example back to the Cultivator.
 
-## Bio Refinery
+## Biodiesel
 
-![Bio Refinery](images/structures/bio_refinery.png)
-
-| | | |
-|---|---|---|
-| Steel Plate | Circuit | Steel Plate |
-| Plant Oil Bucket | Machine Casing | Ethanol Bucket |
-| Steel Plate | Circuit | Steel Plate |
-
-Makes 50 mB of **biodiesel** a second out of **40 mB of plant oil and 10 mB of ethanol**, with **2 kW at 100 V**. It is built exactly like a [Refinery](Oil.md#refinery), with the Bio Refinery block in its place: **12 Machine Casings, 8 Hardened Glass and 3 Fluid Hatches**.
+A [Refinery](Oil.md#refinery) makes 50 mB of **biodiesel** a second out of **40 mB of plant oil and 10 mB of ethanol**, with **2 kW at 100 V**. It is the same one that makes rocket fuel: right-click it and press the button **Makes: Rocket Fuel**, and it says Biodiesel.
 
 - **Plant oil and ethanol** go in at the sides. It doesn't matter which one goes where, and both can come through one pipe.
 - **Biodiesel** comes out at the back.
 
-**Biodiesel is as good as diesel**: in [diesel engines](Oil.md#diesel-engine), [fuel pumps](Roads.md), cars and diesel locomotives. You can fill one into a tank that has the other. One Bio Refinery keeps one diesel engine at full power: 48 kW for about one rapeseed a second and ten wheat a minute.
+**Biodiesel is as good as diesel**: in [diesel engines](Oil.md#diesel-engine), [fuel pumps](Roads.md), cars and diesel locomotives. You can fill one into a tank that has the other. One Refinery keeps one diesel engine at full power: 48 kW for about one rapeseed a second and ten wheat a minute.
 
 ## An engine that never stops
 
-One [Cultivator](Farming.md#cultivator) can feed one Bio Refinery, and that one diesel engine, for as long as you like:
+One [Cultivator](Farming.md#cultivator) can feed one Refinery, and that one diesel engine, for as long as you like:
 
 1. Build the **largest Cultivator with two Cultivator Motors** and give it water. Plant **three quarters with rapeseed and one with wheat**, with 64 seeds in each. The first harvest takes about five minutes, and after half an hour at the latest the refinery runs all the time.
 2. One [Extractor Pipe](Pipes.md#taking-things-out) at an Item Hatch takes all of it out. A **Diamond Pipe** sends the rapeseed into the Seed Press, and the wheat with its seeds goes on to the Fermenter.

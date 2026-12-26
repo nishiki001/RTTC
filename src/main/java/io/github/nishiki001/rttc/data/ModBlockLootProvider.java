@@ -79,7 +79,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         Map.of(ModBlocks.FIRE_PEPPER, ModItems.FIRE_PEPPER, ModBlocks.MOONBELL, Items.GLOWSTONE_DUST, ModBlocks.SLIME_BULB, Items.SLIME_BALL, ModBlocks.MARS_POTATO, ModItems.MARS_POTATO)
                 .forEach((crop, harvest) -> add(crop.get(), block -> createCropDrops(block, harvest.asItem(), crop.asItem(), LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
                         .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(CropBlock.AGE, CropBlock.MAX_AGE)))));
-        for (var machine : List.of(ModBlocks.SEED_PRESS, ModBlocks.FERMENTER, ModBlocks.BIO_REFINERY, ModBlocks.COMBUSTION_GENERATOR)) {
+        for (var machine : List.of(ModBlocks.SEED_PRESS, ModBlocks.FERMENTER, ModBlocks.COMBUSTION_GENERATOR)) {
             dropSelf(machine.get());
         }
         add(ModBlocks.COFFEE_PLANT.get(), block -> createCropDrops(block, ModItems.COFFEE_BEANS.get(), ModItems.COFFEE_BEANS.get(), LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
@@ -119,7 +119,6 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.BAUXITE.get());
         dropSelf(ModBlocks.ALUMINIUM_BLOCK.get());
         dropSelf(ModBlocks.LARGE_BOILER.get());
-        dropSelf(ModBlocks.STEEL_BOILER.get());
         dropSelf(ModBlocks.STEAM_ENGINE.get());
         dropSelf(ModBlocks.TRIP_HAMMER.get());
         dropSelf(ModBlocks.WHISTLE.get());

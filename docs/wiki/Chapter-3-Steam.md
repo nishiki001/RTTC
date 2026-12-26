@@ -62,7 +62,7 @@ A [pump](Steam.md#pump) over a pond fills the boiler through a fluid pipe. It ne
 
 ## 6. A large boiler
 
-![Large Bronze Boiler](images/structures/large_boiler.png)
+![Large Boiler](images/structures/large_boiler.png)
 
 As soon as you have more than two things on steam. It feeds **eight** of them and burns only the coal of three small ones, but it has to heat up for a minute first. Steam goes out through the hatch on top, water comes in at the back. It takes about 47 bronze plates.
 

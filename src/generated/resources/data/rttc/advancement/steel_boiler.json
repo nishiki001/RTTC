@@ -3,9 +3,13 @@
   "criteria": {
     "done": {
       "conditions": {
-        "controller": "rttc:steel_boiler"
+        "items": [
+          {
+            "items": "rttc:steel_casing"
+          }
+        ]
       },
-      "trigger": "rttc:multiblock_finished"
+      "trigger": "minecraft:inventory_changed"
     }
   },
   "display": {
@@ -14,7 +18,7 @@
     },
     "icon": {
       "count": 1,
-      "id": "rttc:steel_boiler"
+      "id": "rttc:steel_casing"
     },
     "title": {
       "translate": "advancements.rttc.steel_boiler.title"

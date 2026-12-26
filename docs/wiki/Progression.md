@@ -25,7 +25,7 @@ Every step can be reached from the one before it.
 3. A [water wheel](Water-Power.md) with a saw, then **bellows** for the bloomery and a millstone.
 4. A [windmill](Wind-Power.md), high up. **Tin**, and the [crucible](Crucible.md): bronze.
 5. [Boiler and steam engine](Steam.md) on bronze shafts, a **trip hammer** for the plates, the Steam Crucible and the Steam Bloomery.
-6. A wild nest of [bees](Bees.md) for wax. [Pipes](Pipes.md), a pump, a **Large Bronze Boiler**, a steam drill.
+6. A wild nest of [bees](Bees.md) for wax. [Pipes](Pipes.md), a pump, a **Large Boiler** of bronze, a steam drill.
 7. A [coke oven](Coke-and-Steel.md): coke and Treated Planks, and a stamp mill for 3 ingots out of 2 ores.
 8. The Nether, for **fire bricks**. The [blast furnace](Coke-and-Steel.md#blast-furnace): steel.
 9. The [beam engine](Steam.md#beam-engine) on steel shafts.

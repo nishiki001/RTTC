@@ -178,7 +178,7 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.QUARRY.get(), QuarryRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.PROJECTOR.get(), ForceFieldRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.REACTOR.get(), NuclearRenderers.Reactor::new);
-            e.registerBlockEntityRenderer(ModBlockEntities.REFINERY.get(), context -> new OilRenderers.Refinery<>(refinery -> refinery.raw, refinery -> refinery.fuel));
+            e.registerBlockEntityRenderer(ModBlockEntities.REFINERY.get(), context -> new OilRenderers.Refinery());
             e.registerBlockEntityRenderer(ModBlockEntities.WATER_TOWER.get(), WaterTowerRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.LOADING_STATION.get(), LoadingStationRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.FUSION_REACTOR.get(), FusionReactorRenderer::new);
@@ -191,7 +191,6 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.SPACE_ELEVATOR.get(), SkyTunnelRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.ORBITAL_DOCK.get(), SkyTunnelRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.EXPORT_DEPOT.get(), ExportDepotRenderer::new);
-            e.registerBlockEntityRenderer(ModBlockEntities.BIO_REFINERY.get(), context -> new OilRenderers.Refinery<>(refinery -> refinery.oil, refinery -> refinery.fuel));
             e.registerBlockEntityRenderer(ModBlockEntities.FERMENTER.get(), context -> new StirredTankRenderer<>(1.4F));
             e.registerBlockEntityRenderer(ModBlockEntities.DISTILLATION_TOWER.get(), OilRenderers.Tower::new);
             e.registerBlockEntityRenderer(ModBlockEntities.MIXING_TANK.get(), context -> new StirredTankRenderer<>(2.2F));

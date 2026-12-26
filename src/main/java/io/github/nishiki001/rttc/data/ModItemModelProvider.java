@@ -64,7 +64,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         for (var part : List.of(ModBlocks.WOODWORKING_BENCH, ModBlocks.WATER_TOWER, ModBlocks.STORE_DESK, ModBlocks.STORAGE_INTERFACE, ModBlocks.QUANTUM_STORAGE, ModBlocks.STORAGE_UNIT, ModBlocks.EXPORT_PORT, ModBlocks.CRAFTING_PORT, ModBlocks.EXPORT_DEPOT, ModBlocks.CORE_LASER, ModBlocks.WARP_GATE, ModBlocks.ARC_FURNACE, ModBlocks.ELECTROLYSIS_HALL, ModBlocks.INDUCTION_SPIRE, ModBlocks.CRYSTAL_VAT, ModBlocks.SPACE_ELEVATOR, ModBlocks.ORBITAL_DOCK, ModBlocks.LASER_LENS, ModBlocks.GRAND_APIARY, ModBlocks.LOADING_STATION, ModBlocks.FUSION_REACTOR, ModBlocks.TITANIUM_SHELL, ModBlocks.FUSION_COIL)) {
             simpleBlockItem(part.get());
         }
-        for (var machine : List.of(ModBlocks.SEED_PRESS, ModBlocks.FERMENTER, ModBlocks.BIO_REFINERY, ModBlocks.COMBUSTION_GENERATOR)) {
+        for (var machine : List.of(ModBlocks.SEED_PRESS, ModBlocks.FERMENTER, ModBlocks.COMBUSTION_GENERATOR)) {
             simpleBlockItem(machine.get());
         }
         basicItem(ModItems.RICE.get());

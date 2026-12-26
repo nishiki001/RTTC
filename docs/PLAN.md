@@ -645,7 +645,8 @@ Anton: Tekkit Classic is the main benchmark for the vibe, GregTech 4 the right k
 Progress:
 - [x] 1. Textures, Steel Casing, refinery flush
 - [x] 2a. Removed: Solar Tower, Particle Collider, Leaching Plant, Atmosphere Spire, Supply Cannon, Dredge, Chain Lift Rail, Hologram Table, Bumper Cars, Water Slide, Shooting Gallery
-- [ ] 2b. One large boiler, one refinery
+- [x] 2b. One large boiler (its walls decide), one refinery (a button decides)
+- Open: `cableCarGoesOverAPylon` failed once in many runs, the car stopped after 2 blocks; next time it says whether something was in its way
 - [ ] 3. Fluid pipes with limits; Obsidian, Redstone and choosing Extractor Pipe (Item Collector goes)
 - [ ] 4. Request pipes (Quantum Storage and Store Desk go)
 - [ ] 5. Upgrade cards (Electrolysis Hall goes), covers, electric sword

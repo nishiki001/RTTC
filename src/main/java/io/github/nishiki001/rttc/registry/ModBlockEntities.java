@@ -16,7 +16,6 @@ import io.github.nishiki001.rttc.content.bees.CentrifugeBlockEntity;
 import io.github.nishiki001.rttc.content.bees.GrandApiaryBlockEntity;
 import io.github.nishiki001.rttc.content.bees.HiveBlock;
 import io.github.nishiki001.rttc.content.bees.HiveBlockEntity;
-import io.github.nishiki001.rttc.content.biofuel.BioRefineryBlockEntity;
 import io.github.nishiki001.rttc.content.biofuel.FermenterBlockEntity;
 import io.github.nishiki001.rttc.content.biofuel.SeedPressBlockEntity;
 import io.github.nishiki001.rttc.content.bronze.CrucibleBlockEntity;
@@ -268,7 +267,7 @@ public final class ModBlockEntities {
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LargeBoilerBlockEntity>> LARGE_BOILER =
             ModRegistries.BLOCK_ENTITY_TYPES.register("large_boiler",
-                    () -> BlockEntityType.Builder.of(LargeBoilerBlockEntity::new, ModBlocks.LARGE_BOILER.get(), ModBlocks.STEEL_BOILER.get()).build(null));
+                    () -> BlockEntityType.Builder.of(LargeBoilerBlockEntity::new, ModBlocks.LARGE_BOILER.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SteamEngineBlockEntity>> STEAM_ENGINE =
             ModRegistries.BLOCK_ENTITY_TYPES.register("steam_engine",
@@ -461,8 +460,6 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FermenterBlockEntity>> FERMENTER = ModRegistries.BLOCK_ENTITY_TYPES.register("fermenter",
             () -> BlockEntityType.Builder.of(FermenterBlockEntity::new, ModBlocks.FERMENTER.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BioRefineryBlockEntity>> BIO_REFINERY = ModRegistries.BLOCK_ENTITY_TYPES.register("bio_refinery",
-            () -> BlockEntityType.Builder.of(BioRefineryBlockEntity::new, ModBlocks.BIO_REFINERY.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SprinklerBlockEntity>> SPRINKLER = ModRegistries.BLOCK_ENTITY_TYPES.register("sprinkler",
             () -> BlockEntityType.Builder.of(SprinklerBlockEntity::new, ModBlocks.SPRINKLER.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
@@ -716,7 +713,6 @@ public final class ModBlockEntities {
         event.registerBlockEntity(ElectricPort.CAPABILITY, MIXING_TANK.get(), (tank, side) -> tank.port);
         event.registerBlockEntity(ElectricPort.CAPABILITY, REFINERY.get(), (refinery, side) -> refinery.port);
         event.registerBlockEntity(ElectricPort.CAPABILITY, FERMENTER.get(), (fermenter, side) -> fermenter.port);
-        event.registerBlockEntity(ElectricPort.CAPABILITY, BIO_REFINERY.get(), (refinery, side) -> refinery.port);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, SEED_PRESS.get(), (press, side) -> press.outlet);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, REACTOR.get(), SidedInvWrapper::new);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, CUPBOARD.get(), (cupboard, side) -> new InvWrapper(cupboard));

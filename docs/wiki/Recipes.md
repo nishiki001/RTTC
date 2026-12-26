@@ -241,9 +241,7 @@ Mechanical Actuator:
 
 **Fluid Hatch:** Bronze Casing and Fluid Pipe, anywhere in the grid.
 
-**Large Bronze Boiler:** a Boiler with 4 Bronze Casings around it, one on each side.
-
-**Large Steel Boiler:** the same with 4 Steel Casings.
+**Large Boiler:** a Boiler with 4 Bronze Casings around it, one on each side.
 
 **Steam Bloomery, Steam Crucible:** the plain Bloomery or Crucible block with 4 Bronze Plates around it, one on each side.
 

@@ -15,6 +15,7 @@ import io.github.nishiki001.rttc.kinetic.KineticPart;
 import io.github.nishiki001.rttc.kinetic.KineticStatus;
 import io.github.nishiki001.rttc.kinetic.ProcessorBlockEntity;
 import io.github.nishiki001.rttc.multiblock.MultiblockController;
+import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModItems;
@@ -233,7 +234,11 @@ public final class SteamTests {
     }
 
     private static void build(GameTestHelper h, BlockPos at, Direction facing, Block controller) {
-        ((MultiblockController) controller).multiblock().forEach(at, facing, (pos, part) -> {
+        build(h, at, facing, controller, ((MultiblockController) controller).multiblock());
+    }
+
+    private static void build(GameTestHelper h, BlockPos at, Direction facing, Block controller, MultiblockPattern pattern) {
+        pattern.forEach(at, facing, (pos, part) -> {
             if (part.block() != null) {
                 h.setBlock(pos, part.block().get());
             }
@@ -376,11 +381,14 @@ public final class SteamTests {
     /** Cold, it makes little steam; hot, twice as much as one of bronze. Without a fire it cools down again, but slowly. */
     @GameTest(template = EMPTY, timeoutTicks = 320)
     public static void largeBoilersHeatUp(GameTestHelper h) {
-        build(h, ModBlocks.STEEL_BOILER.get());
+        build(h, CONTROLLER, Direction.NORTH, ModBlocks.LARGE_BOILER.get(), BoilerTier.STEEL.pattern);
         LargeBoilerBlockEntity boiler = h.getBlockEntity(CONTROLLER);
-        boiler.tank.fill(new FluidStack(Fluids.WATER, 100_000), IFluidHandler.FluidAction.EXECUTE);
-        h.assertTrue(boiler.tank.getFluidAmount() == 32000, "should hold 32 buckets");
+        boiler.tank.fill(new FluidStack(Fluids.WATER, 1000), IFluidHandler.FluidAction.EXECUTE);
         boiler.fuel.insertItem(0, new ItemStack(Items.COAL, 5), false);
+        h.runAfterDelay(5, () -> {
+            boiler.tank.fill(new FluidStack(Fluids.WATER, 100_000), IFluidHandler.FluidAction.EXECUTE);
+            h.assertTrue(boiler.tank.getFluidAmount() == 32000 && h.getBlockState(CONTROLLER).getValue(LargeBoilerBlock.STEEL), "should have seen its walls of steel and hold 32 buckets");
+        });
         h.runAfterDelay(100, () -> {
             int heat = get(h, boiler, "heat"), steam = get(h, boiler, "steam");
             h.assertTrue(heat >= 98 && heat <= 102 && steam < 100, "should still be cold, got " + heat + " and " + steam);

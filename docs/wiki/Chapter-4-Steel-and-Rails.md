@@ -46,9 +46,7 @@ The [Stamp Mill](Steam.md#stamp-mill) crushes 2 raw ores into 3. Half as much me
 
 **As strong as eight steam engines.** It wants all the steam of a large boiler, and steel shafts. One long steel shaft through your hall, gearboxes where you need them, and every machine you have built so far runs from one fire.
 
-When that isn't enough, there is the **Large Steel Boiler**. It has the same shape as the one of bronze, and makes steam for two beam engines.
-
-![Large Steel Boiler](images/structures/steel_boiler.png)
+When that isn't enough, give your large boiler **walls of [Steel Casing](Recipes.md) and a firebox of Steel-Encased Fire Bricks**. The shape and the block in front stay the same, and it makes steam for two beam engines.
 
 ## 6. The railway
 

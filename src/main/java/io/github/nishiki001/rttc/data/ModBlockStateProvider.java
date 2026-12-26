@@ -72,6 +72,7 @@ import io.github.nishiki001.rttc.content.road.LawnBlock;
 import io.github.nishiki001.rttc.content.road.RoadMarkingBlock;
 import io.github.nishiki001.rttc.content.road.StreetLampBlock;
 import io.github.nishiki001.rttc.content.steam.BoilerBlock;
+import io.github.nishiki001.rttc.content.steam.LargeBoilerBlock;
 import io.github.nishiki001.rttc.content.steam.CalliopeBlock;
 import io.github.nishiki001.rttc.content.steam.SteamCannonBlock;
 import io.github.nishiki001.rttc.content.telescope.PeriscopeTubeBlock;
@@ -212,9 +213,9 @@ public class ModBlockStateProvider extends BlockStateProvider {
         arms(getMultipartBuilder(ModBlocks.STORAGE_CABLE.get()).part().modelFile(cableMiddle).addModel().end(), cableArm);
         bellows();
         agitatedVat();
-        boiler(ModBlocks.BOILER.get(), "boiler", "bronze_casing", "boiler_top");
-        boiler(ModBlocks.LARGE_BOILER.get(), "large_boiler", "bronze_casing", "bronze_casing");
-        boiler(ModBlocks.STEEL_BOILER.get(), "steel_boiler", "steel_casing", "steel_casing");
+        horizontalBlock(ModBlocks.BOILER.get(), boiler("boiler", "bronze_casing", "boiler_top"));
+        Function<BlockState, ModelFile> bronze = boiler("large_boiler", "bronze_casing", "bronze_casing"), steel = boiler("steel_boiler", "steel_casing", "steel_casing");
+        horizontalBlock(ModBlocks.LARGE_BOILER.get(), state -> (state.getValue(LargeBoilerBlock.STEEL) ? steel : bronze).apply(state));
         steamEngine();
         tripHammer();
         stampMill();
@@ -294,7 +295,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         }
         simpleBlock(ModBlocks.ASPHALT.get());
         slabBlock(ModBlocks.ASPHALT_SLAB.get(), modLoc("block/asphalt"), modLoc("block/asphalt"));
-        for (DeferredBlock<? extends FacingElectricBlock> machine : List.of(ModBlocks.FUSION_REACTOR, ModBlocks.CORE_LASER, ModBlocks.WARP_GATE, ModBlocks.ARC_FURNACE, ModBlocks.ELECTROLYSIS_HALL, ModBlocks.INDUCTION_SPIRE, ModBlocks.CRYSTAL_VAT, ModBlocks.MATTER_FABRICATOR, ModBlocks.SPACE_ELEVATOR, ModBlocks.ORBITAL_DOCK, ModBlocks.SEED_PRESS, ModBlocks.FERMENTER, ModBlocks.BIO_REFINERY, ModBlocks.COMBUSTION_GENERATOR, ModBlocks.MIXING_TANK, ModBlocks.DISTILLATION_TOWER, ModBlocks.REFINERY, ModBlocks.LAVA_GENERATOR, ModBlocks.OXYGEN_VENT, ModBlocks.GREENHOUSE, ModBlocks.TERRAFORMER, ModBlocks.COOLING_TOWER, ModBlocks.EVAPORATOR, ModBlocks.GEOTHERMAL_WELL)) {
+        for (DeferredBlock<? extends FacingElectricBlock> machine : List.of(ModBlocks.FUSION_REACTOR, ModBlocks.CORE_LASER, ModBlocks.WARP_GATE, ModBlocks.ARC_FURNACE, ModBlocks.ELECTROLYSIS_HALL, ModBlocks.INDUCTION_SPIRE, ModBlocks.CRYSTAL_VAT, ModBlocks.MATTER_FABRICATOR, ModBlocks.SPACE_ELEVATOR, ModBlocks.ORBITAL_DOCK, ModBlocks.SEED_PRESS, ModBlocks.FERMENTER, ModBlocks.COMBUSTION_GENERATOR, ModBlocks.MIXING_TANK, ModBlocks.DISTILLATION_TOWER, ModBlocks.REFINERY, ModBlocks.LAVA_GENERATOR, ModBlocks.OXYGEN_VENT, ModBlocks.GREENHOUSE, ModBlocks.TERRAFORMER, ModBlocks.COOLING_TOWER, ModBlocks.EVAPORATOR, ModBlocks.GEOTHERMAL_WELL)) {
             String name = machine.getId().getPath();
             ModelFile off = electricMachine(name, name + "_front"), on = electricMachine(name + "_on", name + "_front_on");
             horizontalBlock(machine.get(), state -> state.getValue(BlockStateProperties.LIT) ? on : off);
@@ -883,11 +884,11 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 .texture("particle", mcLoc("block/stone"));
     }
 
-    private void boiler(Block block, String name, String side, String top) {
+    private Function<BlockState, ModelFile> boiler(String name, String side, String top) {
         ResourceLocation casing = modLoc("block/" + side), above = modLoc("block/" + top);
         ModelFile off = models().orientable(name, casing, modLoc("block/" + name + "_front"), above),
                 on = models().orientable(name + "_on", casing, modLoc("block/" + name + "_front_on"), above);
-        horizontalBlock(block, state -> state.getValue(BoilerBlock.LIT) ? on : off);
+        return state -> state.getValue(BoilerBlock.LIT) ? on : off;
     }
 
     /** The shaft comes out at the north. The renderer draws the flywheel. */

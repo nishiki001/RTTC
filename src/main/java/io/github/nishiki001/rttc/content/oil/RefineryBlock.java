@@ -24,7 +24,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
-/** Kerosene in at the back, rocket fuel out on both sides; both can be seen in its windows. */
+/** What it needs goes in at the sides, what it makes comes out at the back; both can be seen in its windows. */
 public class RefineryBlock extends FacingElectricBlock implements MultiblockController {
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
     public static final MultiblockPattern PATTERN = MultiblockPattern.builder()

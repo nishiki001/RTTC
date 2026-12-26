@@ -1,33 +1,63 @@
 {
   "variants": {
-    "facing=east,lit=false": {
+    "facing=east,lit=false,steel=false": {
       "model": "rttc:block/large_boiler",
       "y": 90
     },
-    "facing=east,lit=true": {
+    "facing=east,lit=false,steel=true": {
+      "model": "rttc:block/steel_boiler",
+      "y": 90
+    },
+    "facing=east,lit=true,steel=false": {
       "model": "rttc:block/large_boiler_on",
       "y": 90
     },
-    "facing=north,lit=false": {
+    "facing=east,lit=true,steel=true": {
+      "model": "rttc:block/steel_boiler_on",
+      "y": 90
+    },
+    "facing=north,lit=false,steel=false": {
       "model": "rttc:block/large_boiler"
     },
-    "facing=north,lit=true": {
+    "facing=north,lit=false,steel=true": {
+      "model": "rttc:block/steel_boiler"
+    },
+    "facing=north,lit=true,steel=false": {
       "model": "rttc:block/large_boiler_on"
     },
-    "facing=south,lit=false": {
+    "facing=north,lit=true,steel=true": {
+      "model": "rttc:block/steel_boiler_on"
+    },
+    "facing=south,lit=false,steel=false": {
       "model": "rttc:block/large_boiler",
       "y": 180
     },
-    "facing=south,lit=true": {
+    "facing=south,lit=false,steel=true": {
+      "model": "rttc:block/steel_boiler",
+      "y": 180
+    },
+    "facing=south,lit=true,steel=false": {
       "model": "rttc:block/large_boiler_on",
       "y": 180
     },
-    "facing=west,lit=false": {
+    "facing=south,lit=true,steel=true": {
+      "model": "rttc:block/steel_boiler_on",
+      "y": 180
+    },
+    "facing=west,lit=false,steel=false": {
       "model": "rttc:block/large_boiler",
       "y": 270
     },
-    "facing=west,lit=true": {
+    "facing=west,lit=false,steel=true": {
+      "model": "rttc:block/steel_boiler",
+      "y": 270
+    },
+    "facing=west,lit=true,steel=false": {
       "model": "rttc:block/large_boiler_on",
+      "y": 270
+    },
+    "facing=west,lit=true,steel=true": {
+      "model": "rttc:block/steel_boiler_on",
       "y": 270
     }
   }

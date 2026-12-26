@@ -611,7 +611,7 @@ public final class ModItems {
     /** The controller first. */
     public static final List<DeferredItem<BlockItem>> FUSION = Stream.of(ModBlocks.FUSION_REACTOR, ModBlocks.TITANIUM_SHELL, ModBlocks.FUSION_COIL, ModBlocks.ARC_FURNACE, ModBlocks.ELECTROLYSIS_HALL, ModBlocks.INDUCTION_SPIRE, ModBlocks.CRYSTAL_VAT, ModBlocks.CORE_LASER, ModBlocks.LASER_LENS, ModBlocks.SPACE_ELEVATOR, ModBlocks.ORBITAL_DOCK, ModBlocks.WARP_GATE).map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
     /** Seed press, fermenter, bio refinery and the generator that burns what they make. */
-    public static final List<DeferredItem<BlockItem>> BIOFUEL = Stream.of(ModBlocks.SEED_PRESS, ModBlocks.FERMENTER, ModBlocks.BIO_REFINERY, ModBlocks.COMBUSTION_GENERATOR)
+    public static final List<DeferredItem<BlockItem>> BIOFUEL = Stream.of(ModBlocks.SEED_PRESS, ModBlocks.FERMENTER, ModBlocks.COMBUSTION_GENERATOR)
             .map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
     public static final DeferredItem<ItemNameBlockItem> RAPESEED = ModRegistries.ITEMS.register("rapeseed", () -> new ItemNameBlockItem(ModBlocks.RAPESEED.get(), new Item.Properties()));
     /** Hot: no fire hurts for a while. */
@@ -678,7 +678,6 @@ public final class ModItems {
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.PEAT));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.DRIED_PEAT));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.LARGE_BOILER));
-        items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STEEL_BOILER));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STEAM_ENGINE));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BEAM_ENGINE));
         items.add(ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.TRIP_HAMMER));

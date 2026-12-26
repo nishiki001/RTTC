@@ -48,7 +48,7 @@ public class BoilerBlockEntity extends BlockEntity implements Panelled, SteamSou
 
     private static final int COOLING = 4;
 
-    private final int size, coal, warmUp;
+    private int size, coal, warmUp;
 
     private int steam, burning, boiled;
     /** From 0 to warmUp. A full boiler stays hot without a fire. */
@@ -71,16 +71,24 @@ public class BoilerBlockEntity extends BlockEntity implements Panelled, SteamSou
     /** size is how many boilers it is worth, coal how many of them it burns the coal of, warmUp how many ticks of fire it takes until it makes all of its steam. */
     protected BoilerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, int size, int coal, int warmUp) {
         super(type, pos, state);
-        this.size = size;
-        this.coal = coal;
-        this.warmUp = warmUp;
-        this.tank = new FluidTank(size * BUCKETS * FluidType.BUCKET_VOLUME, f -> f.is(FluidTags.WATER)) {
+        this.tank = new FluidTank(0, f -> f.is(FluidTags.WATER)) {
             @Override
             protected void onContentsChanged() {
                 setChanged();
             }
         };
         this.water = TankAccess.fillOnly(this.tank);
+        setStrength(size, coal, warmUp);
+    }
+
+    /** For one whose walls can change. Steam that has no room any more is gone. */
+    protected final void setStrength(int size, int coal, int warmUp) {
+        this.size = size;
+        this.coal = coal;
+        this.warmUp = warmUp;
+        this.tank.setCapacity(size * BUCKETS * FluidType.BUCKET_VOLUME);
+        this.steam = Math.min(this.steam, FULL * size);
+        this.heat = Math.min(this.heat, warmUp);
     }
 
     /** Whether nothing is missing of it. Only asked when it has something to do. */

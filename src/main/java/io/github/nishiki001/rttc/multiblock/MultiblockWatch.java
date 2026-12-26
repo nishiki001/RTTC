@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.multiblock;
 
+import java.util.List;
 import it.unimi.dsi.fastutil.HashCommon;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -11,7 +12,7 @@ import net.minecraft.world.level.Level;
  */
 public final class MultiblockWatch {
     private static final int INTERVAL = 20;
-    private final MultiblockPattern pattern;
+    private final MultiblockSizes sizes;
     private final Runnable formed;
     private MultiblockPattern.Status last; // null until the first look, for example after loading
 
@@ -21,13 +22,18 @@ public final class MultiblockWatch {
 
     /** formed runs after each look that found all of it: for machines that count what is in their walls. */
     public MultiblockWatch(MultiblockPattern pattern, Runnable formed) {
-        this.pattern = pattern;
+        this(new MultiblockSizes(List.of(pattern)), formed);
+    }
+
+    /** For one with several sizes: afterwards they know which one stands there. */
+    public MultiblockWatch(MultiblockSizes sizes, Runnable formed) {
+        this.sizes = sizes;
         this.formed = formed;
     }
 
     /** Looks right now: before opening or starting a machine. */
     public MultiblockPattern.Status now(Level level, BlockPos pos, Direction facing) {
-        this.last = this.pattern.status(level, pos, facing);
+        this.last = this.sizes.look(level, pos, facing);
         if (this.last == MultiblockPattern.Status.FORMED) {
             this.formed.run();
         }

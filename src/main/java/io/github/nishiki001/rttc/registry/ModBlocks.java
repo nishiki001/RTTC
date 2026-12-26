@@ -27,7 +27,6 @@ import io.github.nishiki001.rttc.content.bees.HiveTier;
 import io.github.nishiki001.rttc.content.bees.WildNestBlock;
 import io.github.nishiki001.rttc.content.belt.ConveyorBeltBlock;
 import io.github.nishiki001.rttc.content.belt.InclinedBeltBlock;
-import io.github.nishiki001.rttc.content.biofuel.BioRefineryBlock;
 import io.github.nishiki001.rttc.content.biofuel.FermenterBlock;
 import io.github.nishiki001.rttc.content.biofuel.SeedPressBlockEntity;
 import io.github.nishiki001.rttc.content.bronze.CrucibleBlock;
@@ -240,7 +239,6 @@ import io.github.nishiki001.rttc.content.salt.EvaporatorBlock;
 import io.github.nishiki001.rttc.content.scrap.RecyclerBlockEntity;
 import io.github.nishiki001.rttc.content.steam.BeamEngineBlock;
 import io.github.nishiki001.rttc.content.steam.BoilerBlock;
-import io.github.nishiki001.rttc.content.steam.BoilerTier;
 import io.github.nishiki001.rttc.content.steam.CalliopeBlock;
 import io.github.nishiki001.rttc.content.steam.DrillBlock;
 import io.github.nishiki001.rttc.content.steam.LargeBoilerBlock;
@@ -395,9 +393,7 @@ public final class ModBlocks {
     public static final DeferredBlock<BoilerBlock> BOILER = ModRegistries.BLOCKS.register("boiler",
             () -> new BoilerBlock(steamMachine().lightLevel(s -> s.getValue(BoilerBlock.LIT) ? 13 : 0)));
     public static final DeferredBlock<LargeBoilerBlock> LARGE_BOILER = ModRegistries.BLOCKS.register("large_boiler",
-            () -> new LargeBoilerBlock(BoilerTier.BRONZE, steamMachine().lightLevel(s -> s.getValue(LargeBoilerBlock.LIT) ? 13 : 0)));
-    public static final DeferredBlock<LargeBoilerBlock> STEEL_BOILER = ModRegistries.BLOCKS.register("steel_boiler",
-            () -> new LargeBoilerBlock(BoilerTier.STEEL, electricMachine().lightLevel(s -> s.getValue(LargeBoilerBlock.LIT) ? 13 : 0)));
+            () -> new LargeBoilerBlock(steamMachine().lightLevel(s -> s.getValue(LargeBoilerBlock.LIT) ? 13 : 0)));
     /** Hot springs: the steam comes out of the one, and the other is what the water leaves around the pool. */
     public static final DeferredBlock<SteamVentBlock> STEAM_VENT = ModRegistries.BLOCKS.register("steam_vent",
             () -> new SteamVentBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BEDROCK).mapColor(MapColor.SAND).noLootTable()));
@@ -663,7 +659,6 @@ public final class ModBlocks {
     public static final DeferredBlock<LoadingStationBlock> LOADING_STATION = ModRegistries.BLOCKS.register("loading_station", () -> new LoadingStationBlock(steamMachine()));
     public static final DeferredBlock<WaterTowerBlock> WATER_TOWER = ModRegistries.BLOCKS.register("water_tower", () -> new WaterTowerBlock(treatedWood()));
     public static final DeferredBlock<FermenterBlock> FERMENTER = ModRegistries.BLOCKS.register("fermenter", () -> new FermenterBlock(electricMachine()));
-    public static final DeferredBlock<BioRefineryBlock> BIO_REFINERY = ModRegistries.BLOCKS.register("bio_refinery", () -> new BioRefineryBlock(electricMachine()));
     public static final DeferredBlock<FluidGeneratorBlock> COMBUSTION_GENERATOR = ModRegistries.BLOCKS.register("combustion_generator",
             () -> new FluidGeneratorBlock(FluidGeneratorBlock.Kind.COMBUSTION, electricMachine().lightLevel(state -> state.getValue(FluidGeneratorBlock.LIT) ? 7 : 0)));
     public static final DeferredBlock<RefineryBlock> REFINERY = ModRegistries.BLOCKS.register("refinery", () -> new RefineryBlock(electricMachine()));

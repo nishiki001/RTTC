@@ -62,7 +62,6 @@
     "rttc:sinter",
     "rttc:boiler",
     "rttc:large_boiler",
-    "rttc:steel_boiler",
     "rttc:steam_engine",
     "rttc:trip_hammer",
     "rttc:sauna_stove",
@@ -300,7 +299,6 @@
     "rttc:fusion_coil",
     "rttc:seed_press",
     "rttc:fermenter",
-    "rttc:bio_refinery",
     "rttc:combustion_generator"
   ]
 }
