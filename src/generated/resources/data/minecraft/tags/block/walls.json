@@ -9,6 +9,9 @@
     "rttc:mars_brick_wall",
     "rttc:asteroid_stone_wall",
     "rttc:reinforced_stone_wall",
+    "rttc:polished_marble_wall",
+    "rttc:marble_brick_wall",
+    "rttc:basalt_brick_wall",
     "rttc:bronze_casing_wall"
   ]
 }

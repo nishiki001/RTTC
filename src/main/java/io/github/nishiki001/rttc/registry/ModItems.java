@@ -581,6 +581,7 @@ public final class ModItems {
     public static final DeferredItem<RemoteItem> REMOTE = ModRegistries.ITEMS.registerItem("remote", RemoteItem::new);
     public static final DeferredItem<LineTesterItem> LINE_TESTER = ModRegistries.ITEMS.registerItem("line_tester", LineTesterItem::new);
     public static final DeferredItem<CatwalkItem> CATWALK = ModRegistries.ITEMS.registerItem("catwalk", p -> new CatwalkItem(ModBlocks.CATWALK.get(), p));
+    public static final List<DeferredItem<BlockItem>> MARBLE = Stream.of(ModBlocks.MARBLE, ModBlocks.POLISHED_MARBLE, ModBlocks.MARBLE_BRICKS, ModBlocks.MARBLE_PILLAR, ModBlocks.BASALT_BRICKS).map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
     public static final List<DeferredItem<BlockItem>> MASONRY = ModBlocks.MASONRY.stream().flatMap(stone -> Stream.of(stone.stairs(), stone.slab(), stone.wall())).map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
     /** The other factory blocks. */
     public static final List<DeferredItem<BlockItem>> FACTORY = Stream.concat(

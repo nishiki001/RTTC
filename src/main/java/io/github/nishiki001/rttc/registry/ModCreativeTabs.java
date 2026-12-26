@@ -378,6 +378,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.REMOTE.get());
                         out.accept(ModItems.CATWALK.get());
                         ModItems.FACTORY.forEach(out::accept);
+                        ModItems.MARBLE.forEach(out::accept);
                         ModItems.MASONRY.forEach(out::accept);
                         out.accept(ModItems.TREATED_PLANKS.get());
                         out.accept(ModItems.TREATED_STAIRS.get());

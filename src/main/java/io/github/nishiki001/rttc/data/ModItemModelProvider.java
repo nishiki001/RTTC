@@ -410,6 +410,7 @@ public class ModItemModelProvider extends ItemModelProvider {
                 simpleBlockItem(block);
             }
         }
+        ModItems.MARBLE.forEach(stone -> simpleBlockItem(stone.get().getBlock()));
         ModBlocks.MASONRY.forEach(stone -> {
             simpleBlockItem(stone.stairs().get());
             simpleBlockItem(stone.slab().get());

@@ -1594,6 +1594,11 @@ public class ModRecipeProvider extends RecipeProvider {
         building(rusty, 8).pattern("CCC").pattern("CWC").pattern("CCC").define('C', corrugated).define('W', Items.WATER_BUCKET).unlockedBy("has_sheet", has(corrugated)).save(output);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, ModBlocks.HAZARD_BLOCK, 8).requires(ModTags.IRON_PLATES).requires(Tags.Items.DYES_YELLOW).requires(Tags.Items.DYES_BLACK)
                 .unlockedBy("has_plate", has(ModTags.IRON_PLATES)).save(output);
+        stoneOf(output, ModBlocks.MARBLE, ModBlocks.POLISHED_MARBLE);
+        stoneOf(output, ModBlocks.POLISHED_MARBLE, ModBlocks.MARBLE_BRICKS);
+        stoneOf(output, Items.POLISHED_BASALT, ModBlocks.BASALT_BRICKS);
+        building(ModBlocks.MARBLE_PILLAR, 2).pattern("M").pattern("M").define('M', ModBlocks.POLISHED_MARBLE).unlockedBy("has_stone", has(ModBlocks.POLISHED_MARBLE)).save(output);
+        cut(output, ModBlocks.POLISHED_MARBLE, ModBlocks.MARBLE_PILLAR, 1);
         for (ModBlocks.Masonry stone : ModBlocks.MASONRY) {
             stairBuilder(stone.stairs(), Ingredient.of(stone.block())).unlockedBy("has_stone", has(stone.block())).save(output);
             slab(output, RecipeCategory.BUILDING_BLOCKS, stone.slab(), stone.block());
@@ -1612,6 +1617,12 @@ public class ModRecipeProvider extends RecipeProvider {
 
     private static ShapedRecipeBuilder building(ItemLike result, int count) {
         return ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, result, count);
+    }
+
+    /** Four of one stone are four of the other. */
+    private static void stoneOf(RecipeOutput output, ItemLike from, ItemLike to) {
+        building(to, 4).pattern("SS").pattern("SS").define('S', from).unlockedBy("has_stone", has(from)).save(output);
+        cut(output, from, to, 1);
     }
 
     private static void cut(RecipeOutput output, ItemLike from, ItemLike to, int count) {

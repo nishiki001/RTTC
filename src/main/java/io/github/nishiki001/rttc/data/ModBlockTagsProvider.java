@@ -79,6 +79,8 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
             tag(BlockTags.STAIRS).add(sheet.stairs().get());
             tag(BlockTags.SLABS).add(sheet.slab().get());
         });
+        ModItems.MARBLE.forEach(stone -> tag(BlockTags.MINEABLE_WITH_PICKAXE).add(stone.get().getBlock()));
+        tag(BlockTags.BASE_STONE_OVERWORLD).add(ModBlocks.MARBLE.get());
         for (ModBlocks.Masonry stone : ModBlocks.MASONRY) {
             Block[] parts = {stone.stairs().get(), stone.slab().get(), stone.wall().get()};
             tag(BlockTags.STAIRS).add(parts[0]);

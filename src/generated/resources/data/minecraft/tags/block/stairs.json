@@ -12,6 +12,9 @@
     "rttc:mars_brick_stairs",
     "rttc:asteroid_stone_stairs",
     "rttc:reinforced_stone_stairs",
+    "rttc:polished_marble_stairs",
+    "rttc:marble_brick_stairs",
+    "rttc:basalt_brick_stairs",
     "rttc:bronze_casing_stairs"
   ]
 }

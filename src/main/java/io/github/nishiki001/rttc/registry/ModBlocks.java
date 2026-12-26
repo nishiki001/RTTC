@@ -822,9 +822,17 @@ public final class ModBlocks {
     /** A block, its stairs and its slab. */
     public static final List<Cut> SHEETS = Stream.of("checker_plate", "corrugated_iron", "rusty_corrugated_iron").map(ModBlocks::cut).toList();
 
+    public static final DeferredBlock<Block> MARBLE = marble("marble"), POLISHED_MARBLE = marble("polished_marble"), MARBLE_BRICKS = marble("marble_bricks");
+    public static final DeferredBlock<RotatedPillarBlock> MARBLE_PILLAR = ModRegistries.BLOCKS.register("marble_pillar", () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(MARBLE.get())));
+    public static final DeferredBlock<Block> BASALT_BRICKS = ModRegistries.BLOCKS.registerSimpleBlock("basalt_bricks", BlockBehaviour.Properties.ofFullCopy(Blocks.POLISHED_BASALT));
+
+    private static DeferredBlock<Block> marble(String name) {
+        return ModRegistries.BLOCKS.registerSimpleBlock(name, BlockBehaviour.Properties.of().mapColor(MapColor.QUARTZ).strength(1.5F, 6).requiresCorrectToolForDrops().sound(SoundType.STONE));
+    }
+
     /** Stairs, slabs and walls of our stones, as strong as those are. */
     public static final Masonry BRONZE_CASINGS = masonry(BRONZE_CASING);
-    public static final List<Masonry> MASONRY = Stream.concat(Stream.of(ADOBE_BRICKS, KILN_BRICKS, FIRE_BRICKS, MOON_STONE, MOON_BRICKS, MARS_STONE, MARS_BRICKS, ASTEROID_STONE, REINFORCED_STONE).map(ModBlocks::masonry), Stream.of(BRONZE_CASINGS)).toList();
+    public static final List<Masonry> MASONRY = Stream.concat(Stream.of(ADOBE_BRICKS, KILN_BRICKS, FIRE_BRICKS, MOON_STONE, MOON_BRICKS, MARS_STONE, MARS_BRICKS, ASTEROID_STONE, REINFORCED_STONE, POLISHED_MARBLE, MARBLE_BRICKS, BASALT_BRICKS).map(ModBlocks::masonry), Stream.of(BRONZE_CASINGS)).toList();
 
     public record Masonry(DeferredBlock<Block> block, DeferredBlock<StairBlock> stairs, DeferredBlock<SlabBlock> slab, DeferredBlock<WallBlock> wall) {}
 

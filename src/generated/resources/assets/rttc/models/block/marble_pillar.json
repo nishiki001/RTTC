@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "rttc:block/marble_pillar_top",
+    "side": "rttc:block/marble_pillar"
+  }
+}

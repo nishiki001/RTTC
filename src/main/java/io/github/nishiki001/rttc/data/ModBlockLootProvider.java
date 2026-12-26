@@ -304,7 +304,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.LAND_MINE.get());
         ModBlocks.REDSTONE_CABLES.values().forEach(cable -> dropSelf(cable.get()));
         dropSelf(ModBlocks.STEAM_CANNON.get());
-        for (var item : Iterables.concat(ModItems.FACTORY, ModItems.MASONRY)) {
+        for (var item : Iterables.concat(ModItems.FACTORY, ModItems.MARBLE, ModItems.MASONRY)) {
             Block block = item.get().getBlock();
             add(block, block instanceof SlabBlock ? createSlabItemTable(block) : createSingleItemTable(block));
         }

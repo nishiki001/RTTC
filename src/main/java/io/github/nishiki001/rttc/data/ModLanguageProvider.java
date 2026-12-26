@@ -1775,7 +1775,12 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.chain_link_fence", "Chain Link Fence");
         add("block.rttc.factory_window", "Factory Window");
         add("block.rttc.hazard_block", "Hazard Block");
-        for (String stone : new String[] {"Adobe Brick", "Kiln Brick", "Fire Brick", "Moon Stone", "Moon Brick", "Mars Stone", "Mars Brick", "Asteroid Stone", "Reinforced Stone", "Bronze Casing"}) {
+        add("block.rttc.marble", "Marble");
+        add("block.rttc.polished_marble", "Polished Marble");
+        add("block.rttc.marble_bricks", "Marble Bricks");
+        add("block.rttc.marble_pillar", "Marble Pillar");
+        add("block.rttc.basalt_bricks", "Basalt Bricks");
+        for (String stone : new String[] {"Adobe Brick", "Kiln Brick", "Fire Brick", "Moon Stone", "Moon Brick", "Mars Stone", "Mars Brick", "Asteroid Stone", "Reinforced Stone", "Bronze Casing", "Polished Marble", "Marble Brick", "Basalt Brick"}) {
             for (String part : new String[] {"Stairs", "Slab", "Wall"}) {
                 add("block.rttc." + (stone + "_" + part).toLowerCase(Locale.ROOT).replace(' ', '_'), stone + " " + part);
             }

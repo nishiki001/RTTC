@@ -3997,6 +3997,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
             stairsBlock(sheet.stairs().get(), texture);
             slabBlock(sheet.slab().get(), texture, texture);
         }
+        List.of(ModBlocks.MARBLE, ModBlocks.POLISHED_MARBLE, ModBlocks.MARBLE_BRICKS, ModBlocks.BASALT_BRICKS).forEach(stone -> simpleBlock(stone.get()));
+        axisBlock(ModBlocks.MARBLE_PILLAR.get(), modLoc("block/marble_pillar"), modLoc("block/marble_pillar_top"));
         for (ModBlocks.Masonry stone : ModBlocks.MASONRY) {
             ResourceLocation texture = blockTexture(stone.block().get());
             stairsBlock(stone.stairs().get(), texture);

@@ -302,6 +302,16 @@ Hang up a few vanilla Paintings, and you find six of ours among them: a factory 
 Smelt **Glass** in a furnace. It is quite clear, and a window of many blocks has only one rim around all of it. The big machines with windows are built with it: the [distillation tower, the refinery and the diesel engine](Oil.md), the
 [reactor and the steam turbine](Nuclear.md). Plain glass works in them just as well.
 
+## Marble and Basalt
+
+![Polished marble, bricks and pillars, and bricks of basalt](images/marble.png)
+
+**Marble** is white with fine gray veins. It lies underground in big lumps, between height 0 and 70. **Basalt**, the dark stone of the Nether, also lies in the Overworld, deep down below height 0. You find both in every biome.
+
+- **4 Polished Marble**: 4 Marble in a square. **4 Marble Bricks**: 4 Polished Marble in a square. **2 Marble Pillars**: 2 Polished Marble, one above the other.
+- **4 Basalt Bricks**: 4 Polished Basalt in a square.
+- The stonecutter makes all of these, too.
+
 ## Walls and floors
 
 **8 Corrugated Iron**
@@ -337,7 +347,7 @@ Smelt **Glass** in a furnace. It is quite clear, and a window of many blocks has
 - **8 Rusty Corrugated Iron**: a Water Bucket with 8 Corrugated Iron around it. You get the bucket back.
 - **8 Hazard Blocks**: an Iron Plate, Yellow Dye and Black Dye.
 - Corrugated iron, rusty or not, and checker plates also come as **stairs and slabs**.
-- Adobe Bricks, Kiln Bricks, Fire Bricks, Moon Stone, Moon Bricks, Reinforced Stone and Bronze Casings come as **stairs, slabs and walls**, with the recipes that you know from Cobblestone, or from the stonecutter. The big ovens still need whole blocks.
+- Adobe Bricks, Kiln Bricks, Fire Bricks, Moon Stone, Moon Bricks, Reinforced Stone, Bronze Casings, Polished Marble, Marble Bricks and Basalt Bricks come as **stairs, slabs and walls**, with the recipes that you know from Cobblestone, or from the stonecutter. The big ovens still need whole blocks.
 
 ## Parquet
 
