@@ -22,6 +22,7 @@ import java.util.stream.Collectors;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemNameBlockItem;
 import net.minecraft.world.item.ItemStack;
@@ -260,6 +261,9 @@ public final class ModCreativeTabs {
         out.accept(ModItems.BRAZIER.get());
         ModItems.BIOFUEL.forEach(out::accept);
         ModItems.FUSION.forEach(out::accept);
+        for (DyeColor colour : DyeColor.values()) {
+            out.accept(ModItems.FOCUS_LENS.get().of(colour));
+        }
         out.accept(ModItems.LIGHTNING_TOWER.get());
         out.accept(ModItems.GRAPPLING_HOOK.get());
         out.accept(ModItems.DISCO_FLOOR.get());

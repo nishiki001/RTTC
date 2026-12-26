@@ -4,6 +4,7 @@ import io.github.nishiki001.rttc.RTTC;
 import io.netty.buffer.ByteBuf;
 import java.util.List;
 import java.util.Optional;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentSerialization;
@@ -44,14 +45,14 @@ public final class RequestPayloads {
         }
     }
 
-    /** To the client: how the orders of this pipe are doing, and why the last one wasn't taken. */
-    public record Orders(int containerId, List<Running> orders, Optional<Component> refusal) implements CustomPacketPayload {
+    /** To the client: how the orders of this pipe are doing, and why the last one wasn't taken, or where it goes. */
+    public record Orders(int containerId, List<Running> orders, Optional<Component> note) implements CustomPacketPayload {
         public static final Type<Orders> TYPE = new Type<>(RTTC.id("request_orders"));
         static final StreamCodec<RegistryFriendlyByteBuf, Orders> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Orders::containerId,
-                Running.CODEC.apply(ByteBufCodecs.list()), Orders::orders, ComponentSerialization.OPTIONAL_STREAM_CODEC, Orders::refusal, Orders::new);
+                Running.CODEC.apply(ByteBufCodecs.list()), Orders::orders, ComponentSerialization.OPTIONAL_STREAM_CODEC, Orders::note, Orders::new);
 
         boolean isSame(Orders other) {
-            boolean same = this.orders.size() == other.orders.size() && this.refusal.equals(other.refusal);
+            boolean same = this.orders.size() == other.orders.size() && this.note.equals(other.note);
             for (int i = 0; same && i < this.orders.size(); i++) {
                 same = this.orders.get(i).isSame(other.orders.get(i));
             }
@@ -64,10 +65,27 @@ public final class RequestPayloads {
         }
     }
 
-    /** To the server: so many of that kind. With an amount of 0 it cancels the order with that number. */
-    public record Order(int containerId, int id, int amount) implements CustomPacketPayload {
+    /** A request pipe, and what the player calls it. */
+    public record Place(BlockPos pos, Component name) {
+        static final StreamCodec<RegistryFriendlyByteBuf, Place> CODEC = StreamCodec.composite(BlockPos.STREAM_CODEC, Place::pos, ComponentSerialization.STREAM_CODEC, Place::name, Place::new);
+    }
+
+    /** To the client: where things can be sent, this pipe first. */
+    public record Places(int containerId, List<Place> places) implements CustomPacketPayload {
+        public static final Type<Places> TYPE = new Type<>(RTTC.id("request_places"));
+        static final StreamCodec<RegistryFriendlyByteBuf, Places> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Places::containerId, Place.CODEC.apply(ByteBufCodecs.list()), Places::places, Places::new);
+
+        @Override
+        public Type<Places> type() {
+            return TYPE;
+        }
+    }
+
+    /** To the server: so many of that kind, to that pipe. With an amount of 0 it cancels the order with that number. */
+    public record Order(int containerId, int id, int amount, BlockPos to) implements CustomPacketPayload {
         public static final Type<Order> TYPE = new Type<>(RTTC.id("request_order"));
-        static final StreamCodec<ByteBuf, Order> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Order::containerId, ByteBufCodecs.VAR_INT, Order::id, ByteBufCodecs.VAR_INT, Order::amount, Order::new);
+        static final StreamCodec<ByteBuf, Order> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Order::containerId, ByteBufCodecs.VAR_INT, Order::id, ByteBufCodecs.VAR_INT, Order::amount,
+                BlockPos.STREAM_CODEC, Order::to, Order::new);
 
         @Override
         public Type<Order> type() {
@@ -84,9 +102,13 @@ public final class RequestPayloads {
             if (context.player().containerMenu instanceof RequestMenu menu && menu.containerId == orders.containerId) {
                 menu.update(orders);
             }
+        }).playToClient(Places.TYPE, Places.CODEC, (places, context) -> {
+            if (context.player().containerMenu instanceof RequestMenu menu && menu.containerId == places.containerId) {
+                menu.update(places);
+            }
         }).playToServer(Order.TYPE, Order.CODEC, (order, context) -> {
             if (context.player().containerMenu instanceof RequestMenu menu && menu.containerId == order.containerId) {
-                menu.order(order.id, order.amount);
+                menu.order(order.id, order.amount, order.to);
             }
         });
     }

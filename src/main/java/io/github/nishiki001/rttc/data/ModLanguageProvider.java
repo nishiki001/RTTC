@@ -1964,7 +1964,9 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.sulphur", "From Sulphur Ore in the Nether, most of it near the lava. With saltpetre and coal it becomes gunpowder.");
         add("block.rttc.core_laser", "Core Laser");
         add("block.rttc.laser_lens", "Laser Lens");
-        add("jei.rttc.core_laser", "Burns a narrow shaft down to bedrock and then brings up ore from below it, forever. Every find takes 500 kJ: 4 in a second with 2 MW. What there is depends on the dimension. With an ore in its slot it finds more of that. Power goes in through Energy Hatches, ore comes out of Item Hatches.");
+        add("item.rttc.focus_lens", "%s Focus Lens");
+        add("tooltip.rttc.focus_lens", "Finds more %s");
+        add("jei.rttc.core_laser", "Burns a narrow shaft down to bedrock and then brings up ore from below it, forever. Every find takes 500 kJ: 4 in a second with 2 MW. What there is depends on the dimension. A Focus Lens in its slot finds more of the ores of its colour, and colours the beam. Power goes in through Energy Hatches, ore comes out of Item Hatches.");
         add("message.rttc.core_laser.obstacle", "%s in the way at height %s");
         add("message.rttc.core_laser.nothing", "There is nothing below here");
         add("message.rttc.core_laser.no_terminal", "Needs an Energy Hatch in its lowest layer");
@@ -2168,7 +2170,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.crafting_pipe", "Crafting Pipe");
         add("jei.rttc.provider_pipe", "Put it on a chest. What is in there can be ordered at any Request Pipe that is connected with it, and only leaves the chest then.");
         add("jei.rttc.storage_pipe", "Put it on a chest. Everything that comes along the pipes without an address goes in there, first to a chest that has some of it already. What is in there can be ordered.");
-        add("jei.rttc.request_pipe", "Put it on a chest and right-click it: a list of everything in the chests with Provider and Storage Pipes, and of what Crafting Pipes can make. Click something, say how many, and it comes into the chest.");
+        add("jei.rttc.request_pipe", "Put it on a chest and right-click it: a list of everything in the chests with Provider and Storage Pipes, and of what Crafting Pipes can make. Click something, say how many, and it comes into the chest, or into one with another Request Pipe.");
         add("jei.rttc.supplier_pipe", "Put it on a chest or machine, right-click it and say what should always be in there, and how much. It orders by itself whatever is missing.");
         add("jei.rttc.crafting_pipe", "Put it at the front of an Automatic Workbench, or on any machine and tell it what that takes and makes. Then Request and Supplier Pipes can have it made, also out of things that have to be made first.");
         add("gui.rttc.supplier_pipe.wanted", "What should always be here. Click with as many as there should be; a right click makes it one more, or with an empty hand one less");
@@ -2176,6 +2178,10 @@ public class ModLanguageProvider extends LanguageProvider {
         add("gui.rttc.crafting_pipe.makes", "What comes out of one round");
         add("gui.rttc.request_pipe.title", "Order %s");
         add("gui.rttc.request_pipe.order", "Order");
+        add("gui.rttc.request_pipe.here", "To the chest here");
+        add("gui.rttc.request_pipe.to", "To: %s");
+        add("gui.rttc.request_pipe.place", "%s at %s %s %s");
+        add("message.rttc.request_pipe.sent", "On its way to: %s");
         add("gui.rttc.request_pipe.hint", "Click something to order it");
         add("gui.rttc.request_pipe.count", "%s in store");
         add("gui.rttc.request_pipe.made", "Can be made");

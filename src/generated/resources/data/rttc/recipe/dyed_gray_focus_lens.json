@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "dyed_focus_lens",
+  "ingredients": [
+    {
+      "item": "rttc:focus_lens"
+    },
+    {
+      "tag": "c:dyes/gray"
+    }
+  ],
+  "result": {
+    "components": {
+      "minecraft:base_color": "gray"
+    },
+    "count": 1,
+    "id": "rttc:focus_lens"
+  }
+}

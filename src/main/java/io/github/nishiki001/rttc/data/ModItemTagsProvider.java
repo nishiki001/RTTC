@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.data;
 
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.content.laser.FocusLensItem;
 import io.github.nishiki001.rttc.content.orchard.Fruit;
 import io.github.nishiki001.rttc.content.orchard.Timber;
 import io.github.nishiki001.rttc.registry.ModBlocks;
@@ -13,6 +14,7 @@ import net.minecraft.data.tags.ItemTagsProvider;
 import net.minecraft.data.tags.TagsProvider;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.Tags;
@@ -27,6 +29,22 @@ public class ModItemTagsProvider extends ItemTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
+        tag(FocusLensItem.finds(DyeColor.WHITE)).add(ModItems.RAW_TIN.get(), Items.QUARTZ, Items.END_STONE);
+        tag(FocusLensItem.finds(DyeColor.ORANGE)).add(Items.RAW_COPPER, Items.MAGMA_CREAM, Items.BLAZE_POWDER);
+        tag(FocusLensItem.finds(DyeColor.MAGENTA)).add(Items.SHULKER_SHELL);
+        tag(FocusLensItem.finds(DyeColor.LIGHT_BLUE)).add(Items.DIAMOND, ModItems.MOON_CRYSTAL.get());
+        tag(FocusLensItem.finds(DyeColor.YELLOW)).add(Items.RAW_GOLD, Items.GLOWSTONE_DUST, ModItems.MOON_CHEESE.get());
+        tag(FocusLensItem.finds(DyeColor.LIME)).add(ModItems.RAW_URANIUM.get());
+        tag(FocusLensItem.finds(DyeColor.PINK)).add(ModItems.LITHIUM.get());
+        tag(FocusLensItem.finds(DyeColor.GRAY)).add(ModItems.TITANIUM_DUST.get());
+        tag(FocusLensItem.finds(DyeColor.LIGHT_GRAY)).add(Items.RAW_IRON);
+        tag(FocusLensItem.finds(DyeColor.CYAN)).add(Items.ENDER_PEARL);
+        tag(FocusLensItem.finds(DyeColor.PURPLE)).add(ModItems.RAW_NIOBIUM.get());
+        tag(FocusLensItem.finds(DyeColor.BLUE)).add(Items.LAPIS_LAZULI);
+        tag(FocusLensItem.finds(DyeColor.BROWN)).add(Items.ANCIENT_DEBRIS);
+        tag(FocusLensItem.finds(DyeColor.GREEN)).add(Items.EMERALD);
+        tag(FocusLensItem.finds(DyeColor.RED)).add(Items.REDSTONE);
+        tag(FocusLensItem.finds(DyeColor.BLACK)).add(Items.COAL, Items.OBSIDIAN);
         tag(ItemTags.PICKAXES).add(ModItems.FLINT_PICKAXE.get());
         tag(ItemTags.AXES).add(ModItems.FLINT_AXE.get());
         tag(ItemTags.SHOVELS).add(ModItems.FLINT_SHOVEL.get());

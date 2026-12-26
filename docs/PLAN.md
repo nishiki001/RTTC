@@ -688,12 +688,12 @@ Progress:
 - [x] Extractor pipes (items and fluids) show which side they take from, and a wrench chooses it, as in BuildCraft. How fast they are depends on the speed of the actuator.
 - [x] Liquids take time to travel through pipes instead of being there at once.
 - [x] Item pipes: better materials carry more (check what there is).
-- [ ] Ordering: next to "send it to me", a way to have it sent to a chosen chest.
+- [x] Ordering: next to "send it to me", a way to have it sent to a chosen chest.
 - [x] Tanning Agent is called Sawdust and is a weak fuel.
 - [ ] Undercrate and slowness for heavy crates are good; the Undercrate maybe later, behind steel.
 - [x] Solar Panel weaker: 200 W is much beside a Dynamo. Beehives and the Grand Apiary too fast.
-- [ ] Pump and quarry speed: check.
-- [ ] Core Laser: coloured focus lenses choose the ore, as in MineFactory Reloaded, instead of a sample.
+- [x] Pump and quarry speed: check.
+- [x] Core Laser: coloured focus lenses choose the ore, as in MineFactory Reloaded, instead of a sample.
 - [x] Fermenter leaves mulch, a fertilizer.
 - [x] Evaporator: mirrors stack up to 4 layers instead of standing around it.
 - [x] Cultivator: the larger, the larger its field.

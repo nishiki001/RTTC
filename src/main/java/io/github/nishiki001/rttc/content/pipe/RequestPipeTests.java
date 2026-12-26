@@ -5,10 +5,14 @@ import io.github.nishiki001.rttc.content.electric.MotorBlockEntity;
 import io.github.nishiki001.rttc.content.workbench.WorkbenchBlockEntity;
 import io.github.nishiki001.rttc.kinetic.FacingMachineBlock;
 import io.github.nishiki001.rttc.registry.ModBlocks;
+import java.util.List;
 import java.util.function.Consumer;
 import java.util.stream.IntStream;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponentMap;
+import net.minecraft.core.component.DataComponentPatch;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
@@ -23,6 +27,7 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ChestBlock;
+import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.properties.ChestType;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -393,19 +398,40 @@ public final class RequestPipeTests {
             h.assertTrue(network.stock(pipe).getInt(new ItemStack(Items.OAK_LOG)) == 10, "ten logs");
             menu.look(h.getLevel());
             h.assertTrue(menu.kinds().size() == 3, "logs, planks and chests: " + menu.kinds());
-            menu.order(7, 1);
-            menu.order(-1, 1);
-            menu.order(0, 0);
+            menu.order(7, 1, BlockPos.ZERO);
+            menu.order(-1, 1, BlockPos.ZERO);
+            menu.order(0, 0, BlockPos.ZERO);
             h.assertTrue(pipe.orders().isEmpty(), "nothing of that means anything");
-            menu.order(0, 4);
-            menu.order(0, 5);
-            menu.order(0, 6);
+            menu.order(0, 4, BlockPos.ZERO);
+            menu.order(0, 5, BlockPos.ZERO);
+            menu.order(0, 6, BlockPos.ZERO);
             h.assertTrue(pipe.orders().size() == 2, "there aren't six more");
-            menu.order(0, 0);
+            menu.order(0, 0, BlockPos.ZERO);
             h.assertTrue(pipe.orders().values().iterator().next().amount() == 5, "the first one is cancelled");
             player.moveTo(h.absoluteVec(at(6).above(40).getCenter()));
-            menu.order(0, 0);
+            menu.order(0, 0, BlockPos.ZERO);
             h.assertTrue(pipe.orders().size() == 1, "too far away");
         }).thenSucceed();
+    }
+
+    /** Ordered at one pipe, sent to the chest at another; a place that isn't there gets nothing. */
+    @GameTest(template = EMPTY, timeoutTicks = 300)
+    public static void ordersGoToAnotherChest(GameTestHelper h) {
+        line(h, R, B, P, B, R);
+        put(h, 2, Items.COBBLESTONE, 64);
+        ((BarrelBlockEntity) container(h, 4)).applyComponents(DataComponentMap.builder().set(DataComponents.CUSTOM_NAME, Component.literal("Workshop")).build(), DataComponentPatch.EMPTY);
+        RequestPipeBlockEntity here = h.getBlockEntity(at(0)), there = h.getBlockEntity(at(4));
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        player.moveTo(h.absoluteVec(at(0).above().getCenter()));
+        h.startSequence().thenIdle(5).thenExecute(() -> {
+            RequestMenu menu = new RequestMenu(1, player.getInventory(), here);
+            menu.look(h.getLevel());
+            h.assertTrue(here.places(h.getLevel()).equals(List.of(here, there)), "both, this one first");
+            h.assertTrue(there.place(h.getLevel()).getString().equals("Workshop") && here.place(h.getLevel()).getString().contains("Barrel"), "by its name, or what it is");
+            menu.order(0, 10, h.absolutePos(at(2)));
+            h.assertTrue(here.orders().isEmpty() && there.orders().isEmpty(), "nobody orders at a provider");
+            menu.order(0, 40, there.getBlockPos());
+            h.assertTrue(here.orders().isEmpty() && there.orders().size() == 1, "the other one waits for it");
+        }).thenWaitUntil(() -> has(h, 4, Items.COBBLESTONE, 40)).thenExecute(() -> has(h, 0, Items.COBBLESTONE, 0)).thenSucceed();
     }
 }

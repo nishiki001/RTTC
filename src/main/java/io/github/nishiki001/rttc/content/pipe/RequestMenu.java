@@ -8,6 +8,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import javax.annotation.Nullable;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -33,8 +35,9 @@ public class RequestMenu extends MachineMenu {
     private final List<RequestPayloads.Entry> kinds = new ArrayList<>();
     private final Object2IntMap<ItemStack> ids = ItemCounts.create();
     private RequestPayloads.Orders orders = new RequestPayloads.Orders(0, List.of(), Optional.empty());
+    private List<RequestPayloads.Place> places = List.of();
     @Nullable
-    private Component refusal;
+    private Component note;
     private int untilLook, updates;
 
     /** On the client. */
@@ -61,9 +64,14 @@ public class RequestMenu extends MachineMenu {
     private void show(ServerPlayer user) {
         List<RequestPayloads.Entry> changed = look(user.serverLevel());
         RequestPayloads.Orders before = this.orders;
-        this.orders = new RequestPayloads.Orders(this.containerId, List.copyOf(this.pipe.orders().values()), Optional.ofNullable(this.refusal));
+        this.orders = new RequestPayloads.Orders(this.containerId, List.copyOf(this.pipe.orders().values()), Optional.ofNullable(this.note));
         for (int i = 0; i < changed.size(); i += IN_ONE_MESSAGE) {
             PacketDistributor.sendToPlayer(user, new RequestPayloads.Stock(this.containerId, List.copyOf(changed.subList(i, Math.min(changed.size(), i + IN_ONE_MESSAGE)))));
+        }
+        List<RequestPayloads.Place> now = this.pipe.places(user.serverLevel()).stream().map(pipe -> new RequestPayloads.Place(pipe.getBlockPos(), pipe.place(user.serverLevel()))).toList();
+        if (!now.equals(this.places)) {
+            this.places = now;
+            PacketDistributor.sendToPlayer(user, new RequestPayloads.Places(this.containerId, now));
         }
         if (!this.orders.isSame(before)) {
             PacketDistributor.sendToPlayer(user, this.orders);
@@ -120,16 +128,29 @@ public class RequestMenu extends MachineMenu {
         this.updates++;
     }
 
-    /** On the server. */
-    void order(int id, int amount) {
+    void update(RequestPayloads.Places places) {
+        this.places = places.places();
+    }
+
+    /** Where things can be sent, this pipe first. */
+    public List<RequestPayloads.Place> places() {
+        return this.places;
+    }
+
+    /** On the server. To that pipe, or to this one with {@link BlockPos#ZERO}. */
+    void order(int id, int amount, BlockPos to) {
         if (this.pipe == null || this.player.isSpectator() || !stillValid(this.player) || !(this.player.level() instanceof ServerLevel level)) {
             return;
         }
-        this.refusal = null;
+        this.note = null;
         if (amount <= 0) {
             this.pipe.cancel(level, id);
         } else if (id >= 0 && id < this.kinds.size()) {
-            this.refusal = this.pipe.order(level, this.kinds.get(id).kind(), Math.min(amount, PipePlan.MOST));
+            RequestPipeBlockEntity goal = this.pipe.places(level).stream().filter(place -> place.getBlockPos().equals(to) || to.equals(BlockPos.ZERO)).findFirst().orElse(null);
+            this.note = goal == null ? StationPipeBlockEntity.text("no_chest") : goal.order(level, this.kinds.get(id).kind(), Math.min(amount, PipePlan.MOST));
+            if (this.note == null && goal != this.pipe) {
+                this.note = StationPipeBlockEntity.text("sent", goal.place(level)).withStyle(ChatFormatting.DARK_GREEN);
+            }
         }
         this.untilLook = 0;
     }
@@ -147,10 +168,10 @@ public class RequestMenu extends MachineMenu {
         return this.orders.orders();
     }
 
-    /** Why the last order wasn't taken, or null. */
+    /** Why the last order wasn't taken, or where else it goes, or null. */
     @Nullable
-    public Component refusal() {
-        return this.orders.refusal().orElse(null);
+    public Component note() {
+        return this.orders.note().orElse(null);
     }
 
     @Override

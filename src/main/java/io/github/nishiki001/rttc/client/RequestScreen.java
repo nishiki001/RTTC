@@ -1,9 +1,9 @@
 package io.github.nishiki001.rttc.client;
 
 import com.mojang.datafixers.util.Pair;
+import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.pipe.RequestMenu;
 import io.github.nishiki001.rttc.content.pipe.RequestPayloads;
-import io.github.nishiki001.rttc.RTTC;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -16,6 +16,7 @@ import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.renderer.Rect2i;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -64,7 +65,7 @@ public class RequestScreen extends MachineScreen<RequestMenu> {
         this.cancels.clear();
         for (int i = 0; i < RequestMenu.ORDERS; i++) {
             int number = i;
-            ImageButton cancel = new ImageButton(this.leftPos + ORDER_X + 52, this.topPos + ORDER_Y + i * CELL + 2, 12, 12, CANCEL, b -> order(number, 0), CommonComponents.GUI_CANCEL);
+            ImageButton cancel = new ImageButton(this.leftPos + ORDER_X + 52, this.topPos + ORDER_Y + i * CELL + 2, 12, 12, CANCEL, b -> order(number, 0, BlockPos.ZERO), CommonComponents.GUI_CANCEL);
             cancel.setTooltip(Tooltip.create(CommonComponents.GUI_CANCEL));
             this.cancels.add(addRenderableWidget(cancel));
         }
@@ -156,8 +157,8 @@ public class RequestScreen extends MachineScreen<RequestMenu> {
         if (this.menu.orders().isEmpty()) {
             g.drawWordWrap(this.font, Component.translatable("gui.rttc.request_pipe.hint"), this.leftPos + ORDER_X, this.topPos + ORDER_Y, NOTE_WIDTH, INK);
         }
-        if (this.menu.refusal() != null) {
-            g.drawWordWrap(this.font, this.menu.refusal(), this.leftPos + ORDER_X, this.topPos + NOTE_Y, NOTE_WIDTH, RED);
+        if (this.menu.note() != null) {
+            g.drawWordWrap(this.font, this.menu.note(), this.leftPos + ORDER_X, this.topPos + NOTE_Y, NOTE_WIDTH, RED);
         }
         int handle = this.topPos + RequestMenu.STOCK_Y + (lastRow() == 0 ? 0 : this.row * (ROWS * CELL - 2 - HANDLE) / lastRow());
         g.fill(this.leftPos + BAR_X, handle, this.leftPos + BAR_X + BAR_WIDTH, handle + HANDLE, OrderScreen.DARK);
@@ -220,7 +221,7 @@ public class RequestScreen extends MachineScreen<RequestMenu> {
         }
         RequestPayloads.Entry entry = entryAt(mouseX, mouseY);
         if (entry != null && button == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
-            this.minecraft.setScreen(new OrderScreen(this, entry.kind(), amount -> order(entry.id(), amount)));
+            this.minecraft.setScreen(new OrderScreen(this, entry.kind(), this.menu.places(), (to, amount) -> order(entry.id(), amount, to)));
             return true;
         }
         if (!this.search.isMouseOver(mouseX, mouseY)) {
@@ -229,8 +230,8 @@ public class RequestScreen extends MachineScreen<RequestMenu> {
         return super.mouseClicked(mouseX, mouseY, button);
     }
 
-    private void order(int id, int amount) {
-        PacketDistributor.sendToServer(new RequestPayloads.Order(this.menu.containerId, id, amount));
+    private void order(int id, int amount, BlockPos to) {
+        PacketDistributor.sendToServer(new RequestPayloads.Order(this.menu.containerId, id, amount, to));
     }
 
     @Override

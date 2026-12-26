@@ -1322,6 +1322,13 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('P', ModItems.TREATED_PLANKS).define('O', ModItems.PARCEL_OFFICE).unlockedBy("has_office", has(ModItems.PARCEL_OFFICE)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.LASER_LENS).pattern("TTT").pattern("GXG").pattern(" G ").define('T', ModItems.TITANIUM_PLATE).define('G', ModBlocks.HARDENED_GLASS)
                 .define('X', ModItems.MOON_CRYSTAL).unlockedBy("has_crystal", has(ModItems.MOON_CRYSTAL)).save(output);
+        for (DyeColor colour : DyeColor.values()) {
+            ItemStack lens = ModItems.FOCUS_LENS.get().of(colour);
+            ShapedRecipeBuilder.shaped(RecipeCategory.MISC, lens).pattern(" G ").pattern("GXG").pattern(" D ").define('G', ModBlocks.HARDENED_GLASS).define('X', ModItems.MOON_CRYSTAL).define('D', colour.getTag())
+                    .group("focus_lens").unlockedBy("has_crystal", has(ModItems.MOON_CRYSTAL)).save(output, RTTC.id(colour.getName() + "_focus_lens"));
+            ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, lens).requires(ModItems.FOCUS_LENS).requires(colour.getTag()).group("dyed_focus_lens")
+                    .unlockedBy("has_lens", has(ModItems.FOCUS_LENS)).save(output, RTTC.id("dyed_" + colour.getName() + "_focus_lens"));
+        }
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.CORE_LASER).pattern("SCS").pattern("CLC").pattern("SCS").define('S', ModBlocks.TITANIUM_SHELL).define('C', ModItems.CIRCUIT)
                 .define('L', ModItems.MINING_LASER).unlockedBy("has_niobium", has(ModTags.NIOBIUM_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.SPACE_ELEVATOR).pattern("SKS").pattern("CTC").pattern("SKS").define('S', ModBlocks.TITANIUM_SHELL).define('K', ModBlocks.FUSION_COIL)

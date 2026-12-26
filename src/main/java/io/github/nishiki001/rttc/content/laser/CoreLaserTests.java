@@ -1,11 +1,13 @@
 package io.github.nishiki001.rttc.content.laser;
 
 import io.github.nishiki001.rttc.RTTC;
-import io.github.nishiki001.rttc.electric.EnergyHatchBlockEntity;
 import io.github.nishiki001.rttc.content.electric.ElectricTests;
 import io.github.nishiki001.rttc.content.moon.Planet;
 import io.github.nishiki001.rttc.electric.ElectricPort;
+import io.github.nishiki001.rttc.electric.EnergyHatchBlockEntity;
 import io.github.nishiki001.rttc.registry.ModBlocks;
+import io.github.nishiki001.rttc.registry.ModItems;
+import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -16,6 +18,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -24,7 +27,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -55,7 +60,7 @@ public final class CoreLaserTests {
 
     private static int found(CoreLaserBlockEntity laser) {
         int count = 0;
-        for (int slot = CoreLaserBlockEntity.SAMPLE + 1; slot < CoreLaserBlockEntity.SLOTS; slot++) {
+        for (int slot = CoreLaserBlockEntity.LENS + 1; slot < CoreLaserBlockEntity.SLOTS; slot++) {
             count += laser.items.getStackInSlot(slot).getCount();
         }
         return count;
@@ -117,7 +122,7 @@ public final class CoreLaserTests {
         h.runAfterDelay(100, () -> h.setBlock(SHAFT.below(1), Blocks.STONE));
         h.runAfterDelay(180, () -> {
             h.assertBlockPresent(Blocks.AIR, SHAFT.below(1));
-            for (int slot = CoreLaserBlockEntity.SAMPLE + 1; slot < CoreLaserBlockEntity.SLOTS; slot++) {
+            for (int slot = CoreLaserBlockEntity.LENS + 1; slot < CoreLaserBlockEntity.SLOTS; slot++) {
                 laser.items.setStackInSlot(slot, new ItemStack(Items.DIRT, 64));
             }
         });
@@ -130,17 +135,31 @@ public final class CoreLaserTests {
     }
 
     @GameTest(template = "empty")
-    public static void coreLaserFollowsItsSample(GameTestHelper h) {
+    public static void coreLaserFollowsItsLens(GameTestHelper h) {
         ServerLevel level = h.getLevel();
         int plain = 0, wanted = 0;
         for (int i = 0; i < 2000; i++) {
             plain += CoreLaserBlockEntity.roll(level, ItemStack.EMPTY).stream().anyMatch(ore -> ore.is(Items.DIAMOND)) ? 1 : 0;
-            wanted += CoreLaserBlockEntity.roll(level, new ItemStack(Items.DIAMOND)).stream().anyMatch(ore -> ore.is(Items.DIAMOND)) ? 1 : 0;
+            wanted += CoreLaserBlockEntity.roll(level, ModItems.FOCUS_LENS.get().of(DyeColor.LIGHT_BLUE)).stream().anyMatch(ore -> ore.is(Items.DIAMOND)) ? 1 : 0;
         }
-        h.assertTrue(plain > 10 && plain < 90 && wanted > 3 * plain, "far more diamonds with a diamond in it, not " + plain + " and " + wanted);
+        h.assertTrue(plain > 10 && plain < 90 && wanted > 3 * plain, "far more diamonds with a light blue lens, not " + plain + " and " + wanted);
         for (var dimension : List.of(Level.NETHER, Level.END, Planet.MOON.level, Planet.MARS.level)) {
             h.assertTrue(level.getServer().reloadableRegistries().getLootTable(CoreLaserBlockEntity.table(dimension)) != LootTable.EMPTY, "something below " + dimension.location());
         }
+        CoreLaserBlockEntity laser = build(h);
+        h.assertTrue(!laser.items.isItemValid(CoreLaserBlockEntity.LENS, new ItemStack(Items.DIAMOND)) && laser.colour() == DyeColor.RED, "only a lens goes in, and without one it is red");
+        laser.items.setStackInSlot(CoreLaserBlockEntity.LENS, ModItems.FOCUS_LENS.get().of(DyeColor.LIME));
+        h.assertTrue(laser.colour() == DyeColor.LIME && !laser.getUpdateTag(level.registryAccess()).getCompound("lens").isEmpty(), "the client knows its colour");
+        for (var dimension : List.of(Level.OVERWORLD, Level.NETHER, Level.END, Planet.MOON.level, Planet.MARS.level)) {
+            LootTable table = level.getServer().reloadableRegistries().getLootTable(CoreLaserBlockEntity.table(dimension));
+            LootParams params = new LootParams.Builder(level).create(LootContextParamSets.EMPTY);
+            for (int i = 0; i < 500; i++) {
+                for (ItemStack ore : table.getRandomItems(params)) {
+                    h.assertTrue(Arrays.stream(DyeColor.values()).filter(colour -> ore.is(FocusLensItem.finds(colour))).count() == 1, "one lens for " + ore + ", below " + dimension.location());
+                }
+            }
+        }
+        remove(h);
         h.succeed();
     }
 
@@ -187,7 +206,7 @@ public final class CoreLaserTests {
     }
 
     private static boolean holds(CoreLaserBlockEntity laser, Item item) {
-        return IntStream.range(CoreLaserBlockEntity.SAMPLE + 1, CoreLaserBlockEntity.SLOTS).anyMatch(slot -> laser.items.getStackInSlot(slot).is(item));
+        return IntStream.range(CoreLaserBlockEntity.LENS + 1, CoreLaserBlockEntity.SLOTS).anyMatch(slot -> laser.items.getStackInSlot(slot).is(item));
     }
 
     private static boolean isLoaded(ServerLevel level, BlockPos at) {

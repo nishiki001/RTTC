@@ -123,6 +123,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.SUPERCONDUCTING_CABLE.get());
         basicItem(ModItems.SODIUM.get());
         basicItem(ModItems.MULCH.get());
+        withExistingParent("focus_lens", mcLoc("item/generated")).texture("layer0", modLoc("item/focus_lens")).texture("layer1", modLoc("item/focus_lens_glass"));
         basicItem(ModItems.LITHIUM.get());
         basicItem(ModItems.COPPER_COIL.get());
         basicItem(ModItems.BATTERY.get());

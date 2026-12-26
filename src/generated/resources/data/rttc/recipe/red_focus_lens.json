@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "focus_lens",
+  "key": {
+    "D": {
+      "tag": "c:dyes/red"
+    },
+    "G": {
+      "item": "rttc:hardened_glass"
+    },
+    "X": {
+      "item": "rttc:moon_crystal"
+    }
+  },
+  "pattern": [
+    " G ",
+    "GXG",
+    " D "
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:focus_lens"
+  }
+}

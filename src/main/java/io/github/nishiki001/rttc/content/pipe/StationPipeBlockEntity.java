@@ -8,6 +8,7 @@ import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.ChestBlock;
@@ -108,7 +109,7 @@ abstract class StationPipeBlockEntity extends ItemPipeBlockEntity implements Des
         accept(level, stack, from, 0, to);
     }
 
-    static Component text(String key, Object... args) {
+    static MutableComponent text(String key, Object... args) {
         return Component.translatable("message.rttc.request_pipe." + key, args);
     }
 }

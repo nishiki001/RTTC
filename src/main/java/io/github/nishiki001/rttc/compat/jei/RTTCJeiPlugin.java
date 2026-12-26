@@ -16,6 +16,7 @@ import io.github.nishiki001.rttc.content.electric.PlatePressBlockEntity;
 import io.github.nishiki001.rttc.content.fabricator.MatterFabricatorBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.MillstoneBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.SawBlockEntity;
+import io.github.nishiki001.rttc.content.laser.FocusLensItem;
 import io.github.nishiki001.rttc.content.news.PrintingPressBlockEntity;
 import io.github.nishiki001.rttc.content.steam.StampMillBlockEntity;
 import io.github.nishiki001.rttc.content.steam.SteamEngineBlockEntity;
@@ -80,6 +81,17 @@ public final class RTTCJeiPlugin implements IModPlugin {
 
     @Override
     public void registerItemSubtypes(ISubtypeRegistration registration) {
+        registration.registerSubtypeInterpreter(ModItems.FOCUS_LENS.get(), new ISubtypeInterpreter<>() {
+            @Override
+            public Object getSubtypeData(ItemStack stack, UidContext context) {
+                return FocusLensItem.colour(stack);
+            }
+
+            @Override
+            public String getLegacyStringSubtypeInfo(ItemStack stack, UidContext context) {
+                return FocusLensItem.colour(stack).getName();
+            }
+        });
         registration.registerSubtypeInterpreter(ModItems.COVER.get(), new ISubtypeInterpreter<>() {
             @Override
             public Object getSubtypeData(ItemStack stack, UidContext context) {

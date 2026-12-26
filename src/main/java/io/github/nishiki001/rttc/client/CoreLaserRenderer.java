@@ -7,11 +7,12 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BeaconRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.core.Direction;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.phys.AABB;
 
-/** Vanilla's beam of a beacon, in red, from the lens down to where it ends. */
+/** Vanilla's beam of a beacon, in the colour of its focus lens, from the lens down to where it ends. */
 final class CoreLaserRenderer extends MovingPartRenderer<CoreLaserBlockEntity> {
-    private static final int RED = 0xFFFF2A1A, DISTANCE = 256;
+    private static final int RED = 0xFFFF2A1A, DARK = 0xFF602080, DISTANCE = 256;
     private static final float THIN = 0.12F, GLOW = 0.2F;
 
     CoreLaserRenderer(BlockEntityRendererProvider.Context context) {}
@@ -26,8 +27,13 @@ final class CoreLaserRenderer extends MovingPartRenderer<CoreLaserBlockEntity> {
         pose.pushPose();
         pose.translate(back.getStepX() * CoreLaserBlock.TO_BEAM, 0, back.getStepZ() * CoreLaserBlock.TO_BEAM);
         BeaconRenderer.renderBeaconBeam(pose, buffers, BeaconRenderer.BEAM_LOCATION, partialTick, 1, laser.getLevel().getGameTime(), laser.bottom() - laser.getBlockPos().getY(),
-                lens - laser.bottom() + 1, RED, THIN, GLOW);
+                lens - laser.bottom() + 1, colour(laser.colour()), THIN, GLOW);
         pose.popPose();
+    }
+
+    /** Black light would be nothing at all, so it is a deep violet. */
+    private static int colour(DyeColor colour) {
+        return colour == DyeColor.RED ? RED : colour == DyeColor.BLACK ? DARK : colour.getTextureDiffuseColor();
     }
 
     @Override

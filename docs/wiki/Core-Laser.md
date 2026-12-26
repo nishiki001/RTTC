@@ -50,4 +50,33 @@ Every find takes **500 kJ**. With **2 MW** that is 4 in a second, and with less 
 
 Some of them give several pieces at once: redstone, lapis, quartz and glowstone.
 
-**A sample:** put one of these things into the slot on its screen. It isn't used up, and the laser tries up to **8 times** for each find to get just that. With a Diamond in it, about 15 of 100 finds are diamonds. With Raw Iron almost 9 of 10 are iron.
+## Focus Lenses
+
+| | | |
+|---|---|---|
+| | Hardened Glass | |
+| Hardened Glass | Moon Crystal | Hardened Glass |
+| | Red Dye | |
+
+**A Focus Lens looks for the ores of its colour.** Put one into the slot on the screen of the laser. It isn't used up, and the beam takes its colour. For each find the laser tries up to **8 times** to get one of these. With a light blue one, about 15 of 100 finds at home are diamonds. With a light gray one, almost 9 of 10 are iron.
+
+| Focus Lens | Finds more |
+|---|---|
+| White | Raw Tin, Nether Quartz, End Stone |
+| Light Gray | Raw Iron |
+| Gray | Titanium Dust |
+| Black | Coal, Obsidian |
+| Brown | Ancient Debris |
+| Red | Redstone |
+| Orange | Raw Copper, Magma Cream, Blaze Powder |
+| Yellow | Raw Gold, Glowstone Dust, Moon Cheese |
+| Lime | Raw Uranium |
+| Green | Emerald |
+| Cyan | Ender Pearls |
+| Light Blue | Diamond, Moon Crystal |
+| Blue | Lapis Lazuli |
+| Purple | Raw Niobium |
+| Magenta | Shulker Shell |
+| Pink | Lithium |
+
+This is a red one: any dye makes a lens of its colour, and a finished lens can be dyed again.

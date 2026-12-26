@@ -7,10 +7,10 @@ import io.github.nishiki001.rttc.electric.StorePort;
 import io.github.nishiki001.rttc.electric.Voltage;
 import io.github.nishiki001.rttc.kinetic.Digging;
 import io.github.nishiki001.rttc.kinetic.Output;
+import io.github.nishiki001.rttc.machine.Described;
 import io.github.nishiki001.rttc.network.BlockNetworks;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import java.util.List;
-import io.github.nishiki001.rttc.machine.Described;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -32,10 +32,10 @@ import org.jetbrains.annotations.Nullable;
  * broken, what has an inventory, and what a protection mod forbids. Fluids stay, too.
  */
 public class QuarryBlockEntity extends ElectricBlockEntity implements Described {
-    /** For 8 blocks in a second. */
+    /** For 4 blocks in a second. */
     public static final int WATTS = 16_000;
     /** In J. */
-    public static final int BLOCK = 2000;
+    public static final int BLOCK = 4000;
     /** Of the frame, above the quarry. The space inside it is cleared as well. */
     public static final int HEIGHT = 4;
     /** Without landmarks, inside the frame. */

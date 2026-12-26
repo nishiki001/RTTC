@@ -9,6 +9,7 @@ import io.github.nishiki001.rttc.content.electric.FlashPayload;
 import io.github.nishiki001.rttc.content.flare.FlareItem;
 import io.github.nishiki001.rttc.content.games.GolfBallItem;
 import io.github.nishiki001.rttc.content.gear.BackpackItem;
+import io.github.nishiki001.rttc.content.laser.FocusLensItem;
 import io.github.nishiki001.rttc.content.manual.ManualItem;
 import io.github.nishiki001.rttc.content.paint.DyedBlock;
 import io.github.nishiki001.rttc.content.paint.PaintSprayerItem;
@@ -407,6 +408,7 @@ public final class RTTCClient {
                 e -> e.register((stack, layer) -> layer == 0 ? DyedItemColor.getOrDefault(stack, BackpackItem.LEATHER) : -1, ModItems.BACKPACK));
         modBus.addListener(RegisterColorHandlersEvent.Item.class, e -> e.register((stack, layer) -> DyedItemColor.getOrDefault(stack, GolfBallItem.WHITE), ModItems.GOLF_BALL));
         modBus.addListener(RegisterColorHandlersEvent.Item.class, e -> e.register((stack, layer) -> layer == 1 ? PaintSprayerItem.tint(stack) : -1, ModItems.PAINT_SPRAYER));
+        modBus.addListener(RegisterColorHandlersEvent.Item.class, e -> e.register((stack, layer) -> layer == 0 ? -1 : FocusLensItem.colour(stack).getTextureDiffuseColor(), ModItems.FOCUS_LENS));
         modBus.addListener(RegisterColorHandlersEvent.Item.class, e -> e.register((stack, layer) -> layer == 0 ? -1 : GarlandItem.colour(stack, layer - 1), ModItems.STRING_LIGHTS, ModItems.BUNTING));
         modBus.addListener(ClassicTextures::onAddPackFinders);
         ClassicWorldPayload.clientHandler = classic -> {

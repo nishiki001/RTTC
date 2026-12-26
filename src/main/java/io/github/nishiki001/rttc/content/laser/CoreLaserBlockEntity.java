@@ -16,6 +16,7 @@ import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import io.github.nishiki001.rttc.multiblock.MultiblockWatch;
 import io.github.nishiki001.rttc.network.BlockNetworks;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
+import io.github.nishiki001.rttc.registry.ModItems;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -31,6 +32,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
@@ -53,9 +55,9 @@ public class CoreLaserBlockEntity extends ElectricBlockEntity implements Hatched
     public static final int WATTS = 2_000_000;
     /** In J, for one block of the shaft and for one find: 4 of them in a second with all its power. */
     public static final int BLOCK = 50_000, FIND = 500_000;
-    /** How often it tries to find what lies in the slot for a sample. */
+    /** How often it tries to find what its focus lens is for. */
     static final int TRIES = 8;
-    static final int SAMPLE = 0, SLOTS = 10;
+    static final int LENS = 0, SLOTS = 10;
     private static final int LOOK = 100, SECOND = 20, CHECK = 40, BURN = 10, HUM = 80;
     /** Places with nothing in them that the beam can pass in a tick. */
     private static final int FALL = 64;
@@ -63,19 +65,27 @@ public class CoreLaserBlockEntity extends ElectricBlockEntity implements Hatched
     private static final int FADE = 120;
     private static final float HURTS = 8;
     private static final ItemStack TOOL = new ItemStack(Items.DIAMOND_PICKAXE);
-    /** The sample, then what it has found. */
+    /** The focus lens, then what it has found. */
     final ItemStackHandler items = new ItemStackHandler(SLOTS) {
         @Override
         protected void onContentsChanged(int slot) {
             setChanged();
+            if (slot == LENS && CoreLaserBlockEntity.this.level instanceof ServerLevel level) {
+                level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+            }
+        }
+
+        @Override
+        public boolean isItemValid(int slot, ItemStack stack) {
+            return slot != LENS || stack.is(ModItems.FOCUS_LENS);
         }
 
         @Override
         public int getSlotLimit(int slot) {
-            return slot == SAMPLE ? 1 : super.getSlotLimit(slot);
+            return slot == LENS ? 1 : super.getSlotLimit(slot);
         }
     };
-    private final IItemHandler outside = new TakeOnly(this.items, SAMPLE + 1, SLOTS);
+    private final IItemHandler outside = new TakeOnly(this.items, LENS + 1, SLOTS);
     private final MultiblockWatch watch = new MultiblockWatch(CoreLaserBlock.PATTERN, this::findHatches);
     private boolean whole, full, bedrock, nothing;
     private int energyHatches, found;
@@ -220,7 +230,7 @@ public class CoreLaserBlockEntity extends ElectricBlockEntity implements Hatched
     }
 
     private void find(ServerLevel level) {
-        List<ItemStack> ores = roll(level, this.items.getStackInSlot(SAMPLE));
+        List<ItemStack> ores = roll(level, this.items.getStackInSlot(LENS));
         this.nothing = ores.isEmpty();
         if (this.nothing) {
             return;
@@ -238,30 +248,30 @@ public class CoreLaserBlockEntity extends ElectricBlockEntity implements Hatched
         return ResourceKey.create(Registries.LOOT_TABLE, RTTC.id("core_laser/" + id.getNamespace() + "/" + id.getPath()));
     }
 
-    /** What it finds. With a sample it tries a few times to find that; the last try counts. */
-    static List<ItemStack> roll(ServerLevel level, ItemStack sample) {
+    /** What it finds. With a lens it tries a few times to find something of its colour; the last try counts. */
+    static List<ItemStack> roll(ServerLevel level, ItemStack lens) {
         LootTable table = level.getServer().reloadableRegistries().getLootTable(table(level.dimension()));
         LootParams params = new LootParams.Builder(level).create(LootContextParamSets.EMPTY);
         List<ItemStack> ores = List.of();
-        for (int i = 0; i < (sample.isEmpty() ? 1 : TRIES); i++) {
+        for (int i = 0; i < (lens.isEmpty() ? 1 : TRIES); i++) {
             ores = table.getRandomItems(params);
-            if (ores.stream().anyMatch(ore -> ore.is(sample.getItem()))) {
+            if (ores.stream().anyMatch(ore -> ore.is(FocusLensItem.finds(FocusLensItem.colour(lens))))) {
                 break;
             }
         }
         return ores;
     }
 
-    /** Into the slots after the sample; the rest is lost. */
+    /** Into the slots after the lens; the rest is lost. */
     private void store(ItemStack stack) {
         ItemStack left = stack;
-        for (int slot = SAMPLE + 1; slot < SLOTS && !left.isEmpty(); slot++) {
+        for (int slot = LENS + 1; slot < SLOTS && !left.isEmpty(); slot++) {
             left = this.items.insertItem(slot, left, false);
         }
     }
 
     private boolean isFull() {
-        for (int slot = SAMPLE + 1; slot < SLOTS; slot++) {
+        for (int slot = LENS + 1; slot < SLOTS; slot++) {
             if (this.items.getStackInSlot(slot).isEmpty()) {
                 return false;
             }
@@ -294,6 +304,11 @@ public class CoreLaserBlockEntity extends ElectricBlockEntity implements Hatched
         return this.bottom;
     }
 
+    /** In which its beam shines: that of its lens. */
+    public DyeColor colour() {
+        return FocusLensItem.colour(this.items.getStackInSlot(LENS));
+    }
+
     @Override
     public Component describe() {
         String key = "message.rttc.core_laser.";
@@ -318,8 +333,8 @@ public class CoreLaserBlockEntity extends ElectricBlockEntity implements Hatched
     @Override
     public void panel(Panel panel) {
         super.panel(panel);
-        panel.in(this.items, SAMPLE);
-        for (int slot = SAMPLE + 1; slot < SLOTS; slot++) {
+        panel.in(this.items, LENS);
+        for (int slot = LENS + 1; slot < SLOTS; slot++) {
             panel.out(this.items, slot);
         }
         panel.progress(() -> this.bedrock ? Math.min(1, this.energy.energy() / FIND) : 0);
@@ -372,6 +387,8 @@ public class CoreLaserBlockEntity extends ElectricBlockEntity implements Hatched
         super.loadAdditional(tag, registries);
         if (tag.contains("items")) { // not what is sent to a client
             this.items.deserializeNBT(registries, tag.getCompound("items"));
+        } else if (tag.contains("lens")) {
+            this.items.setStackInSlot(LENS, ItemStack.parseOptional(registries, tag.getCompound("lens")));
         }
         this.bottom = tag.contains("bottom") ? tag.getInt("bottom") : Integer.MAX_VALUE;
         this.bedrock = tag.getBoolean("bedrock");
@@ -382,6 +399,7 @@ public class CoreLaserBlockEntity extends ElectricBlockEntity implements Hatched
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
         CompoundTag tag = new CompoundTag();
         tag.putInt("bottom", this.bottom);
+        tag.put("lens", this.items.getStackInSlot(LENS).saveOptional(registries));
         return tag;
     }
 

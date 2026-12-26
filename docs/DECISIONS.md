@@ -869,3 +869,6 @@
 - **2026-12-26: Evaporator grows upwards** (R41): 1 to 5 rims of mirrors, each adds the same sun. A rim that isn't whole doesn't count, but doesn't stop it either.
 - **2026-12-26: The cable shows its nitrogen** (R41) as a block state, set by the Cryostat once a second and taken back by a scheduled tick in the cable. The state doesn't touch the network, or each change would search for it again.
 - **2026-12-26: Bowling and darts are gone** (R41, Anton).
+- **2026-12-26: Focus Lenses for the Core Laser** (R41, Anton: "as in MineFactory Reloaded"). One item with vanilla's `BASE_COLOR`, one item tag `rttc:focus_lens/<colour>` for each of the 16 dyes, so packs can add their ores. Every find of every world belongs to exactly one colour, and a test holds that.
+- **2026-12-26: Orders can go to another Request Pipe** (R41). The order simply starts at that pipe, as if somebody stood there, so nothing new has to be remembered.
+- **2026-12-26: Quarry 4 blocks a second** (R41), before 8. The pump stays: it follows its shaft, and boilers need it.

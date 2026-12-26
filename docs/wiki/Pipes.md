@@ -74,7 +74,7 @@ With these five you order things, and they come to you **through your ordinary p
 |---|---|---|
 | **Provider Pipe** | blue | Offers what is in the chest next to it. Nothing leaves before somebody asks |
 | **Storage Pipe** | cyan | Offers it as well, and also **takes in whatever comes along without an address** |
-| **Request Pipe** | pink | Right-click it to **order**. It comes into the chest next to it |
+| **Request Pipe** | pink | Right-click it to **order**. It comes into the chest next to it, or into one at another Request Pipe |
 | **Supplier Pipe** | violet | **Always keeps** so much of something in a chest or machine |
 | **Crafting Pipe** | green | Has things **made** by the machine next to it |
 
@@ -110,8 +110,9 @@ A **Request Pipe** is a Bronze Pipe, a Circuit and a Book, anywhere in the grid.
 
 - You see **everything** in the chests with Provider and Storage Pipes, without what is on order already. Type a name into the **search**.
 - **Click** something, say how many, and press Order.
+- **To another chest:** the button "To the chest here" goes through all Request Pipes on the same pipes, the nearest first. So one place to order is enough, and things go to the workshop, the furnace room or the train station. Give a chest a **name** on an anvil before you put it down, and you see that instead of where it stands. For a stock that anybody can take from again, put a Storage Pipe on the same chest.
 - What has a **green +** can be made. If something is missing for it, it tells you what, and nothing starts.
-- At the left are your orders, up to 6 at a time. The small button next to one cancels it.
+- At the left are your orders, up to 6 at a time. The small button next to one cancels it. An order that went to another chest is listed there.
 
 ### Supplier Pipe
 

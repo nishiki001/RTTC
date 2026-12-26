@@ -52,6 +52,7 @@ import io.github.nishiki001.rttc.content.gear.WrenchItem;
 import io.github.nishiki001.rttc.content.gear.ZeroGItem;
 import io.github.nishiki001.rttc.content.grapple.GrapplingHookItem;
 import io.github.nishiki001.rttc.content.iron.HammerItem;
+import io.github.nishiki001.rttc.content.laser.FocusLensItem;
 import io.github.nishiki001.rttc.content.manual.ManualItem;
 import io.github.nishiki001.rttc.content.mischief.DynamiteItem;
 import io.github.nishiki001.rttc.content.music.SpeakerBlock;
@@ -489,6 +490,7 @@ public final class ModItems {
     public static final List<DeferredItem<BlockItem>> CHARGES = Stream.of(ModBlocks.THERMITE, ModBlocks.INDUSTRIAL_TNT, ModBlocks.NUKE, ModBlocks.SEALED_CHARGE).map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
     public static final DeferredItem<WrenchItem> WRENCH = ModRegistries.ITEMS.registerItem("wrench", WrenchItem::new);
     public static final DeferredItem<LinkingToolItem> LINKING_TOOL = ModRegistries.ITEMS.registerItem("linking_tool", LinkingToolItem::new);
+    public static final DeferredItem<FocusLensItem> FOCUS_LENS = ModRegistries.ITEMS.registerItem("focus_lens", FocusLensItem::new);
     /** Found by the macerator in other ores. */
     public static final DeferredItem<BlockItem> SUPERCONDUCTING_CABLE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SUPERCONDUCTING_CABLE);
     /** For battery cells. */
