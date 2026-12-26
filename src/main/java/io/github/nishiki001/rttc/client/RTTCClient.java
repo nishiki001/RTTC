@@ -181,6 +181,7 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.LOADING_STATION.get(), LoadingStationRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.FUSION_REACTOR.get(), FusionReactorRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.ARC_FURNACE.get(), ArcFurnaceRenderer::new);
+            e.registerBlockEntityRenderer(ModBlockEntities.IMPLOSION_COMPRESSOR.get(), ImplosionCompressorRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.INDUCTION_SPIRE.get(), InductionSpireRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.MATTER_FABRICATOR.get(), MatterFabricatorRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.WARP_GATE.get(), WarpGateRenderer::new);

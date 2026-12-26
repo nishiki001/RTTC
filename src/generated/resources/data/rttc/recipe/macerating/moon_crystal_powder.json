@@ -1,0 +1,10 @@
+{
+  "type": "rttc:macerating",
+  "ingredient": {
+    "item": "rttc:moon_crystal_ore"
+  },
+  "result": {
+    "count": 8,
+    "id": "rttc:moon_crystal_powder"
+  }
+}

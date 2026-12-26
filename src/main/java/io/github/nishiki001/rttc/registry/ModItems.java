@@ -370,6 +370,12 @@ public final class ModItems {
     public static final List<DeferredItem<? extends Item>> BELT = List.of(STAR_CRYSTAL_ORE, STAR_CRYSTAL, ION_CRYSTAL_ORE, ION_CRYSTAL, ION_CRYSTAL_BLOCK, LIGHT_BRIDGE, AIR_CURTAIN, ASTEROID_STONE);
     /** In the order of the creative tab. */
     public static final List<DeferredItem<? extends Item>> MARS = List.of(NIOBIUM_ORE, RAW_NIOBIUM, CRUSHED_NIOBIUM, NIOBIUM_INGOT, NIOBIUM_PLATE, NIOBIUM_BLOCK, MARS_BRICKS, MARS_STONE, BANDED_MARS_STONE, MARS_DUST, VOLCANIC_STONE, SULPHUR_CRUST);
+    public static final DeferredItem<Item> DIAMOND_POWDER = ModRegistries.ITEMS.registerSimpleItem("diamond_powder");
+    public static final DeferredItem<Item> EMERALD_POWDER = ModRegistries.ITEMS.registerSimpleItem("emerald_powder");
+    public static final DeferredItem<Item> QUARTZ_POWDER = ModRegistries.ITEMS.registerSimpleItem("quartz_powder");
+    public static final DeferredItem<Item> MOON_CRYSTAL_POWDER = ModRegistries.ITEMS.registerSimpleItem("moon_crystal_powder");
+    /** For the implosion compressor. */
+    public static final List<DeferredItem<Item>> GEM_POWDERS = List.of(DIAMOND_POWDER, EMERALD_POWDER, QUARTZ_POWDER, MOON_CRYSTAL_POWDER);
     public static final DeferredItem<Item> MOON_CRYSTAL = ModRegistries.ITEMS.registerSimpleItem("moon_crystal", new Item.Properties().rarity(Rarity.RARE));
     public static final DeferredItem<RecallDeviceItem> RECALL_DEVICE = ModRegistries.ITEMS.registerItem("recall_device", RecallDeviceItem::new, new Item.Properties().rarity(Rarity.RARE));
     public static final DeferredItem<BlockItem> MOON_LAMP = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MOON_LAMP);
@@ -607,7 +613,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> LOADING_STATION = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.LOADING_STATION);
     public static final DeferredItem<BlockItem> WATER_TOWER = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.WATER_TOWER);
     /** The controller first. */
-    public static final List<DeferredItem<BlockItem>> FUSION = Stream.of(ModBlocks.FUSION_REACTOR, ModBlocks.TITANIUM_SHELL, ModBlocks.FUSION_COIL, ModBlocks.ARC_FURNACE, ModBlocks.INDUCTION_SPIRE, ModBlocks.CRYSTAL_VAT, ModBlocks.CORE_LASER, ModBlocks.LASER_LENS, ModBlocks.SPACE_ELEVATOR, ModBlocks.ORBITAL_DOCK, ModBlocks.WARP_GATE).map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
+    public static final List<DeferredItem<BlockItem>> FUSION = Stream.of(ModBlocks.FUSION_REACTOR, ModBlocks.TITANIUM_SHELL, ModBlocks.FUSION_COIL, ModBlocks.ARC_FURNACE, ModBlocks.IMPLOSION_COMPRESSOR, ModBlocks.INDUCTION_SPIRE, ModBlocks.CRYSTAL_VAT, ModBlocks.CORE_LASER, ModBlocks.LASER_LENS, ModBlocks.SPACE_ELEVATOR, ModBlocks.ORBITAL_DOCK, ModBlocks.WARP_GATE).map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();
     /** Seed press, fermenter, bio refinery and the generator that burns what they make. */
     public static final List<DeferredItem<BlockItem>> BIOFUEL = Stream.of(ModBlocks.SEED_PRESS, ModBlocks.FERMENTER, ModBlocks.COMBUSTION_GENERATOR)
             .map(ModRegistries.ITEMS::registerSimpleBlockItem).toList();

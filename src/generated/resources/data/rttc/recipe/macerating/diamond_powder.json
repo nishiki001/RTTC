@@ -1,0 +1,10 @@
+{
+  "type": "rttc:macerating",
+  "ingredient": {
+    "tag": "c:ores/diamond"
+  },
+  "result": {
+    "count": 3,
+    "id": "rttc:diamond_powder"
+  }
+}

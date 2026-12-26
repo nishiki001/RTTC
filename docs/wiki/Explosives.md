@@ -32,7 +32,7 @@ It doesn't explode. Two seconds after you light it, it starts to melt the ground
 
 ## Industrial TNT
 
-Looks like yellow TNT and works like it, but makes a hole about 9 blocks wide in stone, and everything it breaks drops. 8 TNT around a [Creosote](Coke-and-Steel.md) Bucket make 8.
+Looks like yellow TNT and works like it, but makes a hole about 9 blocks wide in stone, and everything it breaks drops. 8 TNT around a [Creosote](Coke-and-Steel.md) Bucket make 8. An [Implosion Compressor](Electricity.md#implosion-compressor) presses gems with it.
 
 ## Sealed Charge
 

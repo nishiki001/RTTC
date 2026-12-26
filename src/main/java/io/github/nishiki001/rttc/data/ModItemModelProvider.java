@@ -61,7 +61,7 @@ public class ModItemModelProvider extends ItemModelProvider {
             basicItem(liquid.bucket.get());
         }
         ModBlocks.WOODWORK.forEach(work -> withExistingParent(work.getId().getPath(), mcLoc("block/block")).texture("particle", mcLoc("block/oak_planks"))); // TwoWoodsItemModel shows the rest
-        for (var part : List.of(ModBlocks.WOODWORKING_BENCH, ModBlocks.WATER_TOWER, ModBlocks.EXPORT_DEPOT, ModBlocks.CORE_LASER, ModBlocks.WARP_GATE, ModBlocks.ARC_FURNACE, ModBlocks.INDUCTION_SPIRE, ModBlocks.CRYSTAL_VAT, ModBlocks.SPACE_ELEVATOR, ModBlocks.ORBITAL_DOCK, ModBlocks.LASER_LENS, ModBlocks.GRAND_APIARY, ModBlocks.LOADING_STATION, ModBlocks.FUSION_REACTOR, ModBlocks.TITANIUM_SHELL, ModBlocks.FUSION_COIL)) {
+        for (var part : List.of(ModBlocks.WOODWORKING_BENCH, ModBlocks.WATER_TOWER, ModBlocks.EXPORT_DEPOT, ModBlocks.CORE_LASER, ModBlocks.WARP_GATE, ModBlocks.ARC_FURNACE, ModBlocks.IMPLOSION_COMPRESSOR, ModBlocks.INDUCTION_SPIRE, ModBlocks.CRYSTAL_VAT, ModBlocks.SPACE_ELEVATOR, ModBlocks.ORBITAL_DOCK, ModBlocks.LASER_LENS, ModBlocks.GRAND_APIARY, ModBlocks.LOADING_STATION, ModBlocks.FUSION_REACTOR, ModBlocks.TITANIUM_SHELL, ModBlocks.FUSION_COIL)) {
             simpleBlockItem(part.get());
         }
         for (var machine : List.of(ModBlocks.SEED_PRESS, ModBlocks.FERMENTER, ModBlocks.COMBUSTION_GENERATOR)) {
@@ -89,6 +89,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.CRUSHED_COPPER.get());
         basicItem(ModItems.CRUSHED_GOLD.get());
         basicItem(ModItems.CRUSHED_TIN.get());
+        ModItems.GEM_POWDERS.forEach(powder -> basicItem(powder.get()));
         basicItem(ModItems.TIN_INGOT.get());
         basicItem(ModItems.BRONZE_INGOT.get());
         basicItem(ModItems.COKE.get());

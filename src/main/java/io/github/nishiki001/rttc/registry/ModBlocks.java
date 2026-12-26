@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.registry;
 
 import com.google.common.collect.Maps;
 import io.github.nishiki001.rttc.content.comfort.HammockBlock;
+import io.github.nishiki001.rttc.content.electric.ImplosionCompressorBlock;
 import io.github.nishiki001.rttc.content.farming.ScarecrowBlock;
 import io.github.nishiki001.rttc.content.rail.WaterTowerBlock;
 import io.github.nishiki001.rttc.content.comfort.WindChimesBlock;
@@ -716,6 +717,8 @@ public final class ModBlocks {
 
     public static final DeferredBlock<ArcFurnaceBlock> ARC_FURNACE = ModRegistries.BLOCKS.register("arc_furnace",
             () -> new ArcFurnaceBlock(electricMachine().lightLevel(s -> s.getValue(ArcFurnaceBlock.LIT) ? 15 : 0)));
+    public static final DeferredBlock<ImplosionCompressorBlock> IMPLOSION_COMPRESSOR = ModRegistries.BLOCKS.register("implosion_compressor",
+            () -> new ImplosionCompressorBlock(electricMachine().lightLevel(s -> s.getValue(ImplosionCompressorBlock.LIT) ? 10 : 0)));
     public static final DeferredBlock<CrystalVatBlock> CRYSTAL_VAT = ModRegistries.BLOCKS.register("crystal_vat", () -> new CrystalVatBlock(electricMachine()));
     public static final DeferredBlock<InductionSpireBlock> INDUCTION_SPIRE = ModRegistries.BLOCKS.register("induction_spire", () -> new InductionSpireBlock(electricMachine()));
 

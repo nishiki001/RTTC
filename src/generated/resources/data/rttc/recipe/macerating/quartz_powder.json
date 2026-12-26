@@ -1,0 +1,10 @@
+{
+  "type": "rttc:macerating",
+  "ingredient": {
+    "tag": "c:ores/quartz"
+  },
+  "result": {
+    "count": 3,
+    "id": "rttc:quartz_powder"
+  }
+}

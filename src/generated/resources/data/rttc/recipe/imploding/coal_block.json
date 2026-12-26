@@ -1,0 +1,12 @@
+{
+  "type": "rttc:imploding",
+  "count": 32,
+  "ingredient": {
+    "item": "minecraft:coal_block"
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:diamond"
+  },
+  "tnt": 8
+}

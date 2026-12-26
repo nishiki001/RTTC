@@ -86,6 +86,10 @@ final class ProcessingCategory<R extends ProcessingRecipe> extends AbstractRecip
             builder.addInputSlot(left, 5).setStandardSlotBackground().addItemStacks(
                     Stream.of(recipe.value().getIngredients().getFirst().getItems()).map(s -> s.copyWithCount(Math.max(1, recipe.value().inputCount()))).toList());
         }
+        ItemStack usedUp = recipe.value().usedUp();
+        if (!usedUp.isEmpty()) {
+            builder.addInputSlot(left - EXTRA, 5).setStandardSlotBackground().addItemStack(usedUp);
+        }
         int out = 0;
         ItemStack result = recipe.value().getResultItem(Minecraft.getInstance().level.registryAccess());
         if (!result.isEmpty()) {

@@ -63,6 +63,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.CRUSHED_COPPER.get());
                         out.accept(ModItems.CRUSHED_GOLD.get());
                         out.accept(ModItems.CRUSHED_TIN.get());
+                        ModItems.GEM_POWDERS.forEach(out::accept);
                         out.accept(ModItems.TIN_INGOT.get());
                         out.accept(ModItems.CRUCIBLE.get());
                         out.accept(ModItems.CRUCIBLE_LINING.get());

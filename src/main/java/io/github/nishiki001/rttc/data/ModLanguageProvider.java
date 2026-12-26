@@ -1924,6 +1924,15 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.terraformer.waits", "Waits for land that isn't loaded, near %s, %s");
         add("message.rttc.terraformer.no_power", "Needs a lot of power through a Bank Terminal");
         add("message.rttc.terraformer.works", "%s: %s%% done");
+        add("block.rttc.implosion_compressor", "Implosion Compressor");
+        add("jei.rttc.implosion_compressor", "Industrial TNT goes off in a small chamber and presses powder into gems. A gem ore out of the Macerator gives the powder for it. Power and items go in at the edge of its floor, through a Bank Terminal and Item Hatches. Nothing outside gets hurt, and it doesn't start if a part is missing.");
+        add("message.rttc.implosion_compressor.empty", "Needs a powder to press");
+        add("message.rttc.implosion_compressor.needs", "Needs %s %s and %s Industrial TNT");
+        add("message.rttc.implosion_compressor.running", "Getting ready with %s kW");
+        add("item.rttc.diamond_powder", "Diamond Powder");
+        add("item.rttc.emerald_powder", "Emerald Powder");
+        add("item.rttc.quartz_powder", "Quartz Powder");
+        add("item.rttc.moon_crystal_powder", "Moon Crystal Powder");
         add("block.rttc.arc_furnace", "Arc Furnace");
         add("jei.rttc.arc_furnace", "Does the work of a hundred Electric Furnaces: it smelts a whole stack at once, in 3.2 seconds with 60 kW. Power and items go in at the edge of its floor, through a Bank Terminal and Item Hatches. Don't climb into it while it works.");
         add("message.rttc.arc_furnace.empty", "Needs something to smelt");

@@ -189,6 +189,7 @@
     "rttc:recycler",
     "rttc:charging_pad",
     "rttc:arc_furnace",
+    "rttc:implosion_compressor",
     "rttc:crystal_vat",
     "rttc:induction_spire",
     "rttc:matter_fabricator",

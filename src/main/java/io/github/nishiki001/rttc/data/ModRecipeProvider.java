@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.data;
 
 import io.github.nishiki001.rttc.content.cover.CoverRecipe;
+import io.github.nishiki001.rttc.content.electric.ImplodingRecipe;
 import io.github.nishiki001.rttc.content.news.PrintingRecipe;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.bees.BeeBreed;
@@ -921,6 +922,17 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.ARC_FURNACE).pattern("SCS").pattern("EME").pattern("SCS").define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT)
                 .define('E', ModBlocks.ELECTRIC_FURNACE).define('M', ModItems.MACHINE_CASING).unlockedBy("has_electric_furnace", has(ModBlocks.ELECTRIC_FURNACE)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.IMPLOSION_COMPRESSOR).pattern("SPS").pattern("GMG").pattern("SCS").define('S', ModTags.STEEL_PLATES).define('P', Items.PISTON)
+                .define('G', ModBlocks.REINFORCED_GLASS).define('M', ModItems.MACHINE_CASING).define('C', ModItems.CIRCUIT).unlockedBy("has_industrial_tnt", has(ModBlocks.INDUSTRIAL_TNT)).save(output);
+        macerating(output, Ingredient.of(Tags.Items.ORES_DIAMOND), ModItems.DIAMOND_POWDER, 3);
+        macerating(output, Ingredient.of(Tags.Items.ORES_EMERALD), ModItems.EMERALD_POWDER, 3);
+        macerating(output, Ingredient.of(Tags.Items.ORES_QUARTZ), ModItems.QUARTZ_POWDER, 3);
+        macerating(output, Ingredient.of(ModBlocks.MOON_CRYSTAL_ORE), ModItems.MOON_CRYSTAL_POWDER, 8);
+        imploding(output, ModItems.DIAMOND_POWDER, 3, 1, Items.DIAMOND, 3);
+        imploding(output, ModItems.EMERALD_POWDER, 3, 1, Items.EMERALD, 3);
+        imploding(output, ModItems.QUARTZ_POWDER, 3, 1, Items.QUARTZ, 3);
+        imploding(output, ModItems.MOON_CRYSTAL_POWDER, 4, 1, ModItems.MOON_CRYSTAL, 1);
+        imploding(output, Items.COAL_BLOCK, 32, 8, Items.DIAMOND, 1);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.CRYSTAL_VAT).pattern("SCS").pattern("AMA").pattern("SCS").define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT)
                 .define('A', ModItems.MOON_CRYSTAL).define('M', ModItems.MACHINE_CASING).unlockedBy("has_moon_crystal", has(ModItems.MOON_CRYSTAL)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.AIR_COMPRESSOR).pattern("SPS").pattern("WMW").pattern(" C ").define('S', ModTags.STEEL_PLATES).define('P', Items.PISTON).define('W', ModBlocks.WINDING).define('M', ModItems.MACHINE_CASING).define('C', ModItems.CIRCUIT)
@@ -974,7 +986,15 @@ public class ModRecipeProvider extends RecipeProvider {
     private static final float COBALT_CHANCE = 0.15F, NEODYMIUM_CHANCE = 0.25F;
 
     private static void macerating(RecipeOutput output, TagKey<Item> raw, ItemLike crushed, ProcessingRecipe.Extra... extras) {
-        output.accept(RTTC.id("macerating/" + getItemName(crushed)), new MaceratingRecipe(Ingredient.of(raw), new ItemStack(crushed, 2), List.of(extras)), null);
+        macerating(output, Ingredient.of(raw), crushed, 2, extras);
+    }
+
+    private static void macerating(RecipeOutput output, Ingredient from, ItemLike result, int count, ProcessingRecipe.Extra... extras) {
+        output.accept(RTTC.id("macerating/" + getItemName(result)), new MaceratingRecipe(from, new ItemStack(result, count), List.of(extras)), null);
+    }
+
+    private static void imploding(RecipeOutput output, ItemLike from, int count, int tnt, ItemLike result, int gems) {
+        output.accept(RTTC.id("imploding/" + getItemName(from)), new ImplodingRecipe(Ingredient.of(from), count, tnt, new ItemStack(result, gems)), null);
     }
 
     private static void rotor(RecipeOutput output, TagKey<Item> plates, ItemLike rotor) {

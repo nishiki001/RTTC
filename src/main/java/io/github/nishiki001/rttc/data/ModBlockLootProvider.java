@@ -355,6 +355,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.CORE_LASER.get());
         dropSelf(ModBlocks.WARP_GATE.get());
         dropSelf(ModBlocks.ARC_FURNACE.get());
+        dropSelf(ModBlocks.IMPLOSION_COMPRESSOR.get());
         dropSelf(ModBlocks.CRYSTAL_VAT.get());
         dropSelf(ModBlocks.GLOWCAP.get());
         dropSelf(ModBlocks.INDUCTION_SPIRE.get());

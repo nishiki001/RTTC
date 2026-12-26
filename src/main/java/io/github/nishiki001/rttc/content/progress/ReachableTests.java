@@ -96,6 +96,8 @@ public final class ReachableTests {
         step(List.of(Items.IRON_PICKAXE), ModItems.RAW_URANIUM);
         step(List.of(Items.NETHERRACK), ModItems.SULPHUR);
         step(List.of(Items.NETHERRACK, Items.DIAMOND_PICKAXE), ModItems.SULPHUR_ORE);
+        step(List.of(Items.DIAMOND_PICKAXE), Items.DIAMOND_ORE, Items.EMERALD_ORE, Items.NETHER_QUARTZ_ORE); // with Silk Touch
+        step(List.of(MOON, Items.DIAMOND_PICKAXE), ModItems.MOON_CRYSTAL_ORE);
         step(List.of(Fluids.WATER), ModBlocks.PEAT, ModBlocks.SINTER, ModBlocks.BAUXITE, ModBlocks.GLOWCAP);
         step(List.of(), "only in a normal world"); // for the two ores that a Classic world lacks, and nothing else needs
         for (String ore : List.of("tin_ore", "uranium_ore", "deepslate_tin_ore", "deepslate_uranium_ore", "moon_cheese_ore", "moon_crystal_ore", "ilmenite_ore", "niobium_ore", "star_crystal_ore", "ion_crystal_ore")) {
@@ -208,6 +210,7 @@ public final class ReachableTests {
         machines.put(ModRecipes.ALLOYING.get(), List.of(built(ModBlocks.CRUCIBLE.get())));
         machines.put(ModRecipes.COKING.get(), List.of(built(ModBlocks.COKE_OVEN.get())));
         machines.put(ModRecipes.MACERATING.get(), List.of(ModBlocks.MACERATOR.asItem()));
+        machines.put(ModRecipes.IMPLODING.get(), List.of(built(ModBlocks.IMPLOSION_COMPRESSOR.get())));
         machines.put(ModRecipes.PRESSING.get(), List.of(ModBlocks.PLATE_PRESS.asItem()));
         machines.put(ModRecipes.ELECTROLYZING.get(), List.of(ModBlocks.ELECTROLYZER.asItem()));
         machines.put(ModRecipes.COPYING.get(), List.of(ModBlocks.MATTER_FABRICATOR.asItem()));

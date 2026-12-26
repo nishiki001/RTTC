@@ -153,7 +153,7 @@ them from every side.
 
 | Machine | Power | Time | What it does |
 |---|---|---|---|
-| **Macerator** | 600 W | 10 s | **1 raw ore → 2 crushed ores**, and now and then some [cobalt or neodymium](#better-dynamos) in the slot at the right: empty that too, or it stops when something else belongs there. Also does everything a [millstone](Water-Power.md) does |
+| **Macerator** | 600 W | 10 s | **1 raw ore → 2 crushed ores**, and now and then some [cobalt or neodymium](#better-dynamos) in the slot at the right: empty that too, or it stops when something else belongs there. Grinds gem ores to powder for the [Implosion Compressor](#implosion-compressor). Also does everything a [millstone](Water-Power.md) does |
 | **Electric Furnace** | 600 W | 5 s | Smelts everything a furnace does, twice as fast and without fuel. **It also smelts iron ore**, raw or crushed |
 | **Electrolyzer** | 2 kW | 10 s | Gets [sodium and lithium](Lightning.md#battery-cells) out of [brine](Lightning.md#evaporator) and clay (or lithium out of [Mars Potatoes](Farming.md#odd-crops)), [titanium](Titanium.md) out of Lunar Solution, and makes oxygen or [deuterium](Fusion.md#what-it-needs) from water (by bucket or pipe), or oxygen from Moon Dust |
 | **Plate Press** | 1200 W | 4 s | **1 ingot → 1 plate**: iron, copper, bronze or steel |
@@ -467,6 +467,33 @@ It is 7 blocks wide, 7 deep and 7 high:
 - Power and items go into the edge of its floor: a [Bank Terminal](Lightning.md#bank-terminal) and as many **Item Hatches** as you like. A hatch takes things in and hands out what is done.
 - It has 4 slots for what goes in and works on one after the other. If there is no room for what one of them makes, it goes on with the next.
 - **Don't climb into it.** While it works it burns everybody who stands in the bowl.
+
+## Implosion Compressor
+
+**Industrial TNT goes off in a small chamber and presses powder into gems.** Nothing outside gets hurt.
+
+![Industrial TNT behind the windows](images/implosion_compressor.png)
+
+It is 3 blocks wide, 3 deep and 3 high:
+
+![Implosion Compressor](images/structures/implosion_compressor.png)
+
+- **Machine Casings**, a window of **Reinforced Glass** in the middle of each side, and a **Hazard Block** in the middle of the top. The chamber stays empty.
+- Power and items go into the edge of its floor: a [Bank Terminal](Lightning.md#bank-terminal) and as many **Item Hatches** as you like. A hatch takes powder and TNT in and hands out the gems.
+- Each time takes 20 kJ: with **4 kW**, the most that it takes, that is **5 seconds**.
+- **If a part is missing, it doesn't start,** and the TNT stays where it is.
+
+| Put in | With [Industrial TNT](Explosives.md#industrial-tnt) | Get |
+|---|---|---|
+| 3 Diamond Powder | 1 | **3 Diamonds** |
+| 3 Emerald Powder | 1 | **3 Emeralds** |
+| 3 Quartz Powder | 1 | **3 Nether Quartz** |
+| 4 Moon Crystal Powder | 1 | **1 [Moon Crystal](Moon.md)** |
+| 32 Blocks of Coal | 8 | **1 Diamond** |
+
+**Where the powder comes from:** mine the ore with **Silk Touch** and put it into a [Macerator](#machines). A diamond, emerald or quartz ore gives 3 powder, so **3 gems from each ore**. A Moon Crystal Ore gives 8, enough for 2 crystals.
+
+Coal is only for when you can't find any diamonds: mining is always cheaper.
 
 ## From the ground
 

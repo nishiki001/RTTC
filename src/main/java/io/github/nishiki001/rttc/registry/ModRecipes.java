@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.registry;
 
 import io.github.nishiki001.rttc.content.cover.CoverRecipe;
+import io.github.nishiki001.rttc.content.electric.ImplodingRecipe;
 import io.github.nishiki001.rttc.content.news.PrintingRecipe;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.bees.CentrifugeBlockEntity;
@@ -78,6 +79,11 @@ public final class ModRecipes {
             ModRegistries.RECIPE_TYPES.register("macerating", () -> RecipeType.simple(RTTC.id("macerating")));
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<MaceratingRecipe>> MACERATING_SERIALIZER =
             ModRegistries.RECIPE_SERIALIZERS.register("macerating", () -> new ProcessingRecipe.ExtrasSerializer<>(MaceratingRecipe::new, MaceratorBlockEntity.OUTPUTS));
+
+    public static final DeferredHolder<RecipeType<?>, RecipeType<ImplodingRecipe>> IMPLODING =
+            ModRegistries.RECIPE_TYPES.register("imploding", () -> RecipeType.simple(RTTC.id("imploding")));
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<ImplodingRecipe>> IMPLODING_SERIALIZER =
+            ModRegistries.RECIPE_SERIALIZERS.register("imploding", ImplodingRecipe.Serializer::new);
 
     public static final DeferredHolder<RecipeType<?>, RecipeType<PressingRecipe>> PRESSING =
             ModRegistries.RECIPE_TYPES.register("pressing", () -> RecipeType.simple(RTTC.id("pressing")));

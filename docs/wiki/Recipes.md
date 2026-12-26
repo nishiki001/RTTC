@@ -870,6 +870,14 @@ Each **Nova Suit** piece upgrades the Eclipse piece in the middle and keeps its 
 | Copper Winding | Machine Casing | Copper Winding |
 | Steel Plate | Circuit | Steel Plate |
 
+**Implosion Compressor**
+
+| | | |
+|---|---|---|
+| Steel Plate | Piston | Steel Plate |
+| Reinforced Glass | Machine Casing | Reinforced Glass |
+| Steel Plate | Circuit | Steel Plate |
+
 **Arc Furnace**
 
 | | | |

@@ -1,0 +1,11 @@
+{
+  "type": "rttc:imploding",
+  "count": 4,
+  "ingredient": {
+    "item": "rttc:moon_crystal_powder"
+  },
+  "result": {
+    "count": 1,
+    "id": "rttc:moon_crystal"
+  }
+}

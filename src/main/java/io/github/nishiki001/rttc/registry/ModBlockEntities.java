@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.registry;
 
 import io.github.nishiki001.rttc.content.cover.PipeCovers;
+import io.github.nishiki001.rttc.content.electric.ImplosionCompressorBlockEntity;
 import io.github.nishiki001.rttc.content.rail.WaterTowerBlockEntity;
 import io.github.nishiki001.rttc.content.gear.FlamethrowerItem;
 import io.github.nishiki001.rttc.content.comfort.WindChimesBlockEntity;
@@ -353,6 +354,8 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(SpaceElevatorBlockEntity::new, ModBlocks.SPACE_ELEVATOR.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<OrbitalDockBlockEntity>> ORBITAL_DOCK = ModRegistries.BLOCK_ENTITY_TYPES.register("orbital_dock",
             () -> BlockEntityType.Builder.of(OrbitalDockBlockEntity::new, ModBlocks.ORBITAL_DOCK.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ImplosionCompressorBlockEntity>> IMPLOSION_COMPRESSOR = ModRegistries.BLOCK_ENTITY_TYPES.register("implosion_compressor",
+            () -> BlockEntityType.Builder.of(ImplosionCompressorBlockEntity::new, ModBlocks.IMPLOSION_COMPRESSOR.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ArcFurnaceBlockEntity>> ARC_FURNACE = ModRegistries.BLOCK_ENTITY_TYPES.register("arc_furnace",
             () -> BlockEntityType.Builder.of(ArcFurnaceBlockEntity::new, ModBlocks.ARC_FURNACE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CrystalVatBlockEntity>> CRYSTAL_VAT = ModRegistries.BLOCK_ENTITY_TYPES.register("crystal_vat",

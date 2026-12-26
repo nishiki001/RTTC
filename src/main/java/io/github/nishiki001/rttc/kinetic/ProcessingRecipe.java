@@ -53,6 +53,11 @@ public abstract class ProcessingRecipe extends SingleItemRecipe {
         return 1;
     }
 
+    /** What it takes besides, if anything. It is only shown: the machine has to know about it. */
+    public ItemStack usedUp() {
+        return ItemStack.EMPTY;
+    }
+
     /** A fluid that goes in instead of an item, if any. */
     public FluidStack fluidInput() {
         return FluidStack.EMPTY;
