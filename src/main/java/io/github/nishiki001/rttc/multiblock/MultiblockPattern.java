@@ -51,9 +51,13 @@ public final class MultiblockPattern {
                     return true;
                 }
             }
-            return false;
+            return this.block != null && this.block.get() == Blocks.COPPER_BLOCK && OLD_COPPER.contains(state.getBlock());
         }
     }
+
+    /** Copper weathers by itself outside Classic worlds, and a machine mustn't stop because of that. */
+    private static final Set<Block> OLD_COPPER = Set.of(Blocks.EXPOSED_COPPER, Blocks.WEATHERED_COPPER, Blocks.OXIDIZED_COPPER, Blocks.WAXED_COPPER_BLOCK,
+            Blocks.WAXED_EXPOSED_COPPER, Blocks.WAXED_WEATHERED_COPPER, Blocks.WAXED_OXIDIZED_COPPER);
 
     public record Problem(BlockPos pos, Part part) {}
 

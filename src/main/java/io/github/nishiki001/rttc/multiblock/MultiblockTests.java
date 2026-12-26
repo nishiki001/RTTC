@@ -62,6 +62,21 @@ public final class MultiblockTests {
         h.succeed();
     }
 
+    /** Green and waxed copper is still copper, but cut copper is another block. */
+    @GameTest(template = EMPTY)
+    public static void copperMayWeather(GameTestHelper h) {
+        MultiblockPattern pattern = MultiblockPattern.builder().layer("C").layer("B").controller('C').block('B', () -> Blocks.COPPER_BLOCK).build();
+        BlockPos at = new BlockPos(2, 2, 2);
+        for (Block copper : List.of(Blocks.COPPER_BLOCK, Blocks.EXPOSED_COPPER, Blocks.WEATHERED_COPPER, Blocks.OXIDIZED_COPPER, Blocks.WAXED_COPPER_BLOCK,
+                Blocks.WAXED_EXPOSED_COPPER, Blocks.WAXED_WEATHERED_COPPER, Blocks.WAXED_OXIDIZED_COPPER)) {
+            h.setBlock(at.above(), copper);
+            h.assertTrue(pattern.status(h.getLevel(), h.absolutePos(at), Direction.NORTH) == MultiblockPattern.Status.FORMED, copper + " should do");
+        }
+        h.setBlock(at.above(), Blocks.CUT_COPPER);
+        h.assertTrue(pattern.status(h.getLevel(), h.absolutePos(at), Direction.NORTH) == MultiblockPattern.Status.INCOMPLETE, "cut copper shouldn't");
+        h.succeed();
+    }
+
     @GameTest(template = EMPTY)
     public static void unloadedAndTooHighAreHandled(GameTestHelper h) {
         Level level = h.getLevel();

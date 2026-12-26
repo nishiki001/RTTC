@@ -357,7 +357,7 @@ A core of 5 Blocks of Iron holds **three coils**, the same as in an [alternator]
 ![Tesla Coil](images/structures/tesla_coil.png)
 
 **Strikes monsters with lightning**: up to 3 of them every second, within 10 blocks, if it can see them. Each strike does 5 hearts of damage and takes 5 kJ. It needs 1000 V, and nothing while there are no monsters. A
-redstone signal turns it off. On top of the Tesla Coil go 2 Copper Windings and a Block of Copper.
+redstone signal turns it off. On top of the Tesla Coil go 2 Copper Windings and a Block of Copper, which may turn green or be waxed.
 
 ### Quarry
 

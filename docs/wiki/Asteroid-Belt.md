@@ -117,7 +117,7 @@ It takes 2 kW while it holds something, and a full one lasts for 100 seconds. It
 
 ![Induction Spire](images/structures/induction_spire.png)
 
-A coil of 24 Copper Blocks around iron, with a ring of Titanium Shell and a **Block of Ion Crystal** on top. In all 16 Blocks of Iron, 28 Titanium Shells and 11 Machine Casings. Put a **Bank Terminal** in place of a Machine Casing.
+A coil of 24 Copper Blocks (green or waxed ones do as well) around iron, with a ring of Titanium Shell and a **Block of Ion Crystal** on top. In all 16 Blocks of Iron, 28 Titanium Shells and 11 Machine Casings. Put a **Bank Terminal** in place of a Machine Casing.
 
 - It takes up to **100 kW**, but only until it is full: it keeps 1.5 MJ in reserve.
 - A **quarter gets lost** on the way through the air. A [Charging Pad](Electricity.md) loses nothing, but you have to stand on it.

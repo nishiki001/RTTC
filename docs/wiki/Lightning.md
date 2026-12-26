@@ -14,7 +14,7 @@
 
 ![Lightning Tower](images/structures/lightning_tower.png)
 
-**Everything above it is copper**: legs of Blocks of Copper with Copper Scaffolding between them, standing on arches. This block goes on the ground right under the tip. The coils are over it, and copper leads down to them from the rod. A right-click shows what is still missing, and its pages in JEI show every layer. There are three sizes:
+**Everything above it is copper**, and may turn green or be waxed: legs of Blocks of Copper with Copper Scaffolding between them, standing on arches. This block goes on the ground right under the tip. The coils are over it, and copper leads down to them from the rod. A right-click shows what is still missing, and its pages in JEI show every layer. There are three sizes:
 
 | | Height | Ground | Blocks of Copper | Copper Scaffolding | Coils | A strike brings, with perfect coils |
 |---|---|---|---|---|---|---|
