@@ -37,7 +37,7 @@ public class FluidExtractorPipeBlockEntity extends FluidPipeBlockEntity implemen
     public Component problem(ServerLevel level) {
         boolean goal = false;
         for (Direction side : Direction.values()) {
-            goal |= FluidPipeBlock.isConnected(getBlockState(), side) && this.tanks.at(level, side) instanceof FluidPassage;
+            goal |= side != getBlockState().getValue(SourceSide.SIDE) && FluidPipeBlock.isConnected(getBlockState(), side) && this.tanks.at(level, side) != null;
         }
         return source(level) == null ? Extractor.noSource() : !goal ? Extractor.noGoal() : null;
     }

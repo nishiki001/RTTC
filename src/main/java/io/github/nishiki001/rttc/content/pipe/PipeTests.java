@@ -9,6 +9,7 @@ import io.github.nishiki001.rttc.kinetic.FacingMachineBlock;
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModDataComponents;
+import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModItems;
 import java.util.ArrayList;
 import java.util.List;
@@ -342,10 +343,37 @@ public final class PipeTests {
         h.succeed();
     }
 
-    /** Nothing disappears into it, and two actuators don't take anything twice. */
-    @GameTest(template = EMPTY, timeoutTicks = 400)
-    public static void extractorPipesNeedAPipeToLeadOn(GameTestHelper h) {
+    /** Without a pipe it goes straight into what else touches it, but not back into where it came from. */
+    @GameTest(template = EMPTY, timeoutTicks = 300)
+    public static void extractorPipesFillWhatTheyTouch(GameTestHelper h) {
+        BlockPos beside = EXTRACTOR.north();
         extractor(h, ModBlocks.ITEM_PIPES.get(PipeMaterial.WOOD).get(), Blocks.AIR, Blocks.BARREL);
+        h.getLevel().setBlockAndUpdate(h.absolutePos(EXTRACTOR), h.getBlockState(EXTRACTOR).setValue(SourceSide.SIDE, Direction.WEST));
+        container(h, FULL).setItem(0, new ItemStack(Items.COBBLESTONE, 40));
+        h.succeedWhen(() -> h.assertTrue(container(h, beside).countItem(Items.COBBLESTONE) == 40, "should lie in the other one"));
+    }
+
+    /** Out of a tank right into a boiler, and the steam of a boiler right into a tank. */
+    @GameTest(template = EMPTY, timeoutTicks = 300)
+    public static void fluidExtractorPipesServeBoilers(GameTestHelper h) {
+        extractor(h, ModBlocks.FLUID_EXTRACTOR_PIPE.get(), Blocks.AIR, ModBlocks.TANKS.get(TankMaterial.GLASS).get());
+        h.setBlock(EXTRACTOR.north(), ModBlocks.BOILER.get());
+        h.getLevel().setBlockAndUpdate(h.absolutePos(EXTRACTOR), h.getBlockState(EXTRACTOR).setValue(SourceSide.SIDE, Direction.WEST));
+        h.<TankBlockEntity>getBlockEntity(FULL).tank.setFluid(new FluidStack(Fluids.WATER, 3000));
+        BoilerBlockEntity boiler = h.getBlockEntity(EXTRACTOR.north());
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(boiler.tank.getFluidAmount() == 3000, "should take the water, has " + boiler.tank.getFluidAmount())).thenExecute(() -> {
+            var tag = boiler.saveWithoutMetadata(h.getLevel().registryAccess());
+            tag.putInt("steam", BoilerBlockEntity.FULL);
+            boiler.loadWithComponents(tag, h.getLevel().registryAccess());
+            h.getLevel().setBlockAndUpdate(h.absolutePos(EXTRACTOR), h.getBlockState(EXTRACTOR).setValue(SourceSide.SIDE, Direction.NORTH));
+        }).thenWaitUntil(() -> h.assertTrue(h.<TankBlockEntity>getBlockEntity(FULL).tank.getFluid().is(ModFluids.STEAM.get()), "and give its steam")).thenSucceed();
+    }
+
+    /** Two actuators don't take anything twice, and nothing is taken without somewhere to go. */
+    @GameTest(template = EMPTY, timeoutTicks = 400)
+    public static void extractorPipesNeedAGoal(GameTestHelper h) {
+        extractor(h, ModBlocks.ITEM_PIPES.get(PipeMaterial.WOOD).get(), Blocks.AIR, Blocks.BARREL);
+        h.setBlock(EXTRACTOR.north(), Blocks.AIR);
         container(h, FULL).setItem(0, new ItemStack(Items.COBBLESTONE, 40));
         ActuatorBlockEntity actuator = h.getBlockEntity(ACTUATOR);
         h.runAfterDelay(60, () -> {

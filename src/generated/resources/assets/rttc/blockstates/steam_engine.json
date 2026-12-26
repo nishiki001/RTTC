@@ -12,7 +12,7 @@
       "model": "rttc:block/steam_engine"
     },
     "facing=north,turning=true": {
-      "model": "rttc:block/steam_engine_turning"
+      "model": "rttc:block/steam_engine_turning_back"
     },
     "facing=south,turning=false": {
       "model": "rttc:block/steam_engine",
@@ -27,7 +27,7 @@
       "y": 270
     },
     "facing=west,turning=true": {
-      "model": "rttc:block/steam_engine_turning",
+      "model": "rttc:block/steam_engine_turning_back",
       "y": 270
     }
   }

@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.content.news;
 
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.kinetic.ProcessorBlock;
+import io.github.nishiki001.rttc.kinetic.ProcessorBlockEntity;
 import io.github.nishiki001.rttc.kinetic.TestPower;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModItems;
@@ -52,8 +53,8 @@ public final class NewsTests {
         press.insert(new ItemStack(Items.PAPER, 3));
         ChestBlockEntity chest = h.getBlockEntity(at.north());
         h.succeedWhen(() -> {
-            h.assertTrue(chest.countItem(ModItems.NEWSPAPER.get()) == 3 && press.isEmpty(), "three of them in the chest");
-            h.assertTrue(chest.getItem(0).getCount() == 3 && chest.getItem(0).has(DataComponents.WRITTEN_BOOK_CONTENT), "all the same, with something in them");
+            h.assertTrue(press.countItem(ModItems.NEWSPAPER.get()) == 3 && chest.isEmpty(), "three of them, and it keeps them");
+            h.assertTrue(press.getItem(ProcessorBlockEntity.OUTPUT).getCount() == 3 && press.getItem(ProcessorBlockEntity.OUTPUT).has(DataComponents.WRITTEN_BOOK_CONTENT), "all the same, with something in them");
         });
     }
 

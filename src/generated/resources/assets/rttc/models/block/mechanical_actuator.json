@@ -10,10 +10,10 @@
           "texture": "#side"
         },
         "north": {
-          "texture": "#end"
+          "texture": "#side"
         },
         "south": {
-          "texture": "#end"
+          "texture": "#side"
         },
         "up": {
           "texture": "#side"

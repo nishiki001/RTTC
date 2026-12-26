@@ -115,7 +115,7 @@ They make the bees faster and wear out with every comb. Several add up, except t
 | Glass | Wooden Frame | Glass |
 | Oak Planks | Wooden Shaft | Oak Planks |
 
-It needs **200 Nm**, which is one water wheel. A comb takes 5 seconds on a water wheel, and less on anything faster. Right-click it with combs, or drop them on top or let a hopper or pipe bring them. What it makes comes out at the front, where the tap is. Behind the glass you see six frames turn, and which combs are in them.
+It needs **200 Nm**, which is one water wheel. A comb takes 5 seconds on a water wheel, and less on anything faster. Right-click it with combs, or drop them on top or let a hopper or pipe bring them. What it makes stays inside until your empty hand, a hopper or an [extractor pipe](Pipes.md#taking-things-out) takes it. Behind the glass you see six frames turn, and which combs are in them.
 
 Every comb gives **1 Beeswax and 1 Honey**, and some have more in them:
 

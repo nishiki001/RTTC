@@ -3,8 +3,8 @@ package io.github.nishiki001.rttc.content.steam;
 import com.mojang.serialization.MapCodec;
 import io.github.nishiki001.rttc.content.gear.RockDrillItem;
 import io.github.nishiki001.rttc.kinetic.MachineFilling;
-import io.github.nishiki001.rttc.multiblock.FireboxBlock;
 import io.github.nishiki001.rttc.machine.Described;
+import io.github.nishiki001.rttc.multiblock.FireboxBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.util.RandomSource;
@@ -22,7 +22,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
 
-/** Burns coal to boil water. What uses the steam stands right next to it, or is connected to its top with fluid pipes. */
+/** Burns coal to boil water. What uses the steam stands right next to it, or gets it through pipes, from an extractor pipe. */
 public class BoilerBlock extends FireboxBlock {
     public static final MapCodec<BoilerBlock> CODEC = simpleCodec(BoilerBlock::new);
 

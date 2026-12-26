@@ -8,7 +8,7 @@
 
 A **boiler** burns coal and turns water into **steam**. Steam does two things: it turns a **steam engine**, which drives shafts like a windmill does, only more than three times as strong and twice as fast. And it heats: the steam bloomery and the steam crucible use it directly, without any shaft.
 
-![Boiler, engine, shaft, gearbox and saw. The pipe on top of the boiler brings steam to a whistle](images/steam.png)
+![Boiler, engine, shaft, gearbox and saw. The whistle stands right on the boiler](images/steam.png)
 
 | Source | Nm | rad/s | Runs on |
 |---|---|---|---|
@@ -50,7 +50,7 @@ There are two families, and they don't connect to each other:
 
 ![The actuator drives the Extractor Pipe on the chest. A Diamond Pipe sorts what comes](images/item_pipes.png)
 
-**Pipes push, they don't pull.** To take something out of a chest, put an **Extractor Pipe** on it, and a **Mechanical Actuator** at the side of that pipe, with a shaft. The actuator is the engine that pulls. Machines that throw out what they make, like the saw or the trip hammer, need none of that: just put a pipe at their front. All about it on the [Pipes](Pipes.md) page.
+**Pipes push, they don't pull.** To take something out of a chest, put an **Extractor Pipe** on it, and a **Mechanical Actuator** at the side of that pipe, with a shaft. The actuator is the engine that pulls. Machines that throw out what they make, like the saw, need none of that: just put a pipe at their front. All about it on the [Pipes](Pipes.md) page.
 
 ## 5. Never carry water again
 
@@ -74,10 +74,10 @@ The [Steam Drill](Steam.md#steam-drill) goes down to bedrock and takes every ore
 
 ## Usual mistakes
 
-- **Steam comes out at the top.** A pipe at the side of a boiler only brings water in.
+- **A boiler pushes no steam into pipes.** What touches it takes it by itself; for a pipe you need a Fluid Extractor Pipe with an actuator.
 - **The steam runs out**: too many users for one boiler. Right-click it to see.
 - **Water and steam in one line**: a tank takes whatever comes first. Use two lines.
-- **The Extractor Pipe does nothing**: it needs the actuator with a turning shaft, and another pipe or machine to lead to.
+- **The Extractor Pipe does nothing**: it needs the actuator with a turning shaft, and a pipe, chest or machine to lead to.
 
 ## You are ready for the next chapter when
 

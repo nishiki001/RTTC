@@ -3,6 +3,7 @@ package io.github.nishiki001.rttc.content.pipe;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.electric.MotorBlockEntity;
 import io.github.nishiki001.rttc.content.workbench.WorkbenchBlockEntity;
+import io.github.nishiki001.rttc.kinetic.DirectionalMachineBlock;
 import io.github.nishiki001.rttc.kinetic.FacingMachineBlock;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import java.util.List;
@@ -267,7 +268,7 @@ public final class RequestPipeTests {
     private static WorkbenchBlockEntity workbench(GameTestHelper h, int x, Item... recipe) {
         BlockPos pos = chest(x);
         h.setBlock(pos, ModBlocks.WORKBENCH.get().defaultBlockState().setValue(FacingMachineBlock.FACING, Direction.NORTH));
-        h.setBlock(pos.south(), ModBlocks.MOTOR.get().defaultBlockState().setValue(FacingMachineBlock.FACING, Direction.NORTH));
+        h.setBlock(pos.south(), ModBlocks.MOTOR.get().defaultBlockState().setValue(DirectionalMachineBlock.FACING, Direction.NORTH));
         MotorBlockEntity motor = h.getBlockEntity(pos.south());
         h.onEachTick(() -> motor.energy.set(motor.energy.capacity()));
         WorkbenchBlockEntity workbench = h.getBlockEntity(pos);

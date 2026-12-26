@@ -38,8 +38,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.capabilities.BlockCapabilityCache;
-import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
@@ -61,7 +59,7 @@ public class ReactorBlockEntity extends BaseContainerBlockEntity implements Worl
     /** In mB for each heat that is carried away. */
     public static final int WATER = 1, STEAM = 30;
     public static final int CAPACITY = 16 * FluidType.BUCKET_VOLUME;
-    private static final int SECOND = 20, PUSH_INTERVAL = 10;
+    private static final int SECOND = 20;
     /** For each block that it is wide. */
     private static final float BLAST = 1.8F;
     /** So many places of lava for each place that a row of the core has. */
@@ -75,8 +73,6 @@ public class ReactorBlockEntity extends BaseContainerBlockEntity implements Worl
 
     final FluidTank water = tank(f -> f.is(FluidTags.WATER)), steam = tank(f -> f.is(ModFluids.STEAM));
     private final IFluidHandler inlet = TankAccess.fillOnly(this.water), outlet = TankAccess.drainOnly(this.steam);
-    @Nullable
-    private BlockCapabilityCache<IFluidHandler, Direction> above;
     private NonNullList<ItemStack> items = NonNullList.withSize(SLOTS, ItemStack.EMPTY);
     private ReactorCore core = new ReactorCore(i -> ItemStack.EMPTY);
     private State state = State.EMPTY;
@@ -118,9 +114,6 @@ public class ReactorBlockEntity extends BaseContainerBlockEntity implements Worl
     public void serverTick() {
         ServerLevel level = (ServerLevel) this.level;
         long time = level.getGameTime() + HashCommon.mix(this.worldPosition.asLong());
-        if (this.steam.getFluidAmount() > 0 && Math.floorMod(time, PUSH_INTERVAL) == 0) {
-            push(level);
-        }
         if (Math.floorMod(time, SECOND) == 0) {
             second(level);
         }
@@ -231,17 +224,6 @@ public class ReactorBlockEntity extends BaseContainerBlockEntity implements Worl
         if (this.steam.fill(new FluidStack(ModFluids.STEAM, made), IFluidHandler.FluidAction.EXECUTE) < made) {
             Vec3 hatch = Vec3.atCenterOf(ReactorBlock.steamHatch(getBlockState(), this.worldPosition, this.width));
             level.sendParticles(ParticleTypes.CLOUD, hatch.x, hatch.y + 0.8, hatch.z, 12, 0.3, 0.2, 0.3, 0.05);
-        }
-    }
-
-    private void push(ServerLevel level) {
-        BlockPos outlet = ReactorBlock.steamHatch(getBlockState(), this.worldPosition, this.width).above();
-        if (this.above == null || !this.above.pos().equals(outlet)) {
-            this.above = BlockCapabilityCache.create(Capabilities.FluidHandler.BLOCK, level, outlet, Direction.DOWN, () -> !isRemoved(), () -> {});
-        }
-        IFluidHandler above = this.above.getCapability();
-        if (above != null && this.state != State.INCOMPLETE) {
-            this.steam.drain(above.fill(this.steam.getFluid().copy(), IFluidHandler.FluidAction.EXECUTE), IFluidHandler.FluidAction.EXECUTE);
         }
     }
 

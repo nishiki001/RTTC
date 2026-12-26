@@ -5,15 +5,18 @@ import io.github.nishiki001.rttc.content.bronze.CrucibleBlockEntity;
 import io.github.nishiki001.rttc.content.electric.MotorBlockEntity;
 import io.github.nishiki001.rttc.content.fluid.TankBlockEntity;
 import io.github.nishiki001.rttc.content.fluid.TankMaterial;
+import io.github.nishiki001.rttc.content.pipe.ActuatorBlock;
 import io.github.nishiki001.rttc.content.stoneage.BloomeryBlockEntity;
 import io.github.nishiki001.rttc.hearth.HearthBlock;
 import io.github.nishiki001.rttc.hearth.HearthBlockEntity;
+import io.github.nishiki001.rttc.kinetic.DirectionalMachineBlock;
 import io.github.nishiki001.rttc.kinetic.FacingMachineBlock;
 import io.github.nishiki001.rttc.kinetic.KineticMaterial;
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
 import io.github.nishiki001.rttc.kinetic.KineticPart;
 import io.github.nishiki001.rttc.kinetic.KineticStatus;
 import io.github.nishiki001.rttc.kinetic.ProcessorBlockEntity;
+import io.github.nishiki001.rttc.kinetic.TestPower;
 import io.github.nishiki001.rttc.multiblock.MultiblockController;
 import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import io.github.nishiki001.rttc.registry.ModBlocks;
@@ -147,11 +150,11 @@ public final class SteamTests {
         boiler(h, BoilerBlockEntity.FULL, 1000, 1);
         engine(h);
         TripHammerBlockEntity hammer = hammer(h, 5);
-        h.setBlock(HAMMER.east(), Blocks.CHEST);
+        h.setBlock(HAMMER.east(), Blocks.CHEST); // it throws nothing out
         h.runAfterDelay(80, () -> {
             turning(h, true);
-            h.assertTrue(h.<ChestBlockEntity>getBlockEntity(HAMMER.east()).countItem(ModItems.IRON_PLATE.get()) == 2,
-                    "3 ingots should make 2 plates");
+            h.assertTrue(hammer.getItem(ProcessorBlockEntity.OUTPUT).is(ModItems.IRON_PLATE) && hammer.getItem(ProcessorBlockEntity.OUTPUT).getCount() == 2, "3 ingots should make 2 plates");
+            h.assertTrue(h.<ChestBlockEntity>getBlockEntity(HAMMER.east()).isEmpty(), "and it keeps them");
             h.assertTrue(hammer.getItem(ProcessorBlockEntity.INPUT).getCount() == 2, "2 ingots are not enough for another");
             h.succeed();
         });
@@ -193,16 +196,16 @@ public final class SteamTests {
         h.setBlock(hammer, ModBlocks.TRIP_HAMMER.get().defaultBlockState().setValue(FacingMachineBlock.FACING, Direction.NORTH)); // without its frame it needs nothing
         BlockEntity engine = h.getBlockEntity(at);
         IFluidHandler hatch = h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(at.south(2)), Direction.SOUTH);
-        h.assertTrue(hatch.fill(new FluidStack(ModFluids.STEAM, 5000), IFluidHandler.FluidAction.EXECUTE) == 40 * 8 * BoilerBlockEntity.MB, "should hold 2 seconds of steam for eight");
+        h.assertTrue(hatch.fill(new FluidStack(ModFluids.STEAM, 5000), IFluidHandler.FluidAction.EXECUTE) == 8 * SteamSupply.TICKS * BoilerBlockEntity.MB, "should hold 6 seconds of steam for eight");
         h.runAfterDelay(20, () -> {
             var network = KineticNetworks.at(h.getLevel(), h.absolutePos(shaft));
             h.assertBlockProperty(shaft, KineticPart.TURNING, true);
             h.assertTrue(network.supply() == 16000 && network.speed() == 4, "should make 16000 Nm, makes " + network.supply());
-            h.assertTrue(hatch.getFluidInTank(0).getAmount() == 1600, "should use no steam for nothing");
+            h.assertTrue(hatch.getFluidInTank(0).getAmount() == 4800, "should use no steam for nothing");
             build(h, hammer, Direction.NORTH, ModBlocks.TRIP_HAMMER.get());
             h.setBlock(shaft.above(), Blocks.AIR); // only room for the beam engine there
             h.runAfterDelay(40, () -> {
-                int used = 1600 - hatch.getFluidInTank(0).getAmount();
+                int used = 4800 - hatch.getFluidInTank(0).getAmount();
                 h.assertTrue(used > 0 && used <= 42 * BoilerBlockEntity.MB, "a single hammer should take the steam of one engine, took " + used);
                 h.setBlock(at.above(3), Blocks.STONE);
                 h.runAfterDelay(25, () -> {
@@ -260,7 +263,7 @@ public final class SteamTests {
                 .fill(new FluidStack(ModFluids.STEAM, amount), IFluidHandler.FluidAction.EXECUTE);
     }
 
-    /** From a boiler through a pipe and the hatch: 15 s an ingot, and two from one charcoal. */
+    /** From a boiler through an extractor pipe, others and the hatch: 15 s an ingot, and two from one charcoal. */
     @GameTest(template = EMPTY, timeoutTicks = 800)
     public static void steamBloomeryIsFasterAndSavesCharcoal(GameTestHelper h) {
         SteamBloomeryBlockEntity bloomery = hearth(h, ModBlocks.STEAM_BLOOMERY.get(), new ItemStack(Items.RAW_IRON, 3), new ItemStack(Items.CHARCOAL));
@@ -268,16 +271,18 @@ public final class SteamTests {
         h.setBlock(boiler, ModBlocks.BOILER.get());
         set(h, h.getBlockEntity(boiler), "steam", BoilerBlockEntity.FULL);
         BlockPos[] pipes = {boiler.above(), boiler.above().east(), boiler.above().east(2), boiler.east(2)};
+        TestPower.turn(h, boiler.above().west());
+        h.setBlock(boiler.above().west(), ModBlocks.ACTUATOR.get().defaultBlockState().setValue(ActuatorBlock.FACING, Direction.EAST));
         for (int pass = 0; pass < 2; pass++) { // the second time they connect to each other
             for (BlockPos pipe : pipes) {
                 BlockPos at = h.absolutePos(pipe);
-                h.getLevel().setBlockAndUpdate(at, Block.updateFromNeighbourShapes(ModBlocks.FLUID_PIPE.get().defaultBlockState(), h.getLevel(), at));
+                h.getLevel().setBlockAndUpdate(at, Block.updateFromNeighbourShapes((pipe == pipes[0] ? ModBlocks.FLUID_EXTRACTOR_PIPE : ModBlocks.FLUID_PIPE).get().defaultBlockState(), h.getLevel(), at));
             }
         }
-        h.runAfterDelay(20, () -> bloomery.setLit(true));
-        h.runAfterDelay(30 + SteamBloomeryBlockEntity.TICKS_WITH_STEAM, () ->
+        h.runAfterDelay(80, () -> bloomery.setLit(true));
+        h.runAfterDelay(90 + SteamBloomeryBlockEntity.TICKS_WITH_STEAM, () ->
                 h.assertTrue(bloomery.getItem(BloomeryBlockEntity.OUTPUT).getCount() == 1, "should have made one ingot"));
-        h.runAfterDelay(40 + 2 * SteamBloomeryBlockEntity.TICKS_WITH_STEAM, () -> {
+        h.runAfterDelay(100 + 2 * SteamBloomeryBlockEntity.TICKS_WITH_STEAM, () -> {
             h.assertTrue(bloomery.getItem(BloomeryBlockEntity.OUTPUT).getCount() == 2, "should have made two, got " + bloomery.getItem(BloomeryBlockEntity.OUTPUT));
             h.assertFalse(bloomery.isLit(), "the charcoal should be used up");
             h.succeed();
@@ -295,7 +300,7 @@ public final class SteamTests {
             h.assertTrue(progress >= 99 && progress <= 101, "should be as slow as a plain one, got " + progress);
             IFluidHandler hatch = h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(HATCH), Direction.SOUTH);
             h.assertTrue(hatch.fill(new FluidStack(Fluids.WATER, 1000), IFluidHandler.FluidAction.EXECUTE) == 0, "should take no water");
-            h.assertTrue(pushSteam(h, 1000) == 200, "should take some steam");
+            h.assertTrue(pushSteam(h, 1000) == SteamSupply.TICKS * BoilerBlockEntity.MB, "should take some steam");
             h.assertTrue(hatch.drain(1000, IFluidHandler.FluidAction.EXECUTE).isEmpty(), "should not give it back");
             h.destroyBlock(CONTROLLER);
             h.assertTrue(pushSteam(h, 1000) == 0, "nobody is there to take it");
@@ -346,15 +351,15 @@ public final class SteamTests {
             h.setBlock(wall, Blocks.AIR);
         });
         h.runAfterDelay(125, () -> { // it looks once a second
-            h.setBlock(top.above(), ModBlocks.TANKS.get(TankMaterial.GLASS).get());
             set(h, boiler, "steam", BoilerBlockEntity.READY * BoilerTier.BRONZE.size);
         });
         h.runAfterDelay(150, () -> {
-            h.assertTrue(tankAt(h, top.above()).isEmpty() && !h.getBlockState(CONTROLLER).getValue(BoilerBlock.LIT), "should stand still without a wall");
+            h.assertTrue(above.drain(1000, IFluidHandler.FluidAction.EXECUTE).isEmpty() && !h.getBlockState(CONTROLLER).getValue(BoilerBlock.LIT), "should stand still without a wall");
             h.setBlock(wall, ModBlocks.BRONZE_CASING.get());
         });
         h.runAfterDelay(195, () -> {
-            h.assertTrue(tankAt(h, top.above()).getFluid().is(ModFluids.STEAM.get()), "should push steam into the tank");
+            FluidStack steam = above.drain(1000, IFluidHandler.FluidAction.EXECUTE);
+            h.assertTrue(steam.is(ModFluids.STEAM.get()) && steam.getAmount() == 1000 && back.drain(1000, IFluidHandler.FluidAction.EXECUTE).isEmpty(), "should give steam at the top, and nothing at the back");
             h.succeed();
         });
     }
@@ -450,7 +455,7 @@ public final class SteamTests {
             h.setBlock(pos, inside ? ModFluids.OIL.block.get() : Blocks.STONE);
         }
         h.setBlock(pump, ModBlocks.PUMP.get());
-        h.setBlock(motor, ModBlocks.MOTOR.get().defaultBlockState().setValue(FacingMachineBlock.FACING, Direction.NORTH));
+        h.setBlock(motor, ModBlocks.MOTOR.get().defaultBlockState().setValue(DirectionalMachineBlock.FACING, Direction.NORTH));
         h.setBlock(tank, ModBlocks.TANKS.get(TankMaterial.IRON).get());
         MotorBlockEntity power = h.getBlockEntity(motor);
         h.onEachTick(() -> power.energy.set(power.energy.capacity()));
@@ -476,7 +481,7 @@ public final class SteamTests {
         h.setBlock(new BlockPos(5, 2, 3), Blocks.KELP);
         h.setBlock(new BlockPos(4, 4, 2), Blocks.LILY_PAD);
         h.setBlock(pump, ModBlocks.PUMP.get());
-        h.setBlock(motor, ModBlocks.MOTOR.get().defaultBlockState().setValue(FacingMachineBlock.FACING, Direction.NORTH));
+        h.setBlock(motor, ModBlocks.MOTOR.get().defaultBlockState().setValue(DirectionalMachineBlock.FACING, Direction.NORTH));
         MotorBlockEntity power = h.getBlockEntity(motor);
         h.onEachTick(() -> power.energy.set(power.energy.capacity()));
         PumpBlockEntity pumping = h.getBlockEntity(pump);
@@ -526,7 +531,7 @@ public final class SteamTests {
         BlockPos.betweenClosed(oil.offset(-1, -1, -1), oil.offset(1, 0, 1)).forEach(pos -> h.setBlock(pos, Blocks.STONE));
         h.setBlock(oil, ModFluids.OIL.block.get());
         h.setBlock(pump, ModBlocks.PUMP.get());
-        h.setBlock(motor, ModBlocks.MOTOR.get().defaultBlockState().setValue(FacingMachineBlock.FACING, Direction.NORTH));
+        h.setBlock(motor, ModBlocks.MOTOR.get().defaultBlockState().setValue(DirectionalMachineBlock.FACING, Direction.NORTH));
         h.setBlock(pump.above(), ModBlocks.TANKS.get(TankMaterial.IRON).get());
         MotorBlockEntity power = h.getBlockEntity(motor);
         h.onEachTick(() -> power.energy.set(power.energy.capacity()));
@@ -668,10 +673,9 @@ public final class SteamTests {
         set(h, h.getBlockEntity(engine.south()), "steam", BoilerBlockEntity.FULL);
         StampMillBlockEntity mill = h.getBlockEntity(at);
         mill.insert(new ItemStack(Items.RAW_IRON, 5));
-        h.setBlock(at.north(), Blocks.CHEST);
-        ChestBlockEntity chest = h.getBlockEntity(at.north());
         h.runAfterDelay(170, () -> {
-            h.assertTrue(chest.countItem(ModItems.CRUSHED_IRON.get()) == 6, "4 raw iron should make 6 crushed, made " + chest.countItem(ModItems.CRUSHED_IRON.get()));
+            ItemStack made = mill.getItem(ProcessorBlockEntity.OUTPUT);
+            h.assertTrue(made.is(ModItems.CRUSHED_IRON) && made.getCount() == 6, "4 raw iron should make 6 crushed, made " + made);
             h.assertTrue(mill.getItem(0).getCount() == 1, "one should be left");
             h.assertTrue(new ItemStack(ModItems.CRUSHED_IRON.get()).is(ModTags.BLOOMERY_ORES), "the bloomery should smelt it");
             h.setBlock(at.above(), Blocks.STONE);
@@ -708,9 +712,9 @@ public final class SteamTests {
     }
 
     /** Boiler, a pipe over it, and an engine that doesn't touch the boiler. */
-    /** The boiler notices a pipe that comes later, and keeps half of its steam for machines. */
+    /** Pipes and tanks get nothing by themselves. */
     @GameTest(template = EMPTY, timeoutTicks = 200)
-    public static void tanksOnlyGetSpareSteam(GameTestHelper h) {
+    public static void boilersKeepTheirSteam(GameTestHelper h) {
         BoilerBlockEntity boiler = boiler(h, BoilerBlockEntity.FULL, 0, 0);
         BlockPos pipe = h.absolutePos(BOILER.above()), tank = BOILER.above().east();
         h.runAfterDelay(25, () -> {
@@ -719,7 +723,7 @@ public final class SteamTests {
         });
         h.runAfterDelay(110, () -> {
             int stored = h.<TankBlockEntity>getBlockEntity(tank).tank.getFluidAmount(), left = get(h, boiler, "steam");
-            h.assertTrue(left == BoilerBlockEntity.READY && stored == BoilerBlockEntity.READY * BoilerBlockEntity.MB, "should store half, has " + stored + ", left " + left);
+            h.assertTrue(left == BoilerBlockEntity.FULL && stored == 0, "should keep it, has " + left + ", stored " + stored);
             h.succeed();
         });
     }
@@ -727,8 +731,11 @@ public final class SteamTests {
     @GameTest(template = EMPTY, timeoutTicks = 300)
     public static void pipesBringSteam(GameTestHelper h) {
         BoilerBlockEntity boiler = boiler(h, BoilerBlockEntity.READY - 1, 0, 0);
+        BlockPos actuator = BOILER.above().west();
+        TestPower.turn(h, actuator);
+        h.setBlock(actuator, ModBlocks.ACTUATOR.get().defaultBlockState().setValue(ActuatorBlock.FACING, Direction.EAST));
         for (BlockPos pos : new BlockPos[] {BOILER.above(), BOILER.above().south(), BOILER.south()}) {
-            h.setBlock(pos, ModBlocks.FLUID_PIPE.get());
+            h.setBlock(pos, pos.equals(BOILER.above()) ? ModBlocks.FLUID_EXTRACTOR_PIPE.get() : ModBlocks.FLUID_PIPE.get());
         }
         BlockPos engineAt = BOILER.south().east();
         h.setBlock(engineAt, ModBlocks.STEAM_ENGINE.get().defaultBlockState().setValue(FacingMachineBlock.FACING, Direction.EAST));
@@ -741,13 +748,13 @@ public final class SteamTests {
             h.assertTrue(engine.supply() == 0 && get(h, boiler, "steam") == BoilerBlockEntity.READY - 1, "should wait for pressure");
             set(h, boiler, "steam", BoilerBlockEntity.READY);
         });
-        h.runAfterDelay(60, () -> {
+        h.runAfterDelay(100, () -> {
             h.assertTrue(engine.supply() > 0, "should run now");
-            h.assertTrue(get(h, boiler, "steam") == BoilerBlockEntity.READY - 40, "should only fill the engine's buffer while there is no work, left "
+            h.assertTrue(get(h, boiler, "steam") == BoilerBlockEntity.READY - SteamSupply.TICKS, "should only fill the engine's buffer while there is no work, left "
                     + get(h, boiler, "steam"));
             var water = h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(BOILER), Direction.NORTH);
             boiler.tank.fill(new FluidStack(Fluids.WATER, 1000), IFluidHandler.FluidAction.EXECUTE);
-            h.assertTrue(water.drain(1000, IFluidHandler.FluidAction.EXECUTE).isEmpty(), "pipes must not take the water out");
+            h.assertTrue(water.drain(new FluidStack(Fluids.WATER, 1000), IFluidHandler.FluidAction.EXECUTE).isEmpty() && !water.drain(1000, IFluidHandler.FluidAction.EXECUTE).is(Fluids.WATER), "pipes must not take the water out");
             h.succeed();
         });
     }

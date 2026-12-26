@@ -4,33 +4,32 @@ import io.github.nishiki001.rttc.content.fluid.SavedTank;
 import io.github.nishiki001.rttc.content.fluid.TankAccess;
 import io.github.nishiki001.rttc.content.gauge.Reading;
 import io.github.nishiki001.rttc.content.steam.BoilerBlockEntity;
+import io.github.nishiki001.rttc.content.steam.SteamOutlet;
 import io.github.nishiki001.rttc.content.steam.SteamSource;
-import io.github.nishiki001.rttc.kinetic.Neighbours;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import it.unimi.dsi.fastutil.HashCommon;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
-/** Catches the steam of a vent: as much as a small boiler makes, for ever. Machines that touch it come first; pipes and tanks get what is above half. */
+/** Catches the steam of a vent: as much as a small boiler makes, for ever. Machines that touch it take it by themselves, pipes need an extractor. */
 public class SteamHoodBlockEntity extends BlockEntity implements SteamSource {
     static final int INTERVAL = 10, STEAM = 100;
     private static final int CAPACITY = 4 * FluidType.BUCKET_VOLUME, READY = CAPACITY / 2;
 
     final SavedTank steam = new SavedTank(this, CAPACITY, f -> f.is(ModFluids.STEAM));
     public final IFluidHandler outlet = TankAccess.drainOnly(this.steam);
-    private final Neighbours<IFluidHandler> outside = new Neighbours<>(this, Capabilities.FluidHandler.BLOCK);
+
+    private final SteamOutlet above = new SteamOutlet(this, this.outlet);
 
     private boolean pressure;
 
@@ -40,6 +39,7 @@ public class SteamHoodBlockEntity extends BlockEntity implements SteamSource {
 
     void serverTick() {
         ServerLevel level = (ServerLevel) this.level;
+        this.above.serve(level, this.worldPosition.above());
         if (Math.floorMod(level.getGameTime() + HashCommon.mix(this.worldPosition.asLong()), INTERVAL) != 0) {
             return;
         }
@@ -48,11 +48,6 @@ public class SteamHoodBlockEntity extends BlockEntity implements SteamSource {
             this.steam.fill(comes, IFluidHandler.FluidAction.EXECUTE);
         }
         this.pressure |= this.steam.getFluidAmount() >= READY;
-        for (Direction side : Direction.values()) {
-            if (this.steam.getFluidAmount() > READY) {
-                TankAccess.move(this.steam, this.outside.at(level, side), this.steam.getFluidAmount() - READY, false);
-            }
-        }
     }
 
     @Override

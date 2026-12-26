@@ -1,18 +1,17 @@
 package io.github.nishiki001.rttc.content.geothermal;
 
-import io.github.nishiki001.rttc.electric.ElectricPort;
-import io.github.nishiki001.rttc.electric.EnergyHatchOwner;
+import io.github.nishiki001.rttc.content.fluid.SavedTank;
+import io.github.nishiki001.rttc.content.fluid.TankAccess;
 import io.github.nishiki001.rttc.content.nuclear.ReactorBlockEntity;
 import io.github.nishiki001.rttc.electric.ElectricBlockEntity;
+import io.github.nishiki001.rttc.electric.ElectricPort;
 import io.github.nishiki001.rttc.electric.EnergyHatchBlockEntity;
+import io.github.nishiki001.rttc.electric.EnergyHatchOwner;
 import io.github.nishiki001.rttc.electric.EnergyStore;
 import io.github.nishiki001.rttc.kinetic.Digging;
 import io.github.nishiki001.rttc.machine.Described;
 import io.github.nishiki001.rttc.machine.InputSlot;
 import io.github.nishiki001.rttc.machine.Panel;
-import io.github.nishiki001.rttc.content.fluid.SavedTank;
-import io.github.nishiki001.rttc.content.fluid.TankAccess;
-import io.github.nishiki001.rttc.multiblock.FluidHatchBlockEntity;
 import io.github.nishiki001.rttc.multiblock.HatchedMultiblock;
 import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import io.github.nishiki001.rttc.multiblock.MultiblockWatch;
@@ -108,9 +107,6 @@ public class GeothermalWellBlockEntity extends ElectricBlockEntity implements Ha
                     lookDown(level);
                 }
                 works = this.connected && pump(level);
-            }
-            if (!this.steam.isEmpty() && level.getBlockEntity(GeothermalWellBlock.steamHatch(getBlockState(), this.worldPosition)) instanceof FluidHatchBlockEntity hatch) {
-                hatch.push(level, this.steam);
             }
         }
         if (getBlockState().getValue(GeothermalWellBlock.LIT) != works && time % SECOND == 0) {

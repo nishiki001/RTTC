@@ -16,7 +16,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 
-/** The same as {@link ExtractorPipeBlock} for fluids. The network never pushes into what it touches. */
+/** The same as {@link ExtractorPipeBlock} for fluids. Without another pipe the network pushes into what it touches, but never back. */
 public class FluidExtractorPipeBlock extends FluidPipeBlock implements WrenchItem.Turnable {
     /** For the models, and of {@link ExtractorPipeBlock} too. */
     public static final DirectionProperty SOURCE = SourceSide.SIDE;

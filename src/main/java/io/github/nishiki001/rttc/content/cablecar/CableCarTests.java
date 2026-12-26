@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.content.cablecar;
 
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.electric.MotorBlockEntity;
+import io.github.nishiki001.rttc.kinetic.DirectionalMachineBlock;
 import io.github.nishiki001.rttc.kinetic.FacingMachineBlock;
 import io.github.nishiki001.rttc.machine.Carrier;
 import io.github.nishiki001.rttc.registry.ModBlocks;
@@ -169,7 +170,7 @@ public final class CableCarTests {
             }
         }
         BlockPos start = posts.getFirst(), last = posts.getLast();
-        h.setBlock(start.west(), ModBlocks.MOTOR.get().defaultBlockState().setValue(FacingMachineBlock.FACING, Direction.EAST));
+        h.setBlock(start.west(), ModBlocks.MOTOR.get().defaultBlockState().setValue(DirectionalMachineBlock.FACING, Direction.EAST));
         look(h, loaded, h.absolutePos(start), view);
         Cow[] cow = new Cow[1];
         CableCar[] car = new CableCar[1];

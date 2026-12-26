@@ -634,7 +634,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_cable", has(ModItems.COPPER_CABLE)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.POWER_LINE, 2).pattern("CCC").pattern("CPC").pattern("CCC").define('P', ModTags.STEEL_PLATES).define('C', ModItems.COPPER_CABLE)
                 .unlockedBy("has_cable", has(ModItems.COPPER_CABLE)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.CABLE_CAR_STATION).pattern("WIW").pattern("PSP").pattern("PSP").define('W', Items.RED_WOOL).define('I', Tags.Items.STORAGE_BLOCKS_IRON)
+        ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.CABLE_CAR_STATION).pattern("WIW").pattern("PSP").pattern("PSP").define('W', ItemTags.PLANKS).define('I', Tags.Items.STORAGE_BLOCKS_IRON)
                 .define('P', ModTags.STEEL_PLATES).define('S', ModBlocks.SHAFTS.get(KineticMaterial.STEEL)).unlockedBy("has_shaft", has(ModBlocks.SHAFTS.get(KineticMaterial.STEEL))).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.CABLE_PYLON, 2).pattern("PPP").pattern(" B ").pattern(" B ").define('P', ModTags.STEEL_PLATES).define('B', ModBlocks.STEEL_BEAM)
                 .unlockedBy("has_beam", has(ModBlocks.STEEL_BEAM)).save(output);

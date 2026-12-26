@@ -504,7 +504,7 @@ public final class BeeTests {
         h.assertTrue(!centrifuge.accepts(new ItemStack(Items.DIRT)), "combs only");
         centrifuge.insert(ModItems.COMBS.get(BeeBreed.GOLDEN).toStack());
         ChestBlockEntity chest = h.getBlockEntity(at.north());
-        h.succeedWhen(() -> h.assertTrue(chest.countItem(ModItems.BEESWAX.get()) == 2 && chest.countItem(ModItems.HONEY.get()) == 2, "wax and honey in the chest"));
+        h.succeedWhen(() -> h.assertTrue(centrifuge.countItem(ModItems.BEESWAX.get()) == 2 && centrifuge.countItem(ModItems.HONEY.get()) == 2 && chest.isEmpty(), "wax and honey, and it keeps them"));
     }
 
     /** Every breed's combs have wax and honey. Half of the sticky ones have glue, which must find room, too. */

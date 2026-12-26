@@ -129,7 +129,7 @@ Right-click with the newspaper to read it. In it are:
 
 There is **one edition a day**. It is made up when the first one of the day is printed, and what happens after that is in tomorrow's. If nothing happens, the paper complains.
 
-It takes paper and gives newspapers out just like the saw.
+It takes paper like the saw takes logs. The newspapers stay in it until your empty hand, a hopper or an [extractor pipe](Pipes.md#taking-things-out) takes them.
 
 ## Automatic Workbench
 

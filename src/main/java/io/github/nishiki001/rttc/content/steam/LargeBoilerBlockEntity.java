@@ -27,6 +27,7 @@ public class LargeBoilerBlockEntity extends BoilerBlockEntity implements Hatched
     /** 1 mB burns for as long as a tick of a small boiler: 1.6 buckets are worth a piece of coal. */
     public final FluidTank gas = new SavedTank(this, 4 * FluidType.BUCKET_VOLUME, f -> f.is(ModFluids.PETROLEUM_GAS));
     private final IFluidHandler gasInlet = TankAccess.fillOnly(this.gas);
+    private final IFluidHandler water = TankAccess.fillOnly(this.tank), steam = TankAccess.drainOnly(this.pipes);
 
     public LargeBoilerBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.LARGE_BOILER.get(), pos, state, BoilerTier.BRONZE.size, BoilerTier.BRONZE.coal, BoilerTier.BRONZE.warmUp);
@@ -68,11 +69,12 @@ public class LargeBoilerBlockEntity extends BoilerBlockEntity implements Hatched
         return gas > 0 ? gas : super.burnMore();
     }
 
-    /** Water at the back, and gas anywhere else in the firebox. */
+    /** Water at the back, steam at the top, and gas anywhere else in the firebox. */
     @Nullable
     @Override
     public IFluidHandler tankBehind(BlockPos hatch) {
         return hatch.equals(LargeBoilerBlock.waterHatch(getBlockState(), this.worldPosition)) ? this.water
+                : hatch.equals(LargeBoilerBlock.steamHatch(getBlockState(), this.worldPosition)) ? this.steam
                 : hatch.getY() == this.worldPosition.getY() && this.sizes.pattern().isWall(this.worldPosition, getBlockState().getValue(LargeBoilerBlock.FACING), hatch)
                 ? this.gasInlet : null;
     }

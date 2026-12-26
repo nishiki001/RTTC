@@ -11,7 +11,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.items.IItemHandler;
 import org.jetbrains.annotations.Nullable;
 
-/** What it takes only goes on into other pipes: never into an inventory next to it, and nothing comes back. */
+/** What it takes goes on into other pipes, and nothing comes back. Without any it goes straight into the inventory that it touches. */
 public class ExtractorPipeBlockEntity extends ItemPipeBlockEntity implements Extractor {
     public ExtractorPipeBlockEntity(BlockPos pos, BlockState state) {
         this(ModBlockEntities.EXTRACTOR_PIPE.get(), pos, state);
@@ -28,7 +28,8 @@ public class ExtractorPipeBlockEntity extends ItemPipeBlockEntity implements Ext
 
     @Override
     protected boolean lets(Direction side, ItemStack stack) {
-        return pipe((ServerLevel) this.level, side) != null;
+        ServerLevel level = (ServerLevel) this.level;
+        return pipe(level, side) != null || side != getBlockState().getValue(SourceSide.SIDE) && !leadsToPipe(level);
     }
 
     @Override
@@ -42,13 +43,22 @@ public class ExtractorPipeBlockEntity extends ItemPipeBlockEntity implements Ext
         return ItemPipeBlock.isConnected(getBlockState(), side) && pipe(level, side) == null ? this.inventories.at(level, side) : null;
     }
 
-    private boolean leadsOn(ServerLevel level) {
+    private boolean leadsToPipe(ServerLevel level) {
         for (Direction side : Direction.values()) {
             if (ItemPipeBlock.isConnected(getBlockState(), side) && pipe(level, side) != null) {
                 return true;
             }
         }
         return false;
+    }
+
+    private boolean leadsOn(ServerLevel level) {
+        for (Direction side : Direction.values()) {
+            if (side != getBlockState().getValue(SourceSide.SIDE) && ItemPipeBlock.isConnected(getBlockState(), side) && this.inventories.at(level, side) != null) {
+                return true;
+            }
+        }
+        return leadsToPipe(level);
     }
 
     @Override

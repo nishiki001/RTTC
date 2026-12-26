@@ -21,8 +21,8 @@ import net.minecraft.world.level.block.state.BlockState;
 public class CableCarStationBlockEntity extends CablePostBlockEntity implements KineticMachine {
     /** In Nm, while somebody is in a cabin of this station. */
     public static final int POWER = 200;
-    /** Blocks a tick at 1 rad/s, and the most: 5 and 15 a second. */
-    private static final double SPEED = 0.25, FASTEST = 0.75;
+    /** Blocks a tick, 6 a second, however fast its shaft is: both ends turn the same rope. */
+    private static final double SPEED = 0.3;
     private static final int LOOK = 20;
     @Nullable
     private CableCar waiting;
@@ -99,7 +99,7 @@ public class CableCarStationBlockEntity extends CablePostBlockEntity implements 
     /** Of a cabin, in blocks a tick, or 0 without enough power. */
     double cabinSpeed() {
         KineticNetwork network = KineticNetworks.at((ServerLevel) this.level, this.worldPosition);
-        return network == null || !network.isTurning() ? 0 : Math.min(network.speed() * SPEED, FASTEST);
+        return network == null || !network.isTurning() ? 0 : SPEED;
     }
 
     @Override

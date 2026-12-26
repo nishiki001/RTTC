@@ -49,6 +49,11 @@ public abstract class ProcessorBlockEntity<R extends ProcessingRecipe> extends R
         return true;
     }
 
+    /** Whether it throws out what it made at its front. Only the crudest ones do; from the others a pipe or a hopper takes it. */
+    protected boolean throwsOut() {
+        return false;
+    }
+
     /** Called every tick in which it gets on with an item. */
     protected void working(ServerLevel level) {}
 
@@ -69,7 +74,7 @@ public abstract class ProcessorBlockEntity<R extends ProcessingRecipe> extends R
 
     void serverTick() {
         this.lastTick = this.level.getGameTime();
-        if (hasOutput() && --this.ejectIn <= 0) {
+        if (throwsOut() && hasOutput() && --this.ejectIn <= 0) {
             this.ejectIn = Ejector.INTERVAL;
             eject((ServerLevel) this.level);
         }

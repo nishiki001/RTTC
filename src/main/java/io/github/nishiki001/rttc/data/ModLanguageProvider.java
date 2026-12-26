@@ -97,7 +97,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.beam_engine", "16000 Nm, as much as eight steam engines. Needs all the steam of a large bronze boiler at full work, less with less to do. Bronze shafts break: use steel ones.");
         add("block.rttc.trip_hammer", "Trip Hammer");
         add("block.rttc.stamp_mill", "Stamp Mill");
-        add("jei.rttc.stamp_mill", "Crushes 2 raw ores into 3 crushed ores, which smelt like raw ones. Ore goes into the middle, crushed ore comes out at its front. Needs a shaft with 1600 Nm at its back that turns at 2 rad/s or more.");
+        add("jei.rttc.stamp_mill", "Crushes 2 raw ores into 3 crushed ores, which smelt like raw ones. Ore goes into the middle, crushed ore stays inside until a hopper or an extractor pipe takes it. Needs a shaft with 1600 Nm at its back that turns at 2 rad/s or more.");
         add("block.rttc.bronze_casing", "Bronze Casing");
         add("block.rttc.encased_adobe_bricks", "Bronze-Encased Adobe Bricks");
         add("block.rttc.encased_fire_bricks", "Steel-Encased Fire Bricks");
@@ -621,7 +621,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.steam_hood.running", "Catches %s mB of %s a second");
         add("message.rttc.steam_hood.full", "Full");
         add("message.rttc.steam_hood.no_vent", "Put it on the vent of a hot spring");
-        add("jei.rttc.steam_hood", "Put it on the Steam Vent under the middle of a hot spring. It gives 200 mB of steam a second, as much as a Boiler, without coal or water. What uses the steam touches the hood or gets it through fluid pipes.");
+        add("jei.rttc.steam_hood", "Put it on the Steam Vent under the middle of a hot spring. It gives 200 mB of steam a second, as much as a Boiler, without coal or water. What uses the steam touches the hood, or gets it through fluid pipes with an extractor pipe at the hood.");
         add("tooltip.rttc.diving_helmet", "Air for %s:%s");
         add("tooltip.rttc.drill.single", "Digs 1 block. Sneak and right-click for 3 x 3");
         add("tooltip.rttc.drill.wide", "Digs 3 x 3. Sneak and right-click for 1 block");
@@ -1671,7 +1671,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.cable_car.too_close", "These two are too close together");
         add("message.rttc.cable_car.too_steep", "Too steep: put them further apart");
         add("message.rttc.cable_car.too_sharp", "The bend at the pylon would be too sharp");
-        add("message.rttc.cable_car.in_the_way", "Cabins would hit something: they are 2 blocks wide on both sides, and hang 3 blocks down");
+        add("message.rttc.cable_car.in_the_way", "Cabins would hit something: they need 2 and a half blocks to both sides, and 3 below the rope");
         add("message.rttc.cable_car.no_rope", "It needs a Steel Rope to a pylon or another station");
         add("message.rttc.cable_car.leaves", "Leaves in %s. Free places: %s");
         add("message.rttc.cable_car.no_power", "The station needs %s Nm from a shaft");
@@ -2011,7 +2011,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.geothermal_well", "Geothermal Well");
         add("block.rttc.heat_exchanger", "Heat Exchanger");
         add("block.rttc.well_pipe", "Well Pipe");
-        add("jei.rttc.geothermal_well", "Makes steam out of the heat of the world, up to 1600 mB a second, for one steam turbine. Drill a hole with a Steam Drill, build a Heat Exchanger at its bottom and this derrick on its top. It lowers the Well Pipes in its slot by itself. Water goes in at the left, steam comes out at the right, and its pump takes 5 kW with 100 V at the back.");
+        add("jei.rttc.geothermal_well", "Makes steam out of the heat of the world, up to 1600 mB a second, for one steam turbine. Drill a hole with a Steam Drill, build a Heat Exchanger at its bottom and this derrick on its top. It lowers the Well Pipes in its slot by itself. Water goes in at the left, an extractor pipe takes the steam at the right, and its pump takes 5 kW with 100 V at the back.");
         add("jei.rttc.heat_exchanger", "The end of a geothermal well: a cube of 26 Bronze Casings, with this block in the middle of the top. The pipe comes down onto it. It is hottest within 16 blocks of the bottom of the world, and 2% less with every block above. Lava on all sides doubles its heat.");
         add("jei.rttc.well_pipe", "Leads down to a Heat Exchanger. Put them into the slot of a Geothermal Well, and it lowers them into the hole, also through water and lava.");
         add("message.rttc.heat_exchanger", "%s%% heat, with lava at %s of %s places");
@@ -2202,9 +2202,9 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.wooden_fluid_pipe", "Fluid Extractor Pipe");
         add("message.rttc.extractor.no_source", "The extractor pipe must touch what it should empty");
         add("message.rttc.extractor.no_goal", "The extractor pipe needs another kind of pipe to lead on");
-        add("jei.rttc.wooden_pipe", "Takes items out of the inventories it touches and hands them to the next pipe. Put a mechanical actuator at its side to drive it.");
+        add("jei.rttc.wooden_pipe", "Takes items out of the inventory at its thick end and hands them to the next pipe, or without one to whatever else it touches. Put a mechanical actuator at its side to drive it.");
         add("jei.rttc.diamond_fluid_pipe", "Sorts fluids. Right-click it: put a bucket of something in the row of a colour, and it goes to the side of that colour and nowhere else. Every other fluid goes to the sides whose rows are empty.");
-        add("jei.rttc.wooden_fluid_pipe", "Takes fluids out of the tanks it touches and pushes them into the fluid pipes next to it. Put a mechanical actuator at its side to drive it.");
+        add("jei.rttc.wooden_fluid_pipe", "Takes fluids out of the tank at its thick end and pushes them into the fluid pipes next to it, or without one into whatever else it touches. Put a mechanical actuator at its side to drive it.");
         add("fluid_type.rttc.steam", "Steam");
         add("fluid_type.rttc.compressed_air", "Compressed Air");
         add("fluid_type.rttc.liquid_nitrogen", "Liquid Nitrogen");
@@ -2217,7 +2217,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.diamond_pipe", "Sorts. Right-click it: what you put in the row of a colour goes to the side of that colour and nowhere else. Everything else goes to the sides whose rows are empty.");
         add("jei.rttc.mechanical_actuator", "Drives the extractor pipe at its mouth. Without one it takes items and fluids out of what its mouth touches and pushes them out at the other end. Needs a shaft. Sneak and right-click with an empty hand to choose the force: twice the power moves twice as much. A redstone signal stops it.");
         add("jei.rttc.drill", "Drills a hole down to bedrock and takes out every ore up to 7 blocks to each side of it. The ground stays as it is. Needs a shaft with 1000 Nm from a steam engine and, at its front, a chest or pipe for the ores.");
-        add("jei.rttc.trip_hammer", "Hammers 3 ingots into 2 plates. Ingots go into the anvil, plates come out at its front. Needs a shaft with 800 Nm from a steam engine at the back of the anvil.");
+        add("jei.rttc.trip_hammer", "Hammers 3 ingots into 2 plates. Ingots go into the anvil, plates stay inside until a hopper or an extractor pipe takes them. Needs a shaft with 800 Nm from a steam engine at the back of the anvil.");
         add("jei.rttc.fluid_pipe", "Carries water, steam and other fluids to everything it touches, in equal shares. Pumps push into it, and boilers from below. The weakest pipe of a line decides how much it carries: stone 20 mB a tick, bronze 50, gold 200, titanium 1000. Stone and bronze don't connect to each other.");
         add("block.rttc.drill", "Steam Drill");
         add("message.rttc.pump.running", "Pumping %s mB a second, from %s blocks below");

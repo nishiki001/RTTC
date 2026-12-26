@@ -123,9 +123,8 @@ def plate(inner):
     return im
 
 
-def socket(x, y):
-    r = math.hypot(x - 7.5, y - 7.5)
-    return 0.02 if r < 2.6 else 0.8 if r < 4 and x + y < 15 else 0.25 if r < 4 else None
+def rivets(x, y):
+    return 0.3 if x in (2, 13) and y in (2, 13) else None
 
 
 def opening(x, y):
@@ -133,7 +132,7 @@ def opening(x, y):
     return 0.0 if ring < 3 else 0.12 if ring < 4 else 0.85 if ring < 5 and x + y < 15 else 0.3 if ring < 5 else None
 
 
-plate(socket).save(OUT / "actuator_side.png", optimize=True)
+plate(rivets).save(OUT / "actuator_side.png", optimize=True)
 plate(opening).save(OUT / "actuator_end.png", optimize=True)
 cloud = Image.new("RGBA", (16, 16))  # soft white blots that tile
 for y in range(16):

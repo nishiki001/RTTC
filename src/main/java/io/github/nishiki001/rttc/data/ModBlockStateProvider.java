@@ -92,6 +92,7 @@ import io.github.nishiki001.rttc.electric.SuperconductingCableBlock;
 import io.github.nishiki001.rttc.hearth.HearthBlock;
 import io.github.nishiki001.rttc.kinetic.ClutchBlock;
 import io.github.nishiki001.rttc.kinetic.DirectionalMachineBlock;
+import io.github.nishiki001.rttc.kinetic.FacingMachineBlock;
 import io.github.nishiki001.rttc.kinetic.KineticMaterial;
 import io.github.nishiki001.rttc.kinetic.KineticPart;
 import io.github.nishiki001.rttc.kinetic.RotorBlock;
@@ -461,7 +462,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(ModBlocks.TESLA_COIL.get(), models().cubeBottomTop("tesla_coil", modLoc("block/tesla_coil"), modLoc("block/machine_casing"), modLoc("block/copper_winding_top")));
         ModelFile motor = models().cube("electric_motor", modLoc("block/electric_motor"), modLoc("block/electric_motor"), modLoc("block/dynamo_front"), modLoc("block/machine_casing"),
                 modLoc("block/electric_motor"), modLoc("block/electric_motor")).texture("particle", modLoc("block/machine_casing"));
-        horizontalBlock(ModBlocks.MOTOR.get(), state -> motor);
+        directional(ModBlocks.MOTOR.get(), motor);
         horizontalBlock(ModBlocks.QUARRY.get(), electricMachine("quarry", "quarry_front"));
         ModelFile filler = electricMachine("filler", "filler_front");
         horizontalBlock(ModBlocks.FILLER.get(), state -> filler);
@@ -602,7 +603,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         for (DeferredBlock<DynamoBlock> dynamo : List.of(ModBlocks.DYNAMO, ModBlocks.COBALT_DYNAMO, ModBlocks.NEODYMIUM_DYNAMO)) {
             String name = dynamo.getId().getPath();
             ResourceLocation side = modLoc("block/" + name + "_side"), front = modLoc("block/" + name + "_front");
-            horizontalBlock(dynamo.get(), models().cube(name, side, side, front, front, side, side).texture("particle", modLoc("block/machine_casing")));
+            directional(dynamo.get(), models().cube(name, side, side, front, front, side, side).texture("particle", modLoc("block/machine_casing")));
         }
         ModelFile dark = models().cubeAll("electric_lamp", modLoc("block/electric_lamp")), light = models().cubeAll("electric_lamp_on", modLoc("block/electric_lamp_on"));
         getVariantBuilder(ModBlocks.LAMP.get()).forAllStates(state -> ConfiguredModel.builder().modelFile(state.getValue(LampBlock.LIT) ? light : dark).build());
@@ -893,13 +894,17 @@ public class ModBlockStateProvider extends BlockStateProvider {
 
     /** The shaft comes out at the north. The renderer draws the flywheel. */
     private void steamEngine() {
-        ModelFile still = steamEngine("steam_engine", "bronze_shaft"), turning = steamEngine("steam_engine_turning", "bronze_shaft_turning");
-        horizontalBlock(ModBlocks.STEAM_ENGINE.get(), state -> state.getValue(KineticPart.TURNING) ? turning : still);
+        ModelFile still = steamEngine("steam_engine", "bronze_shaft", false), turning = steamEngine("steam_engine_turning", "bronze_shaft_turning", false);
+        ModelFile back = steamEngine("steam_engine_turning_back", "bronze_shaft_turning", true);
+        horizontalBlock(ModBlocks.STEAM_ENGINE.get(), state -> !state.getValue(KineticPart.TURNING) ? still
+                : state.getValue(FacingMachineBlock.FACING).getAxisDirection() == Direction.AxisDirection.POSITIVE ? turning : back); // the shaft turns the same way at both ends
         flywheel(models().withExistingParent("steam_engine_flywheel", mcLoc("block/block")).texture("particle", modLoc("block/flywheel")));
-        flywheel(steamEngine("steam_engine_item", "bronze_shaft"));
+        flywheel(steamEngine("steam_engine_item", "bronze_shaft", false));
     }
 
-    private BlockModelBuilder steamEngine(String name, String shaft) {
+    /** back mirrors the texture of the shaft, so that it runs the other way. */
+    private BlockModelBuilder steamEngine(String name, String shaft, boolean back) {
+        int u1 = back ? 11 : 5, u2 = back ? 5 : 11;
         BlockModelBuilder model = models().withExistingParent(name, mcLoc("block/block")).texture("particle", "#casing").texture("casing", modLoc("block/bronze_casing"))
                 .texture("shaft", modLoc("block/" + shaft)).texture("shaft_end", modLoc("block/bronze_shaft_end"));
         box(model, "#casing", 2, 0, 1, 14, 2, 16);
@@ -908,8 +913,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
         return model.element().from(5, 5, 0).to(11, 11, 7).allFaces((face, builder) -> {
             switch (face.getAxis()) {
                 case Z -> builder.uvs(5, 5, 11, 11).texture("#shaft_end");
-                case Y -> builder.uvs(5, 0, 11, 7).texture("#shaft");
-                case X -> builder.uvs(5, 0, 11, 7).rotation(ModelBuilder.FaceRotation.CLOCKWISE_90).texture("#shaft");
+                case Y -> builder.uvs(u1, 0, u2, 7).texture("#shaft");
+                case X -> builder.uvs(u1, 0, u2, 7).rotation(ModelBuilder.FaceRotation.CLOCKWISE_90).texture("#shaft");
             }
         }).end();
     }
@@ -2848,7 +2853,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
     private BlockModelBuilder actuatorBody(String name) {
         BlockModelBuilder model = models().withExistingParent(name, mcLoc("block/block")).texture("particle", "#side").texture("side", modLoc("block/actuator_side"))
                 .texture("end", modLoc("block/actuator_end"));
-        model.element().from(0, 0, 6).to(16, 16, 16).allFaces((face, builder) -> builder.texture(face.getAxis() == Direction.Axis.Z ? "#end" : "#side")).end();
+        model.element().from(0, 0, 6).to(16, 16, 16).textureAll("#side").end();
         box(model, "#end", 3, 3, 0, 13, 13, 6);
         return model;
     }

@@ -53,7 +53,7 @@ It is 3 blocks wide and deep. You need the **Distillation Tower block** ([recipe
 Nothing may stand on top of it. To add a level later, just go on building there: it rests until the new level is whole.
 
 - **Oil** goes into the hatch at the back of the bottom layer.
-- **Steam** goes into a hatch at a side of the bottom layer, left or right. One small [boiler](Steam.md#boiler) with a [fluid pipe](Pipes.md#fluid-pipes) on top makes enough for the tallest tower.
+- **Steam** goes into a hatch at a side of the bottom layer, left or right. One small [boiler](Steam.md#boiler) makes enough for the tallest tower: put a [Fluid Extractor Pipe](Pipes.md#taking-things-out) on it, and lead the steam there.
 - The power goes into the Energy Hatch, which can take the place of any outer Machine Casing.
 - **Each product** waits at the hatch of its own level for a [Fluid Extractor Pipe](Pipes.md#taking-things-out). Tar is the lowest one. A hatch can be **on any side**: put it in the place of any outer Machine Casing of that layer, also more than one. A bucket works too, but not for the gas.
 - Through the glass you see how much of each there is, up to 8 buckets.

@@ -5,7 +5,7 @@ import io.github.nishiki001.rttc.electric.EnergyStore;
 import io.github.nishiki001.rttc.electric.Outlets;
 import io.github.nishiki001.rttc.electric.StorePort;
 import io.github.nishiki001.rttc.electric.Voltage;
-import io.github.nishiki001.rttc.kinetic.FacingMachineBlock;
+import io.github.nishiki001.rttc.kinetic.DirectionalMachineBlock;
 import io.github.nishiki001.rttc.machine.Panel;
 import io.github.nishiki001.rttc.machine.Panelled;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
@@ -33,7 +33,7 @@ public class DynamoBlockEntity extends GeneratorBlockEntity implements Panelled 
 
     @Nullable
     public ElectricPort port(@Nullable Direction side) {
-        return side != null && side.getAxis() == getBlockState().getValue(FacingMachineBlock.FACING).getAxis() ? null : this.port;
+        return side != null && side.getAxis() == getBlockState().getValue(DirectionalMachineBlock.FACING).getAxis() ? null : this.port;
     }
 
     @Override

@@ -14,4 +14,9 @@ public class SawBlockEntity extends ProcessorBlockEntity<SawingRecipe> {
     public SawBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.SAW.get(), pos, state, ModRecipes.SAWING.get(), POWER, TICKS, SoundEvents.UI_STONECUTTER_TAKE_RESULT);
     }
+
+    @Override
+    protected boolean throwsOut() {
+        return true;
+    }
 }

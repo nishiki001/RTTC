@@ -182,7 +182,7 @@ public final class SteelTests {
     public static void steamMakesSteelFaster(GameTestHelper h) {
         BlastFurnaceBlockEntity furnace = blastFurnace(h, 0);
         IFluidHandler hatch = h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(CONTROLLER.south(2)), Direction.SOUTH);
-        h.assertTrue(hatch.fill(new FluidStack(ModFluids.STEAM, 200), IFluidHandler.FluidAction.EXECUTE) == 200, "should take steam at the back");
+        h.assertTrue(hatch.fill(new FluidStack(ModFluids.STEAM, 600), IFluidHandler.FluidAction.EXECUTE) == 600, "should take steam at the back");
         h.runAfterDelay(3, () -> {
             furnace.setLit(true);
             int before = furnace.saveWithoutMetadata(h.getLevel().registryAccess()).getInt("progress");

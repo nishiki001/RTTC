@@ -1,13 +1,9 @@
 package io.github.nishiki001.rttc.multiblock;
 
 import io.github.nishiki001.rttc.content.fluid.TankAccess;
-import io.github.nishiki001.rttc.kinetic.Neighbours;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.EmptyFluidHandler;
 
@@ -15,22 +11,9 @@ import net.neoforged.neoforge.fluids.capability.templates.EmptyFluidHandler;
 public class FluidHatchBlockEntity extends HatchBlockEntity<IFluidHandler> {
     /** What pipes and actuators see; what they may do with it is up to the machine. */
     public final IFluidHandler tank = new TankAccess(this::findTank, true, true);
-    private final Neighbours<IFluidHandler> outside = new Neighbours<>(this, Capabilities.FluidHandler.BLOCK);
 
     public FluidHatchBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.FLUID_HATCH.get(), pos, state);
-    }
-
-    /** For the controller: gives what is in the tank to the pipes and tanks around this hatch. Returns whether they took any. */
-    public boolean push(ServerLevel level, IFluidHandler from) {
-        boolean taken = false;
-        for (Direction side : Direction.values()) {
-            IFluidHandler to = this.outside.at(level, side);
-            if (to != null) {
-                taken |= TankAccess.move(from, to, Integer.MAX_VALUE, false) > 0;
-            }
-        }
-        return taken;
     }
 
     private IFluidHandler findTank() {

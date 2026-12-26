@@ -837,7 +837,7 @@ public final class ModBlockEntities {
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, AGITATED_VAT.get(), (vat, side) -> vat.tank);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, BOILER.get(), (boiler, side) -> boiler.fuel);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, LARGE_BOILER.get(), (boiler, side) -> boiler.fuel);
-        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, BOILER.get(), (boiler, side) -> boiler.water);
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, BOILER.get(), (boiler, side) -> boiler.pipes);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, STEAM_ENGINE.get(), (engine, side) -> engine.steamInlet(side));
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, STEAM_HOOD.get(), (hood, side) -> side == Direction.DOWN ? null : hood.outlet);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, PUMP.get(), // holds nothing, but pipes connect to it

@@ -7,11 +7,10 @@ times as fast on steam. You need bronze plates, so build a [crucible](Crucible.m
 
 Give it water with a bucket (it holds 4) and **coal, charcoal, blocks of coal or [dried peat](Farming.md#peat)** by hand or hopper. It lights itself.
 
-- It fills up with steam, 2000 mB, which takes about 50 seconds from cold to full. Machines start when it is half full.
-- What uses the steam either **touches the boiler**, or gets it through [fluid pipes](Pipes.md#fluid-pipes). Steam goes into pipes only at the
-  **top of the boiler**.
+- It fills up with steam, 10,000 mB, which takes about 50 seconds from cold to full. Machines start when it is half full.
+- What uses the steam **touches the boiler**, and takes it by itself. For anything further away, a [Fluid Extractor Pipe](Pipes.md#taking-things-out) with a Mechanical Actuator takes the steam out at any side, into [fluid pipes](Pipes.md#fluid-pipes). The boiler pushes nothing into pipes or tanks.
 - One boiler makes enough for **two** steam users at full work. With more, it runs empty.
-- Machines come first: a [tank](Tanks.md) only gets steam when the boiler is more than half full.
+- **Water** comes in at any side, too, through a pipe or straight from an extractor pipe.
 - When it is full, or nobody uses the steam, the fire goes out and it uses nothing.
 - A bucket of water lasts 2.5 minutes of fire, a piece of coal 80 seconds.
 - Right-click for its screen: coal, water, steam, and how it is doing. It can't explode.
@@ -35,8 +34,7 @@ A round pool with a pale rim of **Sinter**, and a white plume that shoots up now
 
 Put it on the vent. It gives **200 mB of steam a second, as much as a Boiler, without coal or water**: enough for two steam users, for ever.
 
-- What uses the steam **touches the hood**, or gets it through [fluid pipes](Pipes.md#fluid-pipes). Pipes may start at the top or at any side.
-- Machines that touch it come first. Pipes and [tanks](Tanks.md) only get steam when it is more than half full, as with a boiler.
+- What uses the steam **touches the hood**. For anything further away, a [Fluid Extractor Pipe](Pipes.md#taking-things-out) takes it out at the top or at any side, as with a boiler.
 - Nobody can carry a vent home. So either you build your workshop at the spring, or you lead the steam to it. For more steam in one place you need boilers, or much later a [Geothermal Well](Nuclear.md#geothermal-well).
 
 ## Large Boilers
@@ -67,7 +65,7 @@ A tall kettle on a firebox, **3 wide, 3 deep and 4 high**. **What you build it o
 - **Water** goes in at the hatch at the back, through a pipe or from a pump, or with a bucket at the front.
 - **Coal** goes in at the front, by hand, hopper or item pipe.
 - **Gas instead of coal**: put a third Fluid Hatch in the place of any `F` and lead [petroleum gas](Oil.md#distillation-tower) into it. The bronze one burns 60 mB a second, the steel one 100 mB. It takes coal only when the gas runs out.
-- **Steam** comes out of the hatch on top, into a [fluid pipe](Pipes.md#fluid-pipes). Touching the boiler isn't enough here.
+- **Steam** waits at the hatch on top. A [Fluid Extractor Pipe](Pipes.md#taking-things-out) with a Mechanical Actuator takes it out into [fluid pipes](Pipes.md#fluid-pipes). Touching the boiler isn't enough here.
 - When a wall is missing it stops, but keeps its water and steam. Right-click the front to see what is missing, or how far it has heated up.
 
 ## Smokestack
@@ -113,7 +111,7 @@ Casing, `H` the Fluid Hatch, `S` a Block of Steel, `E` the Beam Engine block. `.
 | `C C C` | `  S .` | `  .  ` |
 | `C E C` | `  . .` | `  .  ` |
 
-- **Steam** comes in at the back, through a [fluid pipe](Pipes.md#fluid-pipes) from the top of a large boiler. A boiler that only touches it isn't enough.
+- **Steam** comes in at the back, through a [fluid pipe](Pipes.md#fluid-pipes) from an extractor pipe on top of a large boiler. A boiler that only touches it isn't enough.
 - The **shaft** comes out at the front. Use **steel shafts**: it breaks all the others, even when nothing needs its power.
 - Right-click the Beam Engine block: it shows what is missing, or how it is doing.
 
@@ -134,7 +132,7 @@ Casing, `I` the Block of Iron, `T` the Trip Hammer block, `.` stays empty for th
 | `C T C` |
 
 - The shaft goes in at the **back** of the Trip Hammer block, or from below.
-- Ingots go into that block, by hand, hopper or [pipe](Pipes.md), or thrown on top. Plates come out at its front.
+- Ingots go into that block, by hand, hopper or [pipe](Pipes.md), or thrown on top. The plates stay in it: take them out with an empty hand, a hopper or an [extractor pipe](Pipes.md#taking-things-out).
 - Right-click it: it shows what is missing, or its screen with what goes in and what comes out.
 
 ## Stamp Mill
@@ -152,7 +150,7 @@ Stamp Mill block; `.` stays empty for the stamps.
 
 - **Power:** 1600 Nm on a shaft at the back, at **2 rad/s or more**. One steam engine is enough, or some windmills on an iron shaft.
 - 2 ores take 3 seconds with a steam engine, 6 with windmills.
-- It takes raw iron, copper, gold and tin, not whole ore blocks. Drop them in, right-click, or use pipes, hoppers or a [belt](Conveyor-Belts.md). Crushed ore comes out at the front.
+- It takes raw iron, copper, gold and tin, not whole ore blocks. Drop them in, right-click, or use pipes, hoppers or a [belt](Conveyor-Belts.md). The crushed ore stays in it until a hopper, an [extractor pipe](Pipes.md#taking-things-out) or your empty hand takes it.
 - Crushed iron goes into a [bloomery](Bloomery.md); crushed copper, gold and tin into a furnace.
 
 ## Steam Bloomery

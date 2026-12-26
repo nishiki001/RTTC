@@ -1,7 +1,7 @@
 package io.github.nishiki001.rttc.content.gear;
 
-import io.github.nishiki001.rttc.machine.ItemTank;
 import io.github.nishiki001.rttc.content.steam.BoilerBlockEntity;
+import io.github.nishiki001.rttc.machine.ItemTank;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import java.util.List;
 import net.minecraft.ChatFormatting;
@@ -53,7 +53,7 @@ public class RockDrillItem extends PoweredToolItem {
 
     /** Straight from a boiler. */
     public static void fill(ItemStack stack, BoilerBlockEntity boiler, Player player) {
-        int got = tank(stack).fill(new FluidStack(ModFluids.STEAM, boiler.draw(CAPACITY - steam(stack))), IFluidHandler.FluidAction.EXECUTE);
+        int got = tank(stack).fill(new FluidStack(ModFluids.STEAM, boiler.draw(CAPACITY - steam(stack), false)), IFluidHandler.FluidAction.EXECUTE);
         if (got > 0) {
             player.level().playSound(null, player.blockPosition(), SoundEvents.FIRE_EXTINGUISH, SoundSource.PLAYERS, 0.4F, 1.6F);
         }

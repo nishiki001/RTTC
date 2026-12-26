@@ -23,6 +23,7 @@ import io.github.nishiki001.rttc.electric.ElectricPort;
 import io.github.nishiki001.rttc.electric.EnergyItem;
 import io.github.nishiki001.rttc.electric.SpeedCards;
 import io.github.nishiki001.rttc.electric.Voltage;
+import io.github.nishiki001.rttc.kinetic.DirectionalMachineBlock;
 import io.github.nishiki001.rttc.kinetic.FacingMachineBlock;
 import io.github.nishiki001.rttc.kinetic.KineticMaterial;
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
@@ -918,7 +919,7 @@ public final class ElectricTests {
         BlockPos at = new BlockPos(3, 2, 3), dynamo = at.north();
         AccumulatorBlockEntity accumulator = accumulator(h, new BlockPos(3, 2, 5), 200_000);
         cables(h, ModBlocks.COPPER_CABLE.get(), new BlockPos(3, 2, 4), 1);
-        h.setBlock(at, ModBlocks.MOTOR.get().defaultBlockState().setValue(FacingMachineBlock.FACING, Direction.NORTH));
+        h.setBlock(at, ModBlocks.MOTOR.get().defaultBlockState().setValue(DirectionalMachineBlock.FACING, Direction.NORTH));
         place(h, new BlockPos(3, 2, 4), ModBlocks.COPPER_CABLE.get());
         h.setBlock(dynamo, ModBlocks.DYNAMO.get());
         MotorBlockEntity motor = h.getBlockEntity(at);
@@ -1205,7 +1206,7 @@ public final class ElectricTests {
         AccumulatorBlockEntity from = accumulator(h, at, 400_000);
         for (Direction side : new Direction[] {Direction.EAST, Direction.WEST, Direction.SOUTH}) {
             place(h, at.relative(side), ModBlocks.COPPER_CABLE.get());
-            h.setBlock(at.relative(side, 2), ModBlocks.MOTOR.get().defaultBlockState().setValue(FacingMachineBlock.FACING, side));
+            h.setBlock(at.relative(side, 2), ModBlocks.MOTOR.get().defaultBlockState().setValue(DirectionalMachineBlock.FACING, side));
         }
         h.runAfterDelay(20, () -> {
             double before = from.energy.energy();
@@ -1222,7 +1223,7 @@ public final class ElectricTests {
     public static void motorStopsWithoutPower(GameTestHelper h) {
         BlockPos at = new BlockPos(3, 2, 3), shaft = at.north();
         h.setBlock(shaft, ModBlocks.SHAFTS.get(KineticMaterial.IRON).get().defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.Z));
-        h.setBlock(at, ModBlocks.MOTOR.get().defaultBlockState().setValue(FacingMachineBlock.FACING, Direction.NORTH));
+        h.setBlock(at, ModBlocks.MOTOR.get().defaultBlockState().setValue(DirectionalMachineBlock.FACING, Direction.NORTH));
         MotorBlockEntity motor = h.getBlockEntity(at);
         motor.energy.set(motor.energy.capacity());
         h.runAfterDelay(20, () -> {

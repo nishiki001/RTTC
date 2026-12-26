@@ -7,10 +7,12 @@ import io.github.nishiki001.rttc.content.fluid.TankMaterial;
 import io.github.nishiki001.rttc.content.nuclear.SteamTurbineBlock;
 import io.github.nishiki001.rttc.content.nuclear.SteamTurbineBlockEntity;
 import io.github.nishiki001.rttc.content.nuclear.TurbineRotor;
+import io.github.nishiki001.rttc.content.pipe.ActuatorBlock;
 import io.github.nishiki001.rttc.content.steam.BoilerBlockEntity;
 import io.github.nishiki001.rttc.content.steam.SteamEngineBlockEntity;
 import io.github.nishiki001.rttc.content.steam.SteamSource;
 import io.github.nishiki001.rttc.kinetic.FacingMachineBlock;
+import io.github.nishiki001.rttc.kinetic.TestPower;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModItems;
@@ -113,7 +115,7 @@ public final class GeothermalTests {
         h.succeed();
     }
 
-    /** The whole way: water down, steam up, through a common pipe into a turbine, and far more power comes out than the pump takes. */
+    /** The whole way: water down, steam up, through an extractor pipe into a turbine, and far more power comes out than the pump takes. */
     @GameTest(template = "empty", batch = "geothermal_power", timeoutTicks = 1200)
     public static void wellDrivesATurbine(GameTestHelper h) {
         ElectricTests.build(h, EXCHANGER, ModBlocks.HEAT_EXCHANGER.get());
@@ -124,9 +126,12 @@ public final class GeothermalTests {
         ElectricTests.build(h, turbine, ModBlocks.STEAM_TURBINE.get());
         h.setBlock(turbine, h.getBlockState(turbine).setValue(SteamTurbineBlock.ROTOR, TurbineRotor.BRONZE));
         PowerTerminalBlockEntity terminal = h.getBlockEntity(turbine.south(SteamTurbineBlock.TERMINAL));
-        for (int x = -2; x <= 0; x++) {
+        BlockPos actuator = new BlockPos(0, PIPE.getY() + 1, PIPE.getZ());
+        TestPower.turn(h, actuator);
+        h.setBlock(actuator, ModBlocks.ACTUATOR.get().defaultBlockState().setValue(ActuatorBlock.FACING, Direction.DOWN));
+        for (int x = 0; x >= -2; x--) {
             BlockPos pos = h.absolutePos(new BlockPos(x, PIPE.getY(), PIPE.getZ()));
-            h.getLevel().setBlockAndUpdate(pos, Block.updateFromNeighbourShapes(ModBlocks.FLUID_PIPE.get().defaultBlockState(), h.getLevel(), pos));
+            h.getLevel().setBlockAndUpdate(pos, Block.updateFromNeighbourShapes((x == 0 ? ModBlocks.FLUID_EXTRACTOR_PIPE : ModBlocks.FLUID_PIPE).get().defaultBlockState(), h.getLevel(), pos));
         }
         ChunkPos chunk = new ChunkPos(h.absolutePos(turbine)); // it stands outside of the arena, where nothing would run
         h.getLevel().setChunkForced(chunk.x, chunk.z, true);
@@ -146,11 +151,12 @@ public final class GeothermalTests {
             for (BlockPos pos : BlockPos.betweenClosed(new BlockPos(-3, turbine.getY() - 1, 3), new BlockPos(0, PIPE.getY(), 6))) {
                 h.setBlock(pos, Blocks.AIR);
             }
+            BlockPos.betweenClosed(actuator, actuator.south(3)).forEach(pos -> h.setBlock(pos, Blocks.AIR));
             h.getLevel().setChunkForced(chunk.x, chunk.z, false);
         }).thenSucceed();
     }
 
-    /** As much as a boiler for ever: into a pipe's end, a tank here. Without a vent it gives nothing, and it stops when it is full. */
+    /** As much as a boiler for ever, but it pushes it into nothing. Without a vent it gives nothing, and it stops when it is full. */
     @GameTest(template = "empty", timeoutTicks = 200)
     public static void hoodCatchesSteam(GameTestHelper h) {
         BlockPos on = new BlockPos(2, 2, 2), off = new BlockPos(5, 2, 2);
@@ -168,13 +174,13 @@ public final class GeothermalTests {
             hood.steam.fill(new FluidStack(ModFluids.STEAM, 100_000), IFluidHandler.FluidAction.EXECUTE);
             h.setBlock(on.above(), ModBlocks.TANKS.get(TankMaterial.BRONZE).get());
             h.runAfterDelay(30, () -> {
-                h.assertTrue(hood.hasPressure() && hood.steam.getFluidAmount() == hood.steam.getCapacity() / 2, "a tank gets what is above half, left " + hood.steam.getFluidAmount());
+                h.assertTrue(hood.hasPressure() && hood.steam.getSpace() == 0, "a tank gets nothing by itself, left " + hood.steam.getFluidAmount());
                 h.assertTrue(SteamSource.at(h.getLevel(), h.absolutePos(on)) == hood, "a machine that touches it finds it");
                 int taken = 0;
                 while (hood.takeSteam()) {
                     taken++;
                 }
-                h.assertTrue(taken == hood.steam.getCapacity() / 2 / BoilerBlockEntity.MB && !hood.hasPressure(), "gave steam for " + taken + " ticks");
+                h.assertTrue(taken == hood.steam.getCapacity() / BoilerBlockEntity.MB && !hood.hasPressure(), "gave steam for " + taken + " ticks");
                 h.setBlock(on.above(), Blocks.AIR);
                 hood.steam.fill(new FluidStack(ModFluids.STEAM, 100_000), IFluidHandler.FluidAction.EXECUTE);
                 h.runAfterDelay(20, () -> {

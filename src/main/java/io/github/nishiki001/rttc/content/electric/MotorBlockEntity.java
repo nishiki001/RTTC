@@ -5,7 +5,7 @@ import io.github.nishiki001.rttc.electric.ElectricPort;
 import io.github.nishiki001.rttc.electric.EnergyStore;
 import io.github.nishiki001.rttc.electric.StorePort;
 import io.github.nishiki001.rttc.electric.Voltage;
-import io.github.nishiki001.rttc.kinetic.FacingMachineBlock;
+import io.github.nishiki001.rttc.kinetic.DirectionalMachineBlock;
 import io.github.nishiki001.rttc.kinetic.KineticMachine;
 import io.github.nishiki001.rttc.kinetic.KineticNetwork;
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
@@ -34,7 +34,7 @@ public class MotorBlockEntity extends ElectricBlockEntity implements KineticMach
 
     @Nullable
     public ElectricPort port(@Nullable Direction side) {
-        return side == getBlockState().getValue(FacingMachineBlock.FACING) ? null : this.port;
+        return side == getBlockState().getValue(DirectionalMachineBlock.FACING) ? null : this.port;
     }
 
     @Override

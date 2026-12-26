@@ -16,8 +16,8 @@ import org.jetbrains.annotations.Nullable;
 
 /** Steam for a machine: straight from a boiler that touches it, or else what pipes bring. */
 public final class SteamSupply {
-    /** Enough for 2 seconds, because pipes bring it twice a second. */
-    private static final int TICKS = 40;
+    /** Enough for 6 seconds, because an actuator on a slow shaft brings it only every few seconds. */
+    static final int TICKS = 120;
 
     private final int users;
     private final FluidTank buffer;

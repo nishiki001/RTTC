@@ -714,6 +714,29 @@ Progress:
 - [x] Relay looks odd. Steam plume on the Distillation Tower is odd.
 
 **Liked, leave alone:** Automatic Workbench, fans, crates, woodworking bench, newspaper, sorting pipe, supplier pipe, covers, pocket room, Matter Fabricator, lawn mower, car, race track, lighthouse, steamboat, balloons, hang glider, trains, maglev, radio, arcade, golf, catwalks, bunker, fusion reactor.
+
+### R42 Second walk, through RTTC Showcase 2 (2026-12-26)
+**Bugs**
+- [x] Water doesn't go into a boiler through a pipe with an extractor.
+- [x] Steam Engine: facing west or north the shaft turns against the wheel.
+- [x] Cable car: its speed differs with the end that drives it, and is far too fast on an electric motor.
+- [x] Cable car needs 3 blocks of room, not 2; its recipe uses red wool.
+- [x] Electric Motor can't point up or down.
+
+**One rule for all**
+- [x] Trip Hammer, Stamp Mill and all boilers don't push out by themselves. Millstone, Saw and the simple pump may.
+- [ ] Wind Turbine: electricity comes out at a hatch, not at the controller. Drill: its shaft goes to a place of its own.
+- [ ] Hatches take on the texture of the multiblock that they are part of.
+
+**Changes**
+- [x] Mechanical Actuator: no holes on its sides and back; a redstone signal stops it.
+- [ ] Diesel Engine sounds like an engine, and loud.
+- [ ] Evaporator with one rim of mirrors again.
+- [ ] Battery Bank: 3 x 3, 5 x 5 or 7 x 7, any height, cells mixed.
+- [ ] Cultivator: a larger field for the 5 x 5 one.
+- [ ] Brazier and Life Support go; Lighthouse and Oxygen Vent stay.
+- [ ] Electric Drill and Chainsaw in three tiers: steel, titanium (3 x 3, whole trees), niobium (5 x 5).
+- [ ] Coarse dirt to dirt with a hoe in the Mechanical Hand: check. Acidity Sensor, Cultivator Motor, 7.9 of 20 at the Water Turbine: say clearly what they are.
 **Only of the showcase:** some gates, shutters and setups stand the wrong way round.
 
 ## Milestones

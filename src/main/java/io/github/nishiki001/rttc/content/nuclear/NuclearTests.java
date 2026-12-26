@@ -136,8 +136,8 @@ public final class NuclearTests {
             h.assertTrue(reactor.heat() == 0, "and stay cool");
             int burnt = reactor.getItem(ReactorBlockEntity.CORE + ReactorCore.place(5, 1, 1)).getOrDefault(ModDataComponents.BURNT, 0);
             h.assertTrue(burnt == used / 48, "the rods should have burnt as long: " + burnt);
-            FluidStack made = h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(steam.above()), Direction.DOWN).getFluidInTank(0);
-            h.assertTrue(made.is(ModFluids.STEAM) && made.getAmount() + reactor.steam.getFluidAmount() == used * ReactorBlockEntity.STEAM, "the steam should be in the tank above");
+            h.assertTrue(h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(steam.above()), Direction.DOWN).getFluidInTank(0).isEmpty(), "it pushes nothing into a tank");
+            h.assertTrue(reactor.steam.getFluidAmount() == Math.min(ReactorBlockEntity.CAPACITY, used * ReactorBlockEntity.STEAM), "the steam should wait in it");
             h.setBlock(REACTOR.north(), Blocks.REDSTONE_BLOCK);
             h.runAfterDelay(25, () -> {
                 int left = reactor.water.getFluidAmount();
@@ -436,6 +436,7 @@ public final class NuclearTests {
         }
         ElectricTests.build(h, tower, ModBlocks.COOLING_TOWER.get());
         pipes(h, new BlockPos(3, 6, 3), new BlockPos(first.getX() + 3 * (count - 1), 6, 3));
+        ElectricTests.carry(h, new BlockPos(3, 5, 3), new BlockPos(3, 6, 3));
         pipes(h, first.offset(-1, 0, -1), new BlockPos(tower.getX() - CoolingTowerBlock.RADIUS - 1, first.getY(), first.getZ() - 1));
         ElectricTests.carry(h, tower.offset(-CoolingTowerBlock.RADIUS, 0, CoolingTowerBlock.RADIUS), tower.offset(-CoolingTowerBlock.RADIUS - 1, 0, CoolingTowerBlock.RADIUS));
 

@@ -14,4 +14,9 @@ public class MillstoneBlockEntity extends ProcessorBlockEntity<MillingRecipe> {
     public MillstoneBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.MILLSTONE.get(), pos, state, ModRecipes.MILLING.get(), POWER, TICKS, SoundEvents.GRINDSTONE_USE);
     }
+
+    @Override
+    protected boolean throwsOut() {
+        return true;
+    }
 }

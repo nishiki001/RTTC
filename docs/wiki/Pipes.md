@@ -19,9 +19,9 @@ bloomeries, saws and so on. What a pipe is **made of** decides what it does. For
 
 Stone and bronze pipes don't connect to each other, so two lines can lie side by side. The others connect to both.
 
-Hoppers can push into pipes too. Machines that throw their output out of the front put it into a pipe there: saw, millstone, trip hammer and steam drill.
+Hoppers can push into pipes too. Machines that throw their output out of the front put it into a pipe there: saw, millstone and whatever digs or gathers, like the steam drill.
 
-**Machines with electricity and large machines keep what they make** until an extractor pipe or a hopper takes it. Only pumps, and steam out of whatever makes it, go into a pipe by themselves.
+**All others keep what they make** until an extractor pipe or a hopper takes it: trip hammer, stamp mill and centrifuge, boilers with their steam, and everything with electricity. Only pumps push into a pipe by themselves.
 
 ## Taking things out
 
@@ -29,10 +29,10 @@ Hoppers can push into pipes too. Machines that throw their output out of the fro
 
 Other pipes don't pull anything out of a chest. For that you need two things:
 
-1. An **Extractor Pipe** that touches the chest. It takes things out at its **thick end** and hands them to the pipes next to it, never to another chest. If it touches several chests, a [wrench](Gear.md#wrench) turns the thick end to the next one.
+1. An **Extractor Pipe** that touches the chest. It takes things out at its **thick end** and hands them to the pipe next to it. **Without a pipe** they go straight into whatever else it touches: a chest, a machine, a boiler. If it touches several chests, a [wrench](Gear.md#wrench) turns the thick end to the next one.
 2. A **[Mechanical Actuator](#mechanical-actuator)** at a side of the Extractor Pipe. It is the engine: without it, the pipe takes nothing. Place it by clicking the pipe, and lead a shaft to it.
 
-Only actuators put something into an Extractor Pipe: for hoppers, pumps and machines that push things out, use another pipe. Without a pipe to lead on it takes nothing.
+Only actuators put something into an Extractor Pipe: for hoppers, pumps and machines that push things out, use another pipe. With nothing to lead to it takes nothing.
 
 Then go on with any other pipe; two Extractor Pipes don't connect to each other. For tanks there is the **Fluid Extractor Pipe**, which goes on into [fluid pipes](#fluid-pipes) and works the same way.
 
@@ -254,7 +254,7 @@ Eight Stone, Bronze or Golden Pipes with a Beeswax in the middle make eight for 
  You can **see what flows** through the holes in
 their walls; some seconds after the last of it they look empty again.
 
-[Pumps](Steam.md#pump) push into them, and [boilers](Steam.md#boiler) push steam into a pipe on **top** of them. It goes to everything the pipes touch, in
+[Pumps](Steam.md#pump) push into them. Out of [boilers](Steam.md#boiler), tanks and machines a [Fluid Extractor Pipe](#taking-things-out) takes it. It goes to everything the pipes touch, in
 equal shares. **Machines come first**, and tanks get what is left.
 
 A line can have up to 512 pipes in all. Use separate lines for water and steam: an empty tank takes whatever comes first. A tank on a steam line stores

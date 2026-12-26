@@ -8,7 +8,7 @@
 
 | | | |
 |---|---|---|
-| Red Wool | Block of Iron | Red Wool |
+| Oak Planks | Block of Iron | Oak Planks |
 | Steel Plate | Steel Shaft | Steel Plate |
 | Steel Plate | Steel Shaft | Steel Plate |
 
@@ -30,7 +30,7 @@
 
 ## Build it
 
-1. A **station** at each end, on a pillar **2 blocks high** in the middle of a platform. The cabin's floor is then just above the platform. Leave the platform open towards the other end.
+1. A **station** at each end, on a pillar **3 blocks high** in the middle of a platform. Two are enough if the rope leaves it level or upwards; where it leads down, the cabin would dip into the platform. Leave the platform open towards the other end.
 2. If it is further than **64 blocks**, or something is in between, put up **pylons**, on a tower of steel beams or whatever you like, one block thick.
 3. Click one with the **Steel Rope**, then the next. Each span takes one rope, and gets two lines next to each other.
 4. Every station needs **200 Nm** from a shaft while somebody rides from there. It can come from any side and from below, so the pillar can be made of shafts.
@@ -45,7 +45,7 @@ The rope tells you if something is wrong:
 
 There are **two cabins, one at each station**. Right-click yours to get in. It leaves after 5 seconds, so the others can get in, too: there is room for four. The cabin at the other end leaves at the same moment and passes you on the way, so afterwards there is one at each end again.
 
-- **5 blocks a second** for each rad/s of the shaft, up to 15: a water wheel is slow, a steam engine as fast as it gets.
+- **6 blocks a second**, whatever turns the wheel: a water wheel does as well as a steam engine.
 - Once it is on its way, it arrives, whatever happens to the power.
 - **Sneak** to get out, but only where there is a floor close by.
 - If somebody builds something in its way it stops, and then you can jump out.

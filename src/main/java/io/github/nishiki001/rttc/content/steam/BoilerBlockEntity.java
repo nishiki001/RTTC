@@ -1,32 +1,24 @@
 package io.github.nishiki001.rttc.content.steam;
 
-import io.github.nishiki001.rttc.content.fluid.TankAccess;
 import io.github.nishiki001.rttc.content.gauge.Reading;
-import io.github.nishiki001.rttc.content.pipe.FluidPassage;
 import io.github.nishiki001.rttc.machine.Panel;
 import io.github.nishiki001.rttc.machine.Panelled;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import io.github.nishiki001.rttc.registry.ModFluids;
-import it.unimi.dsi.fastutil.HashCommon;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.FluidTags;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.capabilities.BlockCapabilityCache;
-import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
-import org.jetbrains.annotations.Nullable;
 
 /**
  * Keeps steam under pressure. The fire only burns while there is room for more, so a boiler whose steam nobody uses costs nothing.
@@ -38,8 +30,6 @@ public class BoilerBlockEntity extends BlockEntity implements Panelled, SteamSou
     public static final int FULL = 2000, READY = FULL / 2, STEAM_PER_TICK = 2;
     /** One tick of one user as a fluid, in mB. */
     public static final int MB = 5;
-    /** Every so many ticks it pushes at most so much steam out of its top. */
-    private static final int PUSH_INTERVAL = 10, PUSH = 200;
     /** The fire goes out when it is full and starts again when this much is missing. */
     private static final int REKINDLE = 400;
     public static final int BUCKETS = 4;
@@ -57,10 +47,9 @@ public class BoilerBlockEntity extends BlockEntity implements Panelled, SteamSou
     private boolean pressure; // from READY until it is empty, for all users alike
 
     public final FluidTank tank;
-    /** For pipes. */
-    public final IFluidHandler water;
-    @Nullable
-    private BlockCapabilityCache<IFluidHandler, Direction> above;
+    /** For pipes: water goes in, and steam only comes out for whoever takes it, an extractor pipe or an actuator. */
+    public final IFluidHandler pipes = new Pipes();
+    private final SteamOutlet outlet = new SteamOutlet(this, this.pipes);
 
     public final CoalBunker fuel = new CoalBunker(this::setChanged);
 
@@ -77,7 +66,6 @@ public class BoilerBlockEntity extends BlockEntity implements Panelled, SteamSou
                 setChanged();
             }
         };
-        this.water = TankAccess.fillOnly(this.tank);
         setStrength(size, coal, warmUp);
     }
 
@@ -101,7 +89,7 @@ public class BoilerBlockEntity extends BlockEntity implements Panelled, SteamSou
         return this.worldPosition.above();
     }
 
-    /** Only the small one: a large boiler gives its steam away at the top. */
+    /** Only the small one: a large boiler gives its steam away at a hatch. */
     @Override
     public boolean servesNeighbours() {
         return this.size == 1;
@@ -123,9 +111,9 @@ public class BoilerBlockEntity extends BlockEntity implements Panelled, SteamSou
     }
 
     /** Steam for a container, at most this many mB, all at once. */
-    public int draw(int most) {
+    public int draw(int most, boolean simulate) {
         int ticks = this.pressure ? Math.min(this.steam, most / MB) : 0;
-        if (ticks > 0) {
+        if (ticks > 0 && !simulate) {
             this.steam -= ticks;
             this.pressure = this.steam > 0;
             setChanged();
@@ -161,33 +149,11 @@ public class BoilerBlockEntity extends BlockEntity implements Panelled, SteamSou
             this.level.blockEntityChanged(this.worldPosition);
         }
         this.pressure |= this.steam >= READY * this.size;
-        if (this.pressure && Math.floorMod(this.level.getGameTime() + HashCommon.mix(this.worldPosition.asLong()), PUSH_INTERVAL) == 0) {
-            push((ServerLevel) this.level);
+        if (this.pressure) {
+            this.outlet.serve((ServerLevel) this.level, outlet());
         }
         if (getBlockState().getValue(BoilerBlock.LIT) != lit) {
             this.level.setBlock(this.worldPosition, getBlockState().setValue(BoilerBlock.LIT, lit), Block.UPDATE_ALL);
-        }
-    }
-
-    /** Into what is on top of it: a pipe or a tank. Tanks only get what is above READY, or they would leave nothing for the engines. */
-    private void push(ServerLevel level) {
-        BlockPos outlet = outlet();
-        if (this.above == null || !this.above.pos().equals(outlet)) {
-            this.above = BlockCapabilityCache.create(Capabilities.FluidHandler.BLOCK, level, outlet, Direction.DOWN, () -> !isRemoved(), () -> {});
-        }
-        IFluidHandler above = this.above.getCapability();
-        int most = Math.min(this.steam, PUSH * this.size) * MB, spare = Math.min(most, (this.steam - READY * this.size) * MB);
-        if (above == null || above.fill(new FluidStack(ModFluids.STEAM, most), IFluidHandler.FluidAction.SIMULATE) <= 0 || !isWhole()) {
-            return;
-        }
-        int used = above instanceof FluidPassage pipe ? pipe.fill(new FluidStack(ModFluids.STEAM, most), IFluidHandler.FluidAction.EXECUTE, false) : 0;
-        if (spare > used) {
-            used += above.fill(new FluidStack(ModFluids.STEAM, spare - used), IFluidHandler.FluidAction.EXECUTE);
-        }
-        if (used > 0) {
-            this.steam -= Mth.positiveCeilDiv(used, MB);
-            this.pressure = this.steam > 0;
-            level.blockEntityChanged(this.worldPosition);
         }
     }
 
@@ -262,5 +228,43 @@ public class BoilerBlockEntity extends BlockEntity implements Panelled, SteamSou
     @Override
     public Panel.Skin skin() {
         return Panel.Skin.BRONZE;
+    }
+
+    private final class Pipes implements IFluidHandler {
+        @Override
+        public int getTanks() {
+            return 2;
+        }
+
+        @Override
+        public FluidStack getFluidInTank(int slot) {
+            return slot == 0 ? BoilerBlockEntity.this.tank.getFluid() : BoilerBlockEntity.this.steam > 0 ? new FluidStack(ModFluids.STEAM, MB * BoilerBlockEntity.this.steam) : FluidStack.EMPTY;
+        }
+
+        @Override
+        public int getTankCapacity(int slot) {
+            return slot == 0 ? BoilerBlockEntity.this.tank.getCapacity() : MB * FULL * BoilerBlockEntity.this.size;
+        }
+
+        @Override
+        public boolean isFluidValid(int slot, FluidStack fluid) {
+            return slot == 0 && BoilerBlockEntity.this.tank.isFluidValid(fluid);
+        }
+
+        @Override
+        public int fill(FluidStack fluid, FluidAction action) {
+            return BoilerBlockEntity.this.tank.fill(fluid, action);
+        }
+
+        @Override
+        public FluidStack drain(FluidStack fluid, FluidAction action) {
+            return fluid.is(ModFluids.STEAM) ? drain(fluid.getAmount(), action) : FluidStack.EMPTY;
+        }
+
+        @Override
+        public FluidStack drain(int most, FluidAction action) {
+            int steam = isWhole() ? draw(most, action.simulate()) : 0;
+            return steam > 0 ? new FluidStack(ModFluids.STEAM, steam) : FluidStack.EMPTY;
+        }
     }
 }

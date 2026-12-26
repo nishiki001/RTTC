@@ -62,11 +62,22 @@ final class FluidNetwork extends BlockNetwork {
     protected void foundEnd(BlockPos pos, BlockState part, Direction side) {
         BlockPos end = pos.relative(side);
         Block there = loadedState(end).getBlock();
-        if (part.getBlock() instanceof FluidExtractorPipeBlock && !(there instanceof SortingFluidPipeBlock || there instanceof FluidValveBlock)) {
-            return; // it takes from there
+        if (part.getBlock() instanceof FluidExtractorPipeBlock && !(there instanceof SortingFluidPipeBlock || there instanceof FluidValveBlock)
+                && (side == part.getValue(FluidExtractorPipeBlock.SOURCE) || leadsToPipe(pos, part))) {
+            return; // it takes from there, or has a pipe to lead on
         }
         this.ends.computeIfAbsent(end, p -> new End(BlockCapabilityCache.create(Capabilities.FluidHandler.BLOCK, this.level, p, side.getOpposite(), this::isCurrent, () -> {}), new LongArrayList()))
                 .pipes.add(pos.asLong());
+    }
+
+    private boolean leadsToPipe(BlockPos pos, BlockState part) {
+        for (Direction side : Direction.values()) {
+            BlockState next = connects(part, side) ? loadedState(pos.relative(side)) : null;
+            if (next != null && next.getBlock() instanceof PipeShapeBlock) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**

@@ -2,6 +2,7 @@ package io.github.nishiki001.rttc.content.workbench;
 
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.electric.MotorBlockEntity;
+import io.github.nishiki001.rttc.kinetic.DirectionalMachineBlock;
 import io.github.nishiki001.rttc.kinetic.FacingMachineBlock;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModItems;
@@ -37,7 +38,7 @@ public final class WorkbenchTests {
 
     /** With a motor behind it, that never runs out. */
     private static void turn(GameTestHelper h) {
-        h.setBlock(MOTOR, ModBlocks.MOTOR.get().defaultBlockState().setValue(FacingMachineBlock.FACING, Direction.NORTH));
+        h.setBlock(MOTOR, ModBlocks.MOTOR.get().defaultBlockState().setValue(DirectionalMachineBlock.FACING, Direction.NORTH));
         MotorBlockEntity motor = h.getBlockEntity(MOTOR);
         h.onEachTick(() -> motor.energy.set(motor.energy.capacity()));
     }
