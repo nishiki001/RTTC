@@ -1196,3 +1196,12 @@ Since Anton asked for machines, biomes, materials and mechanics instead of vehic
 - **Rock Drill and Electric Drill:** sneak and right-click for 3 x 3.
 - **Looks:** paler acid in the Leaching Plant, peat like dark dirt, no red on the wheel of the Cable Car.
 - **Gone after the second look:** weight drum, salt flats, micro black hole, small teleporter, airship, radio telescope. The Recall Device brings you to a Warp Gate now.
+
+## After the walk through the showcase world (2026-12-26)
+Anton played through all stations and named what doesn't fit together. All of it is in PLAN under R41; the biggest changes:
+- **One rule for all machines:** power and goods of large electric machines go through hatches in the wall, extractor pipes take things out, nothing comes out by itself. Early machines on shafts have no screen, and the others have one that looks like the machine.
+- **One way to say it:** liquids in millibuckets, boilers and reactor show steam as a liquid.
+- **Rebuilt:** Diesel Engine (closed, with cylinders), Distillation Tower, Evaporator with up to five rings of mirrors, a larger field for the Cultivator, Space Elevator for goods, coloured lenses for the Core Laser.
+- **Orders:** a Request Pipe can send to another pipe's chest.
+- **Gone:** bowling and darts.
+- **Tried in the game:** every station of a new showcase world.

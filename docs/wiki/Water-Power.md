@@ -157,7 +157,7 @@ It also plants saplings and seeds.
 
 ## Mechanical Hand
 
-![One hand spreads bone meal on wheat, another shows its claw, and a third has stripped a log](images/mechanical-hand.png)
+![The palm of a Mechanical Hand, with its shaft at the side](images/mechanical-hand.png)
 
 | | | |
 |---|---|---|

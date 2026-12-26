@@ -706,7 +706,7 @@ Progress:
 - [x] Life Support against Oxygen Vent, Tesla Coil against Sentry Gun, Brazier against Lighthouse: each needs its reason or price.
 - [x] The flight to Mars takes longer.
 - [x] Bowling and darts go away.
-- [ ] Progression and balance once over: is the Dynamo early enough, is every step reachable?
+- [x] Progression and balance once over: is the Dynamo early enough, is every step reachable? The Dynamo is the first thing one makes with steel (two steel plates in its casing), a test proves that every item can be made.
 
 **4. Looks**
 - [x] Progress arrow of the saw as a blade (only if something keeps a screen). Mechanical Hand: a palm at the front. Steam Whistle: new model. Niobium-tin coils like the other new coils, softer, like the old GregTech ones.

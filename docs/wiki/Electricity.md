@@ -389,7 +389,7 @@ An Ender Pearl at the top right and a Circuit at the bottom left. **Right-click 
 | Circuit | Machine Casing | Circuit |
 | | Ender Pearl | |
 
-![A hopper fills a chest through one relay, a battery feeds a melter through the other](images/relay.png)
+![What this hopper puts into the relay lands in a chest far away](images/relay.png)
 
 Makes 2. **A machine's six sides once more, up to 16 blocks away.** For when a machine has no side left, or no room for pipes around it. Right-click the relay with a [Linking Tool](#linking-tool), then the machine, chest or tank.
 
