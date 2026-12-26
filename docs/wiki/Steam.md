@@ -87,7 +87,7 @@ A tall kettle on a firebox, **3 wide, 3 deep and 4 high**. **What you build it o
 
 ## Steam Engine
 
-![Boiler, engine, shafts and a saw](images/steam.png)
+![The left engine sits on the boiler and turns a saw, and the actuator that pumps steam to the other engine](images/steam.png)
 
 Its back touches a boiler or the end of a steam pipe, and the shaft goes in at the front. It uses steam only while a machine needs its power.
 Saws, millstones and trip hammers always turn, even when empty; a [clutch](Water-Power.md#parts) lets go of them.

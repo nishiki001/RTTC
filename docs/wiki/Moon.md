@@ -164,7 +164,7 @@ The **Orbital Dock** stands on the Moon, on Mars or in the asteroid belt. It is 
 
 ## On the Moon
 
-![Solar panels, a lander and an outpost](images/moon.png)
+![A house of Moon Bricks with a glass roof and an Oxygen Vent, and solar panels behind it](images/moon.png)
 
 - **There is nothing to breathe.** After 15 seconds you begin to lose health. There is air for 8 blocks around your rocket, inside a closed room with an [oxygen vent](#oxygen-vent), in a charged [Eclipse Suit](Gear.md#eclipse-suit) (helmet and chestplate, 33 minutes on one tank of oxygen), and in a diving helmet for as long as it lasts. The helmet fills up again where there is air.
 - A potion of Water Breathing or a Turtle Shell doesn't help: there is nothing to breathe in the water, either.

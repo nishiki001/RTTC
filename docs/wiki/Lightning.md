@@ -105,7 +105,7 @@ A new cable is as warm as the world around it. It takes about 15 seconds to cool
 
 ## Battery Bank
 
-![Three sizes; the largest one is full of lithium](images/battery_banks.png)
+![3 x 3 with two rows, 5 x 5 with a row of each kind of cell, 7 x 7 full of lithium](images/battery_banks.png)
 
 ![Battery Bank](images/structures/battery_bank.png)
 

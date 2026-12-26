@@ -1205,3 +1205,15 @@ Anton played through all stations and named what doesn't fit together. All of it
 - **Orders:** a Request Pipe can send to another pipe's chest.
 - **Gone:** bowling and darts.
 - **Tried in the game:** every station of a new showcase world.
+
+## 2026-12-26, after the second walk (R42)
+
+- **One rule:** boilers, hammers and all machines but the millstone, saw and simple pump keep what they make until a pipe takes it. An engine or bloomery that touches a boiler still takes its steam.
+- **Shaft Hatch:** the Wind Turbine gives its power through one, and the Steam Drill takes it through one. Both are still driven by shafts.
+- **Hatches** look like the wall that they are in, once the multiblock is complete.
+- **Battery Bank:** 3 x 3, 5 x 5 or 7 x 7, 1 to 16 rows, any mix of cells. **Evaporator:** one rim of mirrors again. **Cultivator:** the 5 x 5 tower looks after 45 x 45 blocks.
+- **Electric Drill and Chainsaw** in steel, titanium (3 x 3, whole trees) and niobium (5 x 5, leaves as well).
+- **Diesel Engine** has a sound of its own, heard 40 blocks away. Only its spectrum was checked; nobody has listened to it.
+- **Mechanical Actuator** without holes, and a redstone signal stops it. The shaft of a steam engine turns the way its wheel does, whichever way it faces.
+- **Gone:** Brazier, Life Support.
+- **Tried since, in the game:** a new showcase world with all of it, read out station by station. New pictures in the wiki.

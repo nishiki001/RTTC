@@ -8,7 +8,7 @@
 
 A **boiler** burns coal and turns water into **steam**. Steam does two things: it turns a **steam engine**, which drives shafts like a windmill does, only more than three times as strong and twice as fast. And it heats: the steam bloomery and the steam crucible use it directly, without any shaft.
 
-![Boiler, engine, shaft, gearbox and saw. The whistle stands right on the boiler](images/steam.png)
+![The left engine sits on the boiler and turns a saw, and the actuator that pumps steam to the other engine](images/steam.png)
 
 | Source | Nm | rad/s | Runs on |
 |---|---|---|---|
