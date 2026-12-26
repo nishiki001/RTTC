@@ -1,23 +1,23 @@
 package io.github.nishiki001.rttc.content.pipe;
 
-import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.block.EntityBlock;
-import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.Block;
 import com.mojang.serialization.MapCodec;
+import io.github.nishiki001.rttc.registry.ModAttachments;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import io.github.nishiki001.rttc.registry.ModAttachments;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.PipeBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -85,14 +85,12 @@ public class FluidPipeBlock extends PipeShapeBlock implements EntityBlock {
         return new FluidPipeBlockEntity(pos, state);
     }
 
-    /** Asked for by the network when it starts to show something. */
+    /** Asked for by the network, for the moment when something is here, and then to look whether it still flows. */
     @Override
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         FluidNetwork network = FluidNetworks.at(level, pos);
-        if (network != null && network.isFlowing()) {
-            level.scheduleTick(pos, this, FluidNetwork.SHOWN);
-        } else if (level.getBlockEntity(pos) instanceof FluidPipeBlockEntity pipe) {
-            pipe.show(level, FluidStack.EMPTY);
+        if (network != null) {
+            network.look(pos);
         }
     }
 
@@ -101,7 +99,7 @@ public class FluidPipeBlock extends PipeShapeBlock implements EntityBlock {
         @Override
         public int fill(FluidStack resource, FluidAction action, boolean storage) {
             FluidNetwork network = this.level instanceof ServerLevel server ? FluidNetworks.at(server, this.pos) : null;
-            return network == null ? 0 : network.fill(resource, action, this.pos.relative(this.side), storage);
+            return network == null ? 0 : network.fill(resource, action, this.pos, this.pos.relative(this.side), storage);
         }
     }
 }

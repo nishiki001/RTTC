@@ -56,6 +56,8 @@ import io.github.nishiki001.rttc.content.orchard.TreeTapBlock;
 import io.github.nishiki001.rttc.content.paint.DyedBlock;
 import io.github.nishiki001.rttc.content.party.GarlandHookBlock;
 import io.github.nishiki001.rttc.content.party.LaserProjectorBlock;
+import io.github.nishiki001.rttc.content.pipe.ExtractorPipeBlock;
+import io.github.nishiki001.rttc.content.pipe.FluidExtractorPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.FluidValveBlock;
 import io.github.nishiki001.rttc.content.pipe.ItemPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.OneWayPipeBlock;
@@ -121,6 +123,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
@@ -1081,10 +1084,11 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 pane(lit, Direction.Axis.Z, 4, 4, 4, 12, 12, 4);
                 ends.condition(RedstonePipeBlock.POWERED, false).end().part().modelFile(lit).rotationX(x).rotationY(y).addModel().condition(connected, false).condition(RedstonePipeBlock.POWERED, true);
             }
-            if (block instanceof OneWayPipeBlock) {
+            DirectionProperty thick = block instanceof OneWayPipeBlock ? OneWayPipeBlock.OUT : block instanceof ExtractorPipeBlock || block instanceof FluidExtractorPipeBlock ? FluidExtractorPipeBlock.SOURCE : null;
+            if (thick != null) {
                 Direction[] others = Arrays.stream(Direction.values()).filter(d -> d != side).toArray(Direction[]::new);
-                pipe.part().modelFile(itemPipeArm(name)).rotationX(x).rotationY(y).addModel().condition(connected, true).condition(OneWayPipeBlock.OUT, others).end()
-                        .part().modelFile(itemPipeArm(name + "_out")).rotationX(x).rotationY(y).addModel().condition(connected, true).condition(OneWayPipeBlock.OUT, side).end();
+                pipe.part().modelFile(itemPipeArm(name)).rotationX(x).rotationY(y).addModel().condition(connected, true).condition(thick, others).end()
+                        .part().modelFile(itemPipeArm(name + (block instanceof OneWayPipeBlock ? "_out" : "_source"))).rotationX(x).rotationY(y).addModel().condition(connected, true).condition(thick, side).end();
             } else if (block instanceof RedstonePipeBlock) {
                 pipe.part().modelFile(itemPipeArm(name)).rotationX(x).rotationY(y).addModel().condition(connected, true).condition(RedstonePipeBlock.POWERED, false).end()
                         .part().modelFile(itemPipeArm(name + "_on")).rotationX(x).rotationY(y).addModel().condition(connected, true).condition(RedstonePipeBlock.POWERED, true).end();
@@ -1828,7 +1832,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
     /** Each part is a block high; the renderer puts them on top of each other. */
     private void moonRocket() {
         rocket("moon_rocket_", "rocket_hull", "rocket_hull", "rocket_red");
-        rocket("large_rocket_", "rocket_hull", "rocket_titanium", "rocket_orange");
+        rocket("large_rocket_", "rocket_titanium", "rocket_titanium", "rocket_orange");
     }
 
     private void rocket(String prefix, String hull, String lower, String trim) {

@@ -1,21 +1,21 @@
 package io.github.nishiki001.rttc.content.pipe;
 
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.inventory.ClickType;
-import net.minecraft.nbt.CompoundTag;
-import java.util.List;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.fluid.TankBlockEntity;
 import io.github.nishiki001.rttc.content.fluid.TankMaterial;
 import io.github.nishiki001.rttc.content.steam.BoilerBlockEntity;
 import io.github.nishiki001.rttc.registry.ModBlocks;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -56,8 +56,17 @@ public final class FluidPipeTests {
         return h.getBlockEntity(pos);
     }
 
-    /** From below the first pipe. */
+    /** From below the first pipe, into a line that is full already. */
     private static int push(GameTestHelper h, Fluid fluid, int amount, FluidAction action) {
+        h.forEveryBlockInStructure(pos -> {
+            if (h.getBlockState(pos).getBlock() instanceof FluidPipeBlock) {
+                h.<FluidPipeBlockEntity>getBlockEntity(pos).show(h.getLevel(), new FluidStack(fluid, 1));
+            }
+        });
+        return pour(h, fluid, amount, action);
+    }
+
+    private static int pour(GameTestHelper h, Fluid fluid, int amount, FluidAction action) {
         IFluidHandler pipe = h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(FIRST), Direction.DOWN);
         return pipe.fill(new FluidStack(fluid, amount), action);
     }
@@ -77,25 +86,39 @@ public final class FluidPipeTests {
         h.succeed();
     }
 
-    /** Only what really flowed, also in a pipe that is cut off, and not for ever. */
+    /** The first of it needs a while to the other end. The pipes show how far it is, and some time after the last of it they are empty. */
     @GameTest(template = EMPTY, timeoutTicks = 400)
-    public static void fluidPipesShowWhatFlows(GameTestHelper h) {
-        row(h, 3);
-        tank(h, FIRST.above());
-        push(h, Fluids.WATER, 100, FluidAction.SIMULATE);
-        h.assertTrue(h.<FluidPipeBlockEntity>getBlockEntity(FIRST.east(2)).shown().isEmpty(), "nothing flowed yet");
-        h.getLevel().removeBlockEntity(h.absolutePos(FIRST.east(2))); // like one from an older world
-        push(h, Fluids.WATER, 100, FluidAction.EXECUTE);
-        FluidPipeBlockEntity last = (FluidPipeBlockEntity) h.getLevel().getChunkAt(h.absolutePos(FIRST.east(2))).getBlockEntities().get(h.absolutePos(FIRST.east(2)));
-        h.assertTrue(last != null, "should have one now");
-        h.assertTrue(last.shown().is(Fluids.WATER) && last.getUpdateTag(h.getLevel().registryAccess()).contains("shown"), "should show water");
-        h.destroyBlock(FIRST.east());
-        h.runAfterDelay(80, () -> push(h, Fluids.WATER, 100, FluidAction.EXECUTE));
-        h.runAfterDelay(150, () -> h.assertTrue(h.<FluidPipeBlockEntity>getBlockEntity(FIRST).shown().is(Fluids.WATER), "still flows here"));
+    public static void fluidsTakeTimeToTravel(GameTestHelper h) {
+        int ticks = FluidPipeMaterial.STONE.ticks;
+        for (int i = 0; i < 4; i++) {
+            place(h, FIRST.east(i), ModBlocks.STONE_FLUID_PIPE.get());
+        }
+        TankBlockEntity near = tank(h, FIRST.above()), far = tank(h, FIRST.east(4));
+        h.assertTrue(pour(h, Fluids.WATER, 20, FluidAction.SIMULATE) == 20, "there at once where it goes in");
+        h.assertTrue(FluidNetworks.isFilling(h.getLevel(), h.absolutePos(FIRST)), "still on its way to the other end");
+        h.runAfterDelay(3 * ticks - 2, () -> {
+            h.assertTrue(pour(h, Fluids.WATER, 100, FluidAction.EXECUTE) == 100 && near.tank.getFluidAmount() == 100 && far.tank.isEmpty(), "not there yet");
+            h.assertTrue(shown(h, 1).is(Fluids.WATER) && shown(h, 3).isEmpty(), "should be seen up to there");
+        });
+        h.runAfterDelay(3 * ticks + 2, () -> {
+            h.assertTrue(pour(h, Fluids.WATER, 100, FluidAction.EXECUTE) == 100 && far.tank.getFluidAmount() == 50 && shown(h, 3).is(Fluids.WATER), "there");
+            h.assertFalse(FluidNetworks.isFilling(h.getLevel(), h.absolutePos(FIRST)), "everywhere now");
+            place(h, FIRST.east(3).above(), ModBlocks.STONE_FLUID_PIPE.get());
+            h.assertTrue(pour(h, Fluids.WATER, 100, FluidAction.EXECUTE) == 100 && far.tank.getFluidAmount() == 100, "a line that is wet stays so when one more pipe is put on it");
+        });
+        h.runAfterDelay(100, () -> h.assertTrue(shown(h, 0).is(Fluids.WATER), "for a while"));
         h.runAfterDelay(390, () -> {
-            h.assertTrue(last.shown().isEmpty() && h.<FluidPipeBlockEntity>getBlockEntity(FIRST).shown().isEmpty(), "should be empty again");
+            for (int i = 0; i < 4; i++) {
+                h.assertTrue(shown(h, i).isEmpty(), "should be empty again");
+            }
+            pour(h, Fluids.WATER, 100, FluidAction.EXECUTE);
+            h.assertTrue(far.tank.getFluidAmount() == 100, "and has to run through again");
             h.succeed();
         });
+    }
+
+    private static FluidStack shown(GameTestHelper h, int pipe) {
+        return h.<FluidPipeBlockEntity>getBlockEntity(FIRST.east(pipe)).shown();
     }
 
     /** One tank at two pipes is still one tank, and the pipes notice what is built and broken. */

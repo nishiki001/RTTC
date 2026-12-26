@@ -21,8 +21,8 @@ import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidUtil;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 /** What is in the row of a side goes there and nowhere else. Every other fluid goes to the sides whose row is empty. It is an end of the lines around it and no part of any. */
 public class SortingFluidPipeBlockEntity extends FluidPipeBlockEntity implements MenuProvider {
@@ -74,7 +74,7 @@ public class SortingFluidPipeBlockEntity extends FluidPipeBlockEntity implements
             if (taken > 0 && action.execute()) {
                 this.flow.use(taken);
                 if (shown().isEmpty()) {
-                    level.scheduleTick(this.worldPosition, getBlockState().getBlock(), FluidNetwork.SHOWN);
+                    level.scheduleTick(this.worldPosition, getBlockState().getBlock(), FluidFront.DRY);
                 }
                 show(level, fluid.copyWithAmount(1));
                 this.lastFlow = level.getGameTime();
@@ -86,7 +86,7 @@ public class SortingFluidPipeBlockEntity extends FluidPipeBlockEntity implements
     }
 
     boolean isFlowing(long now) {
-        return now - this.lastFlow < FluidNetwork.SHOWN;
+        return now - this.lastFlow < FluidFront.DRY;
     }
 
     @Nullable

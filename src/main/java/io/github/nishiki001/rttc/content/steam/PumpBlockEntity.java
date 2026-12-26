@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.steam;
 
+import io.github.nishiki001.rttc.content.pipe.FluidNetworks;
 import io.github.nishiki001.rttc.kinetic.Digging;
 import io.github.nishiki001.rttc.kinetic.KineticMachine;
 import io.github.nishiki001.rttc.kinetic.KineticNetwork;
@@ -82,7 +83,7 @@ public class PumpBlockEntity extends BlockEntity implements Panelled, KineticMac
     @Nullable
     @Override
     public Component problem() {
-        return isForbidden() ? Component.translatable("message.rttc.pump." + (this.draining && this.open ? "open" : "forbidden")) : !this.liquid ? Component.translatable("message.rttc.pump." + (this.draining ? "dry" : "no_water")) : !this.room ? Component.translatable("message.rttc.pump." + (this.connected ? "no_room" : "alone")) : null;
+        return isForbidden() ? Component.translatable("message.rttc.pump." + (this.draining && this.open ? "open" : "forbidden")) : !this.liquid ? Component.translatable("message.rttc.pump." + (this.draining ? "dry" : "no_water")) : !this.room ? Component.translatable("message.rttc.pump." + (!this.connected ? "alone" : isFilling() ? "filling" : "no_room")) : null;
     }
 
     /** How much it pumps. */
@@ -93,6 +94,15 @@ public class PumpBlockEntity extends BlockEntity implements Panelled, KineticMac
         int speed = network == null ? 0 : network.speed();
         return speed == 0 ? null : this.draining ? Component.translatable("message.rttc.pump.draining", DRAINED * speed * 20 / INTERVAL, this.drainage.left())
                 : Component.translatable("message.rttc.pump.running", STROKE * speed * 20 / INTERVAL, this.hose);
+    }
+
+    private boolean isFilling() {
+        for (Direction side : Direction.values()) {
+            if (FluidNetworks.isFilling((ServerLevel) this.level, this.worldPosition.relative(side))) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private boolean isForbidden() {

@@ -277,9 +277,9 @@
   "textures": {
     "dark": "rttc:block/machine_casing",
     "glass": "minecraft:block/light_blue_concrete",
-    "hull": "rttc:block/rocket_hull",
+    "hull": "rttc:block/rocket_titanium",
     "lower": "rttc:block/rocket_titanium",
-    "metal": "rttc:block/rocket_hull",
+    "metal": "rttc:block/rocket_titanium",
     "particle": "#metal",
     "trim": "rttc:block/rocket_orange"
   }

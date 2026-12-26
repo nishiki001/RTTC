@@ -59,7 +59,7 @@ public class SortingFluidPipeBlock extends PipeShapeBlock implements EntityBlock
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (level.getBlockEntity(pos) instanceof SortingFluidPipeBlockEntity pipe) {
             if (pipe.isFlowing(level.getGameTime())) {
-                level.scheduleTick(pos, this, FluidNetwork.SHOWN);
+                level.scheduleTick(pos, this, FluidFront.DRY);
             } else {
                 pipe.show(level, FluidStack.EMPTY);
             }

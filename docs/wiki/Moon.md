@@ -106,7 +106,7 @@ Better take a [diving helmet](Gear.md#diving-helmet), too — or an [Eclipse Sui
 
 You come out next to Mission Control, and the rocket is on its pad again with its cargo. The pad out there stays, and next time the rocket lands on it.
 
-If you climb out on the way up, or the launch is called off, you are back on the ground. If you came home another way, for example by dying, press **Call it back** at Mission Control: it comes by itself, but only when no player is left there. If Mission Control is gone, the rocket brings you to your bed.
+If you climb out on the way up, or the launch is called off, you are back on the ground. If you came home another way, for example by dying, press **Call back** at Mission Control: it comes by itself, but only when no player is left there. If Mission Control is gone, the rocket brings you to your bed.
 
 ## Space Elevator
 

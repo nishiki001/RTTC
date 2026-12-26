@@ -1,18 +1,17 @@
 package io.github.nishiki001.rttc.content.pipe;
 
-import java.util.List;
-import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.entity.HopperBlockEntity;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.fluid.TankBlockEntity;
 import io.github.nishiki001.rttc.content.fluid.TankMaterial;
+import io.github.nishiki001.rttc.content.gear.WrenchItem;
 import io.github.nishiki001.rttc.content.steam.BoilerBlockEntity;
 import io.github.nishiki001.rttc.kinetic.FacingMachineBlock;
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModDataComponents;
 import io.github.nishiki001.rttc.registry.ModItems;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.stream.Stream;
 import net.minecraft.core.BlockPos;
@@ -36,14 +35,17 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.HopperBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.HopperBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.ChestType;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.neoforged.neoforge.items.IItemHandler;
@@ -317,6 +319,27 @@ public final class PipeTests {
         from.tank.setFluid(new FluidStack(Fluids.WATER, 1700));
         h.onEachTick(() -> h.assertTrue(from.tank.getFluidAmount() + to.tank.getFluidAmount() == 1700 && beside.tank.isEmpty(), "nothing may be lost or go elsewhere"));
         h.succeedWhen(() -> h.assertTrue(to.tank.getFluidAmount() == 1700, "should move everything"));
+    }
+
+    /** It takes from one side only, never the one with the actuator or a pipe, and a wrench goes on to the next. When what stood there is gone, it finds another by itself. */
+    @GameTest(template = EMPTY)
+    public static void wrenchChoosesWhereAnExtractorTakes(GameTestHelper h) {
+        for (Block extractor : new Block[] {ModBlocks.ITEM_PIPES.get(PipeMaterial.WOOD).get(), ModBlocks.FLUID_EXTRACTOR_PIPE.get()}) {
+            boolean items = extractor instanceof ExtractorPipeBlock;
+            extractor(h, extractor, items ? ModBlocks.ITEM_PIPES.get(PipeMaterial.BRONZE).get() : ModBlocks.FLUID_PIPE.get(), items ? Blocks.BARREL : ModBlocks.TANKS.get(TankMaterial.GLASS).get());
+            BlockPos at = h.absolutePos(EXTRACTOR);
+            List<Direction> seen = new ArrayList<>();
+            for (int i = 0; i < 3; i++) {
+                BlockState state = h.getBlockState(EXTRACTOR);
+                seen.add(state.getValue(SourceSide.SIDE));
+                h.getLevel().setBlockAndUpdate(at, ((WrenchItem.Turnable) extractor).turned(h.getLevel(), at, state));
+            }
+            h.assertTrue(seen.contains(Direction.WEST) && seen.contains(Direction.NORTH) && seen.get(0) == seen.get(2), "should go to and fro between the two, but " + seen);
+            h.setBlock(EXTRACTOR.relative(seen.get(1)), Blocks.AIR);
+            h.assertTrue(h.getBlockState(EXTRACTOR).getValue(SourceSide.SIDE) == seen.get(0), "finds the other one");
+            h.setBlock(EXTRACTOR, Blocks.AIR);
+        }
+        h.succeed();
     }
 
     /** Nothing disappears into it, and two actuators don't take anything twice. */

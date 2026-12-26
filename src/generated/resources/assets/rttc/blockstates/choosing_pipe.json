@@ -15,7 +15,18 @@
         "x": 90
       },
       "when": {
-        "down": "true"
+        "down": "true",
+        "source": "up|north|south|west|east"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/choosing_pipe_source_arm",
+        "x": 90
+      },
+      "when": {
+        "down": "true",
+        "source": "down"
       }
     },
     {
@@ -33,6 +44,17 @@
         "x": 270
       },
       "when": {
+        "source": "down|north|south|west|east",
+        "up": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/choosing_pipe_source_arm",
+        "x": 270
+      },
+      "when": {
+        "source": "up",
         "up": "true"
       }
     },
@@ -49,7 +71,17 @@
         "model": "rttc:block/choosing_pipe_arm"
       },
       "when": {
-        "north": "true"
+        "north": "true",
+        "source": "down|up|south|west|east"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/choosing_pipe_source_arm"
+      },
+      "when": {
+        "north": "true",
+        "source": "north"
       }
     },
     {
@@ -67,6 +99,17 @@
         "y": 180
       },
       "when": {
+        "source": "down|up|north|west|east",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/choosing_pipe_source_arm",
+        "y": 180
+      },
+      "when": {
+        "source": "south",
         "south": "true"
       }
     },
@@ -85,6 +128,17 @@
         "y": 270
       },
       "when": {
+        "source": "down|up|north|south|east",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/choosing_pipe_source_arm",
+        "y": 270
+      },
+      "when": {
+        "source": "west",
         "west": "true"
       }
     },
@@ -103,7 +157,18 @@
         "y": 90
       },
       "when": {
-        "east": "true"
+        "east": "true",
+        "source": "down|up|north|south|west"
+      }
+    },
+    {
+      "apply": {
+        "model": "rttc:block/choosing_pipe_source_arm",
+        "y": 90
+      },
+      "when": {
+        "east": "true",
+        "source": "east"
       }
     }
   ]

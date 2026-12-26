@@ -209,10 +209,13 @@ public final class MixingTankTests {
         }
         IFluidHandler pipes = fluids(h, AT.above(4));
         FluidStack water = new FluidStack(Fluids.WATER, 1_000_000);
-        int room = pipes.fill(water, IFluidHandler.FluidAction.SIMULATE);
-        h.assertTrue(room > 0 && room == tank.water.getSpace(), "room for " + tank.water.getSpace() + ", but promises " + room);
-        h.assertTrue(pipes.fill(water, IFluidHandler.FluidAction.EXECUTE) == room, "keeps its promise");
-        h.succeed();
+        pipes.fill(water, IFluidHandler.FluidAction.SIMULATE); // it has to get there first
+        h.runAfterDelay(5, () -> {
+            int room = pipes.fill(water, IFluidHandler.FluidAction.SIMULATE);
+            h.assertTrue(room > 0 && room == tank.water.getSpace(), "room for " + tank.water.getSpace() + ", but promises " + room);
+            h.assertTrue(pipes.fill(water, IFluidHandler.FluidAction.EXECUTE) == room, "keeps its promise");
+            h.succeed();
+        });
     }
 
     /** Another mod's tank may take less than it says. */

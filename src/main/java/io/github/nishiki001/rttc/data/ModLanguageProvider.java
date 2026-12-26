@@ -1009,7 +1009,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.moon.nobody", "Launch aborted: nobody has climbed in");
         add("message.rttc.moon.out_there", "It has landed on %s and waits for its crew");
         add("message.rttc.moon.still_there", "Somebody is still on %s and needs it");
-        add("gui.rttc.panel.call_back", "Call it back");
+        add("gui.rttc.panel.call_back", "Call back");
         add("message.rttc.moon.back", "The rocket is landing. Keep clear of the pad!");
         add("block.rttc.robot_arm", "Robot Arm");
         add("gui.rttc.robot_arm.wanted", "Only takes this. Empty: everything");
@@ -2170,6 +2170,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.golden_fluid_pipe", "Golden Fluid Pipe");
         add("block.rttc.titanium_fluid_pipe", "Titanium Fluid Pipe");
         add("block.rttc.diamond_fluid_pipe", "Diamond Fluid Pipe");
+        add("tooltip.rttc.item_pipe", "%s blocks a second");
         add("tooltip.rttc.fluid_pipe", "Carries up to %s mB a tick");
         add("block.rttc.wooden_pipe", "Extractor Pipe");
         add("block.rttc.choosing_pipe", "Choosing Extractor Pipe");
@@ -2241,6 +2242,7 @@ public class ModLanguageProvider extends LanguageProvider {
         }
         add("message.rttc.pump.no_water", "It must stand right over water or another liquid");
         add("message.rttc.pump.forbidden", "It isn't allowed to take blocks away here");
+        add("message.rttc.pump.filling", "The pipe is filling up");
         add("message.rttc.pump.no_room", "What it pumps into is full. It goes on when there is room");
         add("message.rttc.pump.alone", "Connect a pipe or a tank to its side or top");
         add("message.rttc.pump.draining", "Draining %s blocks a second, %s left");

@@ -673,7 +673,7 @@ Progress:
 - [x] Refinery: the liquid drawn inside is shifted by one block. Hatch at the back though there is one at the side.
 - [x] Zip line: goes through blocks; a second trolley appears at the post and stays; which way it takes at a fork is unreliable. (The second trolley was the cable car: two cabins change places now.)
 - [x] Carrier Frame gets stuck when both directions are on.
-- [ ] Mars: the small return rocket at the landing place sends you home at a click. It should be the rocket you came with: it lands with you, needs fuel, and flies back.
+- [x] Mars: the small return rocket at the landing place sends you home at a click. It should be the rocket you came with: it lands with you, needs fuel, and flies back.
 - [x] Two race posts for one track count separately (finish line and start post).
 - [ ] Brewing Vat says "Empty, holds 16" while it shows liquid.
 - [x] Steam Turbine asks for a "large boiler" when it runs on a reactor, and shows "Empty 0 of 1 buckets".
@@ -685,9 +685,9 @@ Progress:
 - [ ] Toolbox, wool and other odd names in the gallery: check when passing.
 
 **3. Changes**
-- [ ] Extractor pipes (items and fluids) show which side they take from, and a wrench chooses it, as in BuildCraft. How fast they are depends on the speed of the actuator.
-- [ ] Liquids take time to travel through pipes instead of being there at once.
-- [ ] Item pipes: better materials carry more (check what there is).
+- [x] Extractor pipes (items and fluids) show which side they take from, and a wrench chooses it, as in BuildCraft. How fast they are depends on the speed of the actuator.
+- [x] Liquids take time to travel through pipes instead of being there at once.
+- [x] Item pipes: better materials carry more (check what there is).
 - [ ] Ordering: next to "send it to me", a way to have it sent to a chosen chest.
 - [x] Tanning Agent is called Sawdust and is a weak fuel.
 - [ ] Undercrate and slowness for heavy crates are good; the Undercrate maybe later, behind steel.
@@ -703,7 +703,7 @@ Progress:
 - [ ] Water turbine: controller at the front, wheel on one side, shaft on the other.
 - [ ] Space Elevator is for items mostly, the Warp Gate for people: what is each for, beside the Ender Crate and Ender Tank?
 - [ ] Life Support against Oxygen Vent, Tesla Coil against Sentry Gun, Brazier against Lighthouse: each needs its reason or price.
-- [ ] The flight to Mars takes longer.
+- [x] The flight to Mars takes longer.
 - [ ] Bowling and darts go away.
 - [ ] Progression and balance once over: is the Dynamo early enough, is every step reachable?
 

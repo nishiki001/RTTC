@@ -20,6 +20,12 @@ public final class FluidNetworks extends BlockNetworks<FluidNetwork> {
         return level.getData(ModAttachments.FLUID_NETWORKS).find(pos);
     }
 
+    /** Whether something that is pushed into the pipe at this place hasn't reached the ends of the line yet. */
+    public static boolean isFilling(ServerLevel level, BlockPos pos) {
+        FluidNetwork network = at(level, pos);
+        return network != null && network.isFilling();
+    }
+
     @Override
     protected FluidNetwork create() {
         return new FluidNetwork(this, this.level);

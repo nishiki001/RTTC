@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.content.pipe;
 
 import com.mojang.serialization.MapCodec;
+import io.github.nishiki001.rttc.content.gear.WrenchItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvents;
@@ -19,8 +20,8 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
-/** Items come in from everywhere, but only leave at one side. Right-click with an empty hand turns it. */
-public class OneWayPipeBlock extends ItemPipeBlock {
+/** Items come in from everywhere, but only leave at one side. A wrench or an empty hand turns it. */
+public class OneWayPipeBlock extends ItemPipeBlock implements WrenchItem.Turnable {
     public static final DirectionProperty OUT = BlockStateProperties.FACING;
 
     public OneWayPipeBlock(Properties properties) {
@@ -51,16 +52,25 @@ public class OneWayPipeBlock extends ItemPipeBlock {
         if (!player.getMainHandItem().isEmpty()) {
             return InteractionResult.PASS;
         }
+        BlockState turned = turned(level, pos, state);
+        if (turned == state) {
+            return InteractionResult.PASS;
+        }
+        level.setBlockAndUpdate(pos, turned);
+        level.playSound(player, pos, SoundEvents.ITEM_FRAME_ROTATE_ITEM, SoundSource.BLOCKS, 1, 1);
+        return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    @Override
+    public BlockState turned(Level level, BlockPos pos, BlockState state) {
         Direction[] sides = Direction.values();
         for (int i = 1; i < sides.length; i++) {
             Direction next = sides[(state.getValue(OUT).ordinal() + i) % sides.length];
             if (isConnected(state, next)) {
-                level.setBlockAndUpdate(pos, state.setValue(OUT, next));
-                level.playSound(player, pos, SoundEvents.ITEM_FRAME_ROTATE_ITEM, SoundSource.BLOCKS, 1, 1);
-                return InteractionResult.sidedSuccess(level.isClientSide);
+                return state.setValue(OUT, next);
             }
         }
-        return InteractionResult.PASS;
+        return state;
     }
 
     @Override

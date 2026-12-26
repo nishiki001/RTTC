@@ -8,7 +8,7 @@ bloomeries, saws and so on. What a pipe is **made of** decides what it does. For
 | **Stone Pipe** | Carries items 1 block a second. You can make it from the start |
 | **Bronze Pipe** | Carries items 2 blocks a second |
 | **Golden Pipe** | Carries items 5 blocks a second |
-| **Iron Pipe** | One way: items only leave at its **solid end**. Right-click it with an empty hand to turn it |
+| **Iron Pipe** | One way: items only leave at its **solid end**. Right-click it with an empty hand or a [wrench](Gear.md#wrench) to turn it |
 | **Tin Pipe** | [Shares out evenly](#sharing-out) |
 | **Diamond Pipe** | [Sorts](#sorting) |
 | **Extractor Pipe** | [Takes items out](#taking-things-out) of a chest or machine. Made of wood |
@@ -29,7 +29,7 @@ Hoppers can push into pipes too. Machines that throw their output out of the fro
 
 Other pipes don't pull anything out of a chest. For that you need two things:
 
-1. An **Extractor Pipe** that touches the chest. It takes from everything it touches, and hands it to the pipes next to it, never to another chest.
+1. An **Extractor Pipe** that touches the chest. It takes things out at its **thick end** and hands them to the pipes next to it, never to another chest. If it touches several chests, a [wrench](Gear.md#wrench) turns the thick end to the next one.
 2. A **[Mechanical Actuator](#mechanical-actuator)** at a side of the Extractor Pipe. It is the engine: without it, the pipe takes nothing. Place it by clicking the pipe, and lead a shaft to it.
 
 Only actuators put something into an Extractor Pipe: for hoppers, pumps and machines that push things out, use another pipe. Without a pipe to lead on it takes nothing.
@@ -227,15 +227,15 @@ In a Diamond Pipe an item's own picture is stronger than a card. If several card
 
 ![Water flows from one tank to the other](images/fluid_pipes.png)
 
-**Pipes for items and a little [beeswax](Bees.md) make pipes for fluids:** water, steam, lava and everything else. The wax is the thin **pale yellow line** along their edges. They hold nothing themselves: what goes in at one end is at the others at once.
+**Pipes for items and a little [beeswax](Bees.md) make pipes for fluids:** water, steam, lava and everything else. The wax is the thin **pale yellow line** along their edges. They hold nothing themselves, but the first of it takes a while to the other end: you see it run. A line that nobody pushes into for five seconds is empty again.
 
-| | Carries at most | Enough for |
-|---|---|---|
-| **Stone** | 20 mB a tick, 400 a second | two small boilers |
-| **Bronze** | 50 mB a tick, 1000 a second | a [large boiler](Steam.md#large-boilers) of bronze, and every steam machine on it |
-| **Golden** | 200 mB a tick, 4000 a second | two [steam turbines](Nuclear.md#steam-turbine) |
-| **Diamond** | as much as gold | [sorts](#diamond-fluid-pipe) |
-| **Titanium** | 1000 mB a tick, 20 buckets a second | whatever you have |
+| | Carries at most | Runs | Enough for |
+|---|---|---|---|
+| **Stone** | 20 mB a tick, 400 a second | 4 blocks a second | two small boilers |
+| **Bronze** | 50 mB a tick, 1000 a second | 7 blocks a second | a [large boiler](Steam.md#large-boilers) of bronze, and every steam machine on it |
+| **Golden** | 200 mB a tick, 4000 a second | 10 blocks a second | two [steam turbines](Nuclear.md#steam-turbine) |
+| **Diamond** | as much as gold | at once | [sorts](#diamond-fluid-pipe) |
+| **Titanium** | 1000 mB a tick, 20 buckets a second | 20 blocks a second | whatever you have |
 
 - **The weakest pipe of a line decides for all of it.** So don't mend a golden line with bronze.
 - The limit is for everything together that goes into one line. Two lines side by side carry twice as much. Stone and bronze don't connect to each other, so they can lie next to each other.

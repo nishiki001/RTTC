@@ -8,6 +8,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.items.IItemHandler;
 import org.jetbrains.annotations.Nullable;
 
 /** What it takes only goes on into other pipes: never into an inventory next to it, and nothing comes back. */
@@ -35,6 +36,12 @@ public class ExtractorPipeBlockEntity extends ItemPipeBlockEntity implements Ext
         return super.canEnter(side) && pipe((ServerLevel) this.level, side) == null;
     }
 
+    @Nullable
+    private IItemHandler source(ServerLevel level) {
+        Direction side = getBlockState().getValue(SourceSide.SIDE);
+        return ItemPipeBlock.isConnected(getBlockState(), side) && pipe(level, side) == null ? this.inventories.at(level, side) : null;
+    }
+
     private boolean leadsOn(ServerLevel level) {
         for (Direction side : Direction.values()) {
             if (ItemPipeBlock.isConnected(getBlockState(), side) && pipe(level, side) != null) {
@@ -49,22 +56,13 @@ public class ExtractorPipeBlockEntity extends ItemPipeBlockEntity implements Ext
         if (!hasRoom() || !leadsOn(level)) {
             return false;
         }
-        int left = ActuatorBlockEntity.ITEMS << force;
-        for (Direction side : Direction.values()) {
-            if (left > 0 && ItemPipeBlock.isConnected(getBlockState(), side) && pipe(level, side) == null) {
-                left -= ActuatorBlockEntity.moveItems(level, this.worldPosition, this.inventories.at(level, side), entrance(side), this::wants, left, simulate);
-            }
-        }
-        return left < ActuatorBlockEntity.ITEMS << force;
+        Direction side = getBlockState().getValue(SourceSide.SIDE);
+        return ActuatorBlockEntity.moveItems(level, this.worldPosition, source(level), entrance(side), this::wants, ActuatorBlockEntity.ITEMS << force, simulate) > 0;
     }
 
     @Nullable
     @Override
     public Component problem(ServerLevel level) {
-        boolean source = false;
-        for (Direction side : Direction.values()) {
-            source |= pipe(level, side) == null && this.inventories.at(level, side) != null;
-        }
-        return !source ? Extractor.noSource() : !leadsOn(level) ? Extractor.noGoal() : null;
+        return source(level) == null ? Extractor.noSource() : !leadsOn(level) ? Extractor.noGoal() : null;
     }
 }

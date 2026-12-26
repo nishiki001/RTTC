@@ -219,7 +219,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
             if (block instanceof BedBlock || block instanceof GraveBlock || block instanceof LightBlock || ModBlocks.TIMBER.values().stream().anyMatch(parts -> parts.all().contains(entry))) {
                 continue; // nor are vanilla's beds, doors and gates, and light isn't either
             }
-            if (WrenchItem.turned(block.defaultBlockState()) != null && !(block instanceof HangingBlock || block instanceof ShutterBlock || block instanceof MetalChestBlock || block instanceof MultiblockController
+            if (block instanceof WrenchItem.Turnable || WrenchItem.turned(block.defaultBlockState()) != null && !(block instanceof HangingBlock || block instanceof ShutterBlock || block instanceof MetalChestBlock || block instanceof MultiblockController
                     || block instanceof FireboxBlock || block instanceof LevelCrossingBlock || block.defaultBlockState().hasProperty(TwoHigh.HALF))) {
                 tag(ModTags.WRENCH_TURNS).add(block);
             }

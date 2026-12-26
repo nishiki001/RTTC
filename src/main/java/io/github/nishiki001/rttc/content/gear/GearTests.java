@@ -625,8 +625,8 @@ public final class GearTests {
             h.setBlock(at.below(), Blocks.STONE);
             h.setBlock(at, holder.value());
             BlockState first = h.getBlockState(at);
-            if (!first.is(holder.value())) {
-                continue; // it needs something next to it
+            if (!first.is(holder.value()) || holder.value() instanceof WrenchItem.Turnable) {
+                continue; // it needs something next to it, or something to turn to
             }
             BlockEntity before = h.getLevel().getBlockEntity(pos);
             int turns = 0;

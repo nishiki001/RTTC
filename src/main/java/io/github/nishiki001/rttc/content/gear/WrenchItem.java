@@ -1,17 +1,17 @@
 package io.github.nishiki001.rttc.content.gear;
 
 import io.github.nishiki001.rttc.content.cover.CoverItem;
-import net.minecraft.core.Direction;
-import net.minecraft.world.InteractionHand;
 import io.github.nishiki001.rttc.registry.ModTags;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -60,9 +60,14 @@ public class WrenchItem extends Item {
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
+    /** For blocks where it depends on what is around them. They return the same state if there is no other way. */
+    public interface Turnable {
+        BlockState turned(Level level, BlockPos pos, BlockState state);
+    }
+
     static boolean turn(Level level, BlockPos pos, BlockState state) {
-        BlockState turned = turned(state);
-        if (turned == null) {
+        BlockState turned = state.getBlock() instanceof Turnable block ? block.turned(level, pos, state) : turned(state);
+        if (turned == null || turned == state) {
             return false;
         }
         turned = Block.updateFromNeighbourShapes(turned, level, pos);

@@ -30,6 +30,7 @@ final class SpaceFlight {
     private static final float FAR = 100;
     /** Half the size of a planet: when one is there, and from the other end of the flight. */
     private static final float NEAR_SIZE = 90, FAR_SIZE = 4;
+    private static final float UP = 14;
     /** So far one still sees in space: the rocket, but not the ground. */
     private static final float SIGHT = 24;
 
@@ -86,8 +87,9 @@ final class SpaceFlight {
         if (site.phase() == RocketSite.Phase.AWAY) {
             float way = site.way(partialTick);
             Planet from = Planet.of(site.getLevel()), to = from == null ? site.planet() : null;
-            planet(pose, picture(from), -65, Mth.lerp((1 - way) * (1 - way), FAR_SIZE, NEAR_SIZE));
-            planet(pose, picture(to), 50, Mth.lerp(way * way, FAR_SIZE, NEAR_SIZE)); // where the rocket is going
+            pose.mulPose(Axis.YP.rotationDegrees(-site.facing().toYRot())); // they climbed in from its front, so they look at its back
+            planet(pose, picture(from), 180, Mth.lerp((1 - way) * (1 - way), FAR_SIZE, NEAR_SIZE));
+            planet(pose, picture(to), 0, Mth.lerp(way * way, FAR_SIZE, NEAR_SIZE)); // where the rocket is going
         }
         RenderSystem.disableBlend();
         RenderSystem.depthMask(true);
@@ -116,10 +118,11 @@ final class SpaceFlight {
         BufferUploader.drawWithShader(box.buildOrThrow());
     }
 
-    /** So many degrees above the horizon in front of the rocket, which is north. */
-    private static void planet(PoseStack pose, ResourceLocation picture, float up, float size) {
+    /** A little above the horizon. */
+    private static void planet(PoseStack pose, ResourceLocation picture, float around, float size) {
         pose.pushPose();
-        pose.mulPose(Axis.XP.rotationDegrees(up));
+        pose.mulPose(Axis.YP.rotationDegrees(around));
+        pose.mulPose(Axis.XP.rotationDegrees(UP));
         Matrix4f at = pose.last().pose();
         RenderSystem.setShader(GameRenderer::getPositionTexShader);
         RenderSystem.setShaderTexture(0, picture);

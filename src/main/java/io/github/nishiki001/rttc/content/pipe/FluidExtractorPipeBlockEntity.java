@@ -21,30 +21,24 @@ public class FluidExtractorPipeBlockEntity extends FluidPipeBlockEntity implemen
     }
 
     @Nullable
-    private IFluidHandler source(ServerLevel level, Direction side) {
+    private IFluidHandler source(ServerLevel level) {
+        Direction side = getBlockState().getValue(SourceSide.SIDE);
         IFluidHandler tank = FluidPipeBlock.isConnected(getBlockState(), side) ? this.tanks.at(level, side) : null;
         return tank instanceof FluidPassage ? null : tank;
     }
 
     @Override
     public boolean extract(ServerLevel level, int force, boolean simulate) {
-        int left = ActuatorBlockEntity.MB << force;
-        for (Direction side : Direction.values()) {
-            if (left > 0) {
-                left -= TankAccess.move(source(level, side), new FluidPipeBlock.Entrance(level, this.worldPosition, side), left, simulate);
-            }
-        }
-        return left < ActuatorBlockEntity.MB << force;
+        return TankAccess.move(source(level), new FluidPipeBlock.Entrance(level, this.worldPosition, getBlockState().getValue(SourceSide.SIDE)), ActuatorBlockEntity.MB << force, simulate) > 0;
     }
 
     @Nullable
     @Override
     public Component problem(ServerLevel level) {
-        boolean source = false, goal = false;
+        boolean goal = false;
         for (Direction side : Direction.values()) {
-            source |= source(level, side) != null;
             goal |= FluidPipeBlock.isConnected(getBlockState(), side) && this.tanks.at(level, side) instanceof FluidPassage;
         }
-        return !source ? Extractor.noSource() : !goal ? Extractor.noGoal() : null;
+        return source(level) == null ? Extractor.noSource() : !goal ? Extractor.noGoal() : null;
     }
 }
