@@ -990,7 +990,6 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.moon.rising", "Lift-off!");
         add("message.rttc.moon.away", "On its way to %s and back. Lands in %s:%s");
         add("message.rttc.moon.back", "The rocket is landing. Keep clear of the pad!");
-        add("block.rttc.collector", "Item Collector");
         add("block.rttc.robot_arm", "Robot Arm");
         add("gui.rttc.robot_arm.wanted", "Only takes this. Empty: everything");
         add("message.rttc.robot_arm.no_power", "No power");
@@ -1001,10 +1000,6 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.robot_arm.stopped", "Stopped by redstone");
         add("message.rttc.robot_arm.waits", "Waiting for something to carry");
         add("jei.rttc.robot_arm", "Takes a stack out of the first chest or machine, or off the first conveyor belt, within 3 blocks behind it, and puts it into or onto the first one in front. It only takes what there is room for. Its screen has five pictures for what it should take. Needs 100 V and 200 W while it moves. A redstone signal stops it.");
-        add("jei.rttc.collector", "Puts everything that lies within 6 blocks into the chests and pipes that touch it. Needs 100 V. A redstone signal stops it.");
-        add("message.rttc.collector.running", "Collecting");
-        add("message.rttc.collector.stopped", "Stopped by redstone");
-        add("message.rttc.collector.no_power", "Needs 100 V");
         add("block.rttc.parcel_office", "Parcel Office");
         add("jei.rttc.parcel_office", "Its front shows what somebody wants, and how much. Right-click with it or send it through a pipe, and take the emeralds or refuse on its screen. The more parcels, the better the pay.");
         add("message.rttc.parcel_office.waiting", "The next order comes soon. Parcels sent: %s");
@@ -2180,6 +2175,12 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.diamond_fluid_pipe", "Diamond Fluid Pipe");
         add("tooltip.rttc.fluid_pipe", "Carries up to %s mB a tick");
         add("block.rttc.wooden_pipe", "Extractor Pipe");
+        add("block.rttc.choosing_pipe", "Choosing Extractor Pipe");
+        add("block.rttc.obsidian_pipe", "Obsidian Pipe");
+        add("block.rttc.redstone_pipe", "Redstone Pipe");
+        add("jei.rttc.choosing_pipe", "An Extractor Pipe that takes only what you choose. Right-click it and click the slots with what it should take, or with a sorting card.");
+        add("jei.rttc.obsidian_pipe", "Picks up what lies right next to it, and sends it on. With a mechanical actuator at its side it reaches further: 3 blocks at the lowest force, 7 at the highest.");
+        add("jei.rttc.redstone_pipe", "Gives a redstone signal while something is in it, also while that waits because everything is full.");
         add("block.rttc.wooden_fluid_pipe", "Fluid Extractor Pipe");
         add("message.rttc.extractor.no_source", "The extractor pipe must touch what it should empty");
         add("message.rttc.extractor.no_goal", "The extractor pipe needs another kind of pipe to lead on");

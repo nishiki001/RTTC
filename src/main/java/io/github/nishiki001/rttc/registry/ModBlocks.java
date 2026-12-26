@@ -206,7 +206,10 @@ import io.github.nishiki001.rttc.content.pipe.FluidValveBlock;
 import io.github.nishiki001.rttc.content.pipe.ItemPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.OneWayPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.FluidPipeMaterial;
+import io.github.nishiki001.rttc.content.pipe.ChoosingPipeBlock;
+import io.github.nishiki001.rttc.content.pipe.ObsidianPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.PipeMaterial;
+import io.github.nishiki001.rttc.content.pipe.RedstonePipeBlock;
 import io.github.nishiki001.rttc.content.pipe.SortingFluidPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.PipeShapeBlock;
 import io.github.nishiki001.rttc.content.pipe.SortingPipeBlock;
@@ -257,7 +260,6 @@ import io.github.nishiki001.rttc.content.steel.CokeOvenBlock;
 import io.github.nishiki001.rttc.content.stoneage.BloomeryBlock;
 import io.github.nishiki001.rttc.content.stoneage.SmoulderingLogPileBlock;
 import io.github.nishiki001.rttc.content.storage.ChestMetal;
-import io.github.nishiki001.rttc.content.storage.CollectorBlock;
 import io.github.nishiki001.rttc.content.storage.CrateBlock;
 import io.github.nishiki001.rttc.content.storage.CrateMaterial;
 import io.github.nishiki001.rttc.content.storage.MetalChestBlock;
@@ -470,7 +472,6 @@ public final class ModBlocks {
     public static final DeferredBlock<NeonSignBlock> NEON_SIGN = ModRegistries.BLOCKS.register("neon_sign", () -> new NeonSignBlock(BlockBehaviour.Properties.of().strength(0.5F).sound(SoundType.GLASS).noCollission().lightLevel(s -> s.getValue(NeonSignBlock.LIT) ? 12 : 0)));
     public static final DeferredBlock<SkySignBlock> SKY_SIGN = ModRegistries.BLOCKS.register("sky_sign", () -> new SkySignBlock(treatedWood().noOcclusion()));
     public static final DeferredBlock<RobotArmBlock> ROBOT_ARM = ModRegistries.BLOCKS.register("robot_arm", () -> new RobotArmBlock(electricMachine().noOcclusion()));
-    public static final DeferredBlock<CollectorBlock> COLLECTOR = ModRegistries.BLOCKS.register("collector", () -> new CollectorBlock(electricMachine()));
     public static final DeferredBlock<ParcelOfficeBlock> PARCEL_OFFICE = ModRegistries.BLOCKS.register("parcel_office", () -> new ParcelOfficeBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5F).sound(SoundType.WOOD).ignitedByLava()));
     public static final DeferredBlock<DraftingTableBlock> DRAFTING_TABLE = ModRegistries.BLOCKS.register("drafting_table", () -> new DraftingTableBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5F).sound(SoundType.WOOD).ignitedByLava().noOcclusion()));
     public static final DeferredBlock<Block> MOON_STONE = ModRegistries.BLOCKS.registerSimpleBlock("moon_stone", BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(2, 6).requiresCorrectToolForDrops().sound(SoundType.STONE));
@@ -950,6 +951,9 @@ public final class ModBlocks {
                 case IRON -> new OneWayPipeBlock(pipe());
                 case DIAMOND -> new SortingPipeBlock(pipe());
                 case WOOD -> new ExtractorPipeBlock(pipe());
+                case CHOOSING -> new ChoosingPipeBlock(pipe());
+                case OBSIDIAN -> new ObsidianPipeBlock(pipe());
+                case REDSTONE -> new RedstonePipeBlock(pipe());
                 default -> new ItemPipeBlock(material, pipe());
             }));
         }

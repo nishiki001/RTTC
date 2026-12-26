@@ -12,7 +12,10 @@
               "rttc:golden_pipe",
               "rttc:diamond_pipe",
               "rttc:tin_pipe",
-              "rttc:wooden_pipe"
+              "rttc:wooden_pipe",
+              "rttc:choosing_pipe",
+              "rttc:obsidian_pipe",
+              "rttc:redstone_pipe"
             ]
           }
         ]

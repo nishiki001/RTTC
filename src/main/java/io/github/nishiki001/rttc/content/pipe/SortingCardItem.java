@@ -12,6 +12,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
+import net.neoforged.neoforge.items.IItemHandler;
 
 /** As a picture in a filter it stands for everything of a kind. A click changes the kind, with sneaking it goes back. */
 public class SortingCardItem extends Item {
@@ -26,6 +27,19 @@ public class SortingCardItem extends Item {
     /** Whether this picture in a filter stands for this stack: the same item, or a card for its kind. */
     public static boolean stands(ItemStack picture, ItemStack stack) {
         return !stack.isEmpty() && (picture.getItem() instanceof SortingCardItem ? kind(picture).has(stack) : ItemStack.isSameItem(picture, stack));
+    }
+
+    /** Whether one of the pictures stands for it, or there are none. */
+    public static boolean lets(IItemHandler pictures, ItemStack stack) {
+        boolean any = true;
+        for (int slot = 0; slot < pictures.getSlots(); slot++) {
+            ItemStack picture = pictures.getStackInSlot(slot);
+            if (stands(picture, stack)) {
+                return true;
+            }
+            any &= picture.isEmpty();
+        }
+        return any && !stack.isEmpty();
     }
 
     @Override

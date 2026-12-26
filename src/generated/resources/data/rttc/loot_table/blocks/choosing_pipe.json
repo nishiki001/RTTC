@@ -11,11 +11,11 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "rttc:collector"
+          "name": "rttc:choosing_pipe"
         }
       ],
       "rolls": 1.0
     }
   ],
-  "random_sequence": "rttc:blocks/collector"
+  "random_sequence": "rttc:blocks/choosing_pipe"
 }

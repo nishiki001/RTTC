@@ -249,16 +249,6 @@ one field share it. A field can have up to 512 panels, solar and [moon panels](#
 - Up to a stack every 2 seconds. It needs 100 V, and 200 W only while it moves. A redstone signal stops it.
 - Cables don't go through it: lead them past it with a branch to each arm.
 
-### Item Collector
-
-| | | |
-|---|---|---|
-| | Hopper | |
-| Copper Winding | Machine Casing | Copper Winding |
-| | Circuit | |
-
-Once a second it puts **everything that lies within 6 blocks** (3 up and down) into the chests and pipes that touch it. For farms, [monster machines](Defence.md#monster-machine) and quarries that throw things on the ground. It needs 100 V, and only 50 J for each stack. A redstone signal stops it. It also takes things off [conveyor belts](Conveyor-Belts.md), so keep it away from those.
-
 ### Freezer
 
 | | | |

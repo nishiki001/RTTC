@@ -1,16 +1,10 @@
 package io.github.nishiki001.rttc.content.pipe;
 
-import io.github.nishiki001.rttc.content.fluid.TankAccess;
 import io.github.nishiki001.rttc.network.BlockNetworks;
 import net.minecraft.world.level.chunk.LevelChunk;
-import io.github.nishiki001.rttc.content.fluid.TankBlock;
 import io.github.nishiki001.rttc.network.BlockNetwork;
-import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.LinkedHashMap;
-import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;

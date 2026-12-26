@@ -61,6 +61,7 @@ import io.github.nishiki001.rttc.content.pipe.FluidValveBlock;
 import io.github.nishiki001.rttc.content.pipe.ItemPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.OneWayPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.SortingFluidPipeBlock;
+import io.github.nishiki001.rttc.content.pipe.RedstonePipeBlock;
 import io.github.nishiki001.rttc.content.pipe.SortingPipeBlock;
 import io.github.nishiki001.rttc.content.race.RacePostBlock;
 import io.github.nishiki001.rttc.content.radio.RadioBlock;
@@ -286,7 +287,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
         auraBlock(ModBlocks.LIFE_SUPPORT);
         auraBlock(ModBlocks.MOON_FIELD);
         simpleBlock(ModBlocks.MOON_BRICKS.get());
-        simpleBlock(ModBlocks.COLLECTOR.get(), models().cubeBottomTop("collector", modLoc("block/collector_side"), modLoc("block/machine_casing"), modLoc("block/collector_top")));
         ModelFile office = models().orientable("parcel_office", modLoc("block/parcel_office_side"), modLoc("block/parcel_office_front"), modLoc("block/parcel_office_top"));
         horizontalBlock(ModBlocks.PARCEL_OFFICE.get(), state -> office);
         simpleBlock(ModFluids.OIL.block.get(), models().getBuilder("oil").texture("particle", modLoc("block/oil_still")));
@@ -1086,11 +1086,19 @@ public class ModBlockStateProvider extends BlockStateProvider {
         for (Direction side : Direction.values()) {
             int x = side == Direction.UP ? 270 : side == Direction.DOWN ? 90 : 0, y = side.getAxis().isVertical() ? 0 : ((int) side.toYRot() + 180) % 360;
             BooleanProperty connected = PipeBlock.PROPERTY_BY_DIRECTION.get(side);
-            pipe.part().modelFile(end).rotationX(x).rotationY(y).addModel().condition(connected, false).end();
+            var ends = pipe.part().modelFile(end).rotationX(x).rotationY(y).addModel().condition(connected, false);
+            if (block instanceof RedstonePipeBlock) {
+                BlockModelBuilder lit = pipeModel(name + "_on_end", modLoc("block/" + name + "_on"));
+                pane(lit, Direction.Axis.Z, 4, 4, 4, 12, 12, 4);
+                ends.condition(RedstonePipeBlock.POWERED, false).end().part().modelFile(lit).rotationX(x).rotationY(y).addModel().condition(connected, false).condition(RedstonePipeBlock.POWERED, true);
+            }
             if (block instanceof OneWayPipeBlock) {
                 Direction[] others = Arrays.stream(Direction.values()).filter(d -> d != side).toArray(Direction[]::new);
                 pipe.part().modelFile(itemPipeArm(name)).rotationX(x).rotationY(y).addModel().condition(connected, true).condition(OneWayPipeBlock.OUT, others).end()
                         .part().modelFile(itemPipeArm(name + "_out")).rotationX(x).rotationY(y).addModel().condition(connected, true).condition(OneWayPipeBlock.OUT, side).end();
+            } else if (block instanceof RedstonePipeBlock) {
+                pipe.part().modelFile(itemPipeArm(name)).rotationX(x).rotationY(y).addModel().condition(connected, true).condition(RedstonePipeBlock.POWERED, false).end()
+                        .part().modelFile(itemPipeArm(name + "_on")).rotationX(x).rotationY(y).addModel().condition(connected, true).condition(RedstonePipeBlock.POWERED, true).end();
             } else {
                 String arm = block instanceof SortingPipeBlock || block instanceof SortingFluidPipeBlock ? name + "_" + side.getSerializedName() : name;
                 pipe.part().modelFile(block instanceof ItemPipeBlock ? itemPipeArm(arm) : pipeArm(arm)).rotationX(x).rotationY(y).addModel().condition(connected, true).end();

@@ -1,5 +1,9 @@
 package io.github.nishiki001.rttc.content.pipe;
 
+import java.util.List;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.entity.HopperBlockEntity;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.fluid.TankBlockEntity;
 import io.github.nishiki001.rttc.content.fluid.TankMaterial;
@@ -519,5 +523,121 @@ public final class PipeTests {
 
     private static int apples(GameTestHelper h, Direction side) {
         return container(h, MIDDLE.relative(side)).countItem(Items.APPLE);
+    }
+
+    private static ItemEntity drop(GameTestHelper h, Vec3 at, ItemStack stack) {
+        Vec3 there = h.absoluteVec(at);
+        ItemEntity item = new ItemEntity(h.getLevel(), there.x, there.y, there.z, stack, 0, 0, 0);
+        h.getLevel().addFreshEntity(item);
+        return item;
+    }
+
+    /** By itself only what is next to it, driven also what is further away. What has nowhere to go stays on the ground, and nothing is lost or doubled. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void obsidianPipesPickUp(GameTestHelper h) {
+        h.setBlock(MIDDLE.below(), Blocks.HOPPER);
+        HopperBlockEntity hopper = h.getBlockEntity(MIDDLE.below());
+        for (int i = 1; i < 5; i++) {
+            hopper.setItem(i, new ItemStack(Items.STICK, 64));
+        }
+        hopper.setItem(0, new ItemStack(Items.COBBLESTONE, 54));
+        BlockPos at = h.absolutePos(MIDDLE);
+        h.getLevel().setBlockAndUpdate(at, Block.updateFromNeighbourShapes(ModBlocks.ITEM_PIPES.get(PipeMaterial.OBSIDIAN).get().defaultBlockState(), h.getLevel(), at));
+        ObsidianPipeBlockEntity pipe = h.getBlockEntity(MIDDLE);
+        Vec3 middle = Vec3.atCenterOf(MIDDLE);
+        ItemEntity near = drop(h, middle.add(1, 0, 0), new ItemStack(Items.COBBLESTONE, 30)), other = drop(h, middle.add(0, 0, 1), new ItemStack(Items.DIRT, 3));
+        ItemEntity far = drop(h, middle.add(3, 0, 0), new ItemStack(Items.STICK, 9));
+        for (ItemEntity item : List.of(near, other, far)) {
+            item.setNoGravity(true);
+        }
+        h.runAfterDelay(60, () -> {
+            h.assertTrue(!near.isAlive() && hopper.getItem(0).getCount() == 64 && pipe.items().stream().mapToInt(i -> i.stack().getCount()).sum() == 20, "10 fit in, and the rest waits in the pipe");
+            h.assertTrue(other.isAlive() && far.isAlive() && far.getItem().getCount() == 9, "no room for dirt, and the sticks are too far away");
+            hopper.setItem(0, ItemStack.EMPTY);
+            hopper.setItem(1, ItemStack.EMPTY);
+            hopper.setItem(2, ItemStack.EMPTY); // for cobblestone, dirt and sticks
+        });
+        h.runAfterDelay(100, () -> {
+            h.assertFalse(other.isAlive(), "there is room now");
+            h.assertTrue(pipe.extract(h.getLevel(), 0, true) && far.getItem().getCount() == 9, "only asking");
+            h.assertTrue(pipe.extract(h.getLevel(), 0, false) && far.getItem().getCount() == 9 - ActuatorBlockEntity.ITEMS, "one stroke, left " + far.getItem().getCount());
+        });
+        h.runAfterDelay(140, () -> {
+            int sticks = 0;
+            for (int i = 0; i < hopper.getContainerSize(); i++) {
+                sticks += hopper.getItem(i).is(Items.STICK) ? hopper.getItem(i).getCount() : 0;
+            }
+            h.assertTrue(sticks == 2 * 64 + ActuatorBlockEntity.ITEMS && hopper.countItem(Items.COBBLESTONE) == 20 && hopper.countItem(Items.DIRT) == 3, "all of it arrived, sticks: " + sticks);
+            h.succeed();
+        });
+    }
+
+    /** Alone it would only fill up. */
+    @GameTest(template = EMPTY)
+    public static void lonelyObsidianPipeLeavesThings(GameTestHelper h) {
+        h.setBlock(MIDDLE, ModBlocks.ITEM_PIPES.get(PipeMaterial.OBSIDIAN).get());
+        ItemEntity item = drop(h, Vec3.atCenterOf(MIDDLE).add(1, 0, 0), new ItemStack(Items.COBBLESTONE, 30));
+        item.setNoGravity(true);
+        h.runAfterDelay(30, () -> {
+            h.assertTrue(item.isAlive() && h.<ObsidianPipeBlockEntity>getBlockEntity(MIDDLE).problem(h.getLevel()) != null, "nowhere to go");
+            h.succeed();
+        });
+    }
+
+    /** On while something passes, off afterwards, and on for good when it can't go on. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void redstonePipesTellWhatPasses(GameTestHelper h) {
+        ItemPipeBlockEntity pipe = cross(h, PipeMaterial.REDSTONE);
+        BlockPos lamp = MIDDLE.above();
+        h.setBlock(lamp, Blocks.REDSTONE_LAMP);
+        h.runAfterDelay(5, () -> {
+            h.assertBlockProperty(lamp, BlockStateProperties.LIT, false);
+            put(pipe, Direction.WEST, new ItemStack(Items.COBBLESTONE, 5));
+        });
+        h.runAfterDelay(8, () -> h.assertBlockProperty(lamp, BlockStateProperties.LIT, true));
+        h.runAfterDelay(40, () -> {
+            h.assertBlockProperty(lamp, BlockStateProperties.LIT, false);
+            h.assertTrue(h.getBlockEntity(MIDDLE) == pipe, "the same pipe");
+            for (Direction side : Direction.Plane.HORIZONTAL) {
+                for (int slot = 0; slot < 27; slot++) {
+                    container(h, MIDDLE.relative(side)).setItem(slot, new ItemStack(Items.DIRT, 64));
+                }
+            }
+            put(pipe, Direction.WEST, new ItemStack(Items.COBBLESTONE, 5));
+        });
+        h.runAfterDelay(100, () -> {
+            h.assertBlockProperty(lamp, BlockStateProperties.LIT, true);
+            h.succeed();
+        });
+    }
+
+    /** Coal and whatever the card stands for, nothing else, and it remembers. Without pictures it takes all. */
+    @GameTest(template = EMPTY, timeoutTicks = 200)
+    public static void choosingPipesTakeOnlyThat(GameTestHelper h) {
+        h.setBlock(SOURCE, Blocks.BARREL);
+        h.setBlock(SOURCE.east(2), ModBlocks.ITEM_PIPES.get(PipeMaterial.BRONZE).get());
+        h.setBlock(SOURCE.east(3), Blocks.BARREL);
+        for (int i = 2; i > 0; i--) {
+            BlockPos at = h.absolutePos(SOURCE.east(i));
+            BlockState pipe = i == 1 ? ModBlocks.ITEM_PIPES.get(PipeMaterial.CHOOSING).get().defaultBlockState() : h.getLevel().getBlockState(at);
+            h.getLevel().setBlockAndUpdate(at, Block.updateFromNeighbourShapes(pipe, h.getLevel(), at));
+        }
+        ChoosingPipeBlockEntity pipe = h.getBlockEntity(SOURCE.east());
+        container(h, SOURCE).setItem(0, new ItemStack(Items.COBBLESTONE, 10));
+        container(h, SOURCE).setItem(1, new ItemStack(Items.COAL, 3));
+        container(h, SOURCE).setItem(2, new ItemStack(Items.IRON_AXE));
+        pipe.wanted.setStackInSlot(4, new ItemStack(Items.COAL));
+        pipe.wanted.setStackInSlot(8, card(Kind.GEAR));
+        pipe.loadWithComponents(pipe.saveWithoutMetadata(h.getLevel().registryAccess()), h.getLevel().registryAccess());
+        h.assertTrue(pipe.extract(h.getLevel(), 0, false), "should take the coal and the axe");
+        h.assertFalse(pipe.extract(h.getLevel(), 0, false), "and nothing after that");
+        h.assertTrue(container(h, SOURCE).countItem(Items.COBBLESTONE) == 10 && container(h, SOURCE).countItem(Items.COAL) == 0 && container(h, SOURCE).countItem(Items.IRON_AXE) == 0, "only the cobblestone stays");
+        h.runAfterDelay(60, () -> {
+            h.assertTrue(container(h, SOURCE.east(3)).countItem(Items.COAL) == 3 && container(h, SOURCE.east(3)).countItem(Items.IRON_AXE) == 1, "arrived");
+            pipe.wanted.setStackInSlot(4, ItemStack.EMPTY);
+            pipe.wanted.setStackInSlot(8, ItemStack.EMPTY);
+            h.assertTrue(pipe.extract(h.getLevel(), 0, false) && container(h, SOURCE).countItem(Items.COBBLESTONE) == 10 - ActuatorBlockEntity.ITEMS, "takes everything now");
+            h.succeed();
+        });
     }
 }

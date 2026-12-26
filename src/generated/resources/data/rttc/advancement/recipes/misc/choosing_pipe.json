@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_circuit": {
+    "has_pipe": {
       "conditions": {
         "items": [
           {
-            "items": "rttc:circuit"
+            "items": "rttc:wooden_pipe"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "rttc:collector"
+        "recipe": "rttc:choosing_pipe"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_circuit"
+      "has_pipe"
     ]
   ],
   "rewards": {
     "recipes": [
-      "rttc:collector"
+      "rttc:choosing_pipe"
     ]
   }
 }

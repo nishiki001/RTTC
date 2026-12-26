@@ -13,7 +13,13 @@ public enum PipeMaterial {
     /** Shares out evenly what comes in. */
     TIN("tin_pipe", 2),
     /** Takes items out of inventories, see {@link ExtractorPipeBlock}. */
-    WOOD("wooden_pipe", 2);
+    WOOD("wooden_pipe", 2),
+    /** Only those that the player chooses, see {@link ChoosingPipeBlock}. */
+    CHOOSING("choosing_pipe", 2),
+    /** Picks up items from the ground, see {@link ObsidianPipeBlock}. */
+    OBSIDIAN("obsidian_pipe", 2),
+    /** Gives a signal, see {@link RedstonePipeBlock}. */
+    REDSTONE("redstone_pipe", 2);
 
     public final String id;
     /** How far items get in a tick; {@link PipeItem#END} is the whole pipe. */
@@ -24,7 +30,11 @@ public enum PipeMaterial {
         this.speed = speed;
     }
 
+    private boolean extracts() {
+        return this == WOOD || this == CHOOSING;
+    }
+
     boolean connects(PipeMaterial other) {
-        return !(this == STONE && other == BRONZE || this == BRONZE && other == STONE || this == WOOD && other == WOOD);
+        return !(this == STONE && other == BRONZE || this == BRONZE && other == STONE || extracts() && other.extracts());
     }
 }

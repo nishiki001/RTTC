@@ -202,7 +202,6 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.MISSION_CONTROL.get());
                         out.accept(ModItems.DRAFTING_TABLE.get());
                         out.accept(ModItems.PARCEL_OFFICE.get());
-                        out.accept(ModItems.COLLECTOR.get());
                         out.accept(ModItems.ROBOT_ARM.get());
                         out.accept(ModItems.NEON_SIGN.get());
                         out.accept(ModItems.SKY_SIGN.get());

@@ -12,7 +12,11 @@ import net.minecraft.world.level.block.state.BlockState;
 /** Takes items out of the inventories it touches while an actuator at its side drives it, and hands them to the other pipes. */
 public class ExtractorPipeBlock extends ItemPipeBlock {
     public ExtractorPipeBlock(Properties properties) {
-        super(PipeMaterial.WOOD, properties);
+        this(PipeMaterial.WOOD, properties);
+    }
+
+    protected ExtractorPipeBlock(PipeMaterial material, Properties properties) {
+        super(material, properties);
     }
 
     @Override

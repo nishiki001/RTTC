@@ -277,7 +277,6 @@ public class ModItemModelProvider extends ItemModelProvider {
         simpleBlockItem(ModBlocks.MISSION_CONTROL.get());
         simpleBlockItem(ModBlocks.DRAFTING_TABLE.get());
         simpleBlockItem(ModBlocks.PARCEL_OFFICE.get());
-        simpleBlockItem(ModBlocks.COLLECTOR.get());
         simpleBlockItem(ModBlocks.EXPERIENCE_DRAIN.get());
         simpleBlockItem(ModBlocks.MONSTER_MACHINE.get());
         simpleBlockItem(ModBlocks.ENGRAVER.get());

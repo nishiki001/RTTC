@@ -1,6 +1,5 @@
 package io.github.nishiki001.rttc.content.storage;
 
-import net.minecraft.world.phys.Vec3;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModDataComponents;
@@ -154,31 +153,5 @@ public final class CrateTests {
             h.assertTrue(crate.content().count() == 9, "one when sneaking");
             h.succeed();
         });
-    }
-
-    /** Into the chest until that is full; the rest stays, and redstone stops it. */
-    @GameTest(template = "empty", batch = "collector") // it reaches into the arenas beside it
-    public static void collectorPicksUp(GameTestHelper h) {
-        BlockPos pos = new BlockPos(3, 2, 3);
-        h.setBlock(pos, ModBlocks.COLLECTOR.get());
-        h.setBlock(pos.below(), Blocks.HOPPER);
-        CollectorBlockEntity collector = h.getBlockEntity(pos);
-        HopperBlockEntity hopper = h.getBlockEntity(pos.below());
-        for (int i = 1; i < 5; i++) {
-            hopper.setItem(i, new ItemStack(Items.STICK, 64));
-        }
-        hopper.setItem(0, new ItemStack(Items.COBBLESTONE, 54));
-        ItemEntity item = new ItemEntity(h.getLevel(), h.absoluteVec(new Vec3(5.5, 2.5, 5.5)).x, h.absoluteVec(new Vec3(5.5, 2.5, 5.5)).y, h.absoluteVec(new Vec3(5.5, 2.5, 5.5)).z, new ItemStack(Items.COBBLESTONE, 30));
-        h.getLevel().addFreshEntity(item);
-        collector.collect(h.getLevel());
-        h.assertTrue(item.getItem().getCount() == 30, "no power");
-        collector.energy.set(CollectorBlockEntity.JOULES);
-        collector.collect(h.getLevel());
-        h.assertTrue(hopper.getItem(0).getCount() == 64 && item.isAlive() && item.getItem().getCount() == 20, "10 fit in");
-        hopper.setItem(0, ItemStack.EMPTY);
-        collector.energy.set(CollectorBlockEntity.JOULES);
-        collector.collect(h.getLevel());
-        h.assertTrue(!item.isAlive() && hopper.getItem(0).getCount() == 20 && collector.energy.energy() == 0, "the rest");
-        h.succeed();
     }
 }

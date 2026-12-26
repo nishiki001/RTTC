@@ -1,11 +1,11 @@
 {
-  "parent": "rttc:accumulator",
+  "parent": "rttc:pipes",
   "criteria": {
     "done": {
       "conditions": {
         "location": [
           {
-            "block": "rttc:collector",
+            "block": "rttc:obsidian_pipe",
             "condition": "minecraft:block_state_property"
           }
         ]
@@ -15,14 +15,14 @@
   },
   "display": {
     "description": {
-      "translate": "advancements.rttc.collector.description"
+      "translate": "advancements.rttc.obsidian_pipe.description"
     },
     "icon": {
       "count": 1,
-      "id": "rttc:collector"
+      "id": "rttc:obsidian_pipe"
     },
     "title": {
-      "translate": "advancements.rttc.collector.title"
+      "translate": "advancements.rttc.obsidian_pipe.title"
     }
   },
   "requirements": [

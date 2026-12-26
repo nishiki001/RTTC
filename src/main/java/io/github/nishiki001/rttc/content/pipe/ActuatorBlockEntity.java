@@ -8,6 +8,7 @@ import io.github.nishiki001.rttc.kinetic.KineticPart;
 import io.github.nishiki001.rttc.kinetic.Neighbours;
 import io.github.nishiki001.rttc.kinetic.Spin;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
+import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -123,19 +124,19 @@ public class ActuatorBlockEntity extends BlockEntity implements KineticMachine {
             return pipe.extract(level, this.force, simulate);
         }
         Direction mouth = getBlockState().getValue(ActuatorBlock.FACING), end = mouth.getOpposite();
-        boolean moved = moveItems(level, this.worldPosition, this.inventories.at(level, mouth), this.inventories.at(level, end), ITEMS << this.force, simulate) > 0;
+        boolean moved = moveItems(level, this.worldPosition, this.inventories.at(level, mouth), this.inventories.at(level, end), stack -> true, ITEMS << this.force, simulate) > 0;
         return moved && simulate || TankAccess.move(this.tanks.at(level, mouth), this.tanks.at(level, end), MB << this.force, simulate) > 0 || moved;
     }
 
     /** Up to that many, and returns how many; simulated, it stops at the first that could. */
-    static int moveItems(ServerLevel level, BlockPos pos, @Nullable IItemHandler from, @Nullable IItemHandler to, int most, boolean simulate) {
+    static int moveItems(ServerLevel level, BlockPos pos, @Nullable IItemHandler from, @Nullable IItemHandler to, Predicate<ItemStack> wanted, int most, boolean simulate) {
         int left = most;
         if (from == null || to == null) {
             return 0;
         }
         for (int slot = 0; slot < from.getSlots() && left > 0; slot++) {
             ItemStack offered = from.extractItem(slot, left, true);
-            int fits = offered.isEmpty() ? 0 : offered.getCount() - ItemHandlerHelper.insertItemStacked(to, offered.copy(), true).getCount();
+            int fits = offered.isEmpty() || !wanted.test(offered) ? 0 : offered.getCount() - ItemHandlerHelper.insertItemStacked(to, offered.copy(), true).getCount();
             if (fits <= 0) {
                 continue;
             }

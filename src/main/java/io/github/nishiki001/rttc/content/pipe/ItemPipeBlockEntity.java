@@ -81,7 +81,7 @@ public class ItemPipeBlockEntity extends BlockEntity implements Reading.Source {
     }
 
     /** Takes a whole stack, or nothing if it is full. */
-    private boolean accept(ServerLevel level, ItemStack stack, Direction from, int turns) {
+    protected boolean accept(ServerLevel level, ItemStack stack, Direction from, int turns) {
         if (!hasRoom()) {
             return false;
         }
@@ -234,7 +234,7 @@ public class ItemPipeBlockEntity extends BlockEntity implements Reading.Source {
         return (pipe(level, item.from) != null ? backIntoPipe : item.refused) && takes(level, item.from, item.stack) ? item.from : null;
     }
 
-    private boolean takes(ServerLevel level, Direction side, ItemStack stack) {
+    protected boolean takes(ServerLevel level, Direction side, ItemStack stack) {
         if (!ItemPipeBlock.isConnected(getBlockState(), side) || !lets(side, stack)) {
             return false;
         }

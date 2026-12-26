@@ -17,7 +17,8 @@ CASINGS = {"machine_casing": (206, 208, 208), "bronze_casing": (208, 124, 48), "
            "steel_casing": (140, 141, 143)}
 RIVETS = (2, 2), (13, 2), (2, 13), (13, 13)
 PIPES = {"item_pipe": (233, 160, 84), "golden_pipe": (245, 218, 98), "stone_pipe": (129, 129, 129), "tin_pipe": (203, 217, 221), "iron_pipe": (178, 178, 178),
-         "iron_pipe_out": (178, 178, 178), "wooden_pipe": (172, 137, 90)}
+         "iron_pipe_out": (178, 178, 178), "wooden_pipe": (172, 137, 90),
+         "obsidian_pipe": (72, 58, 104), "redstone_pipe": (150, 60, 52), "redstone_pipe_on": (255, 72, 56)}
 CABLES = {"copper_cable": ((222, 128, 72), .74), "insulated_copper_cable": ((58, 52, 48), .6), "superconducting_cable": ((150, 200, 224), .74)}
 WINDINGS = {"copper_winding": (220, 110, 48), "gold_winding": (240, 196, 44)}
 # Made from the pipe for items, which has to be drawn first.
@@ -87,6 +88,15 @@ def waxed(pipe):
             for p in (i, j), (j, i):
                 if im.getpixel(p)[3] < 200:
                     im.putpixel(p, WAX)
+    return im
+
+
+def choosing(pipe):
+    """The extractor pipe that chooses: a frame of gold around its middle."""
+    im = pipe.copy()
+    for i in range(4, 12):
+        for p in (i, 4), (i, 11), (4, i), (11, i):
+            im.putpixel(p, (*PIPES["golden_pipe"], 255))
     return im
 
 
@@ -168,6 +178,10 @@ def restyle(name, im):
         return winding(WINDINGS[name])
     if name in CABLES:
         return cable(*CABLES[name])
+    if name == "choosing_pipe":
+        return choosing(Image.open(OUT / "block/wooden_pipe.png").convert("RGBA"))
+    if im is None and name in PIPES:  # one of those that only differ in their colour
+        im = Image.open(OUT / "block/iron_pipe.png")
     if name == "titanium_fluid_pipe":  # there is none for items
         return waxed(flat(Image.open(OUT / "block/item_pipe.png"), TITANIUM_PIPE))
     if name in FLUID_PIPES:

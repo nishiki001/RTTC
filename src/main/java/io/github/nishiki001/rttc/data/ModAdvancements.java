@@ -12,6 +12,7 @@ import io.github.nishiki001.rttc.content.storage.ChestMetal;
 import io.github.nishiki001.rttc.content.storage.CrateMaterial;
 import io.github.nishiki001.rttc.content.worldgen.Ruins;
 import io.github.nishiki001.rttc.multiblock.MultiblockTrigger;
+import io.github.nishiki001.rttc.content.pipe.PipeMaterial;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModItems;
@@ -260,8 +261,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("stasis_capsule", "pocket_room", ModItems.STASIS_CAPSULE, has(ModItems.STASIS_CAPSULE), "Are You Being Served?", "Make a stasis capsule"),
                 task("neon_sign", "accumulator", ModItems.NEON_SIGN, placed(ModBlocks.NEON_SIGN.get()), "Open All Night", "Hang up a neon sign"),
                 task("sky_sign", "neon_sign", ModItems.SKY_SIGN, placed(ModBlocks.SKY_SIGN.get()), "Your Name Up in the Sky", "Let up a sky sign and write something on it"),
-                task("collector", "accumulator", ModItems.COLLECTOR, placed(ModBlocks.COLLECTOR.get()), "It Sucks", "Put down an item collector"),
-                task("robot_arm", "collector", ModItems.ROBOT_ARM, placed(ModBlocks.ROBOT_ARM.get()), "Lend a Hand", "Put down a robot arm"),
+                task("robot_arm", "accumulator", ModItems.ROBOT_ARM, placed(ModBlocks.ROBOT_ARM.get()), "Lend a Hand", "Put down a robot arm"),
                 task("parcel_office", "bronze", ModItems.PARCEL_OFFICE, placed(ModBlocks.PARCEL_OFFICE.get()), "Signed, Sealed, Delivered", "Open a parcel office"),
                 task("mission_control", "radar", ModItems.MISSION_CONTROL, MultiblockTrigger.finished(ModBlocks.MISSION_CONTROL.get()), "We Have a Problem", "Build a whole launch pad"),
                 task("life_support", "mission_control", ModItems.LIFE_SUPPORT, has(ModItems.LIFE_SUPPORT), "Houseplants", "Build a life support, for where there is no air"),
@@ -335,7 +335,8 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("conveyor_belt", "coke_oven", ModBlocks.CONVEYOR_BELT, placed(ModBlocks.CONVEYOR_BELT.get()), "Assembly Line", "Lay a conveyor belt and turn it with a shaft"),
                 task("inclined_belt", "conveyor_belt", ModBlocks.INCLINED_BELT, placed(ModBlocks.INCLINED_BELT.get()), "Going Up", "Lay an inclined belt, for items or as an escalator"),
                 task("actuator", "water_wheel", ModBlocks.ACTUATOR, placed(ModBlocks.ACTUATOR.get()), "Hand It Over", "Set up a mechanical actuator, the engine that pulls things out of a chest or tank"),
-                task("pipes", "actuator", ModItems.ITEM_PIPES.getFirst(), has(ModItems.ITEM_PIPES.toArray(ItemLike[]::new)), "A Series of Tubes", "Make pipes to send items around"));
+                task("pipes", "actuator", ModItems.ITEM_PIPES.getFirst(), has(ModItems.ITEM_PIPES.toArray(ItemLike[]::new)), "A Series of Tubes", "Make pipes to send items around"),
+                task("obsidian_pipe", "pipes", ModBlocks.ITEM_PIPES.get(PipeMaterial.OBSIDIAN), placed(ModBlocks.ITEM_PIPES.get(PipeMaterial.OBSIDIAN).get()), "It Sucks", "Put down an obsidian pipe"));
     }
 
     static void translations(BiConsumer<String, String> output) {

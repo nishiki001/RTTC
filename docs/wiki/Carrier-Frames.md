@@ -60,5 +60,5 @@ Cables, pipes and shafts let go of their neighbours when they leave, and connect
 ![The gate from behind](images/carrier_gate.png)
 
 - **A lift for a whole room**, up and down along a rail in the wall of its shaft.
-- **A harvester:** a row of frames mows a field along a rail at its edge, because plants give way and drop what they have. An [Item Collector](Electricity.md#item-collector) on the frames picks it up. You have to sow again.
+- **A harvester:** a row of frames mows a field along a rail at its edge, because plants give way and drop what they have. An [Obsidian Pipe](Pipes.md#picking-things-up) with a chest on the frames picks up what falls next to it. You have to sow again.
 - **A bridge** that comes out of the bank when you need it.

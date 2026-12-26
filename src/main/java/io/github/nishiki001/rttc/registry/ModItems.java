@@ -312,7 +312,6 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> TELEPORT_JAMMER = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.TELEPORT_JAMMER);
     public static final DeferredItem<BlockItem> NEON_SIGN = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.NEON_SIGN);
     public static final DeferredItem<BlockItem> SKY_SIGN = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SKY_SIGN);
-    public static final DeferredItem<BlockItem> COLLECTOR = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.COLLECTOR);
     public static final DeferredItem<BlockItem> ROBOT_ARM = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ROBOT_ARM);
     public static final DeferredItem<BlockItem> PARCEL_OFFICE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.PARCEL_OFFICE);
     public static final DeferredItem<BlockItem> DRAFTING_TABLE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.DRAFTING_TABLE);

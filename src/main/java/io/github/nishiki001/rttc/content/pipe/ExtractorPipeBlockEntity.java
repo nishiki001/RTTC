@@ -6,13 +6,23 @@ import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
 /** What it takes only goes on into other pipes: never into an inventory next to it, and nothing comes back. */
 public class ExtractorPipeBlockEntity extends ItemPipeBlockEntity implements Extractor {
     public ExtractorPipeBlockEntity(BlockPos pos, BlockState state) {
-        super(ModBlockEntities.EXTRACTOR_PIPE.get(), pos, state);
+        this(ModBlockEntities.EXTRACTOR_PIPE.get(), pos, state);
+    }
+
+    protected ExtractorPipeBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+        super(type, pos, state);
+    }
+
+    /** Whether it takes such items. */
+    protected boolean wants(ItemStack stack) {
+        return true;
     }
 
     @Override
@@ -42,7 +52,7 @@ public class ExtractorPipeBlockEntity extends ItemPipeBlockEntity implements Ext
         int left = ActuatorBlockEntity.ITEMS << force;
         for (Direction side : Direction.values()) {
             if (left > 0 && ItemPipeBlock.isConnected(getBlockState(), side) && pipe(level, side) == null) {
-                left -= ActuatorBlockEntity.moveItems(level, this.worldPosition, this.inventories.at(level, side), entrance(side), left, simulate);
+                left -= ActuatorBlockEntity.moveItems(level, this.worldPosition, this.inventories.at(level, side), entrance(side), this::wants, left, simulate);
             }
         }
         return left < ActuatorBlockEntity.ITEMS << force;

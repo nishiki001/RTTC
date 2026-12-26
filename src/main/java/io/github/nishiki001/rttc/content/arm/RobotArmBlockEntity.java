@@ -137,18 +137,6 @@ public class RobotArmBlockEntity extends ElectricBlockEntity implements Describe
         return level.getEntitiesOfClass(ItemEntity.class, new AABB(belt), ItemEntity::isAlive);
     }
 
-    private boolean wants(ItemStack stack) {
-        boolean any = true;
-        for (int slot = 0; slot < WANTED; slot++) {
-            ItemStack picture = this.wanted.getStackInSlot(slot);
-            if (SortingCardItem.stands(picture, stack)) {
-                return true;
-            }
-            any &= picture.isEmpty();
-        }
-        return any && !stack.isEmpty();
-    }
-
     /** How many of them can be put down there now. */
     private static int room(ServerLevel level, Place to, ItemStack stack) {
         return to.inventory == null ? on(level, to.pos).isEmpty() ? stack.getCount() : 0 : stack.getCount() - ItemHandlerHelper.insertItemStacked(to.inventory, stack.copy(), true).getCount();
@@ -166,7 +154,7 @@ public class RobotArmBlockEntity extends ElectricBlockEntity implements Describe
         if (from.inventory == null) {
             for (ItemEntity item : on(level, from.pos)) {
                 ItemStack stack = item.getItem();
-                int room = wants(stack) ? room(level, to, stack) : 0;
+                int room = SortingCardItem.lets(this.wanted, stack) ? room(level, to, stack) : 0;
                 if (room > 0) {
                     this.held = stack.copyWithCount(room);
                     if (room == stack.getCount()) {
@@ -181,7 +169,7 @@ public class RobotArmBlockEntity extends ElectricBlockEntity implements Describe
         }
         for (int slot = 0; slot < from.inventory.getSlots(); slot++) {
             ItemStack stack = from.inventory.extractItem(slot, from.inventory.getStackInSlot(slot).getMaxStackSize(), true);
-            int room = wants(stack) ? room(level, to, stack) : 0;
+            int room = SortingCardItem.lets(this.wanted, stack) ? room(level, to, stack) : 0;
             if (room > 0) {
                 this.held = from.inventory.extractItem(slot, room, false);
                 return;

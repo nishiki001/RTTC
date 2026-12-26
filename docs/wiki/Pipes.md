@@ -12,6 +12,9 @@ bloomeries, saws and so on. What a pipe is **made of** decides what it does. For
 | **Tin Pipe** | [Shares out evenly](#sharing-out) |
 | **Diamond Pipe** | [Sorts](#sorting) |
 | **Extractor Pipe** | [Takes items out](#taking-things-out) of a chest or machine. Made of wood |
+| **Choosing Extractor Pipe** | The same, but [only what you choose](#only-what-you-choose) |
+| **Obsidian Pipe** | [Picks up](#picking-things-up) what lies on the ground |
+| **Redstone Pipe** | [Gives a signal](#redstone-pipe) when something passes |
 
 Stone and bronze pipes don't connect to each other, so two lines can lie side by side. The others connect to both.
 
@@ -30,9 +33,39 @@ Only actuators put something into an Extractor Pipe: for hoppers, pumps and mach
 
 Then go on with any other pipe; two Extractor Pipes don't connect to each other. For tanks there is the **Fluid Extractor Pipe**, which goes on into [fluid pipes](#fluid-pipes) and works the same way.
 
+### Only what you choose
+
+A **Choosing Extractor Pipe** has nine slots for **pictures** of what it should take. Right-click it, and click a slot with the item: you keep it. A [Sorting Card](#sorting-card) stands for everything of a kind. Without any picture it takes everything.
+
+Make it out of an Extractor Pipe, a Gold Ingot and Redstone Dust, anywhere in the grid.
+
+## Picking things up
+
+An **Obsidian Pipe** picks up what lies on the ground **right next to it**, and sends it on into the next pipe or chest. It needs no power for that. For farms, [monster machines](Defence.md#monster-machine) and quarries that throw things on the ground.
+
+Put a **[Mechanical Actuator](#mechanical-actuator)** at its side, and it reaches further. It then takes as many items a stroke as the actuator says:
+
+| Force | Reaches |
+|---|---|
+| 200 Nm | 3 blocks |
+| 400 Nm | 4 blocks |
+| 800 Nm | 5 blocks |
+| 1600 Nm | 6 blocks |
+| 3200 Nm | 7 blocks |
+
+- That is to every side, and at most 3 blocks up and down.
+- It only takes what can go on from there. If everything is full, things stay on the ground.
+- It also takes things off [conveyor belts](Conveyor-Belts.md), so keep it away from those.
+
+## Redstone Pipe
+
+It carries items like a Bronze Pipe, and **gives a redstone signal while something is in it**. So a lamp blinks for every stack that goes by, or a [logic plate](Logic.md#logic-plate) switches something when it does. If the signal stays on, the items can't go on: a warning that a chest is full.
+
+Make it out of a Bronze Pipe and Redstone Dust, anywhere in the grid.
+
 ## Mechanical Actuator
 
-Its **mouth** drives an Extractor Pipe. It turns its mouth to the block you click when you place it.
+Its **mouth** drives an Extractor Pipe or an Obsidian Pipe. It turns its mouth to the block you click when you place it.
 
 It can also do without the pipe: then it pulls things out of what its mouth touches and pushes them out at the **other end**, into a pipe or straight into another inventory. That is handy next to [rails](Trains.md#stations),
 where it empties and fills carts. Both ways work for items and for fluids.
