@@ -637,7 +637,8 @@ Anton: Tekkit Classic is the main benchmark for the vibe, GregTech 4 the right k
 - Yes: upgrade cards, one large boiler (casings decide), refinery with the bio recipes, several creative tabs, covers, marble, basalt in the Overworld, electric sword, Implosion Compressor (Industrial TNT)
 - Remove: Electrolysis Hall (after the upgrade cards), Solar Tower, Particle Collider, Leaching Plant with the tripling, Atmosphere Spire, Supply Cannon, Chain Lift Rail, Hologram Table, Bumper Cars, Water Slide, Shooting Gallery
 - Don't touch: early game, Steam Bloomery and Crucible, Geothermal Well with Heat Exchanger, Terraformer, Robot Arm, Induction Spire. No minimap
-- Open: request pipes (as Logistics Pipes) instead of Quantum Storage and Store Desk; diamonds from coal; Fermenter big or one block; Mixing Tank (liked as it is); Arc Furnace; Dredge (endless clay, which fusion needs for lithium)
+- Decided on 2026-12-26: request pipes (Provider, Request, Crafting, Supplier, Storage) replace Quantum Storage and Store Desk; Obsidian Pipe replaces the Item Collector; Redstone Pipe; an Extractor Pipe that takes only what you choose; Implosion Compressor with gem powders, and diamonds from coal, but so dear that it is only for a pinch; Arc Furnace stays; Dredge goes; Warp Gate stays the only teleporter; Fermenter and Mixing Tank stay multiblocks (Anton really likes them)
+- Textures, second round: the first was too contrasty and too rough. Originals measured: BuildCraft pipes are one flat colour, Railcraft and IC2 metal is pale and calm (neighbouring pixels differ by about 1), GregTech has one diagonal sheen. Windings are right
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs
