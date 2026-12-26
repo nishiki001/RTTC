@@ -45,7 +45,7 @@ The mod must be fast, free of bugs and uniform.
   `Spin`, `AirSupply`. Machines on steam use `content/steam/SteamSupply`.
 - `electric/`: cables and everything on them. A block offers an `ElectricPort` capability (usually a `StorePort` on an `EnergyStore`), and a source or storage runs its `Outlets` every tick. A machine
   that turns one item into another extends `ElectricProcessorBlockEntity`; block, menu and screen are shared. Energy is in joules a tick inside, watts for the player.
-- Large electric machines (fabricator, elevator, cannon, fusion) take power through a Bank Terminal in their wall and items or liquids through hatches: the controller's block entity
+- Large electric machines (fabricator, elevator, fusion) take power through a Bank Terminal in their wall and items or liquids through hatches: the controller's block entity
   implements `content/bank/TerminalOwner` and `multiblock/HatchedMultiblock`, and `MultiblockWatch` looks at the shape. One that works in rounds for so much energy each (fabricator, electrolysis hall, arc furnace) extends `content/bank/TerminalMachineBlockEntity`. A shape check never loads chunks: what a player calls from afar uses `MultiblockPattern.load` first.
 - `content/cultivator/`: the big farm. `Plan` says what an item becomes, `FieldWork` is one visit to one place, `Field` the geometry, `Tower` what is in its walls.
 - `content/manual/`: the wiki in the game. It only knows the Markdown that the pages use; a table without a header is a recipe. A picture in `images/structures/`
@@ -55,7 +55,8 @@ The mod must be fast, free of bugs and uniform.
 - `machine/`: what machines share whatever drives them: `RecipeMachineBlockEntity`, `MachineMenu`, `Described` (one line about how it is doing, for a right-click and for Jade).
   What a gauge measures is `content/gauge/Reading`; crafting that keeps what is inside is `content/storage/UpgradeRecipe`.
 - `compat/<mod>/`: optional mods, only their API at compile time. Nothing outside may refer to it.
-- `content/desk/`: the store desk. `Stores` is one look at the chests that touch; only while the screen is open.
+- `content/pipe/`: item and fluid pipes. Things that are ordered have an address: `StationPipeBlockEntity` is a pipe where they begin or end, `PipeNetwork` knows the way, `PipePlan` works out what has to be made.
+  Whoever waits for something (`ConsumerPipeBlockEntity`) has it sent until it is there; nobody remembers what is on its way, that is counted in the pipes.
 - `content/road/`: what drives. `WheeledVehicle` is how it handles, `RoadCar` adds a diesel engine. One with a hold and a tool that the driver lowers extends `WorkVehicle` (mower).
 - `content/worldgen/`: ruins. `data/RuinProvider` draws them as text.
 - `world/classic/`: the Classic world preset. World-gen JSON is hand-written in `src/main/resources`, not datagen.

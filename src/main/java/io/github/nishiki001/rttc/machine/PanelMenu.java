@@ -49,21 +49,25 @@ public final class PanelMenu extends MachineMenu {
         this.graphs = this.panel.graphs.size();
         this.buttons = this.panel.buttons.size();
         this.numbers = this.panel.numbers.size();
-        int in = columns(this.panel.inputs), out = columns(this.panel.outputs), pictures = columns(this.panel.pictures), arrow = this.panel.progress == null ? 0 : ARROW_W + GAP;
-        int slots = 18 * (in + out) + arrow + (in > 0 && out > 0 ? GAP : 0) + (pictures > 0 ? 18 * pictures + GAP : 0);
+        int in = columns(this.panel.inputs), out = columns(this.panel.outputs), pictures = this.panel.pictures.stream().mapToInt(group -> 18 * columns(group.places()) + GAP).sum(), arrow = this.panel.progress == null ? 0 : ARROW_W + GAP;
+        int slots = 18 * (in + out) + arrow + (in > 0 && out > 0 ? GAP : 0) + pictures;
         int shown = this.gauges * GAUGE_PITCH + this.graphs * GRAPH_PITCH + (this.gauges > 0 && slots > 0 ? GAP : 0);
         this.imageWidth = Math.max(WIDTH, shown + slots + 2 * GAP);
         int x = (this.imageWidth - shown - slots) / 2;
         this.gaugesX = x + (GAUGE_PITCH - GAUGE_W) / 2;
         x += shown;
         boolean client = inventory.player.level().isClientSide;
-        Container copies = new SimpleContainer(this.panel.inputs.size() + this.panel.outputs.size() + this.panel.pictures.size());
+        Container copies = new SimpleContainer(this.panel.inputs.size() + this.panel.outputs.size() + this.panel.pictures.stream().mapToInt(group -> group.places().size()).sum());
         addPlaces(this.panel.inputs, copies, client, true, x);
         x += 18 * in + (in > 0 ? GAP : 0);
         this.arrowX = this.panel.progress == null ? -1 : x;
         addPlaces(this.panel.outputs, copies, client, false, x + arrow);
         this.firstPicture = this.slots.size();
-        addPlaces(this.panel.pictures, copies, client, false, x + arrow + 18 * out + (out > 0 ? GAP : 0));
+        x += arrow + 18 * out + (out > 0 ? GAP : 0);
+        for (Panel.Pictures group : this.panel.pictures) {
+            addPlaces(group.places(), copies, client, false, x);
+            x += 18 * columns(group.places()) + GAP;
+        }
         this.ownSlots = this.slots.size();
         this.imageHeight = TOP + HEIGHT + TEXT + BUTTONS * (buttonRows() + (this.numbers > 0 ? 1 : 0)) + PLAYER;
         addPlayerSlots(inventory, this.panel.inputs.size(), 8 + (this.imageWidth - WIDTH) / 2, this.imageHeight - 82);
@@ -91,8 +95,28 @@ public final class PanelMenu extends MachineMenu {
     }
 
     /** What an empty one is for. */
-    public Component picturesText() {
-        return this.panel.picturesText;
+    public Component pictureText(Slot slot) {
+        return group(slot.index).text();
+    }
+
+    private Panel.Pictures group(int slot) {
+        int first = this.firstPicture;
+        for (Panel.Pictures group : this.panel.pictures) {
+            first += group.places().size();
+            if (slot < first) {
+                return group;
+            }
+        }
+        throw new IndexOutOfBoundsException(slot);
+    }
+
+    private ItemStack picture(int slot, int button) {
+        ItemStack before = this.slots.get(slot).getItem(), hand = getCarried();
+        if (!group(slot).counted() || button == 0 && hand.isEmpty()) {
+            return hand.copyWithCount(1);
+        }
+        boolean more = ItemStack.isSameItemSameComponents(before, hand);
+        return button == 0 ? hand.copy() : hand.isEmpty() ? before.copyWithCount(before.getCount() - 1) : hand.copyWithCount(more ? Math.min(before.getCount() + 1, before.getMaxStackSize()) : 1);
     }
 
     @Override
@@ -100,7 +124,7 @@ public final class PanelMenu extends MachineMenu {
         if (slot < this.firstPicture || slot >= this.ownSlots) {
             super.clicked(slot, button, type, player);
         } else if (type == ClickType.PICKUP || type == ClickType.QUICK_MOVE) {
-            this.slots.get(slot).set(getCarried().copyWithCount(1));
+            this.slots.get(slot).set(picture(slot, button));
         } else if (type == ClickType.QUICK_CRAFT) {
             super.clicked(slot, button, type, player); // keeps track of dragging over other slots
         }

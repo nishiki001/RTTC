@@ -201,18 +201,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
         ModelFile workbenchModel = models().cube("automatic_workbench", mcLoc("block/oak_planks"), modLoc("block/automatic_workbench_top"), modLoc("block/automatic_workbench_front"), workbench, workbench, workbench)
                 .texture("particle", workbench);
         horizontalBlock(ModBlocks.WORKBENCH.get(), state -> workbenchModel);
-        ResourceLocation desk = modLoc("block/store_desk_side");
-        ModelFile deskModel = models().cube("store_desk", mcLoc("block/oak_planks"), modLoc("block/store_desk_top"), modLoc("block/store_desk_front"), desk, desk, desk).texture("particle", desk);
-        horizontalBlock(ModBlocks.STORE_DESK.get(), state -> deskModel);
-        ResourceLocation quantum = modLoc("block/quantum_casing");
-        ModelFile quantumOff = models().orientable("quantum_storage", quantum, modLoc("block/quantum_storage_front"), quantum), quantumOn = models().orientable("quantum_storage_on", quantum, modLoc("block/quantum_storage_front_on"), quantum);
-        horizontalBlock(ModBlocks.QUANTUM_STORAGE.get(), state -> state.getValue(BlockStateProperties.LIT) ? quantumOn : quantumOff);
-        List.of(ModBlocks.STORAGE_INTERFACE, ModBlocks.STORAGE_UNIT, ModBlocks.EXPORT_PORT, ModBlocks.CRAFTING_PORT).forEach(block -> simpleBlock(block.get()));
-        BlockModelBuilder cableMiddle = part("storage_cable", "storage_cable"), cableArm = part("storage_cable_arm", "storage_cable"), cableItem = part("storage_cable_item", "storage_cable");
-        box(cableMiddle, "#metal", 6, 6, 6, 10, 10, 10);
-        box(cableArm, "#metal", 6, 6, 0, 10, 10, 6);
-        box(cableItem, "#metal", 6, 6, 1, 10, 10, 15);
-        arms(getMultipartBuilder(ModBlocks.STORAGE_CABLE.get()).part().modelFile(cableMiddle).addModel().end(), cableArm);
         bellows();
         agitatedVat();
         horizontalBlock(ModBlocks.BOILER.get(), boiler("boiler", "bronze_casing", "boiler_top"));

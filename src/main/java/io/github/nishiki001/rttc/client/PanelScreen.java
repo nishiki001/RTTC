@@ -118,7 +118,7 @@ public class PanelScreen extends MachineScreen<PanelMenu> {
             }
         }
         if (this.hoveredSlot != null && this.menu.isPicture(this.hoveredSlot) && !this.hoveredSlot.hasItem()) {
-            g.renderTooltip(this.font, this.font.split(this.menu.picturesText(), PanelMenu.WIDTH), mouseX, mouseY);
+            g.renderTooltip(this.font, this.font.split(this.menu.pictureText(this.hoveredSlot), PanelMenu.WIDTH), mouseX, mouseY);
         }
         for (int i = 0; shown != null && i < this.menu.graphs; i++) {
             if (isHovering(this.menu.graphX(i), GAUGE_Y, PanelMenu.GRAPH_W, PanelMenu.GAUGE_H, mouseX, mouseY)) {

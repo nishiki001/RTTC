@@ -6,6 +6,7 @@ import io.github.nishiki001.rttc.content.kinetic.WindRotor;
 import io.github.nishiki001.rttc.content.moon.AirSupplies;
 import io.github.nishiki001.rttc.content.rail.Timetable;
 import io.github.nishiki001.rttc.content.pipe.FluidNetworks;
+import io.github.nishiki001.rttc.content.pipe.PipeNetworks;
 import io.github.nishiki001.rttc.content.rail.Couplings;
 import io.github.nishiki001.rttc.content.rail.Trains;
 import io.github.nishiki001.rttc.content.redstone.SignalNetworks;
@@ -33,6 +34,11 @@ public final class ModAttachments {
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<FluidNetworks>> FLUID_NETWORKS =
             ModRegistries.ATTACHMENT_TYPES.register("fluid_networks",
                     () -> AttachmentType.builder(level -> new FluidNetworks((ServerLevel) level)).build());
+
+    /** Server levels only, like the ones above. */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<PipeNetworks>> PIPE_NETWORKS =
+            ModRegistries.ATTACHMENT_TYPES.register("pipe_networks",
+                    () -> AttachmentType.builder(level -> new PipeNetworks((ServerLevel) level)).build());
 
     /** Server levels only, and not saved: the towers sign up when they are loaded. */
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<LightningTowers>> LIGHTNING_TOWERS =

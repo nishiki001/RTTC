@@ -214,24 +214,6 @@ Right-click to learn **how much of each ore** there is in the 3×3 chunks around
 - It doesn't pull what doesn't fit into your inventory.
 - What you have just thrown away gets 2 seconds to escape.
 
-## Storage Tablet
-
-![The storage's screen, far away from home](images/storage_tablet.png)
-
-| | | |
-|---|---|---|
-| | Shulker Shell | |
-| Titanium Plate | Circuit | Titanium Plate |
-| Ender Pearl | Store Desk | Battery |
-
-**Your whole storage in your hand.** Right-click, and the screen of your [Quantum Storage Device](Crates.md#quantum-storage-device) opens wherever you are in the same world: put away what you mined, take what you need, and craft in its grid. Shulkers live in the cities of the End.
-
-- **Right-click the storage's terminal** with it once to link it. It still works after you have moved the storage.
-- **What you hold never runs out:** while you carry the tablet and less than half a stack of blocks, food, seeds, redstone or things to throw is left in either hand, it fills up again. That takes 5 kJ each time. **Sneak and right-click** switches this off and on, and while a chest is open, it waits.
-- Each time you open it takes **10 kJ**. It holds 500 kJ.
-- **Having things made** only works while the storage's place is loaded: near it, or with a [World Anchor](#world-anchor) next to it.
-- From the Moon you don't reach your base.
-
 ## Ender Pouch
 
 **Your ender chest in your pocket.** Right-click to open it. It holds nothing itself, so nothing is lost with it. For whole loads, a [train](Trains.md) is still better.

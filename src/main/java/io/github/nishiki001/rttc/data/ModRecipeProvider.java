@@ -278,6 +278,13 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_pipe", has(ModBlocks.ITEM_PIPES.get(PipeMaterial.BRONZE))).save(output);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModBlocks.ITEM_PIPES.get(PipeMaterial.CHOOSING)).requires(ModBlocks.ITEM_PIPES.get(PipeMaterial.WOOD)).requires(Tags.Items.INGOTS_GOLD)
                 .requires(Tags.Items.DUSTS_REDSTONE).unlockedBy("has_pipe", has(ModBlocks.ITEM_PIPES.get(PipeMaterial.WOOD))).save(output);
+        station(output, PipeMaterial.PROVIDER, Ingredient.of(Tags.Items.GEMS_LAPIS));
+        station(output, PipeMaterial.STORAGE, Ingredient.of(Tags.Items.CHESTS_WOODEN));
+        station(output, PipeMaterial.SUPPLIER, Ingredient.of(Items.HOPPER));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModBlocks.ITEM_PIPES.get(PipeMaterial.CRAFTING)).requires(ModBlocks.ITEM_PIPES.get(PipeMaterial.BRONZE)).requires(ModItems.CIRCUIT)
+                .requires(Items.CRAFTING_TABLE).unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModBlocks.ITEM_PIPES.get(PipeMaterial.REQUEST)).requires(ModBlocks.ITEM_PIPES.get(PipeMaterial.BRONZE)).requires(ModItems.CIRCUIT)
+                .requires(Items.BOOK).unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
         waxed(output, ModItems.FLUID_PIPE, PipeMaterial.BRONZE);
         waxed(output, ModItems.STONE_FLUID_PIPE, PipeMaterial.STONE);
         waxed(output, ModItems.GOLDEN_FLUID_PIPE, PipeMaterial.GOLD);
@@ -432,6 +439,12 @@ public class ModRecipeProvider extends RecipeProvider {
     }
 
     /** 8 pipes for items become 8 for fluids. */
+    /** Four at a time: one needs many. */
+    private static void station(RecipeOutput output, PipeMaterial material, Ingredient mark) {
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.ITEM_PIPES.get(material), 4).pattern("PDP").pattern("DMD").pattern("PDP")
+                .define('P', ModBlocks.ITEM_PIPES.get(PipeMaterial.BRONZE)).define('D', Tags.Items.DUSTS_REDSTONE).define('M', mark).unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
+    }
+
     private static void waxed(RecipeOutput output, ItemLike result, PipeMaterial pipe) {
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, result, 8).pattern("PPP").pattern("PWP").pattern("PPP").define('P', ModBlocks.ITEM_PIPES.get(pipe)).define('W', ModItems.BEESWAX)
                 .unlockedBy("has_wax", has(ModItems.BEESWAX)).save(output);
@@ -817,9 +830,6 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModItems.SORTING_CARD, 4)
                 .pattern(" P ").pattern("PRP").pattern(" P ").define('P', Items.PAPER).define('R', Tags.Items.DUSTS_REDSTONE)
                 .unlockedBy("has_pipe", has(ModItems.SORTING_CARD)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.STORAGE_TABLET)
-                .pattern(" S ").pattern("PCP").pattern("EDB").define('S', Items.SHULKER_SHELL).define('P', ModItems.TITANIUM_PLATE).define('C', ModItems.CIRCUIT).define('E', Tags.Items.ENDER_PEARLS)
-                .define('D', ModBlocks.STORE_DESK).define('B', ModItems.BATTERY).unlockedBy("has_storage", has(ModBlocks.QUANTUM_STORAGE)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.MAGNET)
                 .pattern("S S").pattern("K K").pattern("RBR").define('S', ModTags.STEEL_PLATES).define('K', ModItems.COPPER_COIL).define('R', Tags.Items.STORAGE_BLOCKS_REDSTONE).define('B', ModItems.BATTERY)
                 .unlockedBy("has_battery", has(ModItems.BATTERY)).save(output);
@@ -1282,20 +1292,6 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_wool", has(ItemTags.WOOL)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.CURTAIN, 6).pattern("SSS").pattern("W W").pattern("W W").define('W', ItemTags.WOOL).define('S', Tags.Items.RODS_WOODEN)
                 .unlockedBy("has_wool", has(ItemTags.WOOL)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.QUANTUM_STORAGE).pattern("TXT").pattern("CDC").pattern("TET").define('T', ModTags.TITANIUM_PLATES).define('X', ModItems.MOON_CRYSTAL)
-                .define('C', ModItems.CIRCUIT).define('D', ModBlocks.STORE_DESK).define('E', Items.ENDER_PEARL).unlockedBy("has_moon_crystal", has(ModItems.MOON_CRYSTAL)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.STORAGE_UNIT).pattern("SGS").pattern("GCG").pattern("SGS").define('S', ModTags.STEEL_PLATES).define('G', Tags.Items.GLASS_BLOCKS)
-                .define('C', ModItems.CIRCUIT).unlockedBy("has_terminal", has(ModBlocks.QUANTUM_STORAGE)).save(output);
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModBlocks.EXPORT_PORT).requires(ModBlocks.ITEM_HATCH).requires(ModItems.CIRCUIT)
-                .unlockedBy("has_terminal", has(ModBlocks.QUANTUM_STORAGE)).save(output);
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModBlocks.CRAFTING_PORT).requires(ModBlocks.EXPORT_PORT).requires(Items.CRAFTING_TABLE)
-                .unlockedBy("has_terminal", has(ModBlocks.QUANTUM_STORAGE)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.STORAGE_CABLE, 12).pattern("LLL").pattern("CCC").pattern("LLL").define('L', Items.LEATHER).define('C', ModItems.COPPER_PLATE)
-                .unlockedBy("has_desk", has(ModBlocks.STORE_DESK)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.STORAGE_INTERFACE, 2).pattern("PIP").pattern("ICI").pattern("PIP").define('P', ItemTags.PLANKS).define('I', ModTags.IRON_PLATES).define('C', ModBlocks.STORAGE_CABLE)
-                .unlockedBy("has_cable", has(ModBlocks.STORAGE_CABLE)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.STORE_DESK).pattern("IBI").pattern("CWC").pattern("PPP").define('I', ModTags.IRON_PLATES).define('B', Items.BOOK).define('C', Tags.Items.CHESTS_WOODEN)
-                .define('W', Items.CRAFTING_TABLE).define('P', ItemTags.PLANKS).unlockedBy("has_iron_plate", has(ModTags.IRON_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModBlocks.WOODWORKING_BENCH).pattern(" I ").pattern("PCP").pattern("PPP").define('I', Tags.Items.INGOTS_IRON).define('P', ItemTags.PLANKS).define('C', Items.CRAFTING_TABLE)
                 .unlockedBy("has_iron", has(Tags.Items.INGOTS_IRON)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.WATER_TOWER).pattern("PIP").pattern("PBI").pattern("PIP").define('P', ModItems.TREATED_PLANKS).define('I', ModTags.IRON_PLATES).define('B', Items.BUCKET)

@@ -45,10 +45,10 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.WITHER_IMMUNE).add(ModBlocks.RETURN_CAPSULE.get(), ModBlocks.POCKET_WALL.get(), ModBlocks.ROOM_PORT.get(), ModBlocks.ROOM_EXIT.get());
         tag(BlockTags.DRAGON_IMMUNE).add(ModBlocks.RETURN_CAPSULE.get(), ModBlocks.POCKET_WALL.get(), ModBlocks.ROOM_PORT.get(), ModBlocks.ROOM_EXIT.get());
         tag(BlockTags.RAILS).add(ModBlocks.STATION_RAIL.get(), ModBlocks.SIGNAL_RAIL.get(), ModBlocks.ROUTING_RAIL.get(), ModBlocks.STEEL_RAIL.get(), ModBlocks.MAGLEV_RAIL.get());
-        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.MECHANICAL_HAND.get(), ModBlocks.FLUID_SPOUT.get(), ModBlocks.WATCHER.get(), ModBlocks.STEP_CONTROLLER.get(), ModBlocks.CARRIER_RAIL.get(), ModBlocks.CARRIER_FRAME.get(), ModBlocks.CARRIER_MOTOR.get(), ModBlocks.MAGLEV_FEEDER.get(), ModBlocks.TELEPORT_JAMMER.get(), ModBlocks.TRADING_POST.get(), ModBlocks.THERMOPILE.get(), ModBlocks.MELTER.get(), ModBlocks.RELAY.get(), ModBlocks.BRAZIER.get(), ModBlocks.ELECTRICITY_METER.get(), ModBlocks.WIND_TURBINE.get(), ModBlocks.COOLING_TOWER.get(), ModBlocks.EVAPORATOR.get(), ModBlocks.ENGRAVER.get(), ModBlocks.BREWING_VAT.get(), ModBlocks.POCKET_ROOM.get(), ModBlocks.VAPORIZER.get(), ModBlocks.QUANTUM_STORAGE.get(), ModBlocks.STORAGE_UNIT.get(), ModBlocks.EXPORT_PORT.get(), ModBlocks.CRAFTING_PORT.get(), ModBlocks.GEOTHERMAL_WELL.get(), ModBlocks.HEAT_EXCHANGER.get(), ModBlocks.WELL_PIPE.get(), ModBlocks.MIRROR.get(), ModBlocks.AQUARIUM.get(), ModBlocks.STREET_LAMP.get(), ModBlocks.LIGHTHOUSE.get(), ModBlocks.CABLE_CAR_STATION.get(), ModBlocks.CABLE_PYLON.get());
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.MECHANICAL_HAND.get(), ModBlocks.FLUID_SPOUT.get(), ModBlocks.WATCHER.get(), ModBlocks.STEP_CONTROLLER.get(), ModBlocks.CARRIER_RAIL.get(), ModBlocks.CARRIER_FRAME.get(), ModBlocks.CARRIER_MOTOR.get(), ModBlocks.MAGLEV_FEEDER.get(), ModBlocks.TELEPORT_JAMMER.get(), ModBlocks.TRADING_POST.get(), ModBlocks.THERMOPILE.get(), ModBlocks.MELTER.get(), ModBlocks.RELAY.get(), ModBlocks.BRAZIER.get(), ModBlocks.ELECTRICITY_METER.get(), ModBlocks.WIND_TURBINE.get(), ModBlocks.COOLING_TOWER.get(), ModBlocks.EVAPORATOR.get(), ModBlocks.ENGRAVER.get(), ModBlocks.BREWING_VAT.get(), ModBlocks.POCKET_ROOM.get(), ModBlocks.VAPORIZER.get(), ModBlocks.GEOTHERMAL_WELL.get(), ModBlocks.HEAT_EXCHANGER.get(), ModBlocks.WELL_PIPE.get(), ModBlocks.MIRROR.get(), ModBlocks.AQUARIUM.get(), ModBlocks.STREET_LAMP.get(), ModBlocks.LIGHTHOUSE.get(), ModBlocks.CABLE_CAR_STATION.get(), ModBlocks.CABLE_PYLON.get());
         ModBlocks.TROPHIES.forEach(trophy -> tag(BlockTags.MINEABLE_WITH_PICKAXE).add(trophy.get()));
         ModBlocks.WOODWORK.forEach(work -> tag(BlockTags.MINEABLE_WITH_AXE).add(work.get()));
-        tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.WOODWORKING_BENCH.get(), ModBlocks.SCARECROW.get(), ModBlocks.WATER_TOWER.get(), ModBlocks.STORE_DESK.get(), ModBlocks.STORAGE_INTERFACE.get(), ModBlocks.KEG.get(), ModBlocks.TELESCOPE.get(), ModBlocks.EXPORT_DEPOT.get(), ModBlocks.GRAND_APIARY.get(), ModBlocks.TABLE_LAMP.get(), ModBlocks.LAVA_LAMP.get(), ModBlocks.SOFA.get(), ModBlocks.TRAMPOLINE.get(), ModBlocks.SMOULDERING_LOG_PILE.get(), ModBlocks.CHARCOAL_PILE.get());
+        tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.WOODWORKING_BENCH.get(), ModBlocks.SCARECROW.get(), ModBlocks.WATER_TOWER.get(), ModBlocks.KEG.get(), ModBlocks.TELESCOPE.get(), ModBlocks.EXPORT_DEPOT.get(), ModBlocks.GRAND_APIARY.get(), ModBlocks.TABLE_LAMP.get(), ModBlocks.LAVA_LAMP.get(), ModBlocks.SOFA.get(), ModBlocks.TRAMPOLINE.get(), ModBlocks.SMOULDERING_LOG_PILE.get(), ModBlocks.CHARCOAL_PILE.get());
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.GRAVE.get(), ModBlocks.ADOBE_BRICKS.get(), ModBlocks.BLOOMERY.get(), ModBlocks.CRUCIBLE.get(),
                 ModBlocks.CRUCIBLE_LINING.get(), ModBlocks.AIR_HATCH.get());
         for (KineticMaterial material : KineticMaterial.values()) {
@@ -117,8 +117,8 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(ModTags.SLEDGE_RUNS).addTag(BlockTags.SNOW).addTag(BlockTags.ICE).add(ModBlocks.MOON_DUST.get(), ModBlocks.MARS_DUST.get());
         tag(ModTags.CARRIERS_LET_GO).addTag(ModTags.BULLDOZED).addTag(Tags.Blocks.ORES).addTag(BlockTags.LOGS).addTag(BlockTags.LEAVES).addTag(BlockTags.ICE).add(Blocks.CLAY, Blocks.END_STONE, ModBlocks.CARRIER_RAIL.get());
         tag(Tags.Blocks.RELOCATION_NOT_SUPPORTED).add(ModBlocks.WORLD_ANCHOR.get(), ModBlocks.QUARRY.get(), ModBlocks.FILLER.get(), ModBlocks.RELAY.get(), ModBlocks.POCKET_ROOM.get(), 
-                ModBlocks.WINCH.get(), ModBlocks.RACE_POST.get(), ModBlocks.RETURN_CAPSULE.get(), ModBlocks.CRAFTING_PORT.get(), ModBlocks.MISSION_CONTROL.get(),
-                ModBlocks.LIGHT_BRIDGE.get(), ModBlocks.AIR_CURTAIN.get(), ModBlocks.LANDMARK.get(), ModBlocks.EXPORT_PORT.get(), ModBlocks.BANK_TERMINAL.get(), ModBlocks.POWER_TERMINAL.get(), ModBlocks.ENERGY_HATCH.get(), ModBlocks.FLUID_HATCH.get(), ModBlocks.ITEM_HATCH.get());
+                ModBlocks.WINCH.get(), ModBlocks.RACE_POST.get(), ModBlocks.RETURN_CAPSULE.get(), ModBlocks.MISSION_CONTROL.get(),
+                ModBlocks.LIGHT_BRIDGE.get(), ModBlocks.AIR_CURTAIN.get(), ModBlocks.LANDMARK.get(), ModBlocks.BANK_TERMINAL.get(), ModBlocks.POWER_TERMINAL.get(), ModBlocks.ENERGY_HATCH.get(), ModBlocks.FLUID_HATCH.get(), ModBlocks.ITEM_HATCH.get());
         tag(ModTags.BULLDOZED).addTag(BlockTags.DIRT).addTag(BlockTags.SAND).addTag(Tags.Blocks.GRAVELS).addTag(BlockTags.BASE_STONE_OVERWORLD).addTag(BlockTags.BASE_STONE_NETHER).addTag(BlockTags.SNOW).addTag(BlockTags.ICE).addTag(Tags.Blocks.ORES)
                 .addTag(BlockTags.LEAVES).addTag(BlockTags.FLOWERS).addTag(BlockTags.SAPLINGS).add(Blocks.SHORT_GRASS, Blocks.TALL_GRASS, Blocks.FERN, Blocks.LARGE_FERN, Blocks.DEAD_BUSH, Blocks.VINE, Blocks.CACTUS, Blocks.SUGAR_CANE, Blocks.BROWN_MUSHROOM,
                         Blocks.RED_MUSHROOM, Blocks.SANDSTONE, Blocks.RED_SANDSTONE, Blocks.CLAY, Blocks.CALCITE, Blocks.DRIPSTONE_BLOCK, Blocks.POINTED_DRIPSTONE, Blocks.SOUL_SAND, Blocks.SOUL_SOIL, Blocks.END_STONE, ModBlocks.MOON_STONE.get(), ModBlocks.MARE_STONE.get(), ModBlocks.MOON_DUST.get(),
@@ -161,15 +161,12 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         ModBlocks.CLUTCHES.values().forEach(clutch -> tag(ModTags.REDSTONE_CABLES_REACH).add(clutch.get()));
         ModBlocks.CRATES.values().forEach(crate -> {
             tag(BlockTags.MINEABLE_WITH_AXE).add(crate.get());
-            tag(ModTags.DESK_REACHES).add(crate.get());
         });
-        tag(ModTags.DESK_REACHES).addTag(Tags.Blocks.CHESTS_WOODEN).addTag(Tags.Blocks.CHESTS_TRAPPED).addTag(Tags.Blocks.BARRELS).addTag(BlockTags.SHULKER_BOXES);
         ModBlocks.TANKS.values().forEach(tank -> tag(BlockTags.MINEABLE_WITH_PICKAXE).add(tank.get()));
         for (var chest : ModBlocks.METAL_CHESTS.values()) {
             tag(BlockTags.MINEABLE_WITH_PICKAXE).add(chest.get());
             tag(BlockTags.GUARDED_BY_PIGLINS).add(chest.get());
             tag(Tags.Blocks.CHESTS).add(chest.get());
-            tag(ModTags.DESK_REACHES).add(chest.get());
         }
         tag(BlockTags.MINEABLE_WITH_PICKAXE).addTag(ModTags.TIN_ORES);
         tag(BlockTags.NEEDS_STONE_TOOL).addTag(ModTags.TIN_ORES);

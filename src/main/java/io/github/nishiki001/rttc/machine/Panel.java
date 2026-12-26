@@ -41,6 +41,9 @@ public final class Panel {
 
     record Place(IItemHandlerModifiable items, int slot) {}
 
+    /** The number of a counted one says how many. */
+    record Pictures(List<Place> places, Component text, boolean counted) {}
+
     record Button(Supplier<Component> text, Consumer<ServerPlayer> press) {}
 
     record Number(Component label, IntSupplier value, IntConsumer set) {}
@@ -51,11 +54,9 @@ public final class Panel {
     final List<Gauge> gauges = new ArrayList<>();
     final List<Supplier<Lines>> graphs = new ArrayList<>();
     final List<Place> inputs = new ArrayList<>(), outputs = new ArrayList<>();
-    final List<Place> pictures = new ArrayList<>();
+    final List<Pictures> pictures = new ArrayList<>();
     final List<Button> buttons = new ArrayList<>();
     final List<Number> numbers = new ArrayList<>();
-    @Nullable
-    Component picturesText;
     @Nullable
     DoubleSupplier progress;
     BooleanSupplier locked = () -> false;
@@ -134,10 +135,20 @@ public final class Panel {
 
     /** Slots at the right for a filter: clicked with an item, they keep a picture of it, and the item stays with the player. The text is for an empty one. */
     public Panel pictures(IItemHandlerModifiable items, Component text) {
+        return pictures(items, text, false);
+    }
+
+    /** The same, but as many as in the hand. A right click makes it one more, or with an empty hand one less. */
+    public Panel counted(IItemHandlerModifiable items, Component text) {
+        return pictures(items, text, true);
+    }
+
+    private Panel pictures(IItemHandlerModifiable items, Component text, boolean counted) {
+        List<Place> places = new ArrayList<>();
         for (int slot = 0; slot < items.getSlots(); slot++) {
-            this.pictures.add(new Place(items, slot));
+            places.add(new Place(items, slot));
         }
-        this.picturesText = text;
+        this.pictures.add(new Pictures(places, text, counted));
         return this;
     }
 

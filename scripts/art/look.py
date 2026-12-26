@@ -18,7 +18,10 @@ CASINGS = {"machine_casing": (206, 208, 208), "bronze_casing": (208, 124, 48), "
 RIVETS = (2, 2), (13, 2), (2, 13), (13, 13)
 PIPES = {"item_pipe": (233, 160, 84), "golden_pipe": (245, 218, 98), "stone_pipe": (129, 129, 129), "tin_pipe": (203, 217, 221), "iron_pipe": (178, 178, 178),
          "iron_pipe_out": (178, 178, 178), "wooden_pipe": (172, 137, 90),
-         "obsidian_pipe": (72, 58, 104), "redstone_pipe": (150, 60, 52), "redstone_pipe_on": (255, 72, 56)}
+         "obsidian_pipe": (72, 58, 104), "redstone_pipe": (150, 60, 52), "redstone_pipe_on": (255, 72, 56),
+         "provider_pipe": (74, 120, 226), "storage_pipe": (70, 206, 206), "request_pipe": (222, 84, 190), "supplier_pipe": (150, 92, 236), "crafting_pipe": (74, 184, 74)}
+# With plates at the corners: where things with an address begin and end.
+STATIONS = "provider_pipe", "storage_pipe", "request_pipe", "supplier_pipe", "crafting_pipe"
 CABLES = {"copper_cable": ((222, 128, 72), .74), "insulated_copper_cable": ((58, 52, 48), .6), "superconducting_cable": ((150, 200, 224), .74)}
 WINDINGS = {"copper_winding": (220, 110, 48), "gold_winding": (240, 196, 44)}
 # Made from the pipe for items, which has to be drawn first.
@@ -186,6 +189,11 @@ def restyle(name, im):
         return waxed(flat(Image.open(OUT / "block/item_pipe.png"), TITANIUM_PIPE))
     if name in FLUID_PIPES:
         return waxed(Image.open(OUT / f"block/{FLUID_PIPES[name]}.png").convert("RGBA"))
+    if name in STATIONS:
+        im, colour = flat(im, PIPES[name]), shade(PIPES[name], .55)
+        for x, y in ((5, 5), (6, 5), (5, 6), (10, 5), (9, 5), (10, 6), (5, 10), (6, 10), (5, 9), (10, 10), (9, 10), (10, 9)):
+            im.putpixel((x, y), colour)
+        return im
     if name in PIPES or name.startswith("diamond_pipe"):
         return flat(im, PIPES.get(name))
     if name.startswith(("bronze_shaft", "bronze_gearbox", "bronze_clutch", "conveyor_belt")):

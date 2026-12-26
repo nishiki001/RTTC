@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.pipe;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -20,6 +21,9 @@ public final class PipeItem {
     int progress;
     /** How often it had to turn round, in all pipes together. Each time it waits longer. */
     int turns;
+    /** The {@link StationPipeBlock} that it is meant for, or null if it goes wherever there is room. */
+    @Nullable
+    BlockPos goal;
     /** The inventory at {@link #from} had no room for it, so it may try that one again. */
     boolean refused;
 
@@ -61,6 +65,9 @@ public final class PipeItem {
         tag.putByte("progress", (byte) this.progress);
         tag.putInt("turns", this.turns);
         tag.putBoolean("refused", this.refused);
+        if (this.goal != null) {
+            tag.putLong("goal", this.goal.asLong());
+        }
         return tag;
     }
 
@@ -69,6 +76,7 @@ public final class PipeItem {
         item.to = tag.getByte("to") < 0 ? null : Direction.from3DDataValue(tag.getByte("to"));
         item.progress = tag.getByte("progress");
         item.refused = tag.getBoolean("refused");
+        item.goal = tag.contains("goal") ? BlockPos.of(tag.getLong("goal")) : null;
         return item;
     }
 }

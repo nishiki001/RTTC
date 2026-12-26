@@ -15,6 +15,7 @@ bloomeries, saws and so on. What a pipe is **made of** decides what it does. For
 | **Choosing Extractor Pipe** | The same, but [only what you choose](#only-what-you-choose) |
 | **Obsidian Pipe** | [Picks up](#picking-things-up) what lies on the ground |
 | **Redstone Pipe** | [Gives a signal](#redstone-pipe) when something passes |
+| **Provider, Storage, Request, Supplier and Crafting Pipe** | [Bring what you order](#request-pipes), from any chest to any other |
 
 Stone and bronze pipes don't connect to each other, so two lines can lie side by side. The others connect to both.
 
@@ -62,6 +63,68 @@ Put a **[Mechanical Actuator](#mechanical-actuator)** at its side, and it reache
 It carries items like a Bronze Pipe, and **gives a redstone signal while something is in it**. So a lamp blinks for every stack that goes by, or a [logic plate](Logic.md#logic-plate) switches something when it does. If the signal stays on, the items can't go on: a warning that a chest is full.
 
 Make it out of a Bronze Pipe and Redstone Dust, anywhere in the grid.
+
+## Request Pipes
+
+With these five you order things, and they come to you **through your ordinary pipes**. Each belongs to one chest or machine, and they find each other over any pipes in between. They need no power and no actuator, but [Circuits](Electricity.md).
+
+| Pipe | Colour | What it does |
+|---|---|---|
+| **Provider Pipe** | blue | Offers what is in the chest next to it. Nothing leaves before somebody asks |
+| **Storage Pipe** | cyan | Offers it as well, and also **takes in whatever comes along without an address** |
+| **Request Pipe** | pink | Right-click it to **order**. It comes into the chest next to it |
+| **Supplier Pipe** | violet | **Always keeps** so much of something in a chest or machine |
+| **Crafting Pipe** | green | Has things **made** by the machine next to it |
+
+![A store, a provider, two workbenches and a furnace with Crafting Pipes, and a Request Pipe at the right](images/request_pipes.png)
+
+**The smallest one:** a chest with a Provider Pipe, some Bronze Pipes, and a Request Pipe on another chest.
+
+- What is on order has an **address**. It takes the shortest way, past all other chests, and never gets lost: if you break a pipe on the way, it goes to a Storage Pipe or drops, and the same is sent again.
+- If the chest is full, the order waits, and goes on when there is room.
+- Iron Pipes stay one way for it too. Diamond and Tin Pipes just let it through.
+- The whole network must be loaded, or it waits. It has up to 2048 pipes.
+- For long ways take Golden Pipes in between.
+
+### Provider and Storage Pipe
+
+**4 Provider Pipes**
+
+| | | |
+|---|---|---|
+| Bronze Pipe | Redstone Dust | Bronze Pipe |
+| Redstone Dust | Lapis Lazuli | Redstone Dust |
+| Bronze Pipe | Redstone Dust | Bronze Pipe |
+
+For **4 Storage Pipes** put a Chest in the middle instead, for **4 Supplier Pipes** a Hopper.
+
+They work on chests, barrels and [crates](Crates.md), and on anything else that a hopper could empty. Things without an address, say from your [quarry](Electricity.md#quarry), go **first to a store that has some of their kind already**, then to any that has room.
+
+### Ordering
+
+A **Request Pipe** is a Bronze Pipe, a Circuit and a Book, anywhere in the grid. Put it on a chest and right-click it:
+
+![Four orders are on their way](images/request_screen.png)
+
+- You see **everything** in the chests with Provider and Storage Pipes, without what is on order already. Type a name into the **search**.
+- **Click** something, say how many, and press Order.
+- What has a **green +** can be made. If something is missing for it, it tells you what, and nothing starts.
+- At the left are your orders, up to 6 at a time. The small button next to one cancels it.
+
+### Supplier Pipe
+
+Right-click it, and click a slot with as many of something as there should always be: 64 coal for a boiler, 16 of each block for a [Builder](Electricity.md#blueprint-and-builder). A right click makes it one more, or with an empty hand one less. It looks every 2 seconds and orders what is missing. What can be made is made.
+
+### Crafting Pipe
+
+A Bronze Pipe, a Circuit and a Crafting Table, anywhere in the grid. There are two ways to use it:
+
+- **At the front of an [Automatic Workbench](Water-Power.md#automatic-workbench)**, where the result comes out. Lay out the recipe in the workbench once, and you are done. Tools that stay in the workbench, like the hammer, you put in yourself.
+- **On any other machine**, for example a furnace or a macerator. Right-click the pipe: at the left you say what the machine takes for one round, at the right what comes out. Click with as many as it is, as with the Supplier Pipe. Fuel and power are up to you.
+
+The pipe fetches the ingredients, up to 16 rounds ahead, and takes back what is made. **If an ingredient can be made as well, that is made first**, so chests can start with logs. Only exactly the things that you laid out count: a recipe with oak planks doesn't take birch.
+
+What is left over, like the last planks of a log, goes to a Storage Pipe, or stays in the Crafting Pipe until somebody needs it.
 
 ## Mechanical Actuator
 

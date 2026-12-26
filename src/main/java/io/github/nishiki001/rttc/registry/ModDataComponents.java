@@ -10,9 +10,7 @@ import io.github.nishiki001.rttc.content.pipe.Kind;
 import io.github.nishiki001.rttc.content.radio.TunedItem;
 import io.github.nishiki001.rttc.content.rail.Schedule;
 import io.github.nishiki001.rttc.content.storage.CrateContent;
-import java.util.UUID;
 import net.minecraft.core.GlobalPos;
-import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -55,9 +53,6 @@ public final class ModDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> BURNT = ModRegistries.DATA_COMPONENTS
             .registerComponentType("burnt", b -> b.persistent(ExtraCodecs.NON_NEGATIVE_INT).networkSynchronized(ByteBufCodecs.VAR_INT));
 
-    /** Which contents belong to a quantum storage terminal. */
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<UUID>> QUANTUM_STORE = ModRegistries.DATA_COMPONENTS
-            .registerComponentType("quantum_store", b -> b.persistent(UUIDUtil.CODEC).networkSynchronized(UUIDUtil.STREAM_CODEC));
 
     /** Which room is inside a pocket room's block. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> POCKET_ROOM = ModRegistries.DATA_COMPONENTS
@@ -104,10 +99,6 @@ public final class ModDataComponents {
     /** The block that an exchanger puts in. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Block>> EXCHANGES = ModRegistries.DATA_COMPONENTS
             .registerComponentType("exchanges", b -> b.persistent(BuiltInRegistries.BLOCK.byNameCodec()).networkSynchronized(ByteBufCodecs.registry(Registries.BLOCK)));
-
-    /** The contents of the quantum storage device that a supply link takes from. */
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<UUID>> STORE = ModRegistries.DATA_COMPONENTS
-            .registerComponentType("store", b -> b.persistent(UUIDUtil.CODEC).networkSynchronized(UUIDUtil.STREAM_CODEC));
 
     /** The block on a hand truck, turned as if its owner looked north. What is in the block is in vanilla's own component for that. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<BlockState>> CARRIED_BLOCK = ModRegistries.DATA_COMPONENTS

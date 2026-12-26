@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc;
 
+import io.github.nishiki001.rttc.content.pipe.RequestPayloads;
 import com.mojang.logging.LogUtils;
 import io.github.nishiki001.rttc.content.anchor.WorldAnchorBlockEntity;
 import io.github.nishiki001.rttc.content.arcade.ArcadePayloads;
@@ -12,7 +13,6 @@ import io.github.nishiki001.rttc.content.comfort.SaunaStoveBlock;
 import io.github.nishiki001.rttc.content.comfort.SleepingBagBlock;
 import io.github.nishiki001.rttc.content.copper.PlainCopper;
 import io.github.nishiki001.rttc.content.crystal.CrystalGrowth;
-import io.github.nishiki001.rttc.content.desk.DeskPayloads;
 import io.github.nishiki001.rttc.content.electric.FlashPayload;
 import io.github.nishiki001.rttc.content.export.ExportGoods;
 import io.github.nishiki001.rttc.content.farming.RiceBlock;
@@ -100,7 +100,7 @@ public final class RTTC {
         modBus.addListener(JetpackItem.Jets::register);
         modBus.addListener(Horn::register);
         modBus.addListener(ArcadePayloads::register);
-        modBus.addListener(DeskPayloads::register);
+        modBus.addListener(RequestPayloads::register);
         modBus.addListener(MapMenu::register);
         modBus.addListener(ScheduleMenu::register);
         modBus.addListener(NightVision::register);

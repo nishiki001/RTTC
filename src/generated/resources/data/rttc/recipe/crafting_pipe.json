@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "rttc:item_pipe"
+    },
+    {
+      "item": "rttc:circuit"
+    },
+    {
+      "item": "minecraft:crafting_table"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:crafting_pipe"
+  }
+}

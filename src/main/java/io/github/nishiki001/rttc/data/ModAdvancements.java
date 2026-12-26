@@ -88,7 +88,6 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("shutter", "iron", ModBlocks.SHUTTER, placed(ModBlocks.SHUTTER.get()), "Open for Business", "Give your factory a roller shutter"),
                 task("asphalt", "distillation_tower", ModItems.ASPHALT, placed(ModBlocks.ASPHALT.get()), "Life in the Fast Lane", "Pave a road"),
                 task("world_anchor", "iron", ModBlocks.WORLD_ANCHOR, placed(ModBlocks.WORLD_ANCHOR.get()), "Don't Go Away", "Keep a place loaded with a world anchor"),
-                task("store_desk", "crate", ModBlocks.STORE_DESK, placed(ModBlocks.STORE_DESK.get()), "It Must Be Here Somewhere", "Put a store desk next to your chests"),
                 task("workbench", "saw", ModBlocks.WORKBENCH, placed(ModBlocks.WORKBENCH.get()), "Hands Free", "Let a shaft do the crafting"),
                 task("bellows", "water_wheel", ModBlocks.BELLOWS, placed(ModBlocks.BELLOWS.get()), "Hot Air", "Set up bellows for the bloomery. They need an air hatch"),
                 task("millstone", "water_wheel", ModBlocks.MILLSTONE, placed(ModBlocks.MILLSTONE.get()), "The Daily Grind", "Set up a millstone"),
@@ -155,8 +154,6 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 goal("quarry", "transformer", ModBlocks.QUARRY, placed(ModBlocks.QUARRY.get()), "Diggy Diggy Hole", "Put down a quarry"),
                 task("steam_turbine", "alternator", ModBlocks.STEAM_TURBINE, MultiblockTrigger.finished(ModBlocks.STEAM_TURBINE.get()), "Spin Doctor", "Build a whole steam turbine"),
                 goal("geothermal_well", "steam_turbine", ModBlocks.GEOTHERMAL_WELL, MultiblockTrigger.finished(ModBlocks.GEOTHERMAL_WELL.get()), "Journey to the Centre", "Build a whole geothermal well"),
-                goal("quantum_storage", "store_desk", ModBlocks.QUANTUM_STORAGE, MultiblockTrigger.finished(ModBlocks.QUANTUM_STORAGE.get()), "Both Here and There", "Build a quantum storage device"),
-                task("storage_tablet", "quantum_storage", ModItems.STORAGE_TABLET, has(ModItems.STORAGE_TABLET), "Everything, Everywhere", "Make a storage tablet"),
                 task("cooling_tower", "steam_turbine", ModBlocks.COOLING_TOWER, MultiblockTrigger.finished(ModBlocks.COOLING_TOWER.get()), "It's Only Steam", "Build a whole cooling tower"),
                 goal("water_turbine", "alternator", ModBlocks.WATER_TURBINE, MultiblockTrigger.finished(ModBlocks.WATER_TURBINE.get()), "Dam Good", "Build a whole water turbine"),
                 task("wind_turbine", "alternator", ModBlocks.WIND_TURBINE, MultiblockTrigger.finished(ModBlocks.WIND_TURBINE.get()), "Winds of Change", "Build a whole wind turbine"),
@@ -336,7 +333,9 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("inclined_belt", "conveyor_belt", ModBlocks.INCLINED_BELT, placed(ModBlocks.INCLINED_BELT.get()), "Going Up", "Lay an inclined belt, for items or as an escalator"),
                 task("actuator", "water_wheel", ModBlocks.ACTUATOR, placed(ModBlocks.ACTUATOR.get()), "Hand It Over", "Set up a mechanical actuator, the engine that pulls things out of a chest or tank"),
                 task("pipes", "actuator", ModItems.ITEM_PIPES.getFirst(), has(ModItems.ITEM_PIPES.toArray(ItemLike[]::new)), "A Series of Tubes", "Make pipes to send items around"),
-                task("obsidian_pipe", "pipes", ModBlocks.ITEM_PIPES.get(PipeMaterial.OBSIDIAN), placed(ModBlocks.ITEM_PIPES.get(PipeMaterial.OBSIDIAN).get()), "It Sucks", "Put down an obsidian pipe"));
+                task("obsidian_pipe", "pipes", ModBlocks.ITEM_PIPES.get(PipeMaterial.OBSIDIAN), placed(ModBlocks.ITEM_PIPES.get(PipeMaterial.OBSIDIAN).get()), "It Sucks", "Put down an obsidian pipe"),
+                task("request_pipe", "pipes", ModBlocks.ITEM_PIPES.get(PipeMaterial.REQUEST), placed(ModBlocks.ITEM_PIPES.get(PipeMaterial.REQUEST).get()), "You Rang?", "Put down a request pipe"),
+                task("crafting_pipe", "request_pipe", ModBlocks.ITEM_PIPES.get(PipeMaterial.CRAFTING), placed(ModBlocks.ITEM_PIPES.get(PipeMaterial.CRAFTING).get()), "Made to Order", "Put down a crafting pipe"));
     }
 
     static void translations(BiConsumer<String, String> output) {

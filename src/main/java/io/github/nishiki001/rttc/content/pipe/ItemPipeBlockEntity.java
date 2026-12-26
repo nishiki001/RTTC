@@ -32,6 +32,7 @@ import net.minecraft.network.chat.Component;
  * Items go into an inventory next to the pipe if one has room, otherwise on to another pipe, and back only from a dead end, after a wait
  * that gets longer each time: a full line would keep sending them to and fro otherwise. Without any way they wait. An item is always in exactly one place: it leaves here in the same call in which the next one takes it. Players are only
  * told when an item gets a new way; in between, the client moves it by itself.
+ * What has an address, see {@link StationPipeBlock}, goes there by the shortest way and past every inventory.
  */
 public class ItemPipeBlockEntity extends BlockEntity implements Reading.Source {
     /** Stacks in one pipe. */
@@ -80,16 +81,28 @@ public class ItemPipeBlockEntity extends BlockEntity implements Reading.Source {
         return this.items.size() < CAPACITY;
     }
 
-    /** Takes a whole stack, or nothing if it is full. */
-    protected boolean accept(ServerLevel level, ItemStack stack, Direction from, int turns) {
-        if (!hasRoom()) {
+    /** Where something that comes in without an address should go, or null if that doesn't matter. */
+    @Nullable
+    protected BlockPos address(ServerLevel level, ItemStack stack) {
+        return null;
+    }
+
+    /** Something with the address of this pipe is here. What stays in it waits, or looks for another way if its address is gone. */
+    protected void arrive(ServerLevel level, PipeItem item) {
+        item.goal = null; // there was another pipe here
+    }
+
+    /** Takes a whole stack, or nothing if it is full. What has an address always gets in, or two lines of it could block each other; whoever asks for it never asks for too much. */
+    protected boolean accept(ServerLevel level, ItemStack stack, Direction from, int turns, @Nullable BlockPos goal) {
+        if (goal == null && !hasRoom()) {
             return false;
         }
         if (this.meter != null) {
             this.meter.add(level.getGameTime(), stack.getCount());
         }
         PipeItem item = new PipeItem(stack, from, turns);
-        item.to = findWay(level, item, false);
+        item.goal = goal == null ? address(level, stack) : goal;
+        item.to = item.goal == null ? findWay(level, item, false) : wayToGoal(level, item);
         this.items.add(item);
         this.changed = true;
         level.blockEntityChanged(this.worldPosition);
@@ -139,7 +152,20 @@ public class ItemPipeBlockEntity extends BlockEntity implements Reading.Source {
             if (item.to == null && !every(level, RETRY_INTERVAL)) {
                 return;
             }
-            if (!(sharesOut() && share(level, item)) && (item.to == null || !takes(level, item.to, item.stack))) { // things may have changed since it came in
+            if (item.goal == null) {
+                item.goal = item.to == null ? address(level, item.stack) : null;
+            } else if (item.goal.equals(this.worldPosition)) {
+                deliver(level, item);
+                return;
+            }
+            if (item.goal != null) {
+                Direction way = wayToGoal(level, item);
+                this.changed |= way != item.to;
+                item.to = way;
+                if (way == null) {
+                    return;
+                }
+            } else if (!(sharesOut() && share(level, item)) && (item.to == null || !takes(level, item.to, item.stack))) { // things may have changed since it came in
                 Direction way = findWay(level, item, every(level, RETRY_INTERVAL << Math.min(item.turns, MAX_BACKOFF)));
                 this.changed |= way != item.to;
                 item.to = way;
@@ -156,8 +182,8 @@ public class ItemPipeBlockEntity extends BlockEntity implements Reading.Source {
         this.items.remove(item); // first, so that it can't be in two places
         this.changed = true;
         ItemPipeBlockEntity pipe = pipe(level, item.to);
-        IItemHandler inventory = pipe == null ? this.inventories.at(level, item.to) : null;
-        if (pipe != null && pipe.accept(level, item.stack, item.to.getOpposite(), item.turns)) {
+        IItemHandler inventory = pipe == null && item.goal == null ? this.inventories.at(level, item.to) : null;
+        if (pipe != null && pipe.accept(level, item.stack, item.to.getOpposite(), item.turns, item.goal)) {
             return;
         }
         if (inventory != null) {
@@ -173,8 +199,37 @@ public class ItemPipeBlockEntity extends BlockEntity implements Reading.Source {
         item.refused = pipe == null;
         item.from = item.to; // turns round
         item.progress = 0;
-        item.to = findWay(level, item, false);
+        item.to = item.goal == null ? findWay(level, item, false) : wayToGoal(level, item);
         this.items.add(item);
+    }
+
+    private void deliver(ServerLevel level, PipeItem item) {
+        int before = item.stack.getCount();
+        this.items.remove(item);
+        arrive(level, item);
+        this.changed |= item.goal == null || item.stack.getCount() != before;
+        if (item.stack.isEmpty()) {
+            return;
+        }
+        if (isRemoved()) {
+            Block.popResource(level, this.worldPosition, item.stack);
+        } else {
+            this.items.add(item);
+        }
+    }
+
+    /** The next side, or null while it has to wait. Without any way it gets the address of a store, or none. */
+    @Nullable
+    private Direction wayToGoal(ServerLevel level, PipeItem item) {
+        PipeNetwork network = item.goal.equals(this.worldPosition) ? null : PipeNetworks.at(level, this.worldPosition);
+        if (network == null) {
+            return null;
+        }
+        Direction way = network.next(this.worldPosition, item.goal);
+        if (way == null && network.isComplete()) {
+            item.goal = network.store(this.worldPosition, item.stack);
+        }
+        return way == null || pipe(level, way) == null ? null : way;
     }
 
     private boolean sharesOut() {
@@ -276,7 +331,7 @@ public class ItemPipeBlockEntity extends BlockEntity implements Reading.Source {
                 }
                 int taken = Math.min(stack.getCount(), stack.getMaxStackSize()); // more couldn't be saved
                 if (!simulate) {
-                    accept(server, stack.copyWithCount(taken), side, 0);
+                    accept(server, stack.copyWithCount(taken), side, 0, null);
                 }
                 return stack.copyWithCount(stack.getCount() - taken);
             }

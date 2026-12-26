@@ -65,7 +65,6 @@ import io.github.nishiki001.rttc.content.party.GarlandItem;
 import io.github.nishiki001.rttc.content.party.PresentItem;
 import io.github.nishiki001.rttc.content.party.WrappingPaperItem;
 import io.github.nishiki001.rttc.content.pipe.SortingCardItem;
-import io.github.nishiki001.rttc.content.qsd.StorageTabletItem;
 import io.github.nishiki001.rttc.content.radio.PagerItem;
 import io.github.nishiki001.rttc.content.radio.RemoteItem;
 import io.github.nishiki001.rttc.content.rail.CartItem;
@@ -414,7 +413,6 @@ public final class ModItems {
     public static final DeferredItem<ElectricToolItem> ELECTRIC_DRILL = ModRegistries.ITEMS.registerItem("electric_drill", ElectricToolItem::drill);
     public static final DeferredItem<BlueprintItem> BLUEPRINT = ModRegistries.ITEMS.registerItem("blueprint", BlueprintItem::new);
     public static final DeferredItem<MagnetItem> MAGNET = ModRegistries.ITEMS.registerItem("magnet", MagnetItem::new);
-    public static final DeferredItem<StorageTabletItem> STORAGE_TABLET = ModRegistries.ITEMS.registerItem("storage_tablet", StorageTabletItem::new);
     public static final DeferredItem<SortingCardItem> SORTING_CARD = ModRegistries.ITEMS.registerItem("sorting_card", SortingCardItem::new);
     public static final DeferredItem<HandTruckItem> HAND_TRUCK = ModRegistries.ITEMS.registerItem("hand_truck", HandTruckItem::new, new Item.Properties().stacksTo(1));
     public static final DeferredItem<StasisCapsuleItem> STASIS_CAPSULE = ModRegistries.ITEMS.registerItem("stasis_capsule", StasisCapsuleItem::new, new Item.Properties().stacksTo(1));
@@ -590,12 +588,6 @@ public final class ModItems {
     /** Ground bark; turns rotten flesh into leather. */
     public static final DeferredItem<Item> TANNING_AGENT = ModRegistries.ITEMS.registerSimpleItem("tanning_agent");
     public static final DeferredItem<BlockItem> WOODWORKING_BENCH = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.WOODWORKING_BENCH);
-    public static final DeferredItem<BlockItem> STORAGE_CABLE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STORAGE_CABLE), STORAGE_INTERFACE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STORAGE_INTERFACE);
-    /** The terminal doesn't burn in lava, because all that it holds would be gone. */
-    public static final DeferredItem<BlockItem> QUANTUM_STORAGE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.QUANTUM_STORAGE, new Item.Properties().fireResistant().stacksTo(1)),
-            STORAGE_UNIT = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STORAGE_UNIT), CRAFTING_PORT = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.CRAFTING_PORT),
-            EXPORT_PORT = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.EXPORT_PORT);
-    public static final DeferredItem<BlockItem> STORE_DESK = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STORE_DESK);
     public static final DeferredItem<BlockItem> TABLE_LAMP = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.TABLE_LAMP, DyedBlock.item());
     public static final DeferredItem<BlockItem> SCARECROW = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SCARECROW, DyedBlock.item());
     public static final DeferredItem<BlockItem> LAVA_LAMP = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.LAVA_LAMP, DyedBlock.item());

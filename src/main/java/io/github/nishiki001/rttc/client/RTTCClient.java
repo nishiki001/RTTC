@@ -89,8 +89,7 @@ public final class RTTCClient {
             e.register(ModMenus.STEP_CONTROLLER.get(), StepControllerScreen::new);
             e.register(ModMenus.ARCADE.get(), ArcadeScreen::new);
             e.register(ModMenus.RAIL_MAP.get(), RailMapScreen::new);
-            e.register(ModMenus.STORE_DESK.get(), StoreDeskScreen::wooden);
-            e.register(ModMenus.QUANTUM_STORAGE.get(), StoreDeskScreen::titanium);
+            e.register(ModMenus.REQUEST_PIPE.get(), RequestScreen::new);
             e.register(ModMenus.SCHEDULE.get(), ScheduleScreen::new);
             e.register(ModMenus.WORKBENCH.get(), WorkbenchScreen::new);
             e.register(ModMenus.BACKPACK.get(), ContainerScreen::new);
@@ -208,6 +207,10 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.CHOOSING_PIPE.get(), ItemPipeRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.OBSIDIAN_PIPE.get(), ItemPipeRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.REDSTONE_PIPE.get(), ItemPipeRenderer::new);
+            e.registerBlockEntityRenderer(ModBlockEntities.STORE_PIPE.get(), ItemPipeRenderer::new);
+            e.registerBlockEntityRenderer(ModBlockEntities.REQUEST_PIPE.get(), ItemPipeRenderer::new);
+            e.registerBlockEntityRenderer(ModBlockEntities.SUPPLIER_PIPE.get(), ItemPipeRenderer::new);
+            e.registerBlockEntityRenderer(ModBlockEntities.CRAFTING_PIPE.get(), ItemPipeRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.ACTUATOR.get(), SteamRenderers.Actuator::new);
             e.registerBlockEntityRenderer(ModBlockEntities.TANK.get(), TankRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.FLUID_PIPE.get(), FluidPipeRenderer::new);

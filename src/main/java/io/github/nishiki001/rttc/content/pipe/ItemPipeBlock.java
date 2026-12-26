@@ -1,8 +1,10 @@
 package io.github.nishiki001.rttc.content.pipe;
 
 import com.mojang.serialization.MapCodec;
+import io.github.nishiki001.rttc.registry.ModAttachments;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
@@ -56,10 +58,29 @@ public class ItemPipeBlock extends PipeShapeBlock implements EntityBlock {
         return level.isClientSide ? (l, pos, s, be) -> ((ItemPipeBlockEntity) be).clientTick() : (l, pos, s, be) -> ((ItemPipeBlockEntity) be).serverTick();
     }
 
+    /** Only if things can go another way now, not for a light that goes on. */
+    @Override
+    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
+        super.onPlace(state, level, pos, oldState, movedByPiston);
+        if (!state.is(oldState.getBlock()) || PROPERTY_BY_DIRECTION.values().stream().anyMatch(side -> state.getValue(side) != oldState.getValue(side))
+                || !state.getOptionalValue(OneWayPipeBlock.OUT).equals(oldState.getOptionalValue(OneWayPipeBlock.OUT))) {
+            forgetNetwork(level, pos);
+        }
+    }
+
+    private static void forgetNetwork(Level level, BlockPos pos) {
+        if (level instanceof ServerLevel server) {
+            server.getExistingData(ModAttachments.PIPE_NETWORKS).ifPresent(networks -> networks.changed(pos));
+        }
+    }
+
     @Override
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
         if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof ItemPipeBlockEntity pipe) {
             pipe.dropContents();
+        }
+        if (!(newState.getBlock() instanceof ItemPipeBlock)) { // else onPlace does it
+            forgetNetwork(level, pos);
         }
         super.onRemove(state, level, pos, newState, movedByPiston);
     }

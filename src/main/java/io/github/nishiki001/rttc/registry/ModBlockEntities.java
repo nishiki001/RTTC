@@ -149,16 +149,17 @@ import io.github.nishiki001.rttc.content.pipe.ItemPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.ObsidianPipeBlockEntity;
 import io.github.nishiki001.rttc.content.pipe.OneWayPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.PipeMaterial;
+import io.github.nishiki001.rttc.content.pipe.CraftingPipeBlockEntity;
 import io.github.nishiki001.rttc.content.pipe.RedstonePipeBlockEntity;
+import io.github.nishiki001.rttc.content.pipe.RequestPipeBlockEntity;
+import io.github.nishiki001.rttc.content.pipe.StorePipeBlockEntity;
+import io.github.nishiki001.rttc.content.pipe.SupplierPipeBlockEntity;
 import io.github.nishiki001.rttc.content.pipe.SortingFluidPipeBlockEntity;
 import io.github.nishiki001.rttc.content.pipe.SortingPipeBlockEntity;
 import io.github.nishiki001.rttc.content.pocket.PocketRoomBlockEntity;
 import io.github.nishiki001.rttc.content.pocket.RoomPortBlockEntity;
 import io.github.nishiki001.rttc.content.potion.BrewingVatBlockEntity;
 import io.github.nishiki001.rttc.content.potion.VaporizerBlockEntity;
-import io.github.nishiki001.rttc.content.qsd.CraftingPortBlockEntity;
-import io.github.nishiki001.rttc.content.qsd.ExportPortBlockEntity;
-import io.github.nishiki001.rttc.content.qsd.QuantumStorageBlockEntity;
 import io.github.nishiki001.rttc.content.race.RacePostBlockEntity;
 import io.github.nishiki001.rttc.content.radio.RadioBlockEntity;
 import io.github.nishiki001.rttc.content.rail.LevelCrossingBlockEntity;
@@ -352,12 +353,6 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(SpaceElevatorBlockEntity::new, ModBlocks.SPACE_ELEVATOR.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<OrbitalDockBlockEntity>> ORBITAL_DOCK = ModRegistries.BLOCK_ENTITY_TYPES.register("orbital_dock",
             () -> BlockEntityType.Builder.of(OrbitalDockBlockEntity::new, ModBlocks.ORBITAL_DOCK.get()).build(null));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<QuantumStorageBlockEntity>> QUANTUM_STORAGE = ModRegistries.BLOCK_ENTITY_TYPES.register("quantum_storage",
-            () -> BlockEntityType.Builder.of(QuantumStorageBlockEntity::new, ModBlocks.QUANTUM_STORAGE.get()).build(null));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CraftingPortBlockEntity>> CRAFTING_PORT = ModRegistries.BLOCK_ENTITY_TYPES.register("crafting_port",
-            () -> BlockEntityType.Builder.of(CraftingPortBlockEntity::new, ModBlocks.CRAFTING_PORT.get()).build(null));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ExportPortBlockEntity>> EXPORT_PORT = ModRegistries.BLOCK_ENTITY_TYPES.register("export_port",
-            () -> BlockEntityType.Builder.of(ExportPortBlockEntity::new, ModBlocks.EXPORT_PORT.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ArcFurnaceBlockEntity>> ARC_FURNACE = ModRegistries.BLOCK_ENTITY_TYPES.register("arc_furnace",
             () -> BlockEntityType.Builder.of(ArcFurnaceBlockEntity::new, ModBlocks.ARC_FURNACE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CrystalVatBlockEntity>> CRYSTAL_VAT = ModRegistries.BLOCK_ENTITY_TYPES.register("crystal_vat",
@@ -519,6 +514,18 @@ public final class ModBlockEntities {
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RedstonePipeBlockEntity>> REDSTONE_PIPE = ModRegistries.BLOCK_ENTITY_TYPES.register("redstone_pipe",
             () -> BlockEntityType.Builder.of(RedstonePipeBlockEntity::new, ModBlocks.ITEM_PIPES.get(PipeMaterial.REDSTONE).get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StorePipeBlockEntity>> STORE_PIPE = ModRegistries.BLOCK_ENTITY_TYPES.register("store_pipe",
+            () -> BlockEntityType.Builder.of(StorePipeBlockEntity::new, ModBlocks.ITEM_PIPES.get(PipeMaterial.PROVIDER).get(), ModBlocks.ITEM_PIPES.get(PipeMaterial.STORAGE).get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RequestPipeBlockEntity>> REQUEST_PIPE = ModRegistries.BLOCK_ENTITY_TYPES.register("request_pipe",
+            () -> BlockEntityType.Builder.of(RequestPipeBlockEntity::new, ModBlocks.ITEM_PIPES.get(PipeMaterial.REQUEST).get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SupplierPipeBlockEntity>> SUPPLIER_PIPE = ModRegistries.BLOCK_ENTITY_TYPES.register("supplier_pipe",
+            () -> BlockEntityType.Builder.of(SupplierPipeBlockEntity::new, ModBlocks.ITEM_PIPES.get(PipeMaterial.SUPPLIER).get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CraftingPipeBlockEntity>> CRAFTING_PIPE = ModRegistries.BLOCK_ENTITY_TYPES.register("crafting_pipe",
+            () -> BlockEntityType.Builder.of(CraftingPipeBlockEntity::new, ModBlocks.ITEM_PIPES.get(PipeMaterial.CRAFTING).get()).build(null));
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FluidPipeBlockEntity>> FLUID_PIPE =
             ModRegistries.BLOCK_ENTITY_TYPES.register("fluid_pipe", () -> BlockEntityType.Builder.of(FluidPipeBlockEntity::new, ModBlocks.FLUID_PIPE.get(), ModBlocks.STONE_FLUID_PIPE.get(), ModBlocks.GOLDEN_FLUID_PIPE.get(),
@@ -882,6 +889,10 @@ public final class ModBlockEntities {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, CHOOSING_PIPE.get(), ItemPipeBlockEntity::entrance);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, OBSIDIAN_PIPE.get(), ItemPipeBlockEntity::entrance);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, REDSTONE_PIPE.get(), ItemPipeBlockEntity::entrance);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, STORE_PIPE.get(), ItemPipeBlockEntity::entrance);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, REQUEST_PIPE.get(), ItemPipeBlockEntity::entrance);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, SUPPLIER_PIPE.get(), ItemPipeBlockEntity::entrance);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, CRAFTING_PIPE.get(), ItemPipeBlockEntity::entrance);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ACTUATOR.get(), // these two hold nothing, but pipes connect to its end
                 (actuator, side) -> side == actuator.getBlockState().getValue(ActuatorBlock.FACING).getOpposite() ? EmptyItemHandler.INSTANCE : null);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, ACTUATOR.get(),

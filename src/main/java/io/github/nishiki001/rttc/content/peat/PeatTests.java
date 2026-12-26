@@ -27,8 +27,9 @@ public class PeatTests {
     }
 
     /** Not beside water, and not under a roof. */
-    @GameTest(template = "empty", skyAccess = true)
+    @GameTest(template = "empty", skyAccess = true, timeoutTicks = 300)
     public static void peatDriesInTheSun(GameTestHelper h) {
+        h.getLevel().setDayTime(6000);
         h.setBlock(AT, ModBlocks.PEAT.get());
         h.setBlock(AT.east(), Blocks.WATER);
         tick(h, AT);

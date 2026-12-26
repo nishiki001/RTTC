@@ -40,6 +40,11 @@ public abstract class BlockNetwork {
         this.level = level;
     }
 
+    /** Parts, or it is too long. */
+    protected int most() {
+        return MAX_PARTS;
+    }
+
     protected abstract boolean connects(BlockState part, Direction side);
 
     /** Other parts that this one is connected with although they don't touch, such as at the other end of a wire. They may not be loaded. */
@@ -92,7 +97,7 @@ public abstract class BlockNetwork {
     }
 
     private void add(BlockPos part, LongSet seen) {
-        if (this.parts.size() == MAX_PARTS) {
+        if (this.parts.size() == most()) {
             this.tooLong = true;
         } else {
             seen.add(part.asLong());

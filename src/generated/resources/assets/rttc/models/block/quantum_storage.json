@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/orientable",
-  "textures": {
-    "front": "rttc:block/quantum_storage_front",
-    "side": "rttc:block/quantum_casing",
-    "top": "rttc:block/quantum_casing"
-  }
-}

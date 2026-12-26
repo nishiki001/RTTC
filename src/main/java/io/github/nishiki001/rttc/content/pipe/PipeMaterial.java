@@ -19,7 +19,17 @@ public enum PipeMaterial {
     /** Picks up items from the ground, see {@link ObsidianPipeBlock}. */
     OBSIDIAN("obsidian_pipe", 2),
     /** Gives a signal, see {@link RedstonePipeBlock}. */
-    REDSTONE("redstone_pipe", 2);
+    REDSTONE("redstone_pipe", 2),
+    /** Where things with an address begin and end, see {@link StationPipeBlock}. This one offers what is in a chest. */
+    PROVIDER("provider_pipe", 2),
+    /** Offers it as well, and takes in what has no address. */
+    STORAGE("storage_pipe", 2),
+    /** Players order here. */
+    REQUEST("request_pipe", 2),
+    /** Keeps a chest or a machine stocked. */
+    SUPPLIER("supplier_pipe", 2),
+    /** Has things made. */
+    CRAFTING("crafting_pipe", 2);
 
     public final String id;
     /** How far items get in a tick; {@link PipeItem#END} is the whole pipe. */

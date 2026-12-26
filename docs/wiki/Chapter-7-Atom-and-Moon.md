@@ -63,7 +63,6 @@ Take a [diving helmet](Gear.md#diving-helmet): there is nothing to breathe. **Di
 ## You are ready for the next chapter when
 
 you are back with **Moon Dust**, about 5 stacks for the large rocket, and a few Moon Crystals.
-With the first crystal and some [titanium](Titanium.md) you can build a [Quantum Storage Device](Crates.md#quantum-storage-device), a store for hundreds of thousands of things that also has workbenches make what you order.
 
 ## On the side
 

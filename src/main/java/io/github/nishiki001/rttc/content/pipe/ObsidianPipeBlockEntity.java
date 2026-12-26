@@ -56,7 +56,7 @@ public class ObsidianPipeBlockEntity extends ItemPipeBlockEntity implements Extr
                 return true;
             }
             int count = Math.min(Math.min(stack.getCount(), stack.getMaxStackSize()), left);
-            if (!accept(level, stack.copyWithCount(count), from, 0)) {
+            if (!accept(level, stack.copyWithCount(count), from, 0, null)) {
                 break;
             }
             level.sendParticles(ParticleTypes.POOF, item.getX(), item.getY() + 0.2, item.getZ(), 2, 0.1, 0.1, 0.1, 0);

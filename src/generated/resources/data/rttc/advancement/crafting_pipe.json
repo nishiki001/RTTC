@@ -1,0 +1,34 @@
+{
+  "parent": "rttc:request_pipe",
+  "criteria": {
+    "done": {
+      "conditions": {
+        "location": [
+          {
+            "block": "rttc:crafting_pipe",
+            "condition": "minecraft:block_state_property"
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.rttc.crafting_pipe.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "rttc:crafting_pipe"
+    },
+    "title": {
+      "translate": "advancements.rttc.crafting_pipe.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,6 +1,5 @@
 package io.github.nishiki001.rttc.content.workbench;
 
-import io.github.nishiki001.rttc.content.teleport.Linkable;
 import io.github.nishiki001.rttc.kinetic.GathererBlockEntity;
 import io.github.nishiki001.rttc.kinetic.KineticNetwork;
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
@@ -9,10 +8,8 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.GlobalPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.NbtOps;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -34,7 +31,7 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** Only thinks when something in its grid changes, and needs no power while something is missing. */
-public class WorkbenchBlockEntity extends GathererBlockEntity implements MenuProvider, Linkable {
+public class WorkbenchBlockEntity extends GathererBlockEntity implements MenuProvider {
     public static final int POWER = 200;
     /** Ticks for one craft at 1 rad/s. */
     public static final int WORK = 80;
@@ -71,9 +68,6 @@ public class WorkbenchBlockEntity extends GathererBlockEntity implements MenuPro
     /** Of what it remembers, or null if that makes nothing. */
     @Nullable
     private Pattern pattern;
-    /** The crafting port that brings its ingredients. */
-    @Nullable
-    private GlobalPos target;
 
     private final ContainerData data = new ContainerData() {
         @Override
@@ -146,23 +140,6 @@ public class WorkbenchBlockEntity extends GathererBlockEntity implements MenuPro
         return this.pattern;
     }
 
-    @Nullable
-    @Override
-    public GlobalPos target() {
-        return this.target;
-    }
-
-    @Override
-    public void setTarget(@Nullable GlobalPos target) {
-        this.target = target;
-        setChanged();
-    }
-
-    @Override
-    public boolean fits(Linkable other) {
-        return !(other instanceof WorkbenchBlockEntity) && other.fits(this);
-    }
-
     private void craft(ServerLevel level) {
         CraftingInput.Positioned placed = CraftingInput.ofPositioned(PatternGrid.WIDTH, PatternGrid.WIDTH, this.grid.getItems());
         CraftingInput input = placed.input();
@@ -213,9 +190,6 @@ public class WorkbenchBlockEntity extends GathererBlockEntity implements MenuPro
         super.saveAdditional(tag, registries);
         this.grid.save(tag, registries);
         tag.putInt("progress", this.progress);
-        if (this.target != null) {
-            GlobalPos.CODEC.encodeStart(NbtOps.INSTANCE, this.target).ifSuccess(pos -> tag.put("target", pos));
-        }
     }
 
     @Override
@@ -223,7 +197,6 @@ public class WorkbenchBlockEntity extends GathererBlockEntity implements MenuPro
         super.loadAdditional(tag, registries);
         this.grid.load(tag, registries);
         this.progress = tag.getInt("progress");
-        this.target = GlobalPos.CODEC.parse(NbtOps.INSTANCE, tag.getCompound("target")).result().orElse(null);
         this.changed = true;
     }
 }

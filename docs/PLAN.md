@@ -648,7 +648,7 @@ Progress:
 - [x] 2b. One large boiler (its walls decide), one refinery (a button decides)
 - [x] 3a. Fluid pipes of stone, bronze, gold, titanium and a sorting one of diamond, with limits. Also fixed: a cable car that left while its engine was still starting crept along all the way
 - [x] 3b. Obsidian, Redstone and Choosing Extractor Pipe; the Item Collector is gone
-- [ ] 4. Request pipes (Quantum Storage and Store Desk go)
+- [x] 4. Request pipes; Quantum Storage, Store Desk and Storage Tablet are gone
 - [ ] 5. Upgrade cards (Electrolysis Hall goes), covers, electric sword
 - [ ] 6. Implosion Compressor, marble, basalt, creative tabs, Seed Press and Export Depot as one block, dam screen
 
