@@ -12,6 +12,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Block;
@@ -65,6 +66,7 @@ public final class DamTests {
             WaterTurbineBlockEntity loaded = new WaterTurbineBlockEntity(wheel.getBlockPos(), wheel.getBlockState());
             loaded.loadCustomOnly(wheel.saveCustomOnly(h.getLevel().registryAccess()), h.getLevel().registryAccess());
             h.assertTrue(loaded.supply() == all, "should still turn after loading");
+            h.assertTrue(((TranslatableContents) loaded.details().getContents()).getArgs()[1].equals(4) && ((TranslatableContents) loaded.details().getContents()).getArgs()[3].equals("12.5"), "says how much water, and how high: " + loaded.details());
             h.setBlock(AT.offset(-3, 0, 2), Blocks.STONE);
             h.runAfterDelay(35, () -> {
                 h.assertTrue(wheel.supply() == 0 && !wheel.isWhole() && !h.getBlockState(AT).getValue(KineticPart.TURNING), "stands still with something in its way");

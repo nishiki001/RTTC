@@ -109,8 +109,8 @@ public final class MultiblockTests {
         h.succeed();
     }
 
-    /** The first two have no hatches, the others only look for them once they run. */
-    private static final Set<String> WITHOUT = Set.of("bloomery", "crucible", "cultivator", "export_depot");
+    /** The first two have no hatches, the last one only looks for them once it runs. */
+    private static final Set<String> WITHOUT = Set.of("bloomery", "crucible", "cultivator");
 
     /** What is behind each place of its walls, with a number for each inventory and tank so that they can be told apart. */
     private static List<String> behind(GameTestHelper h, HatchedMultiblock machine, MultiblockPattern size, BlockPos at, Direction facing) {

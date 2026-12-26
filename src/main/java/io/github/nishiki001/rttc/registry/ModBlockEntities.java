@@ -788,6 +788,8 @@ public final class ModBlockEntities {
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, ROOM_PORT.get(), (block, side) -> block.tank());
         event.registerBlockEntity(ElectricPort.CAPABILITY, ROBOT_ARM.get(), (arm, side) -> arm.port);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, PARCEL_OFFICE.get(), (office, side) -> office.items);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, EXPORT_DEPOT.get(), (depot, side) -> depot.goods);
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, EXPORT_DEPOT.get(), (depot, side) -> depot.fluids);
         event.registerBlockEntity(ElectricPort.CAPABILITY, MISSION_CONTROL.get(), (control, side) -> control.port);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, MISSION_CONTROL.get(), (control, side) -> control.items);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, FUEL_PUMP.get(), (pump, side) -> pump.tank);

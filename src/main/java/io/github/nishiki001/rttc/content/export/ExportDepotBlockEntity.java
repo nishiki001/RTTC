@@ -6,14 +6,10 @@ import io.github.nishiki001.rttc.electric.ElectricBlock;
 import io.github.nishiki001.rttc.machine.Described;
 import io.github.nishiki001.rttc.machine.Panel;
 import io.github.nishiki001.rttc.machine.Panelled;
-import io.github.nishiki001.rttc.multiblock.HatchBlockEntity;
-import io.github.nishiki001.rttc.multiblock.HatchedMultiblock;
-import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import java.util.ArrayList;
 import java.util.List;
-import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
@@ -45,7 +41,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * Large orders, for a train or two. Whoever has finished enough of them gets a higher rank: more kinds of goods, better pay, better presents, and a trophy. It holds
  * no goods, only how many have come.
  */
-public class ExportDepotBlockEntity extends BlockEntity implements ElectricBlock.Ticking, HatchedMultiblock, Panelled, Described, Reading.Source {
+public class ExportDepotBlockEntity extends BlockEntity implements ElectricBlock.Ticking, Panelled, Described, Reading.Source {
     /** After so many finished orders one has each rank. */
     static final int[] RANKS = {0, 2, 5, 10, 18};
     /** Then there is a last trophy. */
@@ -63,11 +59,12 @@ public class ExportDepotBlockEntity extends BlockEntity implements ElectricBlock
             setChanged();
         }
     };
-    final IItemHandler goods = new Goods();
-    final IFluidHandler fluids = new Liquids();
+    /** For pipes, at every side. */
+    public final IItemHandler goods = new Goods();
+    public final IFluidHandler fluids = new Liquids();
     private int finished;
     private long nextOrder;
-    private boolean whole, dirty;
+    private boolean dirty;
 
     public ExportDepotBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.EXPORT_DEPOT.get(), pos, state);
@@ -86,14 +83,9 @@ public class ExportDepotBlockEntity extends BlockEntity implements ElectricBlock
         this.finished = finished;
     }
 
-    /** What is still wanted, for the board on the wall. */
+    /** What is still wanted, for the board at its front. */
     public List<ExportLine> lines() {
         return this.lines;
-    }
-
-    /** Whether all of the building was there when it looked the last time. */
-    boolean isOpen() {
-        return this.whole;
     }
 
     @Override
@@ -101,26 +93,14 @@ public class ExportDepotBlockEntity extends BlockEntity implements ElectricBlock
         ServerLevel level = (ServerLevel) this.level;
         long time = level.getGameTime() + (this.worldPosition.hashCode() & 0xFF);
         if (time % LOOK == 0) {
-            look(level);
+            tryFinish(level); // it may have waited for room
         }
         if (this.dirty && time % SYNC == 0) {
             this.dirty = false;
             level.sendBlockUpdated(this.worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
         }
-        if (this.whole && this.lines.isEmpty() && level.getGameTime() >= this.nextOrder && time % SYNC == 0) {
+        if (this.lines.isEmpty() && level.getGameTime() >= this.nextOrder && time % SYNC == 0) {
             order(ExportLine.order(level.random, rank()));
-        }
-    }
-
-    void look(ServerLevel level) {
-        this.whole = ExportDepotBlock.PATTERN.status(level, this.worldPosition, getBlockState().getValue(ExportDepotBlock.FACING)) == MultiblockPattern.Status.FORMED;
-        if (this.whole) {
-            ExportDepotBlock.PATTERN.forEach(this.worldPosition, getBlockState().getValue(ExportDepotBlock.FACING), (pos, part) -> {
-                if (part.optional() && level.getBlockEntity(pos) instanceof HatchBlockEntity<?> hatch) {
-                    hatch.claim(level, this.worldPosition);
-                }
-            });
-            tryFinish(level); // it may have waited for room
         }
     }
 
@@ -154,7 +134,7 @@ public class ExportDepotBlockEntity extends BlockEntity implements ElectricBlock
         return empty >= ROOM;
     }
 
-    private void tryFinish(ServerLevel level) {
+    void tryFinish(ServerLevel level) {
         if (!isComplete() || !hasRoom()) {
             return;
         }
@@ -242,22 +222,6 @@ public class ExportDepotBlockEntity extends BlockEntity implements ElectricBlock
             panel.out(this.rewards, slot);
         }
         panel.button("gui.rttc.export_depot.settle", player -> settle());
-    }
-
-    private boolean isHatch(BlockPos pos) {
-        return this.whole && pos.getY() == this.worldPosition.getY() && ExportDepotBlock.PATTERN.isWall(this.worldPosition, getBlockState().getValue(ExportDepotBlock.FACING), pos);
-    }
-
-    @Nullable
-    @Override
-    public IFluidHandler tankBehind(BlockPos hatch) {
-        return isHatch(hatch) ? this.fluids : null;
-    }
-
-    @Nullable
-    @Override
-    public IItemHandler itemsBehind(BlockPos hatch) {
-        return isHatch(hatch) ? this.goods : null;
     }
 
     /** In slot 0 what is wanted, as new and no more of it; the others give what one gets for it. */

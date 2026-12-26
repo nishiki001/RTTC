@@ -1,7 +1,6 @@
 package io.github.nishiki001.rttc.content.export;
 
 import io.github.nishiki001.rttc.RTTC;
-import io.github.nishiki001.rttc.content.electric.ElectricTests;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModItems;
@@ -17,7 +16,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
@@ -32,22 +30,19 @@ import net.neoforged.neoforge.registries.DeferredItem;
 @GameTestHolder(RTTC.MODID)
 @PrefixGameTestTemplate(false)
 public final class ExportTests {
-    private static final BlockPos AT = new BlockPos(3, 1, 2), ITEMS = AT.east(), FLUIDS = AT.west();
+    private static final BlockPos AT = new BlockPos(3, 1, 2);
 
     private ExportTests() {}
 
     private static ExportDepotBlockEntity build(GameTestHelper h) {
-        ElectricTests.build(h, AT, ModBlocks.EXPORT_DEPOT.get());
-        h.setBlock(ITEMS, ModBlocks.ITEM_HATCH.get());
-        h.setBlock(FLUIDS, ModBlocks.FLUID_HATCH.get());
+        h.setBlock(AT, ModBlocks.EXPORT_DEPOT.get());
         ExportDepotBlockEntity depot = h.getBlockEntity(AT);
-        depot.look(h.getLevel());
         depot.order(List.of(new ExportLine(Items.BREAD, null, 100, 20), new ExportLine(null, ModFluids.DIESEL.source.get(), 5000, 10)));
         return depot;
     }
 
     private static IItemHandler items(GameTestHelper h) {
-        return h.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, h.absolutePos(ITEMS), Direction.NORTH);
+        return h.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, h.absolutePos(AT), Direction.EAST);
     }
 
     private static int rewards(ExportDepotBlockEntity depot, Item item) {
@@ -58,11 +53,11 @@ public final class ExportTests {
         return count;
     }
 
-    /** Through its hatches, no more than is wanted, and the pay comes out there. */
+    /** Through its sides, no more than is wanted, and the pay comes out there. */
     @GameTest(template = "empty")
     public static void exportOrderIsPaid(GameTestHelper h) {
         ExportDepotBlockEntity depot = build(h);
-        IFluidHandler fluids = h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(FLUIDS), Direction.NORTH);
+        IFluidHandler fluids = h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(AT), Direction.UP);
         FluidStack diesel = new FluidStack(ModFluids.DIESEL.source, 8000);
         h.assertTrue(items(h).insertItem(0, new ItemStack(Items.BREAD, 64), false).isEmpty() && items(h).insertItem(0, new ItemStack(Items.DIRT), false).getCount() == 1, "bread, but no dirt");
         h.assertTrue(fluids.fill(diesel, IFluidHandler.FluidAction.SIMULATE) == 5000 && fluids.fill(diesel, IFluidHandler.FluidAction.EXECUTE) == 5000 && fluids.fill(diesel, IFluidHandler.FluidAction.EXECUTE) == 0, "five buckets");
@@ -87,12 +82,12 @@ public final class ExportTests {
         for (int slot = 0; slot < 6; slot++) {
             depot.rewards.setStackInSlot(slot, ItemStack.EMPTY);
         }
-        depot.look(h.getLevel());
+        depot.tryFinish(h.getLevel());
         h.assertTrue(depot.lines().isEmpty() && depot.rank() == 2 && rewards(depot, ModBlocks.TROPHIES.getFirst().asItem()) == 1, "a trophy");
         h.succeed();
     }
 
-    /** Settling pays for what is there. It remembers everything, and a ruin takes nothing. */
+    /** Settling pays for what is there. It remembers everything. */
     @GameTest(template = "empty")
     public static void exportSettlesAndRemembers(GameTestHelper h) {
         ExportDepotBlockEntity depot = build(h);
@@ -102,9 +97,6 @@ public final class ExportTests {
         h.assertTrue(rewards(depot, Items.EMERALD_BLOCK) == 1 && rewards(depot, Items.EMERALD) == 1 && depot.lines().isEmpty() && depot.rewards.getStackInSlot(2).isEmpty(), "10 emeralds and no present");
         depot.loadWithComponents(saved, h.getLevel().registryAccess());
         h.assertTrue(depot.lines().size() == 2 && depot.lines().getFirst().missing() == 50 && depot.lines().get(1).fluid == ModFluids.DIESEL.source.get(), "as before");
-        h.setBlock(AT.above(3), Blocks.AIR);
-        depot.look(h.getLevel());
-        h.assertTrue(items(h).insertItem(0, new ItemStack(Items.BREAD), false).getCount() == 1, "closed without its roof");
         h.succeed();
     }
 

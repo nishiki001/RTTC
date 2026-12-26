@@ -439,7 +439,7 @@ It takes 22 Machine Casings, 46 Stone Bricks and 3 Iron Bars. The Water Turbine 
 - The place of the wheel and of the falling water must be free. A pool below it is fine, if it isn't higher than the feet of the piers.
 - Take a **steel** shaft: bronze breaks at 8000 Nm. Lead it to the front of an alternator.
 
-**Every block of still water counts by how high it is above the feet of the piers**, up to 20 blocks high. The highest 1024 blocks count. The water isn't used up.
+**Every block of still water counts by how high it is above the feet of the piers**, up to 20 blocks high. The highest 1024 blocks count. The water isn't used up. Its screen shows how many blocks work for it and how high they stand on average, so you see whether a larger lake or a higher dam would help.
 
 | Lake | How high the water stands | Makes about | With copper coils |
 |---|---|---|---|

@@ -3,9 +3,13 @@
   "criteria": {
     "done": {
       "conditions": {
-        "controller": "rttc:export_depot"
+        "items": [
+          {
+            "items": "rttc:export_depot"
+          }
+        ]
       },
-      "trigger": "rttc:multiblock_finished"
+      "trigger": "minecraft:inventory_changed"
     }
   },
   "display": {

@@ -9,10 +9,10 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.core.Direction;
-import net.minecraft.world.phys.AABB;
 
-/** What is wanted, on the wall behind the counter, each on a block of its own: from the left to the right, the first two at the top. */
+/** What is wanted, on the board at its front: from the left to the right, the first two at the top. */
 final class ExportDepotRenderer implements BlockEntityRenderer<ExportDepotBlockEntity> {
+    private static final float SIZE = 0.44F, APART = 0.21F;
     private static final int CHALK = 0xFFFFFFFF, DONE = 0xFF80FF60;
     private final ItemLabel label;
 
@@ -25,9 +25,12 @@ final class ExportDepotRenderer implements BlockEntityRenderer<ExportDepotBlockE
         Direction front = depot.getBlockState().getValue(ExportDepotBlock.FACING), right = front.getCounterClockWise();
         List<ExportLine> lines = depot.lines();
         for (int i = 0; i < lines.size(); i++) {
-            int across = i % 2 * 2 - 1, up = 2 - i / 2, missing = lines.get(i).shownMissing();
+            int missing = lines.get(i).shownMissing();
+            float across = (i % 2 * 2 - 1) * APART, up = lines.size() <= 2 ? 0 : (1 - i / 2 * 2) * APART, out = (1 - SIZE) / 2; // a smaller block that touches the front
             pose.pushPose();
-            pose.translate(-front.getStepX() * ExportDepotBlock.TO_WALL + right.getStepX() * across, up, -front.getStepZ() * ExportDepotBlock.TO_WALL + right.getStepZ() * across);
+            pose.translate(0.5F + front.getStepX() * out + right.getStepX() * across, 0.5F + up, 0.5F + front.getStepZ() * out + right.getStepZ() * across);
+            pose.scale(SIZE, SIZE, SIZE);
+            pose.translate(-0.5F, -0.5F, -0.5F);
             this.label.draw(depot, front, lines.get(i).icon(), missing == 0 ? "OK" : Integer.toString(missing), missing == 0 ? DONE : CHALK, pose, buffers);
             pose.popPose();
         }
@@ -36,10 +39,5 @@ final class ExportDepotRenderer implements BlockEntityRenderer<ExportDepotBlockE
     @Override
     public int getViewDistance() {
         return ItemLabel.NEAR;
-    }
-
-    @Override
-    public AABB getRenderBoundingBox(ExportDepotBlockEntity depot) {
-        return new AABB(depot.getBlockPos()).inflate(ExportDepotBlock.TO_WALL);
     }
 }

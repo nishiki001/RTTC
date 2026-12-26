@@ -1,7 +1,9 @@
 package io.github.nishiki001.rttc.content.dam;
 
 import io.github.nishiki001.rttc.kinetic.LargeRotorBlockEntity;
+import io.github.nishiki001.rttc.machine.Panel;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
+import java.util.Locale;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -14,6 +16,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.Fluids;
 
 /** Makes the more the larger the lake is and the higher it stands. The water stays where it is. */
 public class WaterTurbineBlockEntity extends LargeRotorBlockEntity {
@@ -21,7 +24,8 @@ public class WaterTurbineBlockEntity extends LargeRotorBlockEntity {
     public static final int POWER = 16_000;
     private static final int SPEED = 2, LAKE_INTERVAL = 200, ROAR_INTERVAL = 30;
 
-    private int blocks;
+    /** Of water, and the height of all of them added up. */
+    private int blocks, height;
 
     public WaterTurbineBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.WATER_TURBINE.get(), pos, state, SPEED, LAKE_INTERVAL, 1.5F);
@@ -36,6 +40,7 @@ public class WaterTurbineBlockEntity extends LargeRotorBlockEntity {
             return -1; // what it knew before still holds
         }
         this.blocks = lake.blocks();
+        this.height = lake.height();
         return power;
     }
 
@@ -67,7 +72,20 @@ public class WaterTurbineBlockEntity extends LargeRotorBlockEntity {
     @Nullable
     @Override
     public Component details() {
-        return supply() == 0 ? null : Component.translatable("message.rttc.water_turbine.running", supply(), this.blocks);
+        return supply() == 0 ? null : Component.translatable("message.rttc.water_turbine.running", supply(), this.blocks, WaterRights.MOST, average(), WaterRights.HIGHEST);
+    }
+
+    private String average() {
+        return String.format(Locale.ROOT, "%.1f", this.blocks == 0 ? 0 : (double) this.height / this.blocks);
+    }
+
+    /** What the lake is worth, so that one sees what is missing. */
+    @Override
+    public void panel(Panel panel) {
+        super.panel(panel);
+        panel.fluid(() -> Fluids.WATER, () -> (double) this.blocks / WaterRights.MOST, () -> Component.translatable("gui.rttc.water_turbine.lake", this.blocks, WaterRights.MOST));
+        panel.gauge(Panel.Look.ENERGY, () -> this.blocks == 0 ? 0 : (double) this.height / this.blocks / WaterRights.HIGHEST,
+                () -> Component.translatable("gui.rttc.water_turbine.height", average(), WaterRights.HIGHEST));
     }
 
     /** Spray along the edge of the wheel, and mist where the water comes down. */
@@ -93,11 +111,13 @@ public class WaterTurbineBlockEntity extends LargeRotorBlockEntity {
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         tag.putInt("blocks", this.blocks);
+        tag.putInt("height", this.height);
     }
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         this.blocks = tag.getInt("blocks");
+        this.height = tag.getInt("height");
     }
 }

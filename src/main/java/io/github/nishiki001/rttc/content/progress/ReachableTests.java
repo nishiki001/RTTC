@@ -175,8 +175,8 @@ public final class ReachableTests {
         step(List.of(ModBlocks.FUEL_PUMP, ModFluids.DEUTERIUM.get(), ModItems.EMPTY_BALLOON), ModItems.BALLOON);
         step(List.of(ModItems.WRAPPING_PAPER), ModItems.PRESENT);
         step(List.of(ModItems.MOWER, ModFluids.DIESEL.bucket), ModItems.LAWN);
-        ModItems.RECORDS.forEach(record -> step(List.of(built(ModBlocks.EXPORT_DEPOT.get())), record));
-        ModItems.TROPHIES.forEach(trophy -> step(List.of(built(ModBlocks.EXPORT_DEPOT.get())), trophy));
+        ModItems.RECORDS.forEach(record -> step(List.of(ModBlocks.EXPORT_DEPOT), record));
+        ModItems.TROPHIES.forEach(trophy -> step(List.of(ModBlocks.EXPORT_DEPOT), trophy));
         for (Block block : BuiltInRegistries.BLOCK) {
             if (block instanceof MultiblockController controller) {
                 List<Object> parts = new ArrayList<>(controller.multiblock().materials().keySet());

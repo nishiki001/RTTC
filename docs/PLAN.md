@@ -652,7 +652,8 @@ Progress:
 - [x] 5a. Speed Cards; the Electrolysis Hall is gone
 - [x] 5b. Covers
 - [x] 5c. Electric sword
-- [ ] 6. Implosion Compressor, marble, basalt, creative tabs, Seed Press and Export Depot as one block, dam screen (the Seed Press is one block already)
+- [x] 6. Implosion Compressor, marble, basalt, creative tabs, Export Depot as one block, dam screen (the Seed Press was one block already)
+- [ ] 7. New pictures in the wiki, report
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

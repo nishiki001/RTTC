@@ -394,7 +394,9 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.wind_turbine.storm", "Its brakes are on until the storm is over");
         add("jei.rttc.wind_turbine", "Up to 5000 Nm at 2 rad/s, and a third more in the rain. In a thunderstorm it stands still. The mast can be 12, 18 or 24 blocks high, and the same wind blows for it as for a windmill: best at a height of 137, with free air around it and far away from others. A steel shaft leads from its front to an Alternator.");
         add("message.rttc.water_turbine.no_water", "There is no water behind the grates, or it works for another turbine");
-        add("message.rttc.water_turbine.running", "%s Nm out of %s blocks of water");
+        add("gui.rttc.water_turbine.lake", "Water that works for it: %s of %s blocks. A larger or deeper lake makes it stronger. Only what is above the foot of the wheel counts, and only for one turbine");
+        add("gui.rttc.water_turbine.height", "Height of the lake: on average %s of %s blocks above the foot of the wheel. Raise the dam and fill it up to make it stronger");
+        add("message.rttc.water_turbine.running", "%s Nm: %s/%s blocks of water, height %s/%s");
         add("jei.rttc.water_turbine", "A steel wheel 9 blocks across, in front of a dam: the lake must stand at the grates, 11 blocks above the ground. Up to 16000 Nm at 2 rad/s: the more the larger the lake is, and the higher it stands. Up to 1024 blocks count, and each one works for one turbine only. The water isn't used up. This block is the bearing, with the wheel behind it and the dam on the left or right. A steel shaft leads from it to an Alternator.");
         add("gui.rttc.reactor.heat", "Heat: %s%%");
         add("gui.rttc.reactor.water", "Water: %s%%");
@@ -1907,7 +1909,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.titanium_trophy", "Titanium Trophy");
         add("block.rttc.niobium_trophy", "Niobium Trophy");
         add("block.rttc.diamond_trophy", "Diamond Trophy");
-        add("jei.rttc.export_depot", "Large orders for a whole factory, on the wall behind the counter: hundreds of plates, or tank cars full of oil. Bring them through Item and Fluid Hatches. You get emeralds, presents that nobody can make, and with a higher rank a trophy.");
+        add("jei.rttc.export_depot", "Large orders for a whole factory, on the board at its front: hundreds of plates, or tank cars full of oil. Bring them with pipes, at any side, or by hand. You get emeralds, presents that nobody can make, and with a higher rank a trophy.");
         add("jei.rttc.trophy", "From an Export Depot, for many finished orders. Nobody can make one.");
         add("gui.rttc.export_depot.settle", "Settle: No Presents");
         add("message.rttc.export_depot.items", "%s: %s of %s");

@@ -102,6 +102,7 @@
     "rttc:cryostat",
     "rttc:electrolyzer",
     "rttc:fusion_coil",
+    "rttc:export_depot",
     "rttc:logic_plate",
     "rttc:tower_bell",
     "rttc:steel_trapdoor",

@@ -4,10 +4,6 @@ import com.mojang.serialization.MapCodec;
 import io.github.nishiki001.rttc.electric.FacingElectricBlock;
 import io.github.nishiki001.rttc.kinetic.MachineFilling;
 import io.github.nishiki001.rttc.machine.Described;
-import io.github.nishiki001.rttc.multiblock.MultiblockController;
-import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
-import io.github.nishiki001.rttc.registry.ModBlocks;
-import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -20,19 +16,8 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 
-/** The counter of an open shed. What is wanted is written on the wall behind it. */
-public class ExportDepotBlock extends FacingElectricBlock implements MultiblockController {
-    /** From the counter to the wall. */
-    public static final int TO_WALL = 2;
-    public static final MultiblockPattern PATTERN = MultiblockPattern.builder()
-            .layer("WWWWW", "WWWWW", "WWCWW")
-            .layer("SIIIS", "     ", "S   S")
-            .layer("SIIIS", "     ", "S   S")
-            .layer("IIIII", "IIIII", "IIIII")
-            .controller('C').block('S', ModBlocks.STEEL_BEAM).block('I', () -> ModBlocks.SHEETS.get(1).block().get())
-            .wall('W', ModBlocks.TREATED_PLANKS, List.of(ModBlocks.ITEM_HATCH, ModBlocks.FLUID_HATCH))
-            .build();
-
+/** A counter for goods. What is wanted is written on the board at its front. */
+public class ExportDepotBlock extends FacingElectricBlock {
     public ExportDepotBlock(Properties properties) {
         super(properties);
     }
@@ -43,11 +28,6 @@ public class ExportDepotBlock extends FacingElectricBlock implements MultiblockC
     }
 
     @Override
-    public MultiblockPattern multiblock() {
-        return PATTERN;
-    }
-
-    @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new ExportDepotBlockEntity(pos, state);
     }
@@ -55,7 +35,7 @@ public class ExportDepotBlock extends FacingElectricBlock implements MultiblockC
     /** What is wanted goes in by hand, too. */
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        return level.getBlockEntity(pos) instanceof ExportDepotBlockEntity depot && depot.isOpen() ? MachineFilling.use(stack, level, player, hand, depot.fluids, depot.goods)
+        return level.getBlockEntity(pos) instanceof ExportDepotBlockEntity depot ? MachineFilling.use(stack, level, player, hand, depot.fluids, depot.goods)
                 : ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 

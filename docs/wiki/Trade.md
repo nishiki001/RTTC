@@ -63,16 +63,12 @@ What they may order, and what they pay a new office:
 | Treated Planks | Parcel Office | Treated Planks |
 | Steel Plate | Circuit | Steel Plate |
 
-![Export Depot](images/structures/export_depot.png)
-
-**Orders for a whole factory**: hundreds of plates, or tank cars full of oil. What is wanted is on the wall behind the counter, with what is still missing of it.
+**Orders for a whole factory**: hundreds of plates, or tank cars full of oil. What is wanted is on the board at its front, with what is still missing of it.
 
 ![An export depot and its five trophies](images/export_depot.png)
 
-The Export Depot is the counter, in the middle of the front. Around it, all on the ground: 14 **Treated Planks**, 5 wide and 3 deep. On the four corners 2 **Steel Beams** each, between the two at the back 6 **Corrugated Iron**, and 15 more as the roof.
-
-1. Swap some of the planks for **Item Hatches** and **Fluid Hatches**. Pipes, hoppers and a [Loading Station](Trains.md#loading-station) can bring the goods there. By hand, right-click the counter with them. It only takes what is wanted.
-2. When everything is there, the reward lies in the 9 slots on the right of its screen: blocks of emerald and **two presents**. Pipes can take them out of an Item Hatch. Without 5 empty slots it waits.
+1. It is one block. Item pipes, fluid pipes, hoppers and a [Loading Station](Trains.md#loading-station) can bring the goods to any side of it. By hand, right-click it with them. It only takes what is wanted.
+2. When everything is there, the reward lies in the 9 slots on the right of its screen: blocks of emerald and **two presents**. An [Extractor Pipe](Pipes.md#taking-things-out) can take them out. Without 5 empty slots it waits.
 3. The next order comes **a minute later**.
 
 **Settle** ends an order that you don't like. You are paid for what is already there, but there are no presents, and it doesn't count.
@@ -89,7 +85,7 @@ The more orders you finish, the higher your rank, and the better the orders and 
 | 4 | 10 | 4 | enchanted golden apples, shulker shells | Niobium |
 | 5 | 18 | 4 | nether stars, elytra, a heavy core | Diamond, after 30 orders |
 
-The rank belongs to this depot: it is gone when you break the counter.
+The rank belongs to this depot: it is gone when you break it.
 
 At least one of the goods is always from your own rank, the others may be from any before it. There is never more than one fluid.
 

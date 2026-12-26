@@ -290,7 +290,7 @@ final class ModAdvancements implements AdvancementProvider.AdvancementGenerator 
                 task("niobium_cell", "niobium", ModBlocks.NIOBIUM_CELL, has(ModBlocks.NIOBIUM_CELL), "Never Run Dry", "Make a niobium cell for a battery bank"),
                 task("cryostat", "titanium", ModBlocks.CRYOSTAT, placed(ModBlocks.CRYOSTAT.get()), "Keep Your Cool", "Put a cryostat into a superconducting cable"),
                 goal("fusion_reactor", "niobium", ModBlocks.FUSION_REACTOR, MultiblockTrigger.finished(ModBlocks.FUSION_REACTOR.get()), "Ring of Power", "Build a whole fusion reactor"),
-                goal("export_depot", "loading_station", ModBlocks.EXPORT_DEPOT, MultiblockTrigger.finished(ModBlocks.EXPORT_DEPOT.get()), "Open for Business", "Build an export depot"),
+                goal("export_depot", "loading_station", ModBlocks.EXPORT_DEPOT, has(ModBlocks.EXPORT_DEPOT), "Open for Business", "Make an export depot"),
                 task("bronze_trophy", "export_depot", ModItems.TROPHIES.getFirst(), has(ModItems.TROPHIES.getFirst()), "Customer of the Month", "Finish two orders at an export depot"),
                 goal("diamond_trophy", "bronze_trophy", ModItems.TROPHIES.getLast(), has(ModItems.TROPHIES.getLast()), "Captain of Industry", "Finish thirty orders at an export depot"),
                 goal("core_laser", "niobium", ModBlocks.CORE_LASER, MultiblockTrigger.finished(ModBlocks.CORE_LASER.get()), "To the Core", "Build a core laser, and keep out of its light"),
