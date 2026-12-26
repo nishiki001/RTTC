@@ -570,6 +570,14 @@ You get the bucket back. Stairs and slabs are made like other wooden ones.
 | Copper Coil | Circuit | Copper Coil |
 | | Battery | |
 
+**Electric Sword**
+
+| | | |
+|---|---|---|
+| | Diamond | |
+| | Steel Plate | |
+| Copper Coil | Battery | Circuit |
+
 **Chainsaw**
 
 | | | |

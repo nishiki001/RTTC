@@ -1,0 +1,33 @@
+#!/usr/bin/env python3
+"""The electric sword: a steel blade with a current along its edge, on the grip of the electric drill. Usage: scripts/art/electric_sword.py"""
+from pathlib import Path
+
+from PIL import Image
+
+OUT = Path(__file__).resolve().parents[2] / "src/main/resources/assets/rttc/textures/item"
+COLOURS = {"k": (28, 28, 32), "w": (240, 252, 255), "c": (120, 226, 250), "C": (44, 160, 214), "S": (196, 202, 210), "s": (134, 142, 154), "r": (110, 24, 16), "R": (190, 48, 32), "p": (224, 92, 60),
+           "I": (92, 92, 100), "i": (58, 58, 66), "y": (255, 214, 64)}
+PICTURE = """
+.............kkk
+............kwck
+...........kwcCk
+..........kwcSk.
+.........kwcSk..
+........kwcSk...
+.......kwcSk....
+......kwcSk.....
+.kk..kwcSk......
+.kRkkwcSk.......
+..kRRcSk........
+..krRysk........
+...krRRk........
+..kIkrrRk.......
+kkikk.kkk.......
+kkk.............""".split()
+im = Image.new("RGBA", (16, 16))
+for y, row in enumerate(PICTURE):
+    assert len(row) == 16, (y, row)
+    for x, letter in enumerate(row):
+        if letter != ".":
+            im.putpixel((x, y), (*COLOURS[letter], 255))
+im.save(OUT / "electric_sword.png")

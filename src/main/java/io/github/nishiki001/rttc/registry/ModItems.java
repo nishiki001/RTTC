@@ -37,6 +37,7 @@ import io.github.nishiki001.rttc.content.gear.ChainsawItem;
 import io.github.nishiki001.rttc.content.gear.DivingHelmetItem;
 import io.github.nishiki001.rttc.content.gear.ElectricGear;
 import io.github.nishiki001.rttc.content.gear.ElectricToolItem;
+import io.github.nishiki001.rttc.content.gear.ElectricWeaponItem;
 import io.github.nishiki001.rttc.content.gear.EnderPouchItem;
 import io.github.nishiki001.rttc.content.gear.FlamethrowerItem;
 import io.github.nishiki001.rttc.content.gear.HangGliderItem;
@@ -421,6 +422,7 @@ public final class ModItems {
     public static final DeferredItem<OreScannerItem> ORE_SCANNER = ModRegistries.ITEMS.registerItem("ore_scanner", OreScannerItem::new);
     public static final DeferredItem<TractorBeamItem> TRACTOR_BEAM = ModRegistries.ITEMS.registerItem("tractor_beam", TractorBeamItem::new);
     public static final DeferredItem<MiningLaserItem> MINING_LASER = ModRegistries.ITEMS.registerItem("mining_laser", MiningLaserItem::new);
+    public static final DeferredItem<ElectricWeaponItem> ELECTRIC_SWORD = ModRegistries.ITEMS.registerItem("electric_sword", ElectricWeaponItem::sword);
     public static final DeferredItem<ChainsawItem> CHAINSAW = ModRegistries.ITEMS.registerItem("chainsaw", ChainsawItem::new);
     public static final DeferredItem<PoweredArmorItem> GOGGLES = ModRegistries.ITEMS.registerItem("goggles",
             p -> new PoweredArmorItem(ModArmorMaterials.ELECTRIC, ArmorItem.Type.HELMET, ElectricGear.GOGGLES, p));

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": {
+      "item": "rttc:battery"
+    },
+    "C": {
+      "item": "rttc:circuit"
+    },
+    "D": {
+      "tag": "c:gems/diamond"
+    },
+    "K": {
+      "item": "rttc:copper_coil"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "pattern": [
+    " D ",
+    " S ",
+    "KBC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:electric_sword"
+  }
+}

@@ -651,7 +651,7 @@ Progress:
 - [x] 4. Request pipes; Quantum Storage, Store Desk and Storage Tablet are gone
 - [x] 5a. Speed Cards; the Electrolysis Hall is gone
 - [x] 5b. Covers
-- [ ] 5c. Electric sword
+- [x] 5c. Electric sword
 - [ ] 6. Implosion Compressor, marble, basalt, creative tabs, Seed Press and Export Depot as one block, dam screen (the Seed Press is one block already)
 
 ## Milestones

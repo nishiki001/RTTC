@@ -6,27 +6,20 @@ import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.component.Tool;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** Cuts down the whole tree above the log that it cuts, unless you sneak. Also hurts. */
-public class ChainsawItem extends ElectricToolItem {
-    private static final ItemAttributeModifiers CUTS = ItemAttributeModifiers.builder()
-            .add(Attributes.ATTACK_DAMAGE, new AttributeModifier(Item.BASE_ATTACK_DAMAGE_ID, 8, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
-            .add(Attributes.ATTACK_SPEED, new AttributeModifier(Item.BASE_ATTACK_SPEED_ID, -2.4, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND).build();
+public class ChainsawItem extends ElectricWeaponItem {
+    private static final int DAMAGE = 8;
 
     private boolean felling; // breaking the rest of the tree comes back here for every log
 
     public ChainsawItem(Properties properties) {
-        super(new Tool(List.of(Tool.Rule.minesAndDrops(BlockTags.MINEABLE_WITH_AXE, SPEED), Tool.Rule.overrideSpeed(BlockTags.LEAVES, SPEED)), 1, 0), properties);
+        super(new Tool(List.of(Tool.Rule.minesAndDrops(BlockTags.MINEABLE_WITH_AXE, SPEED), Tool.Rule.overrideSpeed(BlockTags.LEAVES, SPEED)), 1, 0), DAMAGE, properties);
     }
 
     @Override
@@ -52,18 +45,5 @@ public class ChainsawItem extends ElectricToolItem {
             }
             player.gameMode.destroyBlock(part);
         }
-    }
-
-    @Override
-    public ItemAttributeModifiers getDefaultAttributeModifiers(ItemStack stack) {
-        return works(stack) ? CUTS : ItemAttributeModifiers.EMPTY;
-    }
-
-    @Override
-    public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
-        if (!attacker.hasInfiniteMaterials()) {
-            pay(stack);
-        }
-        return true;
     }
 }

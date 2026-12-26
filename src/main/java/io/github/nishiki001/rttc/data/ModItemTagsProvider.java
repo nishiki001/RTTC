@@ -39,7 +39,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(ItemTags.AXES).add(ModItems.STEEL_AXE.get());
         tag(ItemTags.SHOVELS).add(ModItems.STEEL_SHOVEL.get());
         tag(ItemTags.HOES).add(ModItems.STEEL_HOE.get());
-        tag(ItemTags.SWORDS).add(ModItems.STEEL_SWORD.get());
+        tag(ItemTags.SWORDS).add(ModItems.STEEL_SWORD.get(), ModItems.ELECTRIC_SWORD.get());
         tag(ItemTags.CLUSTER_MAX_HARVESTABLES).add(ModItems.STEEL_PICKAXE.get());
         tag(ModTags.STEEL_INGOTS).add(ModItems.STEEL_INGOT.get());
         tag(ModTags.STEEL_PLATES).add(ModItems.STEEL_PLATE.get());

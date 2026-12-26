@@ -196,6 +196,10 @@ carries electricity to a place without cables.
 
 Like the Rock Drill, but still faster, and it digs what **diamond** can, obsidian too. A full one holds 50 kJ, enough for **500 blocks**. It also digs [3 x 3](#rock-drill).
 
+## Electric Sword
+
+**10 damage**, more than netherite, with the sweep of every sword, and it never breaks. Every hit takes 0.1 kJ, so its 50 kJ are enough for **500 hits**. Without energy it is no better than your hand. Books like Looting go on it at an anvil.
+
 ## Chainsaw
 
 Cut the lowest log and **the whole tree comes down**. Sneak to cut only one. It leaves houses alone: logs that didn't grow there stay. 50 kJ are enough for 500 logs. It also cuts leaves fast, and hits as hard as a

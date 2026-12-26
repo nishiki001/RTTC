@@ -67,6 +67,7 @@ import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.common.damagesource.DamageContainer;
@@ -372,6 +373,23 @@ public final class GearTests {
         EnergyItem.charge(saw, joules);
         player.setItemInHand(InteractionHand.MAIN_HAND, saw);
         return player;
+    }
+
+    /** Every hit costs energy, and without any it is like a hand. */
+    @GameTest(template = EMPTY)
+    public static void electricSwordNeedsEnergy(GameTestHelper h) {
+        ItemStack sword = new ItemStack(ModItems.ELECTRIC_SWORD.get());
+        EnergyItem.charge(sword, ElectricToolItem.PER_BLOCK);
+        h.assertTrue(damage(sword) == ElectricWeaponItem.SWORD_DAMAGE - 1 && sword.canPerformAction(ItemAbilities.SWORD_SWEEP), "charged, it adds " + damage(sword));
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        sword.getItem().hurtEnemy(sword, h.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(2, 2, 2)), player);
+        h.assertTrue(EnergyItem.energy(sword) == 0 && damage(sword) == 0 && !sword.canPerformAction(ItemAbilities.SWORD_SWEEP), "empty after one hit");
+        h.succeed();
+    }
+
+    private static double damage(ItemStack stack) {
+        return stack.getAttributeModifiers().modifiers().stream().filter(entry -> entry.attribute().is(Attributes.ATTACK_DAMAGE))
+                .mapToDouble(entry -> entry.modifier().amount()).sum();
     }
 
     @GameTest(template = EMPTY)

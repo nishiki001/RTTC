@@ -822,6 +822,9 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("SSK").pattern("SSC").pattern("  B")
                 .define('S', ModTags.STEEL_PLATES).define('K', ModItems.COPPER_COIL).define('C', ModItems.CIRCUIT).define('B', ModItems.BATTERY)
                 .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.ELECTRIC_SWORD).pattern(" D ").pattern(" S ").pattern("KBC").define('D', Tags.Items.GEMS_DIAMOND)
+                .define('S', ModTags.STEEL_PLATES).define('K', ModItems.COPPER_COIL).define('B', ModItems.BATTERY).define('C', ModItems.CIRCUIT)
+                .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.EXCHANGER)
                 .pattern(" DE").pattern("SBD").pattern("CS ").define('D', Tags.Items.GEMS_DIAMOND).define('E', Tags.Items.ENDER_PEARLS).define('S', ModTags.STEEL_PLATES)
                 .define('B', ModItems.BATTERY).define('C', ModItems.CIRCUIT).unlockedBy("has_battery", has(ModItems.BATTERY)).save(output);

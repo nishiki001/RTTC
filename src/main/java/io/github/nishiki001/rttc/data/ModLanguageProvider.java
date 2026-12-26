@@ -270,6 +270,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("item.rttc.battery", "Battery");
         add("item.rttc.electric_drill", "Electric Drill");
         add("item.rttc.chainsaw", "Chainsaw");
+        add("item.rttc.electric_sword", "Electric Sword");
         add("item.rttc.jetpack", "Jetpack");
         add("item.rttc.goggles", "Night Vision Goggles");
         add("jei.rttc.goggles", "See in the dark for up to 1000 seconds. %3$s switches them off and on. Charge them in an accumulator, with a battery or on a charging pad.");
@@ -307,6 +308,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.nova_suit", "Takes 85% off hits across a whole suit while charged, but hits drain it two and a half times as fast as the others. Holds 4000 kJ a piece, and 4000 mB oxygen in the chestplate. It also sees in the dark, runs faster, jumps two blocks high and catches falls, like the electric clothes that are built into it.");
         add("jei.rttc.battery", "Holds 100 kJ. Charge it in an accumulator, then right-click to charge what you wear and carry in the hotbar. An accumulator can empty it again.");
         add("jei.rttc.electric_drill", "Digs like a diamond pickaxe and shovel, but faster. 50 kJ are enough for 500 blocks. Charge it in an accumulator or with a battery.");
+        add("jei.rttc.electric_sword", "Hits harder than netherite and never breaks. 50 kJ are enough for 500 hits; without them it is no better than your hand. Charge it in an accumulator or with a battery.");
         add("jei.rttc.chainsaw", "Cuts the lowest log and the whole tree comes down. Sneak to cut only one. 50 kJ are enough for 500 logs. Charge it in an accumulator or with a battery.");
         add("jei.rttc.jetpack", "Hold %1$s to fly for up to 100 seconds. It also stops a fall, but it needs a moment. Charge it in an accumulator or with a battery.");
         add("gui.rttc.electric.idle", "Nothing to do. It uses %s W while it works");
