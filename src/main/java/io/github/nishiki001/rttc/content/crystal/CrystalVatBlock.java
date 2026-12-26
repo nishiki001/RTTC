@@ -30,7 +30,7 @@ public class CrystalVatBlock extends TerminalMachineBlock {
             pattern.layer("MGGGM", "G...G", "G...G", "G...G", "MGGGM");
         }
         return pattern.layer("MMMMM", "M...M", "M...M", "M...M", "MMMMM").controller('C').clear('.').block('M', ModBlocks.MACHINE_CASING).block('S', () -> Blocks.SMOOTH_STONE)
-                .wall('G', () -> Blocks.GLASS, List.of(ModBlocks.REINFORCED_GLASS)).wall('W', ModBlocks.MACHINE_CASING, List.of(ModBlocks.BANK_TERMINAL, ModBlocks.FLUID_HATCH, ModBlocks.ITEM_HATCH)).build();
+                .wall('G', () -> Blocks.GLASS, List.of(ModBlocks.REINFORCED_GLASS)).wall('W', ModBlocks.MACHINE_CASING, List.of(ModBlocks.ENERGY_HATCH, ModBlocks.FLUID_HATCH, ModBlocks.ITEM_HATCH)).build();
     }
 
     @Override

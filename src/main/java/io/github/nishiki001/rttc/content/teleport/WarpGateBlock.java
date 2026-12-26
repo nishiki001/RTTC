@@ -54,7 +54,7 @@ public class WarpGateBlock extends FacingElectricBlock implements MultiblockCont
             }
             pattern.layer(rows);
         }
-        return pattern.controller('C').block('N', ModBlocks.FUSION_COIL).clear('.').wall('S', ModBlocks.TITANIUM_SHELL, List.of(ModBlocks.BANK_TERMINAL)).build();
+        return pattern.controller('C').block('N', ModBlocks.FUSION_COIL).clear('.').wall('S', ModBlocks.TITANIUM_SHELL, List.of(ModBlocks.ENERGY_HATCH)).build();
     }
 
     private static char part(int x, int y, boolean inside) {

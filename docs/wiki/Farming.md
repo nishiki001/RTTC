@@ -284,7 +284,7 @@ That makes 8 **Greenhouse Glass**. Any other glass block does as well.
    - The **second layer** is a ring, with the [Cultivator](Recipes.md#electricity) in the middle of one side. In a 4×4 tower it is just left of the middle. The third is a ring, too.
    - The **fourth layer** is a ring of **Diffusers** and nothing else.
    - The top is full.
-2. Put hatches in place of any bricks, in every layer but the fourth. An **Energy Hatch** takes **100 V**, a **Fluid Hatch** takes water, and an **Item Hatch** is for pipes and hoppers.
+2. Put hatches in place of any bricks, in every layer but the fourth. An **[Energy Hatch](Electricity.md#energy-hatch)** takes power, a **Fluid Hatch** takes water, and an **Item Hatch** is for pipes and hoppers.
 3. Right-click it. You see the field from above, with yourself at the bottom. Put something into each of the four **quarters**:
 
 | What you put there | becomes |

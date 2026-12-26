@@ -26,7 +26,7 @@ public final class ArcFurnaceTests {
 
     private static ArcFurnaceBlockEntity build(GameTestHelper h) {
         ElectricTests.build(h, AT, ModBlocks.ARC_FURNACE.get());
-        h.setBlock(AT.east(), ModBlocks.BANK_TERMINAL.get());
+        h.setBlock(AT.east(), ModBlocks.ENERGY_HATCH.get());
         h.setBlock(HATCH, ModBlocks.ITEM_HATCH.get());
         return h.getBlockEntity(AT);
     }
@@ -40,7 +40,7 @@ public final class ArcFurnaceTests {
     private static double[] power(GameTestHelper h, ArcFurnaceBlockEntity furnace) {
         double[] given = new double[1];
         h.onEachTick(() -> {
-            if (!furnace.isRemoved() && furnace.terminalStore() != null) {
+            if (!furnace.isRemoved() && furnace.hatchStore() != null) {
                 double joules = Math.min(furnace.energy.wanted(), ArcFurnaceBlockEntity.WATTS / 20.0);
                 furnace.energy.add(joules);
                 given[0] += joules;
@@ -87,7 +87,7 @@ public final class ArcFurnaceTests {
         }).thenExecuteAfter(2, () -> {
             h.assertTrue(furnace.energy.wanted() == 0, "no room for five glass");
             furnace.items.setStackInSlot(1, new ItemStack(Items.SAND, 4));
-        }).thenWaitUntil(() -> h.assertTrue(furnace.terminalStore() != null && furnace.energy.wanted() > 0, "should want power for four"))
+        }).thenWaitUntil(() -> h.assertTrue(furnace.hatchStore() != null && furnace.energy.wanted() > 0, "should want power for four"))
                 .thenExecute(() -> furnace.energy.add(ArcFurnaceBlockEntity.EACH)).thenExecuteAfter(3, () -> {
                     h.assertTrue(furnace.done() == ArcFurnaceBlockEntity.EACH, "a quarter done, but " + furnace.done());
                     furnace.items.setStackInSlot(first, ItemStack.EMPTY);
@@ -96,7 +96,7 @@ public final class ArcFurnaceTests {
                     h.assertTrue(furnace.done() == 0, "another item starts from nothing");
                     furnace.energy.add(100);
                     h.setBlock(MIDDLE.above(3).north(), Blocks.AIR);
-                }).thenWaitUntil(() -> h.assertTrue(furnace.terminalStore() == null, "an electrode is missing")).thenExecute(() -> clear(h)).thenSucceed();
+                }).thenWaitUntil(() -> h.assertTrue(furnace.hatchStore() == null, "an electrode is missing")).thenExecute(() -> clear(h)).thenSucceed();
     }
 
     /** Whoever climbs into it while it works gets burnt. */

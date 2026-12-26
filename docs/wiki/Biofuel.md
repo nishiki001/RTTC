@@ -43,13 +43,13 @@ Presses two seeds a second with **500 W at 100 V**. The **plant oil** goes into 
 | Barrel | Machine Casing | Barrel |
 | Treated Planks | Circuit | Treated Planks |
 
-A big wooden vat. It makes **ethanol** out of water and **anything that you could put into a composter**: 50 mB a second with **1 kW at 100 V**. The better it composts, the more there is in it: 30 mB from seeds, leaves and saplings, 50 mB from sugar cane, 65 mB from wheat, apples and potatoes, 85 mB from bread, 100 mB from a cake.
+A big wooden vat. It makes **ethanol** out of water and **anything that you could put into a composter**: 50 mB a second with **1 kW** at its Energy Hatch. The better it composts, the more there is in it: 30 mB from seeds, leaves and saplings, 50 mB from sugar cane, 65 mB from wheat, apples and potatoes, 85 mB from bread, 100 mB from a cake.
 
-You need **22 Treated Planks, 8 Hardened Glass, 2 Fluid Hatches, 1 Item Hatch and 1 Fermenter block**. `P` is Treated Planks, `G` Hardened Glass, `H` a Fluid Hatch, `I` an Item Hatch, `F` the Fermenter block, `.` stays empty. From above:
+You need **21 Treated Planks, 8 Hardened Glass, 2 Fluid Hatches, 1 Item Hatch, 1 [Energy Hatch](Electricity.md#energy-hatch) and 1 Fermenter block**. `P` is Treated Planks, `G` Hardened Glass, `H` a Fluid Hatch, `I` an Item Hatch, `E` an Energy Hatch, `F` the Fermenter block, `.` stays empty. From above:
 
 | Bottom | 2nd and 3rd layer | Top |
 |---|---|---|
-| `P P P` | `P G P` | `P P P` |
+| `P E P` | `P G P` | `P P P` |
 | `H P H` | `G . G` | `P I P` |
 | `P F P` | `P G P` | `P P P` |
 
@@ -59,9 +59,9 @@ You need **22 Treated Planks, 8 Hardened Glass, 2 Fluid Hatches, 1 Item Hatch an
 
 ## Biodiesel
 
-A [Refinery](Oil.md#refinery) makes 50 mB of **biodiesel** a second out of **40 mB of plant oil and 10 mB of ethanol**, with **2 kW at 100 V**. It is the same one that makes rocket fuel: right-click it and press the button **Makes: Rocket Fuel**, and it says Biodiesel.
+A [Refinery](Oil.md#refinery) makes 50 mB of **biodiesel** a second out of **40 mB of plant oil and 10 mB of ethanol**, with **2 kW**. It is the same one that makes rocket fuel: right-click it and press the button **Makes: Rocket Fuel**, and it says Biodiesel.
 
-- **Plant oil and ethanol** go in at the sides. It doesn't matter which one goes where, and both can come through one pipe.
+- **Plant oil and ethanol** go in at the left. Both can come through one pipe.
 - **Biodiesel** comes out at the back.
 
 **Biodiesel is as good as diesel**: in [diesel engines](Oil.md#diesel-engine), [fuel pumps](Roads.md), cars and diesel locomotives. You can fill one into a tank that has the other. One Refinery keeps one diesel engine at full power: 48 kW for about one rapeseed a second and ten wheat a minute.

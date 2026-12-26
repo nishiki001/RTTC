@@ -1,7 +1,7 @@
 package io.github.nishiki001.rttc.content.elevator;
 
 import io.github.nishiki001.rttc.RTTC;
-import io.github.nishiki001.rttc.content.bank.BankTerminalBlockEntity;
+import io.github.nishiki001.rttc.electric.EnergyHatchBlockEntity;
 import io.github.nishiki001.rttc.content.electric.ElectricTests;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
@@ -179,7 +179,7 @@ public final class SpaceElevatorTests {
         double[] home = new double[1], sold = new double[1];
         boolean[] selling = new boolean[1];
         h.onEachTick(() -> {
-            if (selling[0] && h.getBlockEntity(plug) instanceof BankTerminalBlockEntity terminal) {
+            if (selling[0] && h.getBlockEntity(plug) instanceof EnergyHatchBlockEntity terminal) {
                 double joules = terminal.superPort().available();
                 terminal.superPort().take(joules);
                 sold[0] += joules;
@@ -187,7 +187,7 @@ public final class SpaceElevatorTests {
         });
         h.startSequence().thenWaitUntil(() -> h.assertTrue(h.getBlockState(DOCK).getValue(SkyStationBlock.LIT), "should open")).thenIdle(60).thenExecute(() -> {
             h.assertTrue(dock.energy.energy() == 0, "nobody has asked for power");
-            h.setBlock(plug, ModBlocks.BANK_TERMINAL.get());
+            h.setBlock(plug, ModBlocks.ENERGY_HATCH.get());
             tower.energy.set(tower.energy.capacity());
         }).thenWaitUntil(() -> h.assertTrue(dock.energy.energy() == dock.energy.capacity(), "should fill up, has " + dock.energy.energy())).thenIdle(40).thenExecute(() -> {
             tower.energy.set(tower.energy.capacity());

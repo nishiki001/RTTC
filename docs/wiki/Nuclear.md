@@ -132,7 +132,7 @@ Use pipes of their own for cooling water, or it ends up where the steam should g
 2. **Go down and build the Heat Exchanger** at the end of the hole: a cube of 26 Bronze Casings, 3 blocks wide, with the Heat Exchanger in the middle of the top, right below the hole.
 3. **Build the derrick over the hole.** The Geothermal Well stands in the middle of one side. Its JEI page shows every layer. The pipe in its middle must be over the hole.
 4. **Put Well Pipes into its slot.** It lowers two a second by itself, also through water and lava, until they reach the exchanger. From a meadow that takes about 125 of them, two stacks, and from a hill more. If something is in the way, it says at which height.
-5. **Water** goes in at the Fluid Hatch on the left, **steam** comes out on the right. Its pump takes **5 kW with 100 V**, from a cable at the Energy Hatch at the back. A turbine takes the steam at the **top**.
+5. **Water** goes in at the Fluid Hatch on the left, **steam** comes out on the right. Its pump takes **5 kW**, from a cable at the [Energy Hatch](Electricity.md#energy-hatch) at the back. A turbine takes the steam at the **top**.
 
 ![Derrick](images/structures/geothermal_well.png)
 

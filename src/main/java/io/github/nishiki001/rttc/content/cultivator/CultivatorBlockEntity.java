@@ -1,5 +1,7 @@
 package io.github.nishiki001.rttc.content.cultivator;
 
+import io.github.nishiki001.rttc.electric.ElectricPort;
+import io.github.nishiki001.rttc.electric.EnergyHatchOwner;
 import io.github.nishiki001.rttc.content.farming.Trees;
 import io.github.nishiki001.rttc.content.fluid.SavedTank;
 import io.github.nishiki001.rttc.content.fluid.TankAccess;
@@ -46,7 +48,8 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.items.IItemHandler;
 
 /** Goes over its field one place after another, a few times a second, so that a large field costs no more than a small one: it only takes longer. */
-public class CultivatorBlockEntity extends ElectricBlockEntity implements HatchedMultiblock, Described, MenuProvider {
+public class CultivatorBlockEntity extends ElectricBlockEntity implements HatchedMultiblock, EnergyHatchOwner, Described, MenuProvider {
+    private int energyHatches;
     public enum State { NO_PLAN, INCOMPLETE, OFF, NO_POWER, FULL, NO_SEEDS, NO_SOIL, NO_WATER, RUNNING;
         boolean works() {
             return ordinal() >= FULL.ordinal();
@@ -177,7 +180,7 @@ public class CultivatorBlockEntity extends ElectricBlockEntity implements Hatche
         if (this.tower == null) {
             return State.INCOMPLETE;
         }
-        takePower(level);
+        findEnergyHatches(level);
         if (this.off) {
             return State.OFF;
         }
@@ -223,23 +226,37 @@ public class CultivatorBlockEntity extends ElectricBlockEntity implements Hatche
                 hatch.claim(level, this.worldPosition);
             }
         }
-        takePower(level);
+        findEnergyHatches(level);
         if (this.sprayed) {
             this.sprayed = false;
             spray(level, facing);
         }
     }
 
-    private void takePower(ServerLevel level) {
-        if (this.energy.energy() > this.energy.capacity() / 2) {
-            return;
-        }
+    private void findEnergyHatches(ServerLevel level) {
+        this.energyHatches = 0;
         for (BlockPos pos : this.tower.hatches()) {
             if (level.isLoaded(pos) && level.getBlockEntity(pos) instanceof EnergyHatchBlockEntity hatch) {
-                hatch.empty(this.energy);
+                hatch.connect(this);
+                this.energyHatches++;
             }
         }
-        level.blockEntityChanged(this.worldPosition); // saved together with the hatches
+    }
+
+    @Nullable
+    @Override
+    public EnergyStore hatchStore() {
+        return !isRemoved() ? this.energy : null;
+    }
+
+    @Override
+    public ElectricPort.Role hatchRole() {
+        return ElectricPort.Role.MACHINE;
+    }
+
+    @Override
+    public int energyHatches() {
+        return this.energyHatches;
     }
 
     /** Drops out of the grates all around. */

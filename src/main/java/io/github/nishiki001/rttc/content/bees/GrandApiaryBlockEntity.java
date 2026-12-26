@@ -1,5 +1,7 @@
 package io.github.nishiki001.rttc.content.bees;
 
+import io.github.nishiki001.rttc.electric.ElectricPort;
+import io.github.nishiki001.rttc.electric.EnergyHatchOwner;
 import io.github.nishiki001.rttc.electric.EnergyHatchBlockEntity;
 import io.github.nishiki001.rttc.electric.EnergyStore;
 import io.github.nishiki001.rttc.multiblock.HatchedMultiblock;
@@ -16,7 +18,8 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.items.IItemHandler;
 
 /** Sets its own climate and light, as long as its hatches bring enough power for that. */
-public class GrandApiaryBlockEntity extends HiveBlockEntity implements HatchedMultiblock {
+public class GrandApiaryBlockEntity extends HiveBlockEntity implements HatchedMultiblock, EnergyHatchOwner {
+    private int energyHatches;
     /** While it makes its own climate. */
     public static final int WATTS = 400;
     /** Joules for one step of {@link HiveBlock#STEP} ticks. */
@@ -69,7 +72,7 @@ public class GrandApiaryBlockEntity extends HiveBlockEntity implements HatchedMu
         this.humidity = humidity;
         setChanged();
         if (this.level instanceof ServerLevel server) {
-            collect(server);
+            findEnergyHatches(server);
             this.powered |= this.energy.energy() >= STEP_ENERGY;
             refresh(server, isDay(server), server.isRaining());
         }
@@ -93,7 +96,7 @@ public class GrandApiaryBlockEntity extends HiveBlockEntity implements HatchedMu
 
     @Override
     void work(ServerLevel level, boolean day, boolean rain) {
-        collect(level);
+        findEnergyHatches(level);
         this.powered = this.controlled && this.energy.energy() >= STEP_ENERGY;
         if (this.powered) {
             this.energy.use(STEP_ENERGY);
@@ -101,15 +104,27 @@ public class GrandApiaryBlockEntity extends HiveBlockEntity implements HatchedMu
         super.work(level, day, rain);
     }
 
-    private void collect(ServerLevel level) {
+    private void findEnergyHatches(ServerLevel level) {
         if (!this.controlled) {
             return;
         }
-        GrandApiaryBlock.PATTERN.forEach(this.worldPosition, getBlockState().getValue(HiveBlock.FACING), (pos, part) -> {
-            if (part.optional() && level.isLoaded(pos) && level.getBlockEntity(pos) instanceof EnergyHatchBlockEntity hatch) {
-                hatch.empty(this.energy);
-            }
-        });
+        this.energyHatches = EnergyHatchBlockEntity.connectAll(level, GrandApiaryBlock.PATTERN, this.worldPosition, getBlockState().getValue(HiveBlock.FACING), this);
+    }
+
+    @Nullable
+    @Override
+    public EnergyStore hatchStore() {
+        return this.controlled && !isRemoved() ? this.energy : null;
+    }
+
+    @Override
+    public ElectricPort.Role hatchRole() {
+        return ElectricPort.Role.MACHINE;
+    }
+
+    @Override
+    public int energyHatches() {
+        return this.energyHatches;
     }
 
     @Nullable

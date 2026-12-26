@@ -37,11 +37,11 @@ public class DistillationTowerBlock extends FacingElectricBlock implements Multi
 
     /** Two layers for each level: windows, and over them a ring with the hatches. */
     private static MultiblockPattern tower(int levels) {
-        MultiblockPattern.Builder pattern = MultiblockPattern.builder().layer("XHX", "HMX", "XCX");
+        MultiblockPattern.Builder pattern = MultiblockPattern.builder().layer("XHX", "HME", "XCX");
         for (int i = 0; i < levels; i++) {
             pattern.layer("BGB", "G.G", "BGB").layer("XHX", "XMX", "XXX");
         }
-        return pattern.layer("   ", " B ", "   ").controller('C').block('M', ModBlocks.MACHINE_CASING).wall('X', ModBlocks.MACHINE_CASING, List.of(ModBlocks.FLUID_HATCH))
+        return pattern.layer("   ", " B ", "   ").controller('C').block('M', ModBlocks.MACHINE_CASING).wall('X', ModBlocks.MACHINE_CASING, List.of(ModBlocks.FLUID_HATCH, ModBlocks.ENERGY_HATCH)).wall('E', ModBlocks.ENERGY_HATCH, List.of(ModBlocks.FLUID_HATCH, ModBlocks.MACHINE_CASING))
                 .block('H', ModBlocks.FLUID_HATCH, ModBlocks.MACHINE_CASING).block('G', ModBlocks.HARDENED_GLASS, () -> Blocks.GLASS).block('B', ModBlocks.STEEL_BEAM).clear('.').build();
     }
 

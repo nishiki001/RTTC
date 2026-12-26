@@ -64,7 +64,7 @@ So a hill is a good place. Within **64 blocks only the highest tower** draws lig
 | Neodymium Dust | Moon Crystal | Neodymium Dust |
 | Hardened Glass | Hardened Glass | Hardened Glass |
 
-**Carries up to 20 MW and loses nothing, but only while it is cold.** It connects only to Lightning Towers, Bank Terminals, Cryostats and [Line Transformers](Electricity.md#line-transformer) with the best coils, never to other cables or machines. Right-click it with an empty hand to see whether it is too warm. A warm one carries nothing, but it doesn't break.
+**Carries up to 20 MW and loses nothing, but only while it is cold.** It connects only to Lightning Towers, [Energy Hatches](Electricity.md#energy-hatch), Cryostats and [Line Transformers](Electricity.md#line-transformer) with the best coils, never to other cables or machines. Right-click it with an empty hand to see whether it is too warm. A warm one carries nothing, but it doesn't break.
 
 It is kept cold by **liquid nitrogen**, which is made out of air:
 
@@ -124,19 +124,6 @@ A new cable is as warm as the world around it. It takes about 15 seconds to cool
 | Large | 8 blocks | 54 | 54 MJ | 216 MJ | 864 MJ |
 
 You can mix the cells, and replace them one at a time. While one is missing, nothing goes in or out, but nothing is lost. When the bank is whole again it keeps only what its cells can hold. If you break the Battery Bank block, it takes the power along.
-
-### Bank Terminal
-
-| | | |
-|---|---|---|
-| Copper Coil | Copper Winding | Copper Coil |
-| Copper Winding | Machine Casing | Copper Winding |
-| Copper Coil | Circuit | Copper Coil |
-
-**Cables connect here.** It takes the place of any casing in the floor, and there can be several. Power goes in and out:
-
-- **Ordinary cables**: up to 200 kW, as much as a [line transformer](Electricity.md#line-transformer) takes. A button on its screen chooses **100 V or 1000 V**, for each terminal on its own. Look at what is connected before you choose 1000 V: it destroys machines for 100 V.
-- **Superconducting cable**: all that the cable carries.
 
 ### Battery cells
 

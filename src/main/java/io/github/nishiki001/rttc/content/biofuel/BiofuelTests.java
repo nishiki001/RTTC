@@ -98,7 +98,7 @@ public final class BiofuelTests {
                 .thenSucceed();
     }
 
-    /** Four parts oil and one part ethanol, through either side. */
+    /** Four parts oil and one part ethanol, all at the left. */
     @GameTest(template = "empty", timeoutTicks = 200)
     public static void refineryMakesBiodiesel(GameTestHelper h) {
         ElectricTests.build(h, AT, ModBlocks.REFINERY.get());
@@ -107,13 +107,13 @@ public final class BiofuelTests {
         refinery.change();
         h.assertTrue(refinery.raw.isEmpty(), "no kerosene in the way");
         refinery.energy.set(refinery.energy.capacity());
-        IFluidHandler left = tank(h, AT.west()), right = tank(h, AT.east()), back = tank(h, AT.south());
-        h.assertTrue(left.fill(new FluidStack(ModFluids.PLANT_OIL.source, 100), DO) == 100 && right.fill(new FluidStack(ModFluids.PLANT_OIL.source, 20), DO) == 20, "oil on both sides");
-        h.assertTrue(left.fill(new FluidStack(ModFluids.ETHANOL.source, 100), DO) == 100 && left.fill(new FluidStack(Fluids.WATER, 100), DO) == 0, "ethanol too, but no water");
-        h.assertTrue(back.fill(new FluidStack(ModFluids.ETHANOL.source, 100), DO) == 0, "nothing goes in at the back");
+        IFluidHandler in = tank(h, AT.east()), out = tank(h, AT.west());
+        h.assertTrue(in.fill(new FluidStack(ModFluids.PLANT_OIL.source, 120), DO) == 120, "oil goes in");
+        h.assertTrue(in.fill(new FluidStack(ModFluids.ETHANOL.source, 100), DO) == 100 && in.fill(new FluidStack(Fluids.WATER, 100), DO) == 0, "ethanol too, but no water");
+        h.assertTrue(out.fill(new FluidStack(ModFluids.ETHANOL.source, 100), DO) == 0, "nothing goes in at the right");
         h.onEachTick(() -> refinery.energy.set(refinery.energy.capacity()));
         h.runAfterDelay(100, () -> {
-            FluidStack made = back.drain(1000, DO);
+            FluidStack made = out.drain(1000, DO);
             h.assertTrue(made.is(ModFluids.BIODIESEL.source) && made.getAmount() == 150, "120 mB of oil are enough for 150 mB, got " + made);
             h.assertTrue(refinery.raw.isEmpty() && refinery.ethanol.getFluidAmount() == 70, "with 30 mB of ethanol");
             h.succeed();

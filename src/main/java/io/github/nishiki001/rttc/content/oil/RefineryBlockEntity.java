@@ -22,7 +22,7 @@ import org.jetbrains.annotations.Nullable;
 
 /**
  * Makes rocket fuel out of kerosene, or out of twice as much ethanol for those who would rather have a field than a well.
- * With the button on its screen it makes biodiesel out of plant oil and a little ethanol instead. What it needs may go into either side.
+ * With the button on its screen it makes biodiesel out of plant oil and a little ethanol instead. What it needs goes in at the left.
  */
 public class RefineryBlockEntity extends RefiningBlockEntity {
     public static final int WATTS = 4000, BIO_WATTS = 2000;
@@ -74,7 +74,11 @@ public class RefineryBlockEntity extends RefiningBlockEntity {
 
     @Override
     protected boolean isWhole(ServerLevel level) {
-        return RefineryBlock.PATTERN.status(level, this.worldPosition, facing()) == MultiblockPattern.Status.FORMED;
+        if (RefineryBlock.PATTERN.status(level, this.worldPosition, facing()) != MultiblockPattern.Status.FORMED) {
+            return false;
+        }
+        findEnergyHatches(RefineryBlock.PATTERN, facing());
+        return true;
     }
 
     @Override
@@ -102,7 +106,7 @@ public class RefineryBlockEntity extends RefiningBlockEntity {
 
     @Override
     protected boolean push(ServerLevel level) {
-        return push(level, RefineryBlock.backHatch(this.worldPosition, facing()), this.fuel);
+        return push(level, RefineryBlock.rightHatch(this.worldPosition, facing()), this.fuel);
     }
 
     @Override
@@ -119,8 +123,8 @@ public class RefineryBlockEntity extends RefiningBlockEntity {
     @Nullable
     @Override
     public IFluidHandler tankBehind(BlockPos hatch) {
-        return hatch.equals(RefineryBlock.backHatch(this.worldPosition, facing())) ? this.outlet
-                : hatch.equals(RefineryBlock.leftHatch(this.worldPosition, facing())) || hatch.equals(RefineryBlock.rightHatch(this.worldPosition, facing())) ? this.inlet : null;
+        return hatch.equals(RefineryBlock.rightHatch(this.worldPosition, facing())) ? this.outlet
+                : hatch.equals(RefineryBlock.leftHatch(this.worldPosition, facing())) ? this.inlet : null;
     }
 
     @Override

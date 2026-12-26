@@ -54,7 +54,7 @@ public class FusionReactorBlock extends FacingElectricBlock implements Multibloc
             pattern.layer(rows);
         }
         return pattern.controller('C').block('S', ModBlocks.TITANIUM_SHELL).block('N', ModBlocks.FUSION_COIL).block('G', ModBlocks.HARDENED_GLASS, () -> Blocks.GLASS).clear('.')
-                .wall('H', ModBlocks.TITANIUM_SHELL, List.of(ModBlocks.FLUID_HATCH, ModBlocks.ITEM_HATCH, ModBlocks.BANK_TERMINAL)).build();
+                .wall('H', ModBlocks.TITANIUM_SHELL, List.of(ModBlocks.FLUID_HATCH, ModBlocks.ITEM_HATCH, ModBlocks.ENERGY_HATCH)).build();
     }
 
     /** The ring is five wide and five high without its edges, and hollow. The column goes above it. */

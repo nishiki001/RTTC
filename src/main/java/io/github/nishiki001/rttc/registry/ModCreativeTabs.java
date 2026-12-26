@@ -59,7 +59,7 @@ public final class ModCreativeTabs {
                         ModBlocks.LARGE_BOILER, ModBlocks.STEAM_ENGINE, ModBlocks.BEAM_ENGINE, ModBlocks.PUMP, ModBlocks.FLUID_HATCH, ModBlocks.ITEM_HATCH,
                         ModBlocks.ENERGY_HATCH, ModBlocks.FLUID_VALVE, ModBlocks.FLUID_SPOUT, ModBlocks.FLOOD_GATE, ModBlocks.THERMOPILE, ModBlocks.RELAY,
                         ModBlocks.LIGHTNING_TOWER, ModBlocks.POWER_POLE, ModItems.POWER_LINE, ModItems.ALUMINIUM_LINE, ModBlocks.ACCUMULATOR, ModBlocks.BATTERY_BANK,
-                        ModBlocks.BANK_TERMINAL, ModBlocks.SWITCH, ModBlocks.ELECTRICITY_METER, ModBlocks.TRANSFORMER, ModBlocks.LINE_TRANSFORMER, ModBlocks.WINDING,
+                        ModBlocks.SWITCH, ModBlocks.ELECTRICITY_METER, ModBlocks.TRANSFORMER, ModBlocks.LINE_TRANSFORMER, ModBlocks.WINDING,
                         ModBlocks.GOLD_WINDING, ModBlocks.SUPERCONDUCTING_WINDING, ModBlocks.POWER_TERMINAL, ModBlocks.ALTERNATOR, ModBlocks.MOTOR, ModBlocks.INVERTER,
                         ModBlocks.DIESEL_ENGINE, ModBlocks.STEAM_TURBINE, ModBlocks.WIND_TURBINE, ModBlocks.WATER_TURBINE, ModBlocks.COOLING_TOWER, ModBlocks.GEOTHERMAL_WELL,
                         ModBlocks.WELL_PIPE, ModBlocks.HEAT_EXCHANGER, ModBlocks.REACTOR, ModBlocks.REACTOR_CASING, ModBlocks.FUSION_REACTOR, ModBlocks.TITANIUM_SHELL,

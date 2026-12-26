@@ -21,7 +21,7 @@ A [Builder](Electricity.md#blueprint-and-builder) puts it up from a chest, if yo
 
 The ring begins right behind the Fusion Reactor. In the **lowest layer**, on the outside, any shell can be something else:
 
-- **Bank Terminals**: power goes in and out here. At least one.
+- **Energy Hatches**: power goes in and out here. At least one.
 - **Fluid Hatches** for deuterium and liquid nitrogen. Each takes both, and gives helium.
 - An **Item Hatch** for lithium, if you don't want to put it in by hand.
 

@@ -12,20 +12,20 @@ A light metal from the Moon. You get it from **Moon Dust**, which is brought hom
 | Circuit | Machine Casing | Circuit |
 | Steel Plate | Bucket | Steel Plate |
 
-This is the **Mixing Tank** block, the front of a multiblock **3 wide, 3 deep and 4 high**. It dissolves Moon Dust in water into **Lunar Solution**. You need **14 Machine Casings, 16 [Hardened Glass](Factory.md#hardened-glass), 2 Fluid Hatches, 1 Item Hatch and 1 Mixing Tank block**.
+This is the **Mixing Tank** block, the front of a multiblock **3 wide, 3 deep and 4 high**. It dissolves Moon Dust in water into **Lunar Solution**. You need **13 Machine Casings, 16 [Hardened Glass](Factory.md#hardened-glass), 2 Fluid Hatches, 1 Item Hatch, 1 [Energy Hatch](Electricity.md#energy-hatch) and 1 Mixing Tank block**.
 
-`M` is Machine Casing, `H` a Fluid Hatch, `I` an Item Hatch, `G` Hardened Glass, `T` the Mixing Tank block, `.` stays empty. From above:
+`M` is Machine Casing, `H` a Fluid Hatch, `I` an Item Hatch, `E` an Energy Hatch, `G` Hardened Glass, `T` the Mixing Tank block, `.` stays empty. From above:
 
 | Bottom | 2nd and 3rd layer | Top |
 |---|---|---|
-| `M M M` | `G G G` | `M M M` |
+| `M E M` | `G G G` | `M M M` |
 | `H M H` | `G . G` | `M I M` |
 | `M T M` | `G G G` | `M M M` |
 
-- Any Machine Casing in the bottom or top layer, **except the middle block of the bottom**, may be replaced with a Fluid Hatch or an Item Hatch.
+- Any Machine Casing in the bottom or top layer, **except the middle block of the bottom**, may be replaced with a hatch of any kind.
 - **Water** goes in and **Lunar Solution** comes out through every Fluid Hatch, with buckets or [fluid pipes](Pipes.md#fluid-pipes). It holds 8 buckets of each, and pushes Lunar Solution into pipes and tanks at its hatches.
 - **Moon Dust** goes in by hand on its screen, or with hoppers and [pipes](Pipes.md) through an Item Hatch.
-- Power, with **100 V**, goes to the Mixing Tank block. It uses **2 kW** and turns **100 mB of water into 100 mB of Lunar Solution** every second. One block of Moon Dust is enough for **250 mB**.
+- Power goes into the Energy Hatch. It uses **2 kW** and turns **100 mB of water into 100 mB of Lunar Solution** every second. One block of Moon Dust is enough for **250 mB**.
 
 ## From Moon Dust to an Ingot
 

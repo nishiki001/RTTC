@@ -17,7 +17,7 @@ public class ImplosionCompressorBlock extends TerminalMachineBlock {
             .layer("MGM", "G.G", "MGM")
             .layer("MMM", "MHM", "MMM")
             .controller('C').clear('.').block('M', ModBlocks.MACHINE_CASING).block('G', ModBlocks.REINFORCED_GLASS).block('H', ModBlocks.HAZARD_BLOCK)
-            .wall('W', ModBlocks.MACHINE_CASING, List.of(ModBlocks.BANK_TERMINAL, ModBlocks.ITEM_HATCH))
+            .wall('W', ModBlocks.MACHINE_CASING, List.of(ModBlocks.ENERGY_HATCH, ModBlocks.ITEM_HATCH))
             .build();
 
     public ImplosionCompressorBlock(Properties properties) {

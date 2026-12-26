@@ -1,8 +1,8 @@
 package io.github.nishiki001.rttc.content.laser;
 
 import io.github.nishiki001.rttc.RTTC;
-import io.github.nishiki001.rttc.content.bank.BankTerminalBlockEntity;
-import io.github.nishiki001.rttc.content.bank.TerminalOwner;
+import io.github.nishiki001.rttc.electric.EnergyHatchBlockEntity;
+import io.github.nishiki001.rttc.electric.EnergyHatchOwner;
 import io.github.nishiki001.rttc.electric.ElectricBlockEntity;
 import io.github.nishiki001.rttc.electric.ElectricPort;
 import io.github.nishiki001.rttc.electric.EnergyStore;
@@ -50,7 +50,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * Burns one narrow shaft down to bedrock, and from then on brings up ore from below it, which never runs out. What there is depends on the dimension, by a loot
  * table for each. Every find costs the same energy, so more power means more of them.
  */
-public class CoreLaserBlockEntity extends ElectricBlockEntity implements HatchedMultiblock, TerminalOwner, Described {
+public class CoreLaserBlockEntity extends ElectricBlockEntity implements HatchedMultiblock, EnergyHatchOwner, Described {
     public static final int WATTS = 2_000_000;
     /** In J, for one block of the shaft and for one find: 4 of them in a second with all its power. */
     public static final int BLOCK = 50_000, FIND = 500_000;
@@ -80,7 +80,7 @@ public class CoreLaserBlockEntity extends ElectricBlockEntity implements Hatched
     private final IItemHandler outside = new TakeOnly(this.items, SAMPLE + 1, SLOTS);
     private final MultiblockWatch watch = new MultiblockWatch(CoreLaserBlock.PATTERN, this::findHatches);
     private boolean whole, full, bedrock, nothing;
-    private int terminals, found;
+    private int energyHatches, found;
     /** How far down the beam reaches: the lowest place that it has passed. */
     private int bottom = Integer.MAX_VALUE;
     /** What stands in its way, or null. */
@@ -102,15 +102,15 @@ public class CoreLaserBlockEntity extends ElectricBlockEntity implements Hatched
     }
 
     private void findHatches() {
-        this.terminals = 0;
+        this.energyHatches = 0;
         ServerLevel level = (ServerLevel) this.level;
         CoreLaserBlock.PATTERN.forEach(this.worldPosition, facing(), (pos, part) -> {
             if (!part.optional()) {
                 return;
             }
-            if (level.getBlockEntity(pos) instanceof BankTerminalBlockEntity terminal) {
+            if (level.getBlockEntity(pos) instanceof EnergyHatchBlockEntity terminal) {
                 terminal.connect(this);
-                this.terminals++;
+                this.energyHatches++;
             } else if (level.getBlockEntity(pos) instanceof HatchBlockEntity<?> hatch) {
                 hatch.claim(level, this.worldPosition);
             }
@@ -320,7 +320,7 @@ public class CoreLaserBlockEntity extends ElectricBlockEntity implements Hatched
         if (this.full) {
             return Component.translatable("message.rttc.kinetic.blocked");
         }
-        if (this.terminals == 0) {
+        if (this.energyHatches == 0) {
             return Component.translatable(key + "no_terminal");
         }
         if (!getBlockState().getValue(CoreLaserBlock.LIT)) {
@@ -341,22 +341,22 @@ public class CoreLaserBlockEntity extends ElectricBlockEntity implements Hatched
 
     @Nullable
     @Override
-    public EnergyStore terminalStore() {
+    public EnergyStore hatchStore() {
         return this.whole && !isRemoved() ? this.energy : null;
     }
 
     @Override
-    public ElectricPort.Role terminalRole() {
+    public ElectricPort.Role hatchRole() {
         return ElectricPort.Role.MACHINE;
     }
 
     @Override
-    public int terminals() {
-        return this.terminals;
+    public int energyHatches() {
+        return this.energyHatches;
     }
 
     @Override
-    public double mostThroughTerminals() {
+    public double mostThroughHatches() {
         return WATTS / 20.0;
     }
 

@@ -336,7 +336,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
         for (DeferredBlock<? extends Block> machine : List.of(ModBlocks.AIR_COMPRESSOR, ModBlocks.BATTERY_BANK)) {
             horizontalBlock(machine.get(), electricMachine(machine.getId().getPath(), machine.getId().getPath() + "_front"));
         }
-        simpleBlock(ModBlocks.BANK_TERMINAL.get());
         simpleBlock(ModBlocks.TITANIUM_SHELL.get());
         ModBlocks.PARQUET.forEach(this::parquet);
         furniture();

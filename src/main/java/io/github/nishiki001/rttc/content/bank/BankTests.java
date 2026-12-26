@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.bank;
 
+import io.github.nishiki001.rttc.electric.EnergyHatchBlockEntity;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.field.ProjectorBlockEntity;
 import io.github.nishiki001.rttc.content.storm.LightningTowerBlockEntity;
@@ -30,8 +31,8 @@ public final class BankTests {
     /** The small one, with a terminal at each side of the controller. */
     private static BatteryBankBlockEntity bank(GameTestHelper h) {
         BatteryBankBlock.SIZES.getFirst().forEach(AT, Direction.NORTH, (pos, part) -> h.setBlock(pos, part.block().get()));
-        h.setBlock(LEFT, ModBlocks.BANK_TERMINAL.get());
-        h.setBlock(RIGHT, ModBlocks.BANK_TERMINAL.get());
+        h.setBlock(LEFT, ModBlocks.ENERGY_HATCH.get());
+        h.setBlock(RIGHT, ModBlocks.ENERGY_HATCH.get());
         h.setBlock(AT, ModBlocks.BATTERY_BANK.get());
         BatteryBankBlockEntity bank = h.getBlockEntity(AT);
         bank.look();
@@ -85,18 +86,18 @@ public final class BankTests {
         return ElectricNetworks.at(h.getLevel(), h.absolutePos(cable)).cooling();
     }
 
-    /** Two terminals on the same cables sell nothing twice, and ordinary cables get no more than they can take. */
+    /** Two energyHatches on the same cables sell nothing twice, and ordinary cables get no more than they can take. */
     @GameTest(template = "empty", timeoutTicks = 100)
     public static void terminalsShareTheBank(GameTestHelper h) {
         BatteryBankBlockEntity bank = bank(h);
-        h.<BankTerminalBlockEntity>getBlockEntity(LEFT).setVoltage(Voltage.HIGH);
-        h.<BankTerminalBlockEntity>getBlockEntity(RIGHT).setVoltage(Voltage.HIGH);
+        h.<EnergyHatchBlockEntity>getBlockEntity(LEFT).setVoltage(Voltage.HIGH);
+        h.<EnergyHatchBlockEntity>getBlockEntity(RIGHT).setVoltage(Voltage.HIGH);
         BlockPos user = AT.north().above();
         h.setBlock(user, ModBlocks.PROJECTOR.get());
         cable(h, ModBlocks.INSULATED_COPPER_CABLE.get(), LEFT.north(), AT.north(), RIGHT.north());
         cable(h, ModBlocks.INSULATED_COPPER_CABLE.get(), LEFT.north(), AT.north());
         ProjectorBlockEntity projector = h.getBlockEntity(user);
-        BankTerminalBlockEntity terminal = h.getBlockEntity(LEFT);
+        EnergyHatchBlockEntity terminal = h.getBlockEntity(LEFT);
         bank.energy.set(1000);
         h.assertTrue(terminal.port().available() == 500, "half of it each");
         h.runAfterDelay(40, () -> {
@@ -104,7 +105,7 @@ public final class BankTests {
             double got = projector.energy.energy();
             h.assertTrue(got > 900 && got <= 1000 && bank.energy.energy() < 50, "should get what there was, and got " + got);
             bank.energy.set(10 * MJ);
-            h.assertTrue(terminal.port().available() == BankTerminalBlockEntity.WATTS / 20.0, "with a limit");
+            h.assertTrue(terminal.port().available() == EnergyHatchBlockEntity.WATTS / 20.0, "with a limit");
             h.succeed();
         });
     }
@@ -113,7 +114,7 @@ public final class BankTests {
     @GameTest(template = "empty")
     public static void bankAddsUpItsCells(GameTestHelper h) {
         BatteryBankBlockEntity bank = bank(h);
-        BankTerminalBlockEntity terminal = h.getBlockEntity(LEFT);
+        EnergyHatchBlockEntity terminal = h.getBlockEntity(LEFT);
         h.assertTrue(bank.energy.capacity() == 18 * MJ, "18 cells, " + bank.energy.capacity());
         bank.energy.set(18 * MJ);
         BlockPos cell = AT.above();

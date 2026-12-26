@@ -23,7 +23,7 @@ public class MatterFabricatorBlock extends TerminalMachineBlock {
             .layer("MGGGM", "G...G", "G...G", "G...G", "MGGGM")
             .layer("MMMMM", "MRRRM", "MRNRM", "MRRRM", "MMMMM")
             .controller('C').clear('.').block('M', ModBlocks.MACHINE_CASING).block('R', ModBlocks.REACTOR_CASING).block('N', ModBlocks.WINDING).wall('G', () -> Blocks.GLASS, List.of(ModBlocks.REINFORCED_GLASS))
-            .wall('W', ModBlocks.MACHINE_CASING, List.of(ModBlocks.BANK_TERMINAL, ModBlocks.ITEM_HATCH))
+            .wall('W', ModBlocks.MACHINE_CASING, List.of(ModBlocks.ENERGY_HATCH, ModBlocks.ITEM_HATCH))
             .build();
 
     public MatterFabricatorBlock(Properties properties) {

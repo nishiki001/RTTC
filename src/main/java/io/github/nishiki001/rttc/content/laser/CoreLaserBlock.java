@@ -34,7 +34,7 @@ public class CoreLaserBlock extends FacingElectricBlock implements MultiblockCon
             .layer("     ", " TTT ", " TNT ", " TTT ", "     ")
             .layer("     ", "     ", "  N  ", "     ", "     ")
             .controller('C').block('S', ModBlocks.STEEL_BEAM).block('L', ModBlocks.LASER_LENS).block('T', ModBlocks.TITANIUM_SHELL).block('N', ModBlocks.FUSION_COIL)
-            .wall('W', ModBlocks.MACHINE_CASING, List.of(ModBlocks.BANK_TERMINAL, ModBlocks.ITEM_HATCH))
+            .wall('W', ModBlocks.MACHINE_CASING, List.of(ModBlocks.ENERGY_HATCH, ModBlocks.ITEM_HATCH))
             .build();
 
     public CoreLaserBlock(Properties properties) {

@@ -35,26 +35,26 @@ It always boils 100 mB of oil a second, however tall it is. What has no level of
 
 It is 3 blocks wide and deep. You need the **Distillation Tower block** ([recipes](Recipes.md#oil)) and:
 
-| Levels | Machine Casing | Fluid Hatch | [Hardened Glass](Factory.md#hardened-glass) | [Steel Beam](Factory.md#steel-beam) |
-|---|---|---|---|---|
-| 1 | 14 | 3 | 4 | 5 |
-| 2 | 22 | 4 | 8 | 9 |
-| 3 | 30 | 5 | 12 | 13 |
-| 4 | 38 | 6 | 16 | 17 |
+| Levels | Machine Casing | Fluid Hatch | Energy Hatch | [Hardened Glass](Factory.md#hardened-glass) | [Steel Beam](Factory.md#steel-beam) |
+|---|---|---|---|---|---|
+| 1 | 13 | 3 | 1 | 4 | 5 |
+| 2 | 21 | 4 | 1 | 8 | 9 |
+| 3 | 29 | 5 | 1 | 12 | 13 |
+| 4 | 37 | 6 | 1 | 16 | 17 |
 
-`M` is Machine Casing, `H` a Fluid Hatch, `G` Hardened Glass, `B` a Steel Beam, `D` the Distillation Tower block, `.` stays empty. From above:
+`M` is Machine Casing, `H` a Fluid Hatch, `E` an [Energy Hatch](Electricity.md#energy-hatch), `G` Hardened Glass, `B` a Steel Beam, `D` the Distillation Tower block, `.` stays empty. From above:
 
 | Bottom | Each level, first layer | Each level, second layer | Very top |
 |---|---|---|---|
 | `M H M` | `B G B` | `M H M` | `. . .` |
-| `H M M` | `G . G` | `M M M` | `. B .` |
+| `H M E` | `G . G` | `M M M` | `. B .` |
 | `M D M` | `B G B` | `M M M` | `. . .` |
 
 To add a level later, take the beam off the top and go on building there.
 
 - **Oil** goes into the hatch at the back of the bottom layer.
 - **Steam** goes into a hatch at a side of the bottom layer, left or right. One small [boiler](Steam.md#boiler) with a [fluid pipe](Pipes.md#fluid-pipes) on top makes enough for the tallest tower.
-- The power, with **100 V**, goes to the Distillation Tower block.
+- The power goes into the Energy Hatch, which can take the place of any outer Machine Casing.
 - **Each product** comes out of the hatch of its own level, into the pipes or tanks there. Tar is the lowest one. A hatch can be **on any side**: put it in the place of any outer Machine Casing of that layer, also more than one. A bucket works too, but not for the gas.
 - Through the glass you see how much of each there is, up to 8 buckets.
 - **Tar that has no room is burnt off** at the top, so you can ignore it. When anything else is full, the tower **stops**, because a well doesn't last forever. With the button on its screen you can have it **burn off** whatever has no room instead. Then it goes on as long as it has room for one of its products.
@@ -63,16 +63,16 @@ To add a level later, take the beam off the top and go on building there.
 
 ![Refinery](images/structures/refinery.png)
 
-Turns **kerosene into rocket fuel**, a bucket into a bucket, 50 mB a second. **[Ethanol](Biofuel.md#fermenter)** does as well, two buckets for one, so that a field can bring you to the Moon. A [rocket to the Moon](Moon.md) takes 16 buckets, or 32 for [the large one](Moon.md#the-large-rocket). You need **12 Machine Casings, 8 Hardened Glass, 3 Fluid Hatches and 1 Refinery block** ([recipes](Recipes.md#oil)).
-`M` is Machine Casing, `G` Hardened Glass, `H` a Fluid Hatch, `R` the Refinery block, in the middle of the front. From above:
+Turns **kerosene into rocket fuel**, a bucket into a bucket, 50 mB a second. **[Ethanol](Biofuel.md#fermenter)** does as well, two buckets for one, so that a field can bring you to the Moon. A [rocket to the Moon](Moon.md) takes 16 buckets, or 32 for [the large one](Moon.md#the-large-rocket). You need **12 Machine Casings, 8 Hardened Glass, 2 Fluid Hatches, 1 [Energy Hatch](Electricity.md#energy-hatch) and 1 Refinery block** ([recipes](Recipes.md#oil)).
+`M` is Machine Casing, `G` Hardened Glass, `H` a Fluid Hatch, `E` the Energy Hatch, `R` the Refinery block, in the middle of the front. From above:
 
 | Bottom | 2nd and 3rd layer | Top |
 |---|---|---|
-| `M H M` | `G M G` | `M M M` |
+| `M E M` | `G M G` | `M M M` |
 | `H R H` | `G M G` | `M M M` |
 
-- **Kerosene or ethanol** goes in at the sides, either at either, and **rocket fuel** comes out at the back.
-- It needs **4 kW with 100 V**. The cable goes to the Refinery block.
+- **Kerosene or ethanol** goes in at the left when you look at its front, and **rocket fuel** comes out at the right.
+- It needs **4 kW**, at the Energy Hatch in its back.
 - With the **button on its screen** it makes [biodiesel](Biofuel.md#biodiesel) out of plant oil and a little ethanol instead. That empties the tanks of whatever the other fuel needed.
 
 ## Diesel Engine

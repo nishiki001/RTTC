@@ -24,13 +24,13 @@ public final class ImplosionCompressorTests {
 
     private static ImplosionCompressorBlockEntity build(GameTestHelper h) {
         ElectricTests.build(h, AT, ModBlocks.IMPLOSION_COMPRESSOR.get());
-        h.setBlock(TERMINAL, ModBlocks.BANK_TERMINAL.get());
+        h.setBlock(TERMINAL, ModBlocks.ENERGY_HATCH.get());
         h.setBlock(HATCH, ModBlocks.ITEM_HATCH.get());
         return h.getBlockEntity(AT);
     }
 
     private static void power(ImplosionCompressorBlockEntity compressor) {
-        if (compressor.terminalStore() != null) {
+        if (compressor.hatchStore() != null) {
             compressor.energy.add(Math.min(compressor.energy.wanted(), ImplosionCompressorBlockEntity.WATTS / 20.0));
         }
     }
@@ -68,7 +68,7 @@ public final class ImplosionCompressorTests {
         }).thenExecuteAfter(2, () -> {
             h.assertTrue(compressor.energy.wanted() == 0, "no room");
             compressor.items.setStackInSlot(2, ItemStack.EMPTY);
-        }).thenWaitUntil(() -> h.assertTrue(compressor.terminalStore() != null && compressor.energy.wanted() > 0, "wants power now"))
+        }).thenWaitUntil(() -> h.assertTrue(compressor.hatchStore() != null && compressor.energy.wanted() > 0, "wants power now"))
                 .thenExecute(() -> compressor.energy.add(200)).thenExecuteAfter(3, () -> {
                     h.assertTrue(compressor.progress(0) > 0, "has begun");
                     compressor.items.setStackInSlot(0, ModItems.QUARTZ_POWDER.toStack(3));
@@ -81,8 +81,8 @@ public final class ImplosionCompressorTests {
         ImplosionCompressorBlockEntity compressor = build(h);
         compressor.items.setStackInSlot(0, ModItems.MOON_CRYSTAL_POWDER.toStack(4));
         compressor.items.setStackInSlot(1, new ItemStack(ModBlocks.INDUSTRIAL_TNT));
-        h.startSequence().thenWaitUntil(() -> h.assertTrue(compressor.terminalStore() != null, "stands")).thenExecute(() -> power(compressor)).thenExecuteAfter(3, () -> h.setBlock(AT.above(), Blocks.AIR))
-                .thenWaitUntil(() -> h.assertTrue(compressor.terminalStore() == null, "a window is missing")).thenExecuteFor(120, () -> {
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(compressor.hatchStore() != null, "stands")).thenExecute(() -> power(compressor)).thenExecuteAfter(3, () -> h.setBlock(AT.above(), Blocks.AIR))
+                .thenWaitUntil(() -> h.assertTrue(compressor.hatchStore() == null, "a window is missing")).thenExecuteFor(120, () -> {
                     power(compressor);
                     h.assertTrue(compressor.items.getStackInSlot(1).getCount() == 1 && compressor.items.getStackInSlot(2).isEmpty(), "must not go off");
                 }).thenSucceed();

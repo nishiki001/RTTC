@@ -1,7 +1,7 @@
 package io.github.nishiki001.rttc.content.elevator;
 
-import io.github.nishiki001.rttc.content.bank.BankTerminalBlockEntity;
-import io.github.nishiki001.rttc.content.bank.TerminalOwner;
+import io.github.nishiki001.rttc.electric.EnergyHatchBlockEntity;
+import io.github.nishiki001.rttc.electric.EnergyHatchOwner;
 import io.github.nishiki001.rttc.content.moon.Moon;
 import io.github.nishiki001.rttc.content.teleport.Linkable;
 import io.github.nishiki001.rttc.electric.ElectricBlock;
@@ -44,7 +44,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 import net.neoforged.neoforge.items.wrapper.RangedWrapper;
 
 /** Looks around once a second. What it sends and what it has got wait in slots of its own, and what is on the way in a {@link SkyLanes.Lane}. */
-public abstract class SkyStationBlockEntity extends BlockEntity implements Panelled, HatchedMultiblock, TerminalOwner, ElectricBlock.Ticking, Described, Linkable {
+public abstract class SkyStationBlockEntity extends BlockEntity implements Panelled, HatchedMultiblock, EnergyHatchOwner, ElectricBlock.Ticking, Described, Linkable {
     /** Stacks that go at once, each way. */
     public static final int LOAD = 9;
     protected static final int SECOND = 20;
@@ -63,7 +63,7 @@ public abstract class SkyStationBlockEntity extends BlockEntity implements Panel
     final RangedWrapper sending = new RangedWrapper(this.items, 0, LOAD), received = new RangedWrapper(this.items, LOAD, 2 * LOAD);
     private final IItemHandler inlet = new OneWay(this.sending, true), outlet = new OneWay(this.received, false);
     final EnergyStore energy;
-    private int terminals;
+    private int energyHatches;
     private final MultiblockWatch watch;
     protected boolean whole, sky;
     private int boarding;
@@ -73,32 +73,26 @@ public abstract class SkyStationBlockEntity extends BlockEntity implements Panel
     protected SkyStationBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, EnergyStore energy) {
         super(type, pos, state);
         this.energy = energy;
-        this.watch = new MultiblockWatch(block().multiblock(), this::findTerminals);
+        this.watch = new MultiblockWatch(block().multiblock(), this::findEnergyHatches);
     }
 
     private SkyStationBlock block() {
         return (SkyStationBlock) getBlockState().getBlock();
     }
 
-    private void findTerminals() {
-        this.terminals = 0;
-        block().multiblock().forEach(this.worldPosition, getBlockState().getValue(SkyStationBlock.FACING), (pos, part) -> {
-            if (part.optional() && this.level.getBlockEntity(pos) instanceof BankTerminalBlockEntity terminal) {
-                terminal.connect(this);
-                this.terminals++;
-            }
-        });
+    private void findEnergyHatches() {
+        this.energyHatches = EnergyHatchBlockEntity.connectAll(this.level, block().multiblock(), this.worldPosition, getBlockState().getValue(SkyStationBlock.FACING), this);
     }
 
     @Nullable
     @Override
-    public EnergyStore terminalStore() {
+    public EnergyStore hatchStore() {
         return this.whole && !isRemoved() ? this.energy : null;
     }
 
     @Override
-    public int terminals() {
-        return this.terminals;
+    public int energyHatches() {
+        return this.energyHatches;
     }
 
     /** Once a second while it is whole and sees the sky. Returns whether the tunnel is open. */

@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.moon;
 
+import io.github.nishiki001.rttc.electric.EnergyHatchBlockEntity;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.electric.ElectricTests;
 import io.github.nishiki001.rttc.content.fluid.TankAccess;
@@ -58,7 +59,7 @@ public final class MixingTankTests {
         MixingTankBlockEntity tank = build(h);
         BlockPos rightHatch = AT.south().east(), itemHatch = AT.south().above(3), out = rightHatch.east();
         h.setBlock(out, ModBlocks.TANKS.get(TankMaterial.COPPER).get());
-        h.assertTrue(h.getLevel().getCapability(ElectricPort.CAPABILITY, h.absolutePos(AT), Direction.WEST) == tank.port, "cables connect to the controller");
+        h.assertTrue(h.getLevel().getCapability(ElectricPort.CAPABILITY, h.absolutePos(AT), Direction.WEST) == null, "cables don't connect to the controller");
         h.assertTrue(fluids(h, rightHatch).fill(new FluidStack(Fluids.WATER, 500), IFluidHandler.FluidAction.EXECUTE) == 500, "water goes in");
         h.assertTrue(items(h, itemHatch).insertItem(0, new ItemStack(ModItems.MOON_DUST.get(), 2), false).isEmpty(), "dust goes in");
         tank.energy.set(2 * MixingTankBlockEntity.WATTS); // enough for exactly 2 seconds
@@ -74,6 +75,7 @@ public final class MixingTankTests {
             h.assertTrue(tank.input.stack().getCount() == 1, "one Moon Dust used so far, left " + tank.input.stack().getCount());
             h.assertTrue(made.is(ModFluids.LUNAR_SOLUTION.source) && made.getAmount() == 200 && tank.product.isEmpty(), "200 mB pushed out, got " + made);
             h.assertFalse(h.getBlockState(AT).getValue(MixingTankBlock.LIT), "stops without power");
+            h.assertTrue(h.<EnergyHatchBlockEntity>getBlockEntity(AT.south(2)).port().store() == tank.energy, "and waits for it at the hatch");
             powered[0] = true;
         });
         h.runAfterDelay(150, () -> {

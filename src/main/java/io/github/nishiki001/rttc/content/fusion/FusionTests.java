@@ -1,7 +1,7 @@
 package io.github.nishiki001.rttc.content.fusion;
 
 import io.github.nishiki001.rttc.RTTC;
-import io.github.nishiki001.rttc.content.bank.BankTerminalBlockEntity;
+import io.github.nishiki001.rttc.electric.EnergyHatchBlockEntity;
 import io.github.nishiki001.rttc.content.bank.BankTests;
 import io.github.nishiki001.rttc.content.electric.ElectricTests;
 import io.github.nishiki001.rttc.content.electric.ElectrolyzerBlockEntity;
@@ -59,7 +59,7 @@ public final class FusionTests {
     private static FusionReactorBlockEntity build(GameTestHelper h) {
         load(h, true);
         ElectricTests.build(h, AT, ModBlocks.FUSION_REACTOR.get());
-        h.setBlock(TERMINAL, ModBlocks.BANK_TERMINAL.get());
+        h.setBlock(TERMINAL, ModBlocks.ENERGY_HATCH.get());
         h.setBlock(HATCH, ModBlocks.FLUID_HATCH.get());
         h.setBlock(FAR, ModBlocks.FLUID_HATCH.get());
         h.setBlock(ITEMS, ModBlocks.ITEM_HATCH.get());
@@ -74,7 +74,7 @@ public final class FusionTests {
         return reactor;
     }
 
-    private static BankTerminalBlockEntity terminal(GameTestHelper h) {
+    private static EnergyHatchBlockEntity terminal(GameTestHelper h) {
         return h.getBlockEntity(TERMINAL);
     }
 
@@ -101,7 +101,7 @@ public final class FusionTests {
             double made = reactor.energy.energy();
             h.assertTrue(made >= 70 * 200_000 && made <= FusionReactorBlockEntity.CAPACITY, "should make 200 kJ a tick, has " + made);
             h.assertTrue(terminal(h).superPort().role() == ElectricPort.Role.SOURCE && terminal(h).superPort().available() == 300_000, "gives 6 MW at most, not " + terminal(h).superPort().available());
-            h.assertTrue(terminal(h).port().available() == BankTerminalBlockEntity.WATTS / 20.0 && terminal(h).port().wanted() == 0, "and 200 kW into ordinary cables");
+            h.assertTrue(terminal(h).port().available() == EnergyHatchBlockEntity.WATTS / 20.0 && terminal(h).port().wanted() == 0, "and 200 kW into ordinary cables");
             h.assertTrue(reactor.deuterium.getFluidAmount() < 2000 && reactor.helium.getFluidAmount() > 0 && reactor.lithium.stack().getCount() == 1, "should use fuel and leave helium");
             remove(h);
             h.succeed();
@@ -132,15 +132,15 @@ public final class FusionTests {
         FusionReactorBlockEntity reactor = ready(h);
         BlockPos[] places = {TERMINAL, AT.south(19).west(), AT.south(9).west(9)};
         for (BlockPos pos : places) {
-            h.setBlock(pos, ModBlocks.BANK_TERMINAL.get());
+            h.setBlock(pos, ModBlocks.ENERGY_HATCH.get());
         }
-        h.setBlock(AT.south(11).west(9), ModBlocks.BANK_TERMINAL.get());
+        h.setBlock(AT.south(11).west(9), ModBlocks.ENERGY_HATCH.get());
         reactor.startOrStop();
-        h.assertTrue(reactor.terminals() == 4, "should find all four, not " + reactor.terminals());
+        h.assertTrue(reactor.energyHatches() == 4, "should find all four, not " + reactor.energyHatches());
         h.onEachTick(() -> {
             if (reactor.phase() == FusionReactorBlockEntity.Phase.HEATING) {
                 for (BlockPos pos : places) {
-                    BankTerminalBlockEntity terminal = h.getBlockEntity(pos);
+                    EnergyHatchBlockEntity terminal = h.getBlockEntity(pos);
                     terminal.port().give(terminal.port().wanted(), 0);
                 }
             }
@@ -232,13 +232,13 @@ public final class FusionTests {
         FusionReactorBlockEntity reactor = ready(h);
         BlockPos copierAt = new BlockPos(-3, 40, -7);
         south(h, copierAt, ModBlocks.MATTER_FABRICATOR.get());
-        h.setBlock(copierAt.east(), ModBlocks.BANK_TERMINAL.get());
+        h.setBlock(copierAt.east(), ModBlocks.ENERGY_HATCH.get());
         List<BlockPos> cable = new ArrayList<>(), pipe = new ArrayList<>();
         BlockPos.betweenClosed(copierAt.offset(1, 0, 1), new BlockPos(7, 40, -6)).forEach(pos -> cable.add(pos.immutable()));
         BlockPos.betweenClosed(TERMINAL.north(), TERMINAL.north(4)).forEach(pos -> cable.add(pos.immutable()));
         BlockPos laserAt = new BlockPos(2, 33, -8), rock = laserAt.offset(0, -2, -CoreLaserBlock.TO_BEAM), chest = laserAt.west().south();
         south(h, laserAt, ModBlocks.CORE_LASER.get());
-        h.setBlock(laserAt.east(), ModBlocks.BANK_TERMINAL.get());
+        h.setBlock(laserAt.east(), ModBlocks.ENERGY_HATCH.get());
         h.setBlock(laserAt.west(), ModBlocks.ITEM_HATCH.get());
         h.setBlock(chest, Blocks.BARREL);
         h.setBlock(rock, Blocks.BEDROCK);

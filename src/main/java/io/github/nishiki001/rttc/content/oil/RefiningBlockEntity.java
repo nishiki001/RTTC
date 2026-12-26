@@ -1,5 +1,9 @@
 package io.github.nishiki001.rttc.content.oil;
 
+import io.github.nishiki001.rttc.electric.EnergyHatchBlockEntity;
+import io.github.nishiki001.rttc.electric.EnergyHatchOwner;
+import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
+import net.minecraft.core.Direction;
 import io.github.nishiki001.rttc.electric.ElectricBlockEntity;
 import io.github.nishiki001.rttc.electric.ElectricPort;
 import io.github.nishiki001.rttc.electric.EnergyStore;
@@ -24,7 +28,8 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import org.jetbrains.annotations.Nullable;
 
 /** A multiblock that turns liquids into others once a second, shows them in its windows and gives them to the pipes at its hatches. */
-public abstract class RefiningBlockEntity extends ElectricBlockEntity implements HatchedMultiblock, Described {
+public abstract class RefiningBlockEntity extends ElectricBlockEntity implements HatchedMultiblock, EnergyHatchOwner, Described {
+    private int energyHatches;
     private static final int INTERVAL = 20;
     /** How long it waits when there is nothing to do and nobody has taken what is in it. */
     private static final int REST = 200;
@@ -32,7 +37,7 @@ public abstract class RefiningBlockEntity extends ElectricBlockEntity implements
     /** As many different heights can be seen in the windows. */
     protected static final int STEPS = 32;
 
-    public final StorePort port = new StorePort(this, ElectricPort.Role.MACHINE, Voltage.LOW, this.energy, true);
+    private boolean whole;
     private long nextPush;
     private int shown; // what the clients know, as one number
 
@@ -74,7 +79,11 @@ public abstract class RefiningBlockEntity extends ElectricBlockEntity implements
             return;
         }
         prepare();
-        boolean ready = problem() == null, pushes = hasProducts() && (ready || level.getGameTime() >= this.nextPush), whole = (ready || pushes) && isWhole(level);
+        boolean ready = problem() == null, pushes = hasProducts() && (ready || level.getGameTime() >= this.nextPush), starved = this.energy.energy() < watts();
+        boolean looks = ready || pushes || starved, whole = looks && isWhole(level); // starved: maybe there is an energy hatch now
+        if (looks) {
+            this.whole = whole;
+        }
         boolean works = whole && problem() == null; // asked again: now it knows its size
         if (works) {
             this.energy.use(watts());
@@ -92,6 +101,26 @@ public abstract class RefiningBlockEntity extends ElectricBlockEntity implements
             this.shown = look;
             level.sendBlockUpdated(this.worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
         }
+    }
+
+    @Nullable
+    @Override
+    public EnergyStore hatchStore() {
+        return this.whole && !isRemoved() ? this.energy : null;
+    }
+
+    @Override
+    public ElectricPort.Role hatchRole() {
+        return ElectricPort.Role.MACHINE;
+    }
+
+    @Override
+    public int energyHatches() {
+        return this.energyHatches;
+    }
+
+    protected final void findEnergyHatches(MultiblockPattern pattern, Direction facing) {
+        this.energyHatches = EnergyHatchBlockEntity.connectAll(this.level, pattern, this.worldPosition, facing, this);
     }
 
     protected static int step(FluidTank tank) {

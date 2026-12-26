@@ -31,7 +31,7 @@ public class ArcFurnaceBlock extends TerminalMachineBlock {
             .layer("       ", "       ", "  N N  ", "       ", "   N   ", "       ", "       ")
             .controller('C').clear('.').block('M', ModBlocks.MACHINE_CASING).block('F', ModBlocks.FIRE_BRICKS).block('K', () -> Blocks.COAL_BLOCK).block('S', ModBlocks.STEEL_BLOCK)
             .block('N', ModBlocks.WINDING).wall('G', () -> Blocks.GLASS, List.of(ModBlocks.REINFORCED_GLASS))
-            .wall('W', ModBlocks.MACHINE_CASING, List.of(ModBlocks.BANK_TERMINAL, ModBlocks.ITEM_HATCH))
+            .wall('W', ModBlocks.MACHINE_CASING, List.of(ModBlocks.ENERGY_HATCH, ModBlocks.ITEM_HATCH))
             .build();
 
     public ArcFurnaceBlock(Properties properties) {

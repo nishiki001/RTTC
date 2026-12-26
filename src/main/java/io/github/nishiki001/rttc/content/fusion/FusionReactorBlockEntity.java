@@ -1,7 +1,7 @@
 package io.github.nishiki001.rttc.content.fusion;
 
-import io.github.nishiki001.rttc.content.bank.BankTerminalBlockEntity;
-import io.github.nishiki001.rttc.content.bank.TerminalOwner;
+import io.github.nishiki001.rttc.electric.EnergyHatchBlockEntity;
+import io.github.nishiki001.rttc.electric.EnergyHatchOwner;
 import io.github.nishiki001.rttc.content.fluid.SavedTank;
 import io.github.nishiki001.rttc.content.fluid.SeveralTanks;
 import io.github.nishiki001.rttc.content.fluid.TankAccess;
@@ -44,11 +44,11 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import net.neoforged.neoforge.items.IItemHandler;
 
 /**
- * Melts deuterium together with what it breeds out of lithium. First it needs a lot of power in a short time, through its terminals, because the plasma cools down
- * all the while. Once that is hot enough it burns by itself, and the same terminals give out what it makes. It can't explode: whatever is missing, the plasma
+ * Melts deuterium together with what it breeds out of lithium. First it needs a lot of power in a short time, through its energyHatches, because the plasma cools down
+ * all the while. Once that is hot enough it burns by itself, and the same energyHatches give out what it makes. It can't explode: whatever is missing, the plasma
  * just goes out.
  */
-public class FusionReactorBlockEntity extends ElectricBlockEntity implements HatchedMultiblock, TerminalOwner, Described, Reading.Source {
+public class FusionReactorBlockEntity extends ElectricBlockEntity implements HatchedMultiblock, EnergyHatchOwner, Described, Reading.Source {
     public enum Phase { OFF, HEATING, BURNING }
 
     public static final int WATTS = 4_000_000;
@@ -85,7 +85,7 @@ public class FusionReactorBlockEntity extends ElectricBlockEntity implements Hat
     /** Why it went out the last time, or empty. */
     private String wentOut = "";
     private boolean whole, wanted = true; // wanted: somebody takes the power
-    private int terminals, patience;
+    private int energyHatches, patience;
     /** What is left of the last lithium, from 0 to 1. */
     private double breeding;
     private double temperature;
@@ -110,15 +110,15 @@ public class FusionReactorBlockEntity extends ElectricBlockEntity implements Hat
     }
 
     private void findHatches() {
-        this.terminals = 0;
+        this.energyHatches = 0;
         ServerLevel level = (ServerLevel) this.level;
         FusionReactorBlock.PATTERN.forEach(this.worldPosition, facing(), (pos, part) -> {
             if (!part.optional()) {
                 return;
             }
-            if (level.getBlockEntity(pos) instanceof BankTerminalBlockEntity terminal) {
+            if (level.getBlockEntity(pos) instanceof EnergyHatchBlockEntity terminal) {
                 terminal.connect(this);
-                this.terminals++;
+                this.energyHatches++;
             } else if (level.getBlockEntity(pos) instanceof HatchBlockEntity<?> hatch) {
                 hatch.claim(level, this.worldPosition);
             }
@@ -219,7 +219,7 @@ public class FusionReactorBlockEntity extends ElectricBlockEntity implements Hat
         }
     }
 
-    /** The terminals have to know, because it now takes or gives. */
+    /** The energyHatches have to know, because it now takes or gives. */
     private void setPhase(Phase phase) {
         this.phase = phase;
         findHatches();
@@ -264,7 +264,7 @@ public class FusionReactorBlockEntity extends ElectricBlockEntity implements Hat
     /** What it lacks to start, or null. */
     @Nullable
     private String problem() {
-        return FusionReactorBlock.PATTERN.status(this.level, this.worldPosition, facing()) != MultiblockPattern.Status.FORMED ? "incomplete" : this.terminals == 0 ? "no_terminal"
+        return FusionReactorBlock.PATTERN.status(this.level, this.worldPosition, facing()) != MultiblockPattern.Status.FORMED ? "incomplete" : this.energyHatches == 0 ? "no_terminal"
                 : this.nitrogen.getFluidAmount() < NITROGEN * PATIENCE ? "needs_nitrogen" : this.deuterium.getFluidAmount() < FluidType.BUCKET_VOLUME ? "needs_deuterium"
                 : this.lithium.stack().isEmpty() && this.breeding <= 0 ? "needs_lithium" : null;
     }
@@ -288,22 +288,22 @@ public class FusionReactorBlockEntity extends ElectricBlockEntity implements Hat
 
     @Nullable
     @Override
-    public EnergyStore terminalStore() {
+    public EnergyStore hatchStore() {
         return !this.whole || isRemoved() ? null : this.phase == Phase.HEATING ? this.heat : this.energy;
     }
 
     @Override
-    public ElectricPort.Role terminalRole() {
+    public ElectricPort.Role hatchRole() {
         return this.phase == Phase.HEATING ? ElectricPort.Role.MACHINE : ElectricPort.Role.SOURCE;
     }
 
     @Override
-    public int terminals() {
-        return this.terminals;
+    public int energyHatches() {
+        return this.energyHatches;
     }
 
     @Override
-    public double mostThroughTerminals() {
+    public double mostThroughHatches() {
         return this.phase == Phase.HEATING ? MOST_IN : MOST_OUT;
     }
 

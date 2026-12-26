@@ -418,6 +418,14 @@ Makes 2. **A machine's six sides once more, up to 16 blocks away.** For when a m
 - With helium, the Wither **breaks no blocks** inside the field, neither when it appears nor with its skulls. The nether star is yours, and your base still stands.
 - Only the Ender Dragon goes where it likes.
 
+## Energy Hatch
+
+**Every large machine takes its power through an Energy Hatch in its wall**, never through its front: put one in the place of a casing or brick where its page says so. It is a Machine Casing and a Copper Cable. The Battery Bank and the Fusion Reactor also give power out through theirs.
+
+- **Ordinary cables**: up to 200 kW, as much as a [line transformer](#line-transformer) takes. A button on its screen chooses **100 V or 1000 V**, for each hatch on its own. Look at what is connected before you choose 1000 V: it destroys machines for 100 V.
+- **[Superconducting cable](Lightning.md#superconducting-cable)**: all that the cable carries.
+- There can be several in one machine.
+
 ## Water Turbine
 
 ![A dam with its wheel](images/dam.png)
@@ -464,7 +472,7 @@ It is 7 blocks wide, 7 deep and 7 high:
 
 - **Fire Bricks** for the bowl, with windows of **Glass** or Reinforced Glass, **Machine Casings** for the edges and the frame above it, and three electrodes of **Block of Coal**, each 2 blocks long. On top of each sit a **Block of Steel** and a **Winding**.
 - It smelts what an [Electric Furnace](#machines) smelts, **a whole stack at a time**, and each item takes the same 3 kJ. With **60 kW**, the most that it takes, a stack is done in **3.2 seconds**. With less power it only takes longer.
-- Power and items go into the edge of its floor: a [Bank Terminal](Lightning.md#bank-terminal) and as many **Item Hatches** as you like. A hatch takes things in and hands out what is done.
+- Power and items go into the edge of its floor: an [Energy Hatch](#energy-hatch) and as many **Item Hatches** as you like. A hatch takes things in and hands out what is done.
 - It has 4 slots for what goes in and works on one after the other. If there is no room for what one of them makes, it goes on with the next.
 - **Don't climb into it.** While it works it burns everybody who stands in the bowl.
 
@@ -479,7 +487,7 @@ It is 3 blocks wide, 3 deep and 3 high:
 ![Implosion Compressor](images/structures/implosion_compressor.png)
 
 - **Machine Casings**, a window of **Reinforced Glass** in the middle of each side, and a **Hazard Block** in the middle of the top. The chamber stays empty.
-- Power and items go into the edge of its floor: a [Bank Terminal](Lightning.md#bank-terminal) and as many **Item Hatches** as you like. A hatch takes powder and TNT in and hands out the gems.
+- Power and items go into the edge of its floor: an [Energy Hatch](#energy-hatch) and as many **Item Hatches** as you like. A hatch takes powder and TNT in and hands out the gems.
 - Each time takes 20 kJ: with **4 kW**, the most that it takes, that is **5 seconds**.
 - **If a part is missing, it doesn't start,** and the TNT stays where it is.
 
@@ -533,7 +541,7 @@ It is light, so it makes [power lines](#power-lines) that hang over **128 blocks
 - **The larger it is, the faster it gets larger.** Halfway it is worth a quarter. The button on its screen cuts it at any time and says what you get, but patience pays. A whole one is cut by itself.
 - With less than **50 kW** it only takes longer. When something runs out it waits, and nothing is lost.
 - It is 5 x 5 blocks and 6 high: a floor of Smooth Stone in an edge of **Machine Casings**, 4 layers of **Glass** or Reinforced Glass between posts of casings, and a rim of casings. It is open at the top.
-- In the lower edge: a [Bank Terminal](Lightning.md#bank-terminal) for power, a **Fluid Hatch** for the brine, and an **Item Hatch** for the seed and the Moon Rock, which also hands out the crystals.
+- In the lower edge: an [Energy Hatch](#energy-hatch) for power, a **Fluid Hatch** for the brine, and an **Item Hatch** for the seed and the Moon Rock, which also hands out the crystals.
 - Diamonds and emeralds don't grow in it.
 
 The controller:
@@ -555,7 +563,7 @@ It is a chamber of 5 x 5 x 5 blocks:
 ![Matter Fabricator](images/structures/matter_fabricator.png)
 
 - **Machine Casings** for the edges, **Glass** or Reinforced Glass for the walls, **Reactor Casings** in floor and roof with a **Copper Winding** in the middle of both.
-- Power comes in at a [Bank Terminal](Lightning.md#bank-terminal) in place of a casing in the edge of its floor. An **Item Hatch** there hands the copies to a pipe or chest.
+- Power comes in at an [Energy Hatch](#energy-hatch) in place of a casing in the edge of its floor. An **Item Hatch** there hands the copies to a pipe or chest.
 - **Every round costs 4 MJ**, and more power makes it faster: 50 seconds with the 80 kW of a [steam turbine](Nuclear.md#steam-turbine), 4 seconds with **1 MW**, the most that it takes. Ordinary cables carry up to 200 kW to each terminal, superconducting cable all of it.
 - One round gives:
 

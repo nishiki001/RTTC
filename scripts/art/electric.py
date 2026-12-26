@@ -1441,16 +1441,6 @@ def bank(x, y):
     return (20, 24, 26)
 
 
-def terminal(x, y):
-    """A copper bolt in a socket of porcelain."""
-    ring = max(abs(x - 7.5), abs(y - 7.5))
-    if ring > 5:
-        return None
-    if ring > 3:
-        return (236, 232, 220) if x + y < 15 else (176, 170, 156)
-    return shade(COPPER, 0.9 if x + y < 14 else 0.55) if ring < 2 else (30, 28, 30)
-
-
 def electrolyzer(lit):
     def pixel(x, y):
         if not (2 <= x <= 13 and 3 <= y <= 13):
@@ -1471,7 +1461,6 @@ front("air_compressor_front", compressor)
 front("cryostat", cryostat)
 front("cryostat_end", cryostat_end)
 front("battery_bank_front", bank)
-front("bank_terminal", terminal)
 front("electrolyzer_front", electrolyzer(False))
 front("electrolyzer_front_on", electrolyzer(True))
 

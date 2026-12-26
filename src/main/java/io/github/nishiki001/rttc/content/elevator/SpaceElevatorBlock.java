@@ -28,7 +28,7 @@ public class SpaceElevatorBlock extends SkyStationBlock {
             .layer(TIP).layer(TIP).layer(TIP)
             .layer(NONE, NONE, NONE, "   NNNNN   ", RING, RING, RING, "   NNNNN   ", NONE, NONE, NONE)
             .controller('C').block('M', ModBlocks.MACHINE_CASING).block('B', ModBlocks.STEEL_BEAM).block('T', ModBlocks.TITANIUM_SHELL).block('N', ModBlocks.FUSION_COIL)
-            .block('I', ModBlocks.ITEM_HATCH).block('O', ModBlocks.ITEM_HATCH).wall('W', ModBlocks.MACHINE_CASING, List.of(ModBlocks.BANK_TERMINAL)).build();
+            .block('I', ModBlocks.ITEM_HATCH).block('O', ModBlocks.ITEM_HATCH).wall('W', ModBlocks.MACHINE_CASING, List.of(ModBlocks.ENERGY_HATCH)).build();
 
     public SpaceElevatorBlock(Properties properties) {
         super(properties, 5);

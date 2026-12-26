@@ -1,5 +1,7 @@
 package io.github.nishiki001.rttc.content.geothermal;
 
+import io.github.nishiki001.rttc.electric.ElectricPort;
+import io.github.nishiki001.rttc.electric.EnergyHatchOwner;
 import io.github.nishiki001.rttc.content.nuclear.ReactorBlockEntity;
 import io.github.nishiki001.rttc.electric.ElectricBlockEntity;
 import io.github.nishiki001.rttc.electric.EnergyHatchBlockEntity;
@@ -39,7 +41,8 @@ import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 /** Lowers its pipes one by one until they meet a heat exchanger. Then it works once a second, and only as much as somebody takes. */
-public class GeothermalWellBlockEntity extends ElectricBlockEntity implements HatchedMultiblock, Described {
+public class GeothermalWellBlockEntity extends ElectricBlockEntity implements HatchedMultiblock, EnergyHatchOwner, Described {
+    private int energyHatches;
     /** In mB of steam a second, for each percent of heat: 1600 with lava on all sides, for one turbine. */
     public static final int STEAM = 8;
     /** Of its pump, in W, whatever it makes. */
@@ -51,7 +54,7 @@ public class GeothermalWellBlockEntity extends ElectricBlockEntity implements Ha
     final SavedTank water = new SavedTank(this, WATER_CAPACITY, f -> f.is(FluidTags.WATER));
     final SavedTank steam = new SavedTank(this, STEAM_CAPACITY, f -> f.is(ModFluids.STEAM));
     private final IFluidHandler inlet = TankAccess.fillOnly(this.water), outlet = TankAccess.drainOnly(this.steam);
-    private final MultiblockWatch watch = new MultiblockWatch(GeothermalWellBlock.PATTERN);
+    private final MultiblockWatch watch = new MultiblockWatch(GeothermalWellBlock.PATTERN, this::findEnergyHatches);
     /** How many pipes there are below the derrick. */
     private int depth;
     /** Whether they reach the exchanger. */
@@ -193,11 +196,12 @@ public class GeothermalWellBlockEntity extends ElectricBlockEntity implements Ha
         setChanged();
     }
 
+    private void findEnergyHatches() {
+        this.energyHatches = EnergyHatchBlockEntity.connectAll(this.level, GeothermalWellBlock.PATTERN, this.worldPosition, getBlockState().getValue(GeothermalWellBlock.FACING), this);
+    }
+
     /** A second of work. Returns whether it made something. */
     private boolean pump(ServerLevel level) {
-        if (level.getBlockEntity(GeothermalWellBlock.energyHatch(getBlockState(), this.worldPosition)) instanceof EnergyHatchBlockEntity hatch) {
-            hatch.empty(this.energy);
-        }
         int water = Math.min(this.water.getFluidAmount(), Math.min(this.steam.getSpace(), this.heat * STEAM) / ReactorBlockEntity.STEAM);
         if (water <= 0 || this.energy.energy() < WATTS) {
             return false;
@@ -206,6 +210,22 @@ public class GeothermalWellBlockEntity extends ElectricBlockEntity implements Ha
         this.water.drain(water, IFluidHandler.FluidAction.EXECUTE);
         this.steam.fill(new FluidStack(ModFluids.STEAM, water * ReactorBlockEntity.STEAM), IFluidHandler.FluidAction.EXECUTE);
         return true;
+    }
+
+    @Nullable
+    @Override
+    public EnergyStore hatchStore() {
+        return !isRemoved() ? this.energy : null;
+    }
+
+    @Override
+    public ElectricPort.Role hatchRole() {
+        return ElectricPort.Role.MACHINE;
+    }
+
+    @Override
+    public int energyHatches() {
+        return this.energyHatches;
     }
 
     /** The button. */

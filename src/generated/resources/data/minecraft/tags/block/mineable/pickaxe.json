@@ -193,7 +193,6 @@
     "rttc:air_compressor",
     "rttc:cryostat",
     "rttc:battery_bank",
-    "rttc:bank_terminal",
     "rttc:sodium_cell",
     "rttc:lithium_cell",
     "rttc:niobium_cell",

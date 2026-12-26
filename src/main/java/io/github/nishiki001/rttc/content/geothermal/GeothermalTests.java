@@ -10,7 +10,6 @@ import io.github.nishiki001.rttc.content.nuclear.TurbineRotor;
 import io.github.nishiki001.rttc.content.steam.BoilerBlockEntity;
 import io.github.nishiki001.rttc.content.steam.SteamEngineBlockEntity;
 import io.github.nishiki001.rttc.content.steam.SteamSource;
-import io.github.nishiki001.rttc.electric.EnergyHatchBlockEntity;
 import io.github.nishiki001.rttc.kinetic.FacingMachineBlock;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModFluids;
@@ -65,7 +64,6 @@ public final class GeothermalTests {
         GeothermalWellBlockEntity well = build(h);
         h.setBlock(PIPE.below(2), Blocks.STONE);
         well.pipes.setStackInSlot(0, new ItemStack(ModItems.WELL_PIPE.get(), 2));
-        EnergyHatchBlockEntity hatch = h.getBlockEntity(WELL.south(2 * GeothermalWellBlock.RADIUS));
         h.startSequence().thenIdle(50).thenExecute(() -> {
             h.assertTrue(well.depth() == 1 && !well.isConnected(), "should stop at a stone, is at " + well.depth());
             h.setBlock(PIPE.below(2), Blocks.WATER);
@@ -78,7 +76,7 @@ public final class GeothermalTests {
             well.water.fill(new FluidStack(Fluids.WATER, 1000), DO);
         }).thenIdle(25).thenExecute(() -> {
             h.assertTrue(well.steam.isEmpty(), "the pump needs power");
-            hatch.energy.set(hatch.energy.capacity());
+            well.energy.set(well.energy.capacity());
         }).thenWaitUntil(() -> h.assertTrue(!well.steam.isEmpty(), "should make steam")).thenExecute(() -> {
             int made = well.steam.getFluidAmount();
             h.assertTrue(made == 100 * GeothermalWellBlockEntity.STEAM / 30 * 30 && well.water.getFluidAmount() == 1000 - made / 30, "a second's worth out of water, made " + made);
@@ -122,7 +120,6 @@ public final class GeothermalTests {
         GeothermalWellBlockEntity well = build(h);
         well.pipes.setStackInSlot(0, new ItemStack(ModItems.WELL_PIPE.get(), 5));
         well.water.fill(new FluidStack(Fluids.WATER, 4000), DO);
-        EnergyHatchBlockEntity hatch = h.getBlockEntity(WELL.south(2 * GeothermalWellBlock.RADIUS));
         BlockPos turbine = new BlockPos(-2, PIPE.getY() - 2, 3);
         ElectricTests.build(h, turbine, ModBlocks.STEAM_TURBINE.get());
         h.setBlock(turbine, h.getBlockState(turbine).setValue(SteamTurbineBlock.ROTOR, TurbineRotor.BRONZE));
@@ -135,7 +132,7 @@ public final class GeothermalTests {
         h.getLevel().setChunkForced(chunk.x, chunk.z, true);
         double[] made = {0};
         h.onEachTick(() -> {
-            hatch.energy.set(hatch.energy.capacity());
+            well.energy.set(well.energy.capacity());
             made[0] += terminal.energy.energy();
             terminal.energy.set(0);
         });

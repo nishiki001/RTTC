@@ -421,7 +421,7 @@ public final class NuclearTests {
         chunks.forEach(chunk -> level.setChunkForced(chunk.x, chunk.z, true));
         BlockPos.betweenClosed(start, end.offset(1, 1, 1)).forEach(pos -> h.setBlock(pos, Blocks.AIR)); // it reaches into the places of other tests
         ReactorBlockEntity reactor = reactor(h, LARGE);
-        List<PowerTerminalBlockEntity> terminals = new ArrayList<>();
+        List<PowerTerminalBlockEntity> energyHatches = new ArrayList<>();
         for (int i = 0; i < count; i++) {
             BlockPos at = first.east(3 * i);
             ElectricTests.build(h, at, ModBlocks.STEAM_TURBINE.get());
@@ -429,7 +429,7 @@ public final class NuclearTests {
             if (i < cooled) {
                 h.setBlock(at.west(), ModBlocks.FLUID_HATCH.get());
             }
-            terminals.add(h.getBlockEntity(at.south(SteamTurbineBlock.TERMINAL)));
+            energyHatches.add(h.getBlockEntity(at.south(SteamTurbineBlock.TERMINAL)));
         }
         ElectricTests.build(h, tower, ModBlocks.COOLING_TOWER.get());
         pipes(h, new BlockPos(3, 6, 3), new BlockPos(first.getX() + 3 * (count - 1), 6, 3));
@@ -441,8 +441,8 @@ public final class NuclearTests {
             water[0] += reactor.water.fill(new FluidStack(Fluids.WATER, 8000), IFluidHandler.FluidAction.EXECUTE);
             tank(h, inlet).fill(new FluidStack(Fluids.WATER, 8000), IFluidHandler.FluidAction.EXECUTE);
             for (int i = 0; i < count; i++) {
-                made[i] += terminals.get(i).energy.energy();
-                terminals.get(i).energy.set(0);
+                made[i] += energyHatches.get(i).energy.energy();
+                energyHatches.get(i).energy.set(0);
             }
         });
         h.startSequence().thenWaitUntil(() -> // machines stand still until the entities of their chunk are read from the disk

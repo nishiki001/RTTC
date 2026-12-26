@@ -123,7 +123,7 @@ The **Orbital Dock** stands on the Moon, on Mars or in the asteroid belt. It is 
 
 1. **Build both.** Their JEI pages show every layer. Nothing may be above the coil in their middle, all the way up to the sky.
 2. **Link them** with a [Linking Tool](Electricity.md#linking-tool): right-click one, fly to the other, right-click that. Each tower has one dock.
-3. **Power** goes into the tower through [Bank Terminals](Lightning.md#bank-terminal) in place of casings in the edge of its floor. Superconducting cable carries the most.
+3. **Power** goes into the tower through [Energy Hatches](Electricity.md#energy-hatch) in place of casings in the edge of its floor. Superconducting cable carries the most.
 4. Press **Open Tunnel**.
 5. **Items** go in at the Item Hatch on the left and come out at the one on the right, at both ends, by [pipe](Pipes.md) or by hand in the screen.
 
@@ -137,7 +137,7 @@ The **Orbital Dock** stands on the Moon, on Mars or in the asteroid belt. It is 
 
 - **Step into the tunnel** at either end, and after 3 seconds you are at the other one, with everybody else who stood in it. You come out beside the tunnel. It asks for no suit, so think of the [air](#oxygen-vent) yourself.
 - A load is up to **9 stacks each way** and goes every **5 seconds**. If there is nothing to carry, only the holding costs something.
-- **Power for the base up there:** put a [Bank Terminal](Lightning.md#bank-terminal) in place of a casing in the edge of the dock's floor, too. Up to **1 MW** comes up through the tunnel, as much as is used, and a fifth of it is lost on the way. The tunnel itself and the next load come first, so nothing is sent while the tower has less than 5 MJ. The dock keeps 4 MJ, which last a while if the tunnel closes.
+- **Power for the base up there:** put an [Energy Hatch](Electricity.md#energy-hatch) in place of a casing in the edge of the dock's floor, too. Up to **1 MW** comes up through the tunnel, as much as is used, and a fifth of it is lost on the way. The tunnel itself and the next load come first, so nothing is sent while the tower has less than 5 MJ. The dock keeps 4 MJ, which last a while if the tunnel closes.
 - With all of its 4 MW it opens after 10 seconds. If the power runs out, the tunnel collapses and has to be opened again.
 - Both ends only work while they are loaded, so give each a [World Anchor](Gear.md#world-anchor). What is on the way waits safely if one isn't.
 

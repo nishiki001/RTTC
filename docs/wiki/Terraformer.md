@@ -18,7 +18,7 @@ Any sapling will do.
 
 It also takes 7 Machine Casings, 14 Steel Beams, 12 Copper Windings and one Hardened Glass. The Terraformer block is in the middle of the lowest layer at one side, with its front outside. Right-click it, and it shows what is missing. JEI has the plan.
 
-Put a **[Bank Terminal](Lightning.md#bank-terminal)** in place of one of the casings. It takes up to 200 kW from an ordinary cable, or everything at once from a [superconducting](Lightning.md#superconducting-cable) one. It starts with 100 V: right-click it for 1000 V.
+Put an **[Energy Hatch](Electricity.md#energy-hatch)** in place of one of the casings. It takes up to 200 kW from an ordinary cable, or everything at once from a [superconducting](Lightning.md#superconducting-cable) one. It starts with 100 V: its button changes that to 1000 V.
 
 ## Using It
 

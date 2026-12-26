@@ -23,7 +23,7 @@ public final class MatterFabricatorTests {
 
     private static MatterFabricatorBlockEntity build(GameTestHelper h) {
         ElectricTests.build(h, AT, ModBlocks.MATTER_FABRICATOR.get());
-        h.setBlock(TERMINAL, ModBlocks.BANK_TERMINAL.get());
+        h.setBlock(TERMINAL, ModBlocks.ENERGY_HATCH.get());
         return h.getBlockEntity(AT);
     }
 
@@ -38,7 +38,7 @@ public final class MatterFabricatorTests {
         double[] given = new double[1];
         boolean[] full = {false};
         h.onEachTick(() -> {
-            if (fabricator.terminalStore() != null) {
+            if (fabricator.hatchStore() != null) {
                 double joules = Math.min(fabricator.energy.wanted(), MatterFabricatorBlockEntity.WATTS / 20.0 / (full[0] ? 1 : 4));
                 fabricator.energy.add(joules);
                 given[0] += joules;
@@ -51,7 +51,7 @@ public final class MatterFabricatorTests {
             full[0] = true;
         }).thenWaitUntil(() -> h.assertTrue(barrel.countItem(Items.REDSTONE) == 48, "two more rounds")).thenExecute(() -> h.setBlock(AT.above(2), Blocks.AIR))
                 .thenWaitUntil(() -> h.assertBlockProperty(AT, MatterFabricatorBlock.LIT, false))
-                .thenExecute(() -> h.assertTrue(fabricator.terminalStore() == null, "with a hole in its glass it takes no power")).thenSucceed();
+                .thenExecute(() -> h.assertTrue(fabricator.hatchStore() == null, "with a hole in its glass it takes no power")).thenSucceed();
     }
 
     /** Nothing that burns, nothing without a sample, and it stops when it is full. */

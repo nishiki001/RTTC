@@ -1,7 +1,7 @@
 package io.github.nishiki001.rttc.content.laser;
 
 import io.github.nishiki001.rttc.RTTC;
-import io.github.nishiki001.rttc.content.bank.BankTerminalBlockEntity;
+import io.github.nishiki001.rttc.electric.EnergyHatchBlockEntity;
 import io.github.nishiki001.rttc.content.electric.ElectricTests;
 import io.github.nishiki001.rttc.content.moon.Planet;
 import io.github.nishiki001.rttc.electric.ElectricPort;
@@ -41,7 +41,7 @@ public final class CoreLaserTests {
 
     private static CoreLaserBlockEntity build(GameTestHelper h) {
         ElectricTests.build(h, AT, ModBlocks.CORE_LASER.get());
-        h.setBlock(TERMINAL, ModBlocks.BANK_TERMINAL.get());
+        h.setBlock(TERMINAL, ModBlocks.ENERGY_HATCH.get());
         h.setBlock(HATCH, ModBlocks.ITEM_HATCH.get());
         h.setBlock(SHAFT.below(DEEP), Blocks.BEDROCK);
         h.setBlock(SHAFT.below(3), Blocks.IRON_ORE);
@@ -66,14 +66,14 @@ public final class CoreLaserTests {
     public static void coreLaserBoresAndFinds(GameTestHelper h) {
         CoreLaserBlockEntity laser = build(h);
         h.setBlock(CHEST, Blocks.CHEST);
-        BankTerminalBlockEntity terminal = h.getBlockEntity(TERMINAL);
+        EnergyHatchBlockEntity terminal = h.getBlockEntity(TERMINAL);
         h.onEachTick(() -> {
             if (terminal.superPort().store() != null) {
                 terminal.superPort().give(terminal.superPort().wanted(), 0);
             }
         });
         h.runAfterDelay(260, () -> {
-            h.assertTrue(terminal.superPort().role() == ElectricPort.Role.MACHINE, "terminals take power");
+            h.assertTrue(terminal.superPort().role() == ElectricPort.Role.MACHINE, "its hatches take power");
             h.assertBlockPresent(Blocks.AIR, SHAFT.below(3));
             h.assertBlockPresent(Blocks.BEDROCK, SHAFT.below(DEEP));
             h.assertTrue(laser.bottom() == h.absolutePos(SHAFT).getY() - DEEP + 1 && h.getBlockState(AT).getValue(CoreLaserBlock.LIT), "it reaches the bedrock: " + laser.describe().getString());
@@ -121,7 +121,7 @@ public final class CoreLaserTests {
             }
         });
         h.runAfterDelay(360, () -> {
-            h.assertTrue(found(laser) == 64 * (CoreLaserBlockEntity.SLOTS - 1) && laser.terminalStore() != null && laser.energy.wanted() == 0, "full, and takes no more power");
+            h.assertTrue(found(laser) == 64 * (CoreLaserBlockEntity.SLOTS - 1) && laser.hatchStore() != null && laser.energy.wanted() == 0, "full, and takes no more power");
             h.assertTrue(!h.getBlockState(AT).getValue(CoreLaserBlock.LIT), "so it goes dark");
             remove(h);
             h.succeed();
@@ -181,7 +181,7 @@ public final class CoreLaserTests {
             }
         });
         level.setBlockAndUpdate(at, ModBlocks.CORE_LASER.get().defaultBlockState().setValue(CoreLaserBlock.FACING, Direction.NORTH));
-        level.setBlockAndUpdate(at.east(), ModBlocks.BANK_TERMINAL.get().defaultBlockState());
+        level.setBlockAndUpdate(at.east(), ModBlocks.ENERGY_HATCH.get().defaultBlockState());
         return (CoreLaserBlockEntity) level.getBlockEntity(at);
     }
 

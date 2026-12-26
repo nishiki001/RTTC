@@ -327,12 +327,12 @@ public final class BeeTests {
         h.assertTrue(!apiary.isLit(), "nothing without power");
         BlockPos hatch = new BlockPos(1, 1, 1);
         h.setBlock(hatch, ModBlocks.ENERGY_HATCH.get());
-        EnergyHatchBlockEntity power = h.getBlockEntity(hatch);
         for (int i = 0; i < HiveTier.GRAND_APIARY.effort; i++) {
-            power.energy.set(GrandApiaryBlockEntity.STEP_ENERGY);
+            apiary.energy.set(GrandApiaryBlockEntity.STEP_ENERGY);
             apiary.work(h.getLevel(), false, true);
         }
-        h.assertTrue(count(apiary, comb) == 2 && power.energy.energy() == 0, "at full speed on a rainy night");
+        h.assertTrue(count(apiary, comb) == 2 && apiary.energy.energy() == 0, "at full speed on a rainy night");
+        h.assertTrue(h.<EnergyHatchBlockEntity>getBlockEntity(hatch).port().store() == apiary.energy, "through its hatch");
         h.succeed();
     }
 
@@ -360,7 +360,6 @@ public final class BeeTests {
         GrandApiaryBlockEntity apiary = grand(h);
         BlockPos hatch = new BlockPos(1, 1, 1);
         h.setBlock(hatch, ModBlocks.ENERGY_HATCH.get());
-        EnergyHatchBlockEntity power = h.getBlockEntity(hatch);
         Set<BeeBreed> bred = EnumSet.copyOf(BeeBreed.WILD);
         for (BeeBreed breed : BeeBreed.values()) {
             if (BeeBreed.WILD.contains(breed)) {
@@ -378,7 +377,7 @@ public final class BeeTests {
                 apiary.items.setStackInSlot(1, ModItems.SWARMS.get(breed.father).toStack());
                 apiary.items.setStackInSlot(apiary.tier.swarms, ModItems.INSULATED_FRAME.toStack());
                 for (int steps = 0; steps < HiveBlockEntity.BROOD; steps++) {
-                    power.energy.set(GrandApiaryBlockEntity.STEP_ENERGY);
+                    apiary.energy.set(GrandApiaryBlockEntity.STEP_ENERGY);
                     apiary.work(h.getLevel(), true, false);
                 }
             }

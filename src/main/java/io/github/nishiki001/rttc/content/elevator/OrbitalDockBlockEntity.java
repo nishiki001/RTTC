@@ -43,17 +43,17 @@ public class OrbitalDockBlockEntity extends SkyStationBlockEntity {
             this.arriving = (int) power;
             setChanged();
         }
-        lane.want(terminals() == 0 ? 0 : this.energy.capacity() - this.energy.energy());
+        lane.want(energyHatches() == 0 ? 0 : this.energy.capacity() - this.energy.energy());
         return true;
     }
 
     @Override
-    public ElectricPort.Role terminalRole() {
+    public ElectricPort.Role hatchRole() {
         return ElectricPort.Role.SOURCE;
     }
 
     @Override
-    public double mostThroughTerminals() {
+    public double mostThroughHatches() {
         return BEAM / 20.0;
     }
 

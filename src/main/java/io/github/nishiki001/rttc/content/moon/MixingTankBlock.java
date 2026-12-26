@@ -14,13 +14,14 @@ import net.minecraft.world.level.block.state.BlockState;
 /** Stirs Moon Dust into water to make Lunar Solution. */
 public class MixingTankBlock extends StirredTankBlock {
     public static final MultiblockPattern PATTERN = MultiblockPattern.builder()
-            .layer("XXX", "HMH", "XCX")
+            .layer("XEX", "HMH", "XCX")
             .layer("GGG", "G.G", "GGG")
             .layer("GGG", "G.G", "GGG")
             .layer("XXX", "XIX", "XXX")
             .controller('C')
             .block('M', ModBlocks.MACHINE_CASING)
-            .wall('X', ModBlocks.MACHINE_CASING, List.of(ModBlocks.FLUID_HATCH, ModBlocks.ITEM_HATCH))
+            .wall('X', ModBlocks.MACHINE_CASING, List.of(ModBlocks.FLUID_HATCH, ModBlocks.ITEM_HATCH, ModBlocks.ENERGY_HATCH))
+            .wall('E', ModBlocks.ENERGY_HATCH, List.of(ModBlocks.MACHINE_CASING, ModBlocks.FLUID_HATCH, ModBlocks.ITEM_HATCH))
             .wall('H', ModBlocks.FLUID_HATCH, List.of(ModBlocks.MACHINE_CASING, ModBlocks.ITEM_HATCH))
             .wall('I', ModBlocks.ITEM_HATCH, List.of(ModBlocks.MACHINE_CASING, ModBlocks.FLUID_HATCH))
             .block('G', ModBlocks.HARDENED_GLASS, () -> Blocks.GLASS)

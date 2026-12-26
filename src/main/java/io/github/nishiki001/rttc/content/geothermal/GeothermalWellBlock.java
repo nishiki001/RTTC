@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.geothermal;
 
+import java.util.List;
 import com.mojang.serialization.MapCodec;
 import io.github.nishiki001.rttc.electric.FacingElectricBlock;
 import io.github.nishiki001.rttc.machine.Described;
@@ -35,7 +36,7 @@ public class GeothermalWellBlock extends FacingElectricBlock implements Multiblo
             .layer("MMMMM", "M   M", "M P M", "M   M", "MMMMM")
             .layer(WIDE).layer(WIDE).layer(WIDE)
             .layer("MMMMM", "M M M", "MMPMM", "M M M", "MMMMM")
-            .controller('C').block('M', ModBlocks.MACHINE_CASING).block('B', ModBlocks.STEEL_BEAM).block('P', ModBlocks.WELL_PIPE).block('E', ModBlocks.ENERGY_HATCH)
+            .controller('C').block('M', ModBlocks.MACHINE_CASING).block('B', ModBlocks.STEEL_BEAM).block('P', ModBlocks.WELL_PIPE).wall('E', ModBlocks.ENERGY_HATCH, List.of())
             .block('I', ModBlocks.FLUID_HATCH).block('O', ModBlocks.FLUID_HATCH).build();
     private static final int PLUME_INTERVAL = 3;
 
@@ -71,10 +72,6 @@ public class GeothermalWellBlock extends FacingElectricBlock implements Multiblo
 
     static BlockPos steamHatch(BlockState state, BlockPos pos) {
         return middle(state, pos).relative(state.getValue(FACING).getCounterClockWise(), RADIUS);
-    }
-
-    static BlockPos energyHatch(BlockState state, BlockPos pos) {
-        return pos.relative(state.getValue(FACING).getOpposite(), 2 * RADIUS);
     }
 
     @Override

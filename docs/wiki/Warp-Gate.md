@@ -16,7 +16,7 @@ The Star Crystals come from the [Asteroid Belt](Asteroid-Belt.md), the niobium f
 
 Each ring also takes 113 Titanium Shells and 21 Niobium-Tin Coils. It is 13 blocks wide, 11 high and 3 deep. **Its lowest layer goes into the ground**, so that you can drive in. The Warp Gate block is in the right foot, one block above that layer, with its front outside. Right-click it, and it shows what is missing. JEI has the plan.
 
-Put at least one **Bank Terminal** in place of a Titanium Shell. Each takes up to 200 kW from an ordinary cable, and much more from a [superconducting](Lightning.md#superconducting-cable) one. It starts with 100 V: right-click it for 1000 V.
+Put at least one **Energy Hatch** in place of a Titanium Shell. Each takes up to 200 kW from an ordinary cable, and much more from a [superconducting](Lightning.md#superconducting-cable) one. It starts with 100 V: its button changes that to 1000 V.
 
 Then link the two with a **Linking Tool**: right-click one Warp Gate block, then the other. They always lead to each other.
 

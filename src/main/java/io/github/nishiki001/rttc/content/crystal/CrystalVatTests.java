@@ -28,7 +28,7 @@ public final class CrystalVatTests {
 
     private static CrystalVatBlockEntity build(GameTestHelper h) {
         ElectricTests.build(h, AT, ModBlocks.CRYSTAL_VAT.get());
-        h.setBlock(AT.west(), ModBlocks.BANK_TERMINAL.get());
+        h.setBlock(AT.west(), ModBlocks.ENERGY_HATCH.get());
         h.setBlock(WATER, ModBlocks.FLUID_HATCH.get());
         h.setBlock(ITEMS, ModBlocks.ITEM_HATCH.get());
         CrystalVatBlockEntity vat = h.getBlockEntity(AT);

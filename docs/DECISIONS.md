@@ -856,3 +856,4 @@
 - **2026-12-26: Saw and Agitated Vat have no screen** (R41): crude machines on a shaft are used by hand and say how they are doing in one line. The vat's lid is sneak and right-click, as before the shared screen.
 - **2026-12-26: The Tanning Agent is Sawdust**, and burns for half an item.
 - `scripts/art/electric.py` no longer matches the approved textures of R40: don't run it as a whole.
+- **2026-12-26: One Energy Hatch for every electric multiblock** (R41, Anton: "you need to be consistent"). There were three ways: the Bank Terminal, an Energy Hatch with a store of its own, and cables at the controller. Now it is the Bank Terminal's code under the name Energy Hatch, with a cheap recipe because the Mixing Tank and the Fermenter need it early. The controller implements `EnergyHatchOwner` and connects the hatches whenever it looks at its shape. The Refinery takes liquids at the left and gives them out at the right, because its back is for power.

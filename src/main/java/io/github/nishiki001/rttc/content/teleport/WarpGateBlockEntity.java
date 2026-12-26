@@ -1,7 +1,7 @@
 package io.github.nishiki001.rttc.content.teleport;
 
-import io.github.nishiki001.rttc.content.bank.BankTerminalBlockEntity;
-import io.github.nishiki001.rttc.content.bank.TerminalOwner;
+import io.github.nishiki001.rttc.electric.EnergyHatchBlockEntity;
+import io.github.nishiki001.rttc.electric.EnergyHatchOwner;
 import io.github.nishiki001.rttc.content.road.Hitch;
 import io.github.nishiki001.rttc.content.road.Trailer;
 import io.github.nishiki001.rttc.electric.ElectricBlockEntity;
@@ -46,7 +46,7 @@ import net.minecraft.world.phys.Vec3;
  * Two of them are one door. It opens while a player is near either end and one of the two has power, and whatever walks or drives into one end comes out at the
  * front of the other, turned the same way. The end where the player is keeps the other one loaded, like a portal; with nobody near, neither does anything.
  */
-public class WarpGateBlockEntity extends ElectricBlockEntity implements Described, Linkable, TerminalOwner {
+public class WarpGateBlockEntity extends ElectricBlockEntity implements Described, Linkable, EnergyHatchOwner {
     /** What it takes while it is open, and how fast it charges. */
     public static final int WATTS = 500_000, CHARGE = 2_000_000;
     /** In J. It only opens with so much in one of the two, so that it doesn't close again at once. */
@@ -62,9 +62,9 @@ public class WarpGateBlockEntity extends ElectricBlockEntity implements Describe
     /** From the middle of the ring to whatever comes out. */
     private static final double OUT = 1.6;
 
-    private final MultiblockWatch watch = new MultiblockWatch(WarpGateBlock.PATTERN, this::findTerminals);
+    private final MultiblockWatch watch = new MultiblockWatch(WarpGateBlock.PATTERN, this::findEnergyHatches);
     private boolean whole;
-    private int terminals;
+    private int energyHatches;
     @Nullable
     private GlobalPos target;
     /** The other end wants it open until then. */
@@ -285,34 +285,28 @@ public class WarpGateBlockEntity extends ElectricBlockEntity implements Describe
         level.playSound(null, at.x, at.y, at.z, SoundEvents.ENDERMAN_TELEPORT, SoundSource.BLOCKS, 0.7F, 0.6F);
     }
 
-    private void findTerminals() {
-        this.terminals = 0;
-        WarpGateBlock.PATTERN.forEach(this.worldPosition, facing(), (pos, part) -> {
-            if (part.optional() && this.level.getBlockEntity(pos) instanceof BankTerminalBlockEntity terminal) {
-                terminal.connect(this);
-                this.terminals++;
-            }
-        });
+    private void findEnergyHatches() {
+        this.energyHatches = EnergyHatchBlockEntity.connectAll(this.level, WarpGateBlock.PATTERN, this.worldPosition, facing(), this);
     }
 
     @Nullable
     @Override
-    public EnergyStore terminalStore() {
+    public EnergyStore hatchStore() {
         return this.whole && !isRemoved() ? this.energy : null;
     }
 
     @Override
-    public ElectricPort.Role terminalRole() {
+    public ElectricPort.Role hatchRole() {
         return ElectricPort.Role.MACHINE;
     }
 
     @Override
-    public int terminals() {
-        return this.terminals;
+    public int energyHatches() {
+        return this.energyHatches;
     }
 
     @Override
-    public double mostThroughTerminals() {
+    public double mostThroughHatches() {
         return CHARGE / 20.0;
     }
 

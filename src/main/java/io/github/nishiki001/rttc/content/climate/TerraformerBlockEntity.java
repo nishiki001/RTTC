@@ -1,8 +1,8 @@
 package io.github.nishiki001.rttc.content.climate;
 
 import io.github.nishiki001.rttc.ServerSettings;
-import io.github.nishiki001.rttc.content.bank.BankTerminalBlockEntity;
-import io.github.nishiki001.rttc.content.bank.TerminalOwner;
+import io.github.nishiki001.rttc.electric.EnergyHatchBlockEntity;
+import io.github.nishiki001.rttc.electric.EnergyHatchOwner;
 import io.github.nishiki001.rttc.electric.ElectricBlockEntity;
 import io.github.nishiki001.rttc.electric.ElectricPort;
 import io.github.nishiki001.rttc.electric.EnergyStore;
@@ -35,16 +35,16 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * Goes over the land around it once, chunk by chunk from the middle, one place of 4 x 4 blocks at a time. Places that are as they should be cost nothing, so after a
  * restart it just begins again. It loads no chunks: those that aren't there come last, and it waits for them.
  */
-public class TerraformerBlockEntity extends ElectricBlockEntity implements Described, TerminalOwner {
+public class TerraformerBlockEntity extends ElectricBlockEntity implements Described, EnergyHatchOwner {
     /** For one place, and how often it can do one: 4 MW at most. */
     public static final int JOULES = 1_000_000, INTERVAL = 5;
     /** So that somebody can go through the climates without changing anything. */
     private static final int BEFORE_START = 100;
     private static final int SMALLEST = 16, LARGEST = 64, PLACES = 16, HUM = 80;
 
-    private final MultiblockWatch watch = new MultiblockWatch(TerraformerBlock.PATTERN, this::findTerminals);
+    private final MultiblockWatch watch = new MultiblockWatch(TerraformerBlock.PATTERN, this::findEnergyHatches);
     private boolean whole;
-    private int terminals;
+    private int energyHatches;
     /** Null if it is off. */
     @Nullable
     private LandClimate climate;
@@ -122,34 +122,28 @@ public class TerraformerBlockEntity extends ElectricBlockEntity implements Descr
         }
     }
 
-    private void findTerminals() {
-        this.terminals = 0;
-        TerraformerBlock.PATTERN.forEach(this.worldPosition, getBlockState().getValue(TerraformerBlock.FACING), (pos, part) -> {
-            if (part.optional() && this.level.getBlockEntity(pos) instanceof BankTerminalBlockEntity terminal) {
-                terminal.connect(this);
-                this.terminals++;
-            }
-        });
+    private void findEnergyHatches() {
+        this.energyHatches = EnergyHatchBlockEntity.connectAll(this.level, TerraformerBlock.PATTERN, this.worldPosition, getBlockState().getValue(TerraformerBlock.FACING), this);
     }
 
     @Nullable
     @Override
-    public EnergyStore terminalStore() {
+    public EnergyStore hatchStore() {
         return this.whole && !isRemoved() ? this.energy : null;
     }
 
     @Override
-    public ElectricPort.Role terminalRole() {
+    public ElectricPort.Role hatchRole() {
         return ElectricPort.Role.MACHINE;
     }
 
     @Override
-    public int terminals() {
-        return this.terminals;
+    public int energyHatches() {
+        return this.energyHatches;
     }
 
     @Override
-    public double mostThroughTerminals() {
+    public double mostThroughHatches() {
         return (double) JOULES / INTERVAL;
     }
 

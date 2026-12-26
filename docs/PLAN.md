@@ -663,7 +663,7 @@ Progress:
 - [x] A screen looks like its machine: wooden planks (Printing Press), stone (Block Breaker, Block Placer, Mechanical Hand), bronze (everything on steam: boilers, engine, Trip Hammer, Stamp Mill, coffee, popcorn; the same one as the Steam Bloomery), coke oven bricks (Coke Oven), metal (electric). Also the Fluid Spout.
 - [x] Liquids are in millibuckets everywhere: screens, looking at a block, right-click. "4 buckets", "0.8 of 0 buckets" (coffee and popcorn machine) and "16.0 of 16" go.
 - [ ] Boilers and reactor show steam as a tank of steam, not "Pressure 99%". Heat in degrees or explained, not a bare percentage. "4 buckets of water, 64 coal" has to be understandable.
-- [ ] Electric multiblocks take power through a terminal or hatch in the wall, never through the controller: Distillation Tower, Refinery, Mixing Tank and any other. Geothermal Well as well: one way, not three.
+- [x] Electric multiblocks take power through a terminal or hatch in the wall, never through the controller: Distillation Tower, Refinery, Mixing Tank and any other. Geothermal Well as well: one way, not three.
 - [ ] Nothing pushes items or liquids out by itself, except pumps: Air Compressor, Crystal Vat, Matter Fabricator, item and fluid hatches. That is what the extractor pipe is for.
 
 **2. Bugs**

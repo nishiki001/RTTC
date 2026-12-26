@@ -36,7 +36,7 @@ final class OilRenderers {
             float level = WINDOWS * tank.getFluidAmount() / (float) tank.getCapacity();
             Direction back = facing(refinery.getBlockState()).getOpposite();
             for (int y = 0; y < level; y++) {
-                for (int z = 1; z <= WINDOWS; z++) {
+                for (int z = 0; z < WINDOWS; z++) {
                     BlockPos offset = BlockPos.ZERO.relative(side).relative(back, z).above(1 + y);
                     pose.pushPose();
                     pose.translate(offset.getX(), offset.getY(), offset.getZ());

@@ -1,5 +1,7 @@
 package io.github.nishiki001.rttc.content.oil;
 
+import io.github.nishiki001.rttc.electric.StorePort;
+import io.github.nishiki001.rttc.electric.EnergyHatchBlockEntity;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.electric.AlternatorBlock;
 import io.github.nishiki001.rttc.content.electric.ElectricTests;
@@ -96,7 +98,7 @@ public final class OilTests {
         BlockPos oil = TOWER.south(2), side = TOWER.south().west().above(8);
         h.setBlock(side, ModBlocks.FLUID_HATCH.get()); // a second one for kerosene
         h.setBlock(side.west(), ModBlocks.TANKS.get(TankMaterial.COPPER).get());
-        h.assertTrue(h.getLevel().getCapability(ElectricPort.CAPABILITY, h.absolutePos(TOWER), Direction.WEST) == tower.port, "cables should connect to the front block");
+        h.assertTrue(h.getLevel().getCapability(ElectricPort.CAPABILITY, h.absolutePos(TOWER), Direction.WEST) == null, "cables shouldn't connect to the front block");
         h.onEachTick(() -> tower.energy.set(tower.energy.capacity()));
         h.assertTrue(fluids(h, oil).fill(new FluidStack(Fluids.WATER, 1000), IFluidHandler.FluidAction.EXECUTE) == 0, "takes no water");
         tower.steam.setFluid(FluidStack.EMPTY);
@@ -178,18 +180,21 @@ public final class OilTests {
         });
     }
 
-    /** Kerosene in at the back, as much rocket fuel out at the sides; nothing without a wall. */
+    /** Kerosene in at the left, as much rocket fuel out at the right, power at the back; nothing without a wall. */
     @GameTest(template = EMPTY, timeoutTicks = 300)
     public static void refineryMakesRocketFuel(GameTestHelper h) {
-        BlockPos at = new BlockPos(3, 1, 2), back = at.south(), left = at.east(), right = at.west(), wall = at.south().above(3);
+        BlockPos at = new BlockPos(3, 1, 2), power = at.south(), left = at.east(), right = at.west(), wall = at.south().above(3);
         ElectricTests.build(h, at, ModBlocks.REFINERY.get());
-        h.setBlock(back.south(), ModBlocks.TANKS.get(TankMaterial.COPPER).get());
+        h.setBlock(right.west(), ModBlocks.TANKS.get(TankMaterial.COPPER).get());
         RefineryBlockEntity refinery = h.getBlockEntity(at);
-        h.assertTrue(fluids(h, right).fill(new FluidStack(ModFluids.DIESEL.source, 100), IFluidHandler.FluidAction.EXECUTE) == 0, "takes no diesel");
-        h.assertTrue(fluids(h, right).fill(new FluidStack(ModFluids.KEROSENE.source, 120), IFluidHandler.FluidAction.EXECUTE) == 120, "takes kerosene");
+        h.assertTrue(fluids(h, left).fill(new FluidStack(ModFluids.DIESEL.source, 100), IFluidHandler.FluidAction.EXECUTE) == 0, "takes no diesel");
+        h.assertTrue(fluids(h, left).fill(new FluidStack(ModFluids.KEROSENE.source, 120), IFluidHandler.FluidAction.EXECUTE) == 120, "takes kerosene");
         h.runAfterDelay(45, () -> {
             h.assertTrue(refinery.raw.getFluidAmount() == 120, "should need power");
-            refinery.energy.set(refinery.energy.capacity());
+            StorePort port = h.<EnergyHatchBlockEntity>getBlockEntity(power).port();
+            h.assertTrue(port.store() == refinery.energy && port.role() == ElectricPort.Role.MACHINE, "the hatch at the back should fill it");
+            port.give(port.wanted(), 0);
+            h.assertTrue(refinery.energy.energy() == refinery.energy.capacity(), "in one go");
             h.setBlock(wall, Blocks.AIR);
         });
         h.runAfterDelay(90, () -> {
@@ -197,13 +202,13 @@ public final class OilTests {
             h.setBlock(wall, ModBlocks.MACHINE_CASING.get());
         });
         h.runAfterDelay(160, () -> {
-            FluidStack made = h.<TankBlockEntity>getBlockEntity(back.south()).tank.getFluid();
+            FluidStack made = h.<TankBlockEntity>getBlockEntity(right.west()).tank.getFluid();
             h.assertTrue(refinery.raw.getFluidAmount() == 20 && made.is(ModFluids.ROCKET_FUEL.source) && made.getAmount() == 100, "should have made 100 mB, but " + made);
             refinery.energy.set(refinery.energy.capacity());
-            h.assertTrue(fluids(h, left).fill(new FluidStack(ModFluids.ETHANOL.source, 199), IFluidHandler.FluidAction.EXECUTE) == 199, "ethanol at the other side");
+            h.assertTrue(fluids(h, left).fill(new FluidStack(ModFluids.ETHANOL.source, 199), IFluidHandler.FluidAction.EXECUTE) == 199, "ethanol goes in there, too");
         });
         h.runAfterDelay(220, () -> {
-            FluidStack made = h.<TankBlockEntity>getBlockEntity(back.south()).tank.getFluid();
+            FluidStack made = h.<TankBlockEntity>getBlockEntity(right.west()).tank.getFluid();
             h.assertTrue(refinery.ethanol.getFluidAmount() == 99 && made.getAmount() == 150, "half as much out of ethanol, but " + made);
             h.succeed();
         });

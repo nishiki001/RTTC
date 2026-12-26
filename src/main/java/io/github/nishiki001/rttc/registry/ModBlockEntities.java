@@ -12,7 +12,7 @@ import io.github.nishiki001.rttc.content.gauge.CuckooClockBlockEntity;
 import io.github.nishiki001.rttc.content.defence.SearchlightBlockEntity;
 import io.github.nishiki001.rttc.content.arm.RobotArmBlockEntity;
 import io.github.nishiki001.rttc.content.anchor.WorldAnchorBlockEntity;
-import io.github.nishiki001.rttc.content.bank.BankTerminalBlockEntity;
+import io.github.nishiki001.rttc.electric.EnergyHatchBlockEntity;
 import io.github.nishiki001.rttc.content.bank.BatteryBankBlockEntity;
 import io.github.nishiki001.rttc.content.bees.CentrifugeBlockEntity;
 import io.github.nishiki001.rttc.content.bees.GrandApiaryBlockEntity;
@@ -202,7 +202,6 @@ import io.github.nishiki001.rttc.content.wood.CupboardBlockEntity;
 import io.github.nishiki001.rttc.content.workbench.WorkbenchBlockEntity;
 import io.github.nishiki001.rttc.content.zipline.ZipPostBlockEntity;
 import io.github.nishiki001.rttc.electric.ElectricPort;
-import io.github.nishiki001.rttc.electric.EnergyHatchBlockEntity;
 import io.github.nishiki001.rttc.multiblock.FluidHatchBlockEntity;
 import io.github.nishiki001.rttc.multiblock.ItemHatchBlockEntity;
 import java.util.List;
@@ -373,8 +372,8 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FusionReactorBlockEntity>> FUSION_REACTOR = ModRegistries.BLOCK_ENTITY_TYPES.register("fusion_reactor",
             () -> BlockEntityType.Builder.of(FusionReactorBlockEntity::new, ModBlocks.FUSION_REACTOR.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BankTerminalBlockEntity>> BANK_TERMINAL = ModRegistries.BLOCK_ENTITY_TYPES.register("bank_terminal",
-            () -> BlockEntityType.Builder.of(BankTerminalBlockEntity::new, ModBlocks.BANK_TERMINAL.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<EnergyHatchBlockEntity>> ENERGY_HATCH = ModRegistries.BLOCK_ENTITY_TYPES.register("energy_hatch",
+            () -> BlockEntityType.Builder.of(EnergyHatchBlockEntity::new, ModBlocks.ENERGY_HATCH.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FreezerBlockEntity>> FREEZER = ModRegistries.BLOCK_ENTITY_TYPES.register("freezer",
             () -> BlockEntityType.Builder.of(FreezerBlockEntity::new, ModBlocks.FREEZER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MelterBlockEntity>> MELTER = ModRegistries.BLOCK_ENTITY_TYPES.register("melter",
@@ -480,9 +479,6 @@ public final class ModBlockEntities {
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MaglevFeederBlockEntity>> MAGLEV_FEEDER = ModRegistries.BLOCK_ENTITY_TYPES.register("maglev_feeder",
             () -> BlockEntityType.Builder.of(MaglevFeederBlockEntity::new, ModBlocks.MAGLEV_FEEDER.get()).build(null));
-    @SuppressWarnings("DataFlowIssue")
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<EnergyHatchBlockEntity>> ENERGY_HATCH = ModRegistries.BLOCK_ENTITY_TYPES.register("energy_hatch",
-            () -> BlockEntityType.Builder.of(EnergyHatchBlockEntity::new, ModBlocks.ENERGY_HATCH.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PumpBlockEntity>> PUMP =
             ModRegistries.BLOCK_ENTITY_TYPES.register("pump",
@@ -728,12 +724,7 @@ public final class ModBlockEntities {
         event.registerBlockEntity(ElectricPort.CAPABILITY, PROJECTOR.get(), (projector, side) -> projector.port);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, PROJECTOR.get(), (projector, side) -> projector.inlet);
         event.registerBlockEntity(ElectricPort.CAPABILITY, MAGLEV_FEEDER.get(), (feeder, side) -> feeder.port);
-        event.registerBlockEntity(ElectricPort.CAPABILITY, ENERGY_HATCH.get(), (hatch, side) -> hatch.port);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ITEM_HATCH.get(), (hatch, side) -> hatch.items);
-        event.registerBlockEntity(ElectricPort.CAPABILITY, DISTILLATION_TOWER.get(), (tower, side) -> tower.port);
-        event.registerBlockEntity(ElectricPort.CAPABILITY, MIXING_TANK.get(), (tank, side) -> tank.port);
-        event.registerBlockEntity(ElectricPort.CAPABILITY, REFINERY.get(), (refinery, side) -> refinery.port);
-        event.registerBlockEntity(ElectricPort.CAPABILITY, FERMENTER.get(), (fermenter, side) -> fermenter.port);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, SEED_PRESS.get(), (press, side) -> press.outlet);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, REACTOR.get(), SidedInvWrapper::new);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, CUPBOARD.get(), (cupboard, side) -> new InvWrapper(cupboard));
@@ -808,8 +799,8 @@ public final class ModBlockEntities {
         event.registerBlock(Capabilities.FluidHandler.BLOCK, (level, pos, state, entity, side) -> level instanceof ServerLevel server ? EnderChannels.of(server).fluid(state.getValue(EnderBlock.COLOUR)) : null, ModBlocks.ENDER_TANK.get());
         event.registerBlockEntity(ElectricPort.CAPABILITY, LIGHTNING_TOWER.get(), (tower, side) -> tower.port);
         event.registerBlockEntity(ElectricPort.SUPERCONDUCTING, LIGHTNING_TOWER.get(), (tower, side) -> tower.superPort);
-        event.registerBlockEntity(ElectricPort.CAPABILITY, BANK_TERMINAL.get(), (terminal, side) -> terminal.port());
-        event.registerBlockEntity(ElectricPort.SUPERCONDUCTING, BANK_TERMINAL.get(), (terminal, side) -> terminal.superPort());
+        event.registerBlockEntity(ElectricPort.CAPABILITY, ENERGY_HATCH.get(), (terminal, side) -> terminal.port());
+        event.registerBlockEntity(ElectricPort.SUPERCONDUCTING, ENERGY_HATCH.get(), (terminal, side) -> terminal.superPort());
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, CRYOSTAT.get(), (cryostat, side) -> cryostat.inlet);
         event.registerBlockEntity(ElectricPort.CAPABILITY, AIR_COMPRESSOR.get(), (compressor, side) -> compressor.port);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, AIR_COMPRESSOR.get(), (compressor, side) -> compressor.outlet);

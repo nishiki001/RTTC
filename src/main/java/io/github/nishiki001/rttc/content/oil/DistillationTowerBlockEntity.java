@@ -118,6 +118,7 @@ public class DistillationTowerBlockEntity extends RefiningBlockEntity {
         for (int i = 0; i < PRODUCTS.length; i++) {
             this.hatches.get(i).clear();
         }
+        findEnergyHatches(this.sizes.pattern(), getBlockState().getValue(DistillationTowerBlock.FACING));
         this.sizes.pattern().forEach(this.worldPosition, getBlockState().getValue(DistillationTowerBlock.FACING), (pos, part) -> {
             int product = product(pos);
             if (product >= 0 && level.getBlockEntity(pos) instanceof FluidHatchBlockEntity hatch) {

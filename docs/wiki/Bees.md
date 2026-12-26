@@ -170,7 +170,7 @@ It takes 58 Treated Planks, 24 Hardened Glass or Glass, 18 Honeycomb Blocks and 
 
 **Climate:** switch it on with the button at the top, and set it with the two sliders. **Warmth** is cold, mild or hot, as in the biomes. **Air** is dry, fresh or damp: in the air that a breed likes it works **half again as fast**, and any other air does no harm. The tooltip of a swarm says what it likes.
 
-This takes **400 W** through an **Energy Hatch** in the lowest layer, and there are lamps in it, too: **the bees work day and night, in any weather**. Switched off, or without enough power, it is as outside.
+This takes **400 W** through an **[Energy Hatch](Electricity.md#energy-hatch)** in the lowest layer, and there are lamps in it, too: **the bees work day and night, in any weather**. Switched off, or without enough power, it is as outside.
 
 An **Item Hatch** in the lowest layer lets pipes put swarms and frames in and take combs and young swarms out.
 

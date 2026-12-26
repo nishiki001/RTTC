@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.oil;
 
+import java.util.List;
 import com.mojang.serialization.MapCodec;
 import io.github.nishiki001.rttc.electric.FacingElectricBlock;
 import io.github.nishiki001.rttc.multiblock.MultiblockController;
@@ -24,15 +25,15 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
-/** What it needs goes in at the sides, what it makes comes out at the back; both can be seen in its windows. */
+/** What it needs goes in at the left, what it makes comes out at the right, and power goes in at the back; both can be seen in its windows. */
 public class RefineryBlock extends FacingElectricBlock implements MultiblockController {
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
     public static final MultiblockPattern PATTERN = MultiblockPattern.builder()
-            .layer("MHM", "HCH")
+            .layer("MEM", "HCH")
             .layer("GMG", "GMG")
             .layer("GMG", "GMG")
             .layer("MMM", "MMM")
-            .controller('C').block('M', ModBlocks.MACHINE_CASING).block('G', ModBlocks.HARDENED_GLASS, () -> Blocks.GLASS).block('H', ModBlocks.FLUID_HATCH)
+            .controller('C').block('M', ModBlocks.MACHINE_CASING).block('G', ModBlocks.HARDENED_GLASS, () -> Blocks.GLASS).block('H', ModBlocks.FLUID_HATCH).wall('E', ModBlocks.ENERGY_HATCH, List.of())
             .build();
 
     public RefineryBlock(Properties properties) {
@@ -54,10 +55,6 @@ public class RefineryBlock extends FacingElectricBlock implements MultiblockCont
     @Override
     public MultiblockPattern multiblock() {
         return PATTERN;
-    }
-
-    public static BlockPos backHatch(BlockPos pos, Direction facing) {
-        return pos.relative(facing.getOpposite());
     }
 
     public static BlockPos leftHatch(BlockPos pos, Direction facing) {

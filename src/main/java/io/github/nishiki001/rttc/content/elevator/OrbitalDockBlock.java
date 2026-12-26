@@ -19,7 +19,7 @@ public class OrbitalDockBlock extends SkyStationBlock {
             .layer("TTTTTTT", "TNNNNNT", RING, RING, RING, "TNNNNNT", "TTTTTTT")
             .controller('C').block('M', ModBlocks.MACHINE_CASING).block('B', ModBlocks.STEEL_BEAM).block('T', ModBlocks.TITANIUM_SHELL).block('N', ModBlocks.FUSION_COIL)
             .block('I', ModBlocks.ITEM_HATCH).block('O', ModBlocks.ITEM_HATCH)
-            .wall('W', ModBlocks.MACHINE_CASING, List.of(ModBlocks.BANK_TERMINAL)).build();
+            .wall('W', ModBlocks.MACHINE_CASING, List.of(ModBlocks.ENERGY_HATCH)).build();
 
     public OrbitalDockBlock(Properties properties) {
         super(properties, 3);

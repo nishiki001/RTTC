@@ -91,6 +91,7 @@ public abstract class StirredTankBlockEntity extends RefiningBlockEntity {
         if (pattern.status(level, this.worldPosition, facing) != MultiblockPattern.Status.FORMED) {
             return false;
         }
+        findEnergyHatches(pattern, facing);
         this.hatches.clear();
         pattern.forEach(this.worldPosition, facing, (pos, part) -> {
             if (level.getBlockEntity(pos) instanceof HatchBlockEntity<?> hatch) {

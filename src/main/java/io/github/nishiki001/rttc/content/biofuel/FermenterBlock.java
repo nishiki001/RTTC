@@ -14,13 +14,14 @@ import net.minecraft.world.level.block.state.BlockState;
 /** A big wooden vat. */
 public class FermenterBlock extends StirredTankBlock {
     public static final MultiblockPattern PATTERN = MultiblockPattern.builder()
-            .layer("XXX", "HPH", "XCX")
+            .layer("XEX", "HPH", "XCX")
             .layer("PGP", "G.G", "PGP")
             .layer("PGP", "G.G", "PGP")
             .layer("XXX", "XIX", "XXX")
             .controller('C')
             .block('P', ModBlocks.TREATED_PLANKS)
-            .wall('X', ModBlocks.TREATED_PLANKS, List.of(ModBlocks.FLUID_HATCH, ModBlocks.ITEM_HATCH))
+            .wall('X', ModBlocks.TREATED_PLANKS, List.of(ModBlocks.FLUID_HATCH, ModBlocks.ITEM_HATCH, ModBlocks.ENERGY_HATCH))
+            .wall('E', ModBlocks.ENERGY_HATCH, List.of(ModBlocks.TREATED_PLANKS, ModBlocks.FLUID_HATCH, ModBlocks.ITEM_HATCH))
             .wall('H', ModBlocks.FLUID_HATCH, List.of(ModBlocks.TREATED_PLANKS, ModBlocks.ITEM_HATCH))
             .wall('I', ModBlocks.ITEM_HATCH, List.of(ModBlocks.TREATED_PLANKS, ModBlocks.FLUID_HATCH))
             .block('G', ModBlocks.HARDENED_GLASS, () -> Blocks.GLASS)

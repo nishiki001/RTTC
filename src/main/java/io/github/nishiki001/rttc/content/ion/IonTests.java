@@ -34,7 +34,7 @@ public class IonTests {
     public static void spireChargesWhoIsNear(GameTestHelper h) {
         load(h, true);
         ElectricTests.build(h, AT, ModBlocks.INDUCTION_SPIRE.get());
-        h.setBlock(AT.east(), ModBlocks.BANK_TERMINAL.get());
+        h.setBlock(AT.east(), ModBlocks.ENERGY_HATCH.get());
         InductionSpireBlockEntity spire = h.getBlockEntity(AT);
         double[] given = {0};
         h.onEachTick(() -> {
@@ -55,7 +55,7 @@ public class IonTests {
         }).thenWaitUntil(() -> h.assertTrue(spire.charge() == full - yield / 2, "less than a round is missing")).thenExecute(() -> {
             near.setItemInHand(InteractionHand.MAIN_HAND, ModItems.MAGNET.toStack());
             h.setBlock(AT.south(InductionSpireBlock.TO_MIDDLE).above(InductionSpireBlock.TOP), Blocks.AIR);
-        }).thenWaitUntil(() -> h.assertTrue(spire.terminalStore() == null, "not whole")).thenExecute(() -> {
+        }).thenWaitUntil(() -> h.assertTrue(spire.hatchStore() == null, "not whole")).thenExecute(() -> {
             spire.give(h.getLevel(), List.of(near));
             h.assertTrue(EnergyItem.energy(near.getMainHandItem()) == 0, "nothing without its crystal");
             load(h, false);

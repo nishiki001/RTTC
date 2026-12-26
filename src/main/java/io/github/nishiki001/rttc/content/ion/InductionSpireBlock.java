@@ -26,7 +26,7 @@ public class InductionSpireBlock extends TerminalMachineBlock {
             .layer(" TTT ", "TTTTT", "TTSTT", "TTTTT", " TTT ")
             .layer("     ", "     ", "  I  ", "     ", "     ")
             .controller('C').block('S', () -> Blocks.IRON_BLOCK).block('T', ModBlocks.TITANIUM_SHELL).block('P', () -> Blocks.COPPER_BLOCK).block('I', ModBlocks.ION_CRYSTAL_BLOCK)
-            .wall('W', ModBlocks.MACHINE_CASING, List.of(ModBlocks.BANK_TERMINAL))
+            .wall('W', ModBlocks.MACHINE_CASING, List.of(ModBlocks.ENERGY_HATCH))
             .build();
 
     public InductionSpireBlock(Properties properties) {

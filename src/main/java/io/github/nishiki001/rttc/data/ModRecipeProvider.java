@@ -949,8 +949,6 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_niobium", has(ModTags.NIOBIUM_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.BATTERY_BANK).pattern("SCS").pattern("AMA").pattern("SCS").define('S', ModTags.STEEL_PLATES).define('C', ModItems.CIRCUIT).define('A', ModItems.ACCUMULATOR).define('M', ModItems.MACHINE_CASING)
                 .unlockedBy("has_sodium", has(ModItems.SODIUM)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.BANK_TERMINAL).pattern("KWK").pattern("WMW").pattern("KCK").define('K', ModItems.COPPER_COIL).define('W', ModBlocks.WINDING).define('M', ModItems.MACHINE_CASING).define('C', ModItems.CIRCUIT)
-                .unlockedBy("has_sodium", has(ModItems.SODIUM)).save(output);
         electrolyzing(output, ModItems.LITHIUM, 1, Items.CLAY, 0);
         electrolyzing(output, ModItems.ALUMINIUM_INGOT, 1, ModBlocks.BAUXITE, 0);
         electrolyzing(output, ModItems.TITANIUM_PILE, 2, ModItems.ILMENITE, 0);

@@ -1,5 +1,7 @@
 package io.github.nishiki001.rttc.content.bank;
 
+import io.github.nishiki001.rttc.electric.EnergyHatchOwner;
+import io.github.nishiki001.rttc.electric.EnergyHatchBlockEntity;
 import io.github.nishiki001.rttc.electric.ElectricBlockEntity;
 import io.github.nishiki001.rttc.electric.ElectricPort;
 import io.github.nishiki001.rttc.electric.EnergyStore;
@@ -34,9 +36,9 @@ import net.neoforged.neoforge.items.wrapper.RangedWrapper;
 
 /**
  * A large machine that works in rounds: each costs so many joules, so with less power they only take longer. Power comes in through
- * {@link BankTerminalBlockEntity terminals} in its walls, items through hatches in the edge of its floor. It only takes power while it has something to do.
+ * {@link EnergyHatchBlockEntity energyHatches} in its walls, items through hatches in the edge of its floor. It only takes power while it has something to do.
  */
-public abstract class TerminalMachineBlockEntity extends ElectricBlockEntity implements HatchedMultiblock, TerminalOwner, Described {
+public abstract class TerminalMachineBlockEntity extends ElectricBlockEntity implements HatchedMultiblock, EnergyHatchOwner, Described {
     protected static final int SECOND = 20;
     /** Every how many ticks an idle one looks at its shape. */
     private static final int LOOK = 100;
@@ -56,7 +58,7 @@ public abstract class TerminalMachineBlockEntity extends ElectricBlockEntity imp
     /** Whether its slots and tanks have to be looked at again. */
     private boolean changed = true;
     private boolean whole, wants;
-    private int terminals;
+    private int energyHatches;
     /** In J, for the round that it is at, and how much of that came in the last tick. */
     protected double done, rate;
     private long lastWork = Long.MIN_VALUE / 2;
@@ -161,15 +163,15 @@ public abstract class TerminalMachineBlockEntity extends ElectricBlockEntity imp
     }
 
     private void findHatches() {
-        this.terminals = 0;
+        this.energyHatches = 0;
         ServerLevel level = (ServerLevel) this.level;
         this.pattern.forEach(this.worldPosition, facing(), (pos, part) -> {
             if (!part.optional()) {
                 return;
             }
-            if (level.getBlockEntity(pos) instanceof BankTerminalBlockEntity terminal) {
+            if (level.getBlockEntity(pos) instanceof EnergyHatchBlockEntity terminal) {
                 terminal.connect(this);
-                this.terminals++;
+                this.energyHatches++;
             } else if (level.getBlockEntity(pos) instanceof HatchBlockEntity<?> hatch) {
                 hatch.claim(level, this.worldPosition);
             }
@@ -242,7 +244,7 @@ public abstract class TerminalMachineBlockEntity extends ElectricBlockEntity imp
         if (!this.wants) {
             return Component.translatable("message.rttc.kinetic.blocked");
         }
-        if (this.terminals == 0) {
+        if (this.energyHatches == 0) {
             return Component.translatable("message.rttc.terminal_machine.no_terminal");
         }
         return isLit() ? Component.translatable(key + ".running", Math.round(this.rate * 20 / 1000)) : Component.translatable("message.rttc.terminal_machine.no_power");
@@ -250,22 +252,22 @@ public abstract class TerminalMachineBlockEntity extends ElectricBlockEntity imp
 
     @Nullable
     @Override
-    public EnergyStore terminalStore() {
+    public EnergyStore hatchStore() {
         return this.whole && !isRemoved() ? this.energy : null;
     }
 
     @Override
-    public ElectricPort.Role terminalRole() {
+    public ElectricPort.Role hatchRole() {
         return ElectricPort.Role.MACHINE;
     }
 
     @Override
-    public int terminals() {
-        return this.terminals;
+    public int energyHatches() {
+        return this.energyHatches;
     }
 
     @Override
-    public double mostThroughTerminals() {
+    public double mostThroughHatches() {
         return this.watts / 20.0;
     }
 

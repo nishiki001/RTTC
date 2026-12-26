@@ -46,7 +46,7 @@ For a rocket you only need the fermenter: one makes 32 buckets of ethanol in 11 
 
 ![Refinery](images/structures/refinery.png)
 
-A **[Refinery](Oil.md#refinery)**: kerosene or ethanol goes in at the back, rocket fuel comes out at the sides. It needs 4 kW with 100 V. The first rocket takes **16 buckets** for each flight, so let it run while you build the next chapter.
+A **[Refinery](Oil.md#refinery)**: kerosene or ethanol goes in at the left, rocket fuel comes out at the right. It needs 4 kW at the Energy Hatch in its back. The first rocket takes **16 buckets** for each flight, so let it run while you build the next chapter.
 
 ## Usual mistakes
 

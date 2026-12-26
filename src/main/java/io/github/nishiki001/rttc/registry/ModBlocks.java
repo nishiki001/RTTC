@@ -17,7 +17,7 @@ import io.github.nishiki001.rttc.content.arm.RobotArmBlock;
 import io.github.nishiki001.rttc.content.alarm.AlarmBlock;
 import io.github.nishiki001.rttc.content.anchor.WorldAnchorBlock;
 import io.github.nishiki001.rttc.content.arcade.ArcadeMachineBlock;
-import io.github.nishiki001.rttc.content.bank.BankTerminalBlock;
+import io.github.nishiki001.rttc.electric.EnergyHatchBlock;
 import io.github.nishiki001.rttc.content.bank.BatteryBankBlock;
 import io.github.nishiki001.rttc.content.bank.BatteryCellBlock;
 import io.github.nishiki001.rttc.content.bees.BeeTowerBlock;
@@ -281,7 +281,6 @@ import io.github.nishiki001.rttc.content.zipline.ZipPostBlock;
 import io.github.nishiki001.rttc.electric.CableBlock;
 import io.github.nishiki001.rttc.electric.ElectricMachineBlock;
 import io.github.nishiki001.rttc.electric.ElectricPort;
-import io.github.nishiki001.rttc.electric.EnergyHatchBlock;
 import io.github.nishiki001.rttc.hearth.AirHatchBlock;
 import io.github.nishiki001.rttc.kinetic.ClutchBlock;
 import io.github.nishiki001.rttc.kinetic.GearboxBlock;
@@ -595,7 +594,6 @@ public final class ModBlocks {
     public static final DeferredBlock<CultivatorBlock> CULTIVATOR = ModRegistries.BLOCKS.register("cultivator", () -> new CultivatorBlock(electricMachine()));
     public static final DeferredBlock<Block> WAXED_ADOBE_BRICKS = waxed("waxed_adobe_bricks"), DIFFUSER = waxed("diffuser"),
             HYGROMETER = waxed("hygrometer"), ACIDITY_SENSOR = waxed("acidity_sensor"), CULTIVATOR_MOTOR = waxed("cultivator_motor");
-    public static final DeferredBlock<EnergyHatchBlock> ENERGY_HATCH = ModRegistries.BLOCKS.register("energy_hatch", () -> new EnergyHatchBlock(electricMachine()));
     public static final DeferredBlock<ItemHatchBlock> ITEM_HATCH = ModRegistries.BLOCKS.register("item_hatch", () -> new ItemHatchBlock(steamMachine()));
 
     /** The walls of a Cultivator, with or without something in them. */
@@ -765,7 +763,7 @@ public final class ModBlocks {
             .map(metal -> ModRegistries.BLOCKS.register(metal + "_trophy", () -> new TrophyBlock(BlockBehaviour.Properties.of().strength(1).sound(SoundType.METAL).noOcclusion()))).toList();
     public static final DeferredBlock<FusionReactorBlock> FUSION_REACTOR = ModRegistries.BLOCKS.register("fusion_reactor",
             () -> new FusionReactorBlock(electricMachine().lightLevel(state -> state.getValue(FusionReactorBlock.LIT) ? 15 : 0)));
-    public static final DeferredBlock<BankTerminalBlock> BANK_TERMINAL = ModRegistries.BLOCKS.register("bank_terminal", () -> new BankTerminalBlock(electricMachine()));
+    public static final DeferredBlock<EnergyHatchBlock> ENERGY_HATCH = ModRegistries.BLOCKS.register("energy_hatch", () -> new EnergyHatchBlock(electricMachine()));
     public static final DeferredBlock<BatteryCellBlock> SODIUM_CELL = ModRegistries.BLOCKS.register("sodium_cell", () -> new BatteryCellBlock(BatteryCellBlock.SODIUM, electricMachine()));
     public static final DeferredBlock<BatteryCellBlock> LITHIUM_CELL = ModRegistries.BLOCKS.register("lithium_cell", () -> new BatteryCellBlock(BatteryCellBlock.LITHIUM, electricMachine()));
     public static final DeferredBlock<BatteryCellBlock> NIOBIUM_CELL = ModRegistries.BLOCKS.register("niobium_cell", () -> new BatteryCellBlock(BatteryCellBlock.NIOBIUM, electricMachine()));

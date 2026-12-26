@@ -92,7 +92,7 @@ public class SpaceElevatorBlockEntity extends SkyStationBlockEntity {
     @Override
     public Component describe() {
         return Component.translatable("message.rttc.space_elevator." + (target() == null ? Planet.of(this.level) != null ? "not_here" : "not_linked" : !this.whole ? "incomplete" : !this.sky ? "no_sky"
-                : terminals() == 0 ? "no_terminal" : this.open ? "open" : this.wanted ? "charging" : "closed"), (int) (100 * Math.min(1, this.energy.energy() / OPEN)));
+                : energyHatches() == 0 ? "no_terminal" : this.open ? "open" : this.wanted ? "charging" : "closed"), (int) (100 * Math.min(1, this.energy.energy() / OPEN)));
     }
 
     @Override
@@ -102,12 +102,12 @@ public class SpaceElevatorBlockEntity extends SkyStationBlockEntity {
     }
 
     @Override
-    public ElectricPort.Role terminalRole() {
+    public ElectricPort.Role hatchRole() {
         return ElectricPort.Role.MACHINE;
     }
 
     @Override
-    public double mostThroughTerminals() {
+    public double mostThroughHatches() {
         return WATTS / 20.0;
     }
 

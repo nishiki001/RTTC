@@ -1,5 +1,7 @@
 package io.github.nishiki001.rttc.content.bank;
 
+import io.github.nishiki001.rttc.electric.EnergyHatchOwner;
+import io.github.nishiki001.rttc.electric.EnergyHatchBlockEntity;
 import io.github.nishiki001.rttc.content.gauge.Reading;
 import io.github.nishiki001.rttc.electric.ElectricBlockEntity;
 import io.github.nishiki001.rttc.electric.ElectricPort;
@@ -19,13 +21,13 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** Holds what all its cells can. Once a second it looks at its cells; the {@link BankTerminalBlockEntity terminals} do the rest. */
-public class BatteryBankBlockEntity extends ElectricBlockEntity implements TerminalOwner, Described, Reading.Source {
+/** Holds what all its cells can. Once a second it looks at its cells; the {@link EnergyHatchBlockEntity energyHatches} do the rest. */
+public class BatteryBankBlockEntity extends ElectricBlockEntity implements EnergyHatchOwner, Described, Reading.Source {
     private static final int INTERVAL = 20;
 
     private final MultiblockSizes sizes = new MultiblockSizes(BatteryBankBlock.SIZES);
     private boolean whole, looked;
-    private int cells, terminals;
+    private int cells, energyHatches;
     private double saved, before; // in J: at the last tick, and at the last look
     private int watts; // what came in since the look before, less what went out
 
@@ -54,15 +56,15 @@ public class BatteryBankBlockEntity extends ElectricBlockEntity implements Termi
         if (!this.whole) {
             return;
         }
-        this.cells = this.terminals = 0;
+        this.cells = this.energyHatches = 0;
         long[] joules = {0};
         this.sizes.pattern().forEach(this.worldPosition, facing, (pos, part) -> {
             if (this.level.getBlockState(pos).getBlock() instanceof BatteryCellBlock cell) {
                 joules[0] += cell.joules;
                 this.cells++;
-            } else if (this.level.getBlockEntity(pos) instanceof BankTerminalBlockEntity terminal) {
+            } else if (this.level.getBlockEntity(pos) instanceof EnergyHatchBlockEntity terminal) {
                 terminal.connect(this);
-                this.terminals++;
+                this.energyHatches++;
             }
         });
         if (joules[0] != this.energy.capacity()) {
@@ -82,23 +84,23 @@ public class BatteryBankBlockEntity extends ElectricBlockEntity implements Termi
 
     @Nullable
     @Override
-    public EnergyStore terminalStore() {
+    public EnergyStore hatchStore() {
         return isWhole() ? this.energy : null;
     }
 
     @Override
-    public ElectricPort.Role terminalRole() {
+    public ElectricPort.Role hatchRole() {
         return ElectricPort.Role.STORAGE;
     }
 
     @Override
-    public int terminals() {
-        return this.terminals;
+    public int energyHatches() {
+        return this.energyHatches;
     }
 
     @Override
     public Component describe() {
-        return !isWhole() ? Component.translatable("message.rttc.battery_bank.incomplete") : this.terminals == 0 ? Component.translatable("message.rttc.battery_bank.no_terminal")
+        return !isWhole() ? Component.translatable("message.rttc.battery_bank.incomplete") : this.energyHatches == 0 ? Component.translatable("message.rttc.battery_bank.no_terminal")
                 : Component.translatable("message.rttc.battery_bank.running", this.cells, String.format(Locale.ROOT, "%+.1f", this.watts / 1000.0));
     }
 
