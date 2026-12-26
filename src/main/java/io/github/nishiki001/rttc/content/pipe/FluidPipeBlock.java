@@ -5,6 +5,13 @@ import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.Block;
 import com.mojang.serialization.MapCodec;
+import java.util.List;
+import javax.annotation.Nullable;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 import io.github.nishiki001.rttc.registry.ModAttachments;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -17,18 +24,39 @@ import net.neoforged.neoforge.fluids.FluidStack;
 
 /** Hands fluids on, see {@link FluidNetwork}. Pumps, boilers and actuators push into it. */
 public class FluidPipeBlock extends PipeShapeBlock implements EntityBlock {
-    public FluidPipeBlock(Properties properties) {
+    /** Null if it carries as much as the line it is on. */
+    @Nullable
+    public final FluidPipeMaterial material;
+
+    public FluidPipeBlock(@Nullable FluidPipeMaterial material, Properties properties) {
         super(RADIUS, Capabilities.FluidHandler.BLOCK, properties);
+        this.material = material;
+    }
+
+    static Component carries(int flow) {
+        return Component.translatable("tooltip.rttc.fluid_pipe", flow).withStyle(ChatFormatting.GRAY);
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> lines, TooltipFlag flag) {
+        if (this.material != null) {
+            lines.add(carries(this.material.flow));
+        }
     }
 
     @Override
     protected MapCodec<? extends PipeBlock> codec() {
-        return simpleCodec(FluidPipeBlock::new);
+        return simpleCodec(properties -> new FluidPipeBlock(this.material, properties));
     }
 
     @Override
     protected boolean isPipe(Block block) {
         return block instanceof FluidPipeBlock;
+    }
+
+    @Override
+    protected boolean joins(Block pipe) {
+        return this.material == null || !(pipe instanceof FluidPipeBlock other) || other.material == null || this.material.connects(other.material);
     }
 
     /** Also when it only connects differently. */

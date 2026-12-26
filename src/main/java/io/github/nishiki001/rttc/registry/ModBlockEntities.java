@@ -146,6 +146,7 @@ import io.github.nishiki001.rttc.content.pipe.FluidSpoutBlockEntity;
 import io.github.nishiki001.rttc.content.pipe.FluidValveBlock;
 import io.github.nishiki001.rttc.content.pipe.ItemPipeBlockEntity;
 import io.github.nishiki001.rttc.content.pipe.PipeMaterial;
+import io.github.nishiki001.rttc.content.pipe.SortingFluidPipeBlockEntity;
 import io.github.nishiki001.rttc.content.pipe.SortingPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.SortingPipeBlockEntity;
 import io.github.nishiki001.rttc.content.pocket.PocketRoomBlockEntity;
@@ -500,6 +501,8 @@ public final class ModBlockEntities {
                     () -> BlockEntityType.Builder.of(ItemPipeBlockEntity::new,
                             Stream.concat(ModBlocks.ITEM_PIPES.values().stream(), Stream.of(ModBlocks.GLASS_ITEM_PIPE)).map(DeferredBlock::get).filter(p -> !(p instanceof SortingPipeBlock || p instanceof ExtractorPipeBlock)).toArray(Block[]::new)).build(null));
     @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SortingFluidPipeBlockEntity>> SORTING_FLUID_PIPE = ModRegistries.BLOCK_ENTITY_TYPES.register("diamond_fluid_pipe",
+            () -> BlockEntityType.Builder.of(SortingFluidPipeBlockEntity::new, ModBlocks.SORTING_FLUID_PIPE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SortingPipeBlockEntity>> SORTING_PIPE =
             ModRegistries.BLOCK_ENTITY_TYPES.register("sorting_pipe",
                     () -> BlockEntityType.Builder.of(SortingPipeBlockEntity::new, ModBlocks.ITEM_PIPES.get(PipeMaterial.DIAMOND).get()).build(null));
@@ -509,7 +512,8 @@ public final class ModBlockEntities {
                     () -> BlockEntityType.Builder.of(ExtractorPipeBlockEntity::new, ModBlocks.ITEM_PIPES.get(PipeMaterial.WOOD).get()).build(null));
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FluidPipeBlockEntity>> FLUID_PIPE =
-            ModRegistries.BLOCK_ENTITY_TYPES.register("fluid_pipe", () -> BlockEntityType.Builder.of(FluidPipeBlockEntity::new, ModBlocks.FLUID_PIPE.get(), ModBlocks.GLASS_FLUID_PIPE.get()).build(null));
+            ModRegistries.BLOCK_ENTITY_TYPES.register("fluid_pipe", () -> BlockEntityType.Builder.of(FluidPipeBlockEntity::new, ModBlocks.FLUID_PIPE.get(), ModBlocks.STONE_FLUID_PIPE.get(), ModBlocks.GOLDEN_FLUID_PIPE.get(),
+                    ModBlocks.TITANIUM_FLUID_PIPE.get(), ModBlocks.GLASS_FLUID_PIPE.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FluidExtractorPipeBlockEntity>> FLUID_EXTRACTOR_PIPE =
             ModRegistries.BLOCK_ENTITY_TYPES.register("wooden_fluid_pipe",
@@ -831,7 +835,7 @@ public final class ModBlockEntities {
                 (pump, side) -> side == Direction.DOWN ? null : EmptyFluidHandler.INSTANCE);
         event.registerBlock(Capabilities.FluidHandler.BLOCK,
                 (level, pos, state, blockEntity, side) -> side == null ? null : new FluidPipeBlock.Entrance(level, pos, side),
-                ModBlocks.FLUID_PIPE.get(), ModBlocks.GLASS_FLUID_PIPE.get());
+                ModBlocks.FLUID_PIPE.get(), ModBlocks.STONE_FLUID_PIPE.get(), ModBlocks.GOLDEN_FLUID_PIPE.get(), ModBlocks.TITANIUM_FLUID_PIPE.get(), ModBlocks.GLASS_FLUID_PIPE.get());
         event.registerBlock(Capabilities.FluidHandler.BLOCK, (level, pos, state, entity, side) -> FluidValveBlock.at(level, pos, state, side), ModBlocks.FLUID_VALVE.get());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, TRIP_HAMMER.get(), SidedInvWrapper::new);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, STAMP_MILL.get(), SidedInvWrapper::new);
@@ -865,6 +869,7 @@ public final class ModBlockEntities {
         event.registerItem(Capabilities.FluidHandler.ITEM, (stack, context) -> FlamethrowerItem.tank(stack), ModItems.FLAMETHROWER);
         event.registerItem(Capabilities.FluidHandler.ITEM, (stack, context) -> PoweredSuit.oxygenTank(stack), ModItems.ECLIPSE_CHESTPLATE, ModItems.NOVA_CHESTPLATE, ModItems.ZERO_G_CHESTPLATE);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ITEM_PIPE.get(), ItemPipeBlockEntity::entrance);
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, SORTING_FLUID_PIPE.get(), (pipe, side) -> side == null ? null : pipe.entrance(side));
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, SORTING_PIPE.get(), ItemPipeBlockEntity::entrance);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ACTUATOR.get(), // these two hold nothing, but pipes connect to its end
                 (actuator, side) -> side == actuator.getBlockState().getValue(ActuatorBlock.FACING).getOpposite() ? EmptyItemHandler.INSTANCE : null);

@@ -2,6 +2,10 @@
   "values": [
     "rttc:air_curtain_light",
     "rttc:fluid_pipe",
+    "rttc:stone_fluid_pipe",
+    "rttc:golden_fluid_pipe",
+    "rttc:titanium_fluid_pipe",
+    "rttc:diamond_fluid_pipe",
     "rttc:wooden_fluid_pipe",
     "rttc:copper_cable",
     "rttc:insulated_copper_cable",

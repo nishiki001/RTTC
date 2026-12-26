@@ -273,16 +273,21 @@ public class ModRecipeProvider extends RecipeProvider {
         pipes(output, ModBlocks.ITEM_PIPES.get(PipeMaterial.DIAMOND), Tags.Items.GEMS_DIAMOND);
         pipes(output, ModBlocks.ITEM_PIPES.get(PipeMaterial.TIN), ModTags.TIN_INGOTS);
         pipes(output, ModBlocks.ITEM_PIPES.get(PipeMaterial.WOOD), ItemTags.PLANKS);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.FLUID_PIPE, 8).pattern(" W ").pattern("PGP")
-                .define('W', ModItems.BEESWAX).define('P', ModTags.COPPER_PLATES).define('G', Tags.Items.GLASS_BLOCKS_COLORLESS)
+        waxed(output, ModItems.FLUID_PIPE, PipeMaterial.BRONZE);
+        waxed(output, ModItems.STONE_FLUID_PIPE, PipeMaterial.STONE);
+        waxed(output, ModItems.GOLDEN_FLUID_PIPE, PipeMaterial.GOLD);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.TITANIUM_FLUID_PIPE, 8).pattern(" W ").pattern("PGP")
+                .define('W', ModItems.BEESWAX).define('P', ModTags.TITANIUM_PLATES).define('G', Tags.Items.GLASS_BLOCKS_COLORLESS)
+                .unlockedBy("has_titanium", has(ModTags.TITANIUM_PLATES)).save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.SORTING_FLUID_PIPE).requires(ModBlocks.ITEM_PIPES.get(PipeMaterial.DIAMOND)).requires(ModItems.BEESWAX)
                 .unlockedBy("has_wax", has(ModItems.BEESWAX)).save(output);
         bees(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.FLUID_SPOUT).pattern("CFC").pattern("CBC").pattern("III").define('C', ModTags.COPPER_PLATES).define('F', ModItems.FLUID_PIPE)
                 .define('B', Items.BUCKET).define('I', ModTags.IRON_PLATES).unlockedBy("has_pipe", has(ModItems.FLUID_PIPE)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.FLUID_VALVE).pattern(" L ").pattern("PFP").define('L', Items.LEVER).define('P', ModTags.COPPER_PLATES)
                 .define('F', ModItems.FLUID_PIPE).unlockedBy("has_pipe", has(ModItems.FLUID_PIPE)).save(output);
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.FLUID_EXTRACTOR_PIPE).requires(ModItems.FLUID_PIPE).requires(ItemTags.PLANKS)
-                .unlockedBy("has_pipe", has(ModItems.FLUID_PIPE)).save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.FLUID_EXTRACTOR_PIPE).requires(ModBlocks.ITEM_PIPES.get(PipeMaterial.WOOD)).requires(ModItems.BEESWAX)
+                .unlockedBy("has_wax", has(ModItems.BEESWAX)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.ACTUATOR)
                 .pattern("PHP").pattern("PSP")
                 .define('P', ModTags.IRON_PLATES).define('H', Items.HOPPER).define('S', ModBlocks.SHAFTS.get(KineticMaterial.WOOD))
@@ -419,6 +424,12 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('P', material).define('G', Tags.Items.GLASS_BLOCKS_COLORLESS)
                 .unlockedBy("has_material", has(material))
                 .save(output);
+    }
+
+    /** 8 pipes for items become 8 for fluids. */
+    private static void waxed(RecipeOutput output, ItemLike result, PipeMaterial pipe) {
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, result, 8).pattern("PPP").pattern("PWP").pattern("PPP").define('P', ModBlocks.ITEM_PIPES.get(pipe)).define('W', ModItems.BEESWAX)
+                .unlockedBy("has_wax", has(ModItems.BEESWAX)).save(output);
     }
 
     /** Four plates around the next smaller tank or crate, which keeps what is in it. */

@@ -12,7 +12,7 @@ import net.minecraft.world.level.block.state.BlockState;
 /** The same as {@link ExtractorPipeBlock} for fluids. The network never pushes into what it touches. */
 public class FluidExtractorPipeBlock extends FluidPipeBlock {
     public FluidExtractorPipeBlock(Properties properties) {
-        super(properties);
+        super(null, properties);
     }
 
     @Override

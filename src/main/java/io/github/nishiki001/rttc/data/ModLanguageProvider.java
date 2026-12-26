@@ -2173,12 +2173,18 @@ public class ModLanguageProvider extends LanguageProvider {
         add("gui.rttc.side.south", "South");
         add("gui.rttc.side.west", "West");
         add("gui.rttc.side.east", "East");
-        add("block.rttc.fluid_pipe", "Fluid Pipe");
+        add("block.rttc.fluid_pipe", "Bronze Fluid Pipe");
+        add("block.rttc.stone_fluid_pipe", "Stone Fluid Pipe");
+        add("block.rttc.golden_fluid_pipe", "Golden Fluid Pipe");
+        add("block.rttc.titanium_fluid_pipe", "Titanium Fluid Pipe");
+        add("block.rttc.diamond_fluid_pipe", "Diamond Fluid Pipe");
+        add("tooltip.rttc.fluid_pipe", "Carries up to %s mB a tick");
         add("block.rttc.wooden_pipe", "Extractor Pipe");
         add("block.rttc.wooden_fluid_pipe", "Fluid Extractor Pipe");
         add("message.rttc.extractor.no_source", "The extractor pipe must touch what it should empty");
         add("message.rttc.extractor.no_goal", "The extractor pipe needs another kind of pipe to lead on");
         add("jei.rttc.wooden_pipe", "Takes items out of the inventories it touches and hands them to the next pipe. Put a mechanical actuator at its side to drive it.");
+        add("jei.rttc.diamond_fluid_pipe", "Sorts fluids. Right-click it: put a bucket of something in the row of a colour, and it goes to the side of that colour and nowhere else. Every other fluid goes to the sides whose rows are empty.");
         add("jei.rttc.wooden_fluid_pipe", "Takes fluids out of the tanks it touches and pushes them into the fluid pipes next to it. Put a mechanical actuator at its side to drive it.");
         add("fluid_type.rttc.steam", "Steam");
         add("fluid_type.rttc.compressed_air", "Compressed Air");
@@ -2193,7 +2199,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.mechanical_actuator", "Drives the extractor pipe at its mouth. Without one it takes items and fluids out of what its mouth touches and pushes them out at the other end. Needs a shaft. Sneak and right-click with an empty hand to choose the force: twice the power moves twice as much. A redstone signal stops it.");
         add("jei.rttc.drill", "Drills a hole down to bedrock and takes out every ore up to 7 blocks to each side of it. The ground stays as it is. Needs a shaft with 1000 Nm from a steam engine and, at its front, a chest or pipe for the ores.");
         add("jei.rttc.trip_hammer", "Hammers 3 ingots into 2 plates. Ingots go into the anvil, plates come out at its front. Needs a shaft with 800 Nm from a steam engine at the back of the anvil.");
-        add("jei.rttc.fluid_pipe", "Carries water, steam and other fluids to everything it touches, in equal shares. Pumps push into it, and boilers from below.");
+        add("jei.rttc.fluid_pipe", "Carries water, steam and other fluids to everything it touches, in equal shares. Pumps push into it, and boilers from below. The weakest pipe of a line decides how much it carries: stone 20 mB a tick, bronze 50, gold 200, titanium 1000. Stone and bronze don't connect to each other.");
         add("block.rttc.drill", "Steam Drill");
         add("message.rttc.pump.running", "Pumping %s mB a second, from %s blocks below");
         for (String[] text : new String[][] {{"empty", "Empty"}, {"tank", "%s: %s of %s buckets"}, {"energy", "%s of %s kJ"}, {"steam", "Steam: %s%%"}, {"heat", "Heat: %s%%"},

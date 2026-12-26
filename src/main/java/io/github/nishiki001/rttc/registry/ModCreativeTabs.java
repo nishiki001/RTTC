@@ -36,7 +36,11 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.SIDING.get());
                         out.accept(ModItems.FLOUR.get());
                         ModItems.ITEM_PIPES.forEach(out::accept);
+                        out.accept(ModItems.STONE_FLUID_PIPE.get());
                         out.accept(ModItems.FLUID_PIPE.get());
+                        out.accept(ModItems.GOLDEN_FLUID_PIPE.get());
+                        out.accept(ModItems.TITANIUM_FLUID_PIPE.get());
+                        out.accept(ModItems.SORTING_FLUID_PIPE.get());
                         out.accept(ModItems.FLUID_VALVE.get());
                         out.accept(ModItems.FLUID_SPOUT.get());
                         out.accept(ModItems.FLUID_EXTRACTOR_PIPE.get());

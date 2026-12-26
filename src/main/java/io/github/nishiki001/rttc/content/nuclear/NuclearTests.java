@@ -407,7 +407,7 @@ public final class NuclearTests {
 
     private static void pipes(GameTestHelper h, BlockPos from, BlockPos to) {
         for (BlockPos pos : BlockPos.betweenClosed(h.absolutePos(from), h.absolutePos(to))) {
-            h.getLevel().setBlockAndUpdate(pos, Block.updateFromNeighbourShapes(ModBlocks.FLUID_PIPE.get().defaultBlockState(), h.getLevel(), pos));
+            h.getLevel().setBlockAndUpdate(pos, Block.updateFromNeighbourShapes(ModBlocks.TITANIUM_FLUID_PIPE.get().defaultBlockState(), h.getLevel(), pos));
         }
     }
 

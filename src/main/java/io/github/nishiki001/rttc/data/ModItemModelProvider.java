@@ -431,7 +431,9 @@ public class ModItemModelProvider extends ItemModelProvider {
                 "treated_stairs", "treated_slab", "asphalt", "asphalt_slab", "whistle"}) {
             withExistingParent(block, modLoc("block/" + block));
         }
-        withExistingParent("fluid_pipe", modLoc("block/fluid_pipe_item"));
+        for (String pipe : List.of("fluid_pipe", "stone_fluid_pipe", "golden_fluid_pipe", "titanium_fluid_pipe", "diamond_fluid_pipe")) {
+            withExistingParent(pipe, modLoc("block/" + pipe + "_item"));
+        }
         withExistingParent("wooden_fluid_pipe", modLoc("block/wooden_fluid_pipe_item"));
         for (var pipe : ModItems.ITEM_PIPES) {
             withExistingParent(pipe.getId().getPath(), modLoc("block/" + pipe.getId().getPath() + "_item"));

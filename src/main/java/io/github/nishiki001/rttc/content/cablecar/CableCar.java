@@ -42,7 +42,8 @@ public class CableCar extends Carrier {
     /** How far from the cabin there may be a floor to get out on. */
     private static final int REACH = 3;
     private BlockPos station = BlockPos.ZERO, from = BlockPos.ZERO, to = BlockPos.ZERO;
-    private double way = DOCK, speed;
+    private double way = DOCK;
+    double speed;
     private int wait = WAIT;
     private boolean away, over;
     /** Something is in its way. */
@@ -116,6 +117,9 @@ public class CableCar extends Carrier {
             return;
         }
         RopeLine lane = CablePostBlockEntity.lane(level, this.from, this.to);
+        if (BlockNetworks.loadedChunk(level, this.station) != null && level.getBlockEntity(this.station) instanceof CableCarStationBlockEntity home) {
+            this.speed = Math.max(this.speed, home.cabinSpeed()); // the wheel may have just begun to turn when it left
+        }
         double next = this.way + this.speed, length = lane.length();
         this.stuck = !CablePostBlockEntity.isNearPost(next, length) && !CablePostBlockEntity.hasRoom(level, lane.at(next / length));
         if (this.stuck) {

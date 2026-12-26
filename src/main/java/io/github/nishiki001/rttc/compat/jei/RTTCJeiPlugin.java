@@ -85,7 +85,8 @@ public final class RTTCJeiPlugin implements IModPlugin {
         registration.addRecipes(AlloyingCategory.type(), AlloyingCategory.recipes());
         registration.addRecipes(TanningCategory.type(), TanningCategory.recipes());
         registration.addRecipes(CokingCategory.type(), CokingCategory.recipes());
-        registration.addItemStackInfo(new ItemStack(ModItems.FLUID_PIPE.get()), KeyNames.translate("jei.rttc.fluid_pipe"));
+        registration.addItemStackInfo(List.of(ModItems.STONE_FLUID_PIPE.toStack(), ModItems.FLUID_PIPE.toStack(), ModItems.GOLDEN_FLUID_PIPE.toStack(), ModItems.TITANIUM_FLUID_PIPE.toStack()), KeyNames.translate("jei.rttc.fluid_pipe"));
+        registration.addItemStackInfo(new ItemStack(ModItems.SORTING_FLUID_PIPE.get()), KeyNames.translate("jei.rttc.diamond_fluid_pipe"));
         registration.addItemStackInfo(new ItemStack(ModItems.FLUID_EXTRACTOR_PIPE.get()), KeyNames.translate("jei.rttc.wooden_fluid_pipe"));
         ModItems.ITEM_PIPES.forEach(pipe -> registration.addItemStackInfo(new ItemStack(pipe.get()), KeyNames.translate("jei.rttc." + pipe.getId().getPath())));
         registration.addItemStackInfo(new ItemStack(ModBlocks.DRILL.get()), KeyNames.translate("jei.rttc.drill"));

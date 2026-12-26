@@ -202,7 +202,7 @@ public final class MixingTankTests {
         }
         for (int x = -1; x <= 1; x++) {
             BlockPos pipe = h.absolutePos(AT.above(4).east(x));
-            h.getLevel().setBlockAndUpdate(pipe, Block.updateFromNeighbourShapes(ModBlocks.FLUID_PIPE.get().defaultBlockState(), h.getLevel(), pipe));
+            h.getLevel().setBlockAndUpdate(pipe, Block.updateFromNeighbourShapes(ModBlocks.TITANIUM_FLUID_PIPE.get().defaultBlockState(), h.getLevel(), pipe));
         }
         IFluidHandler pipes = fluids(h, AT.above(4));
         FluidStack water = new FluidStack(Fluids.WATER, 1_000_000);

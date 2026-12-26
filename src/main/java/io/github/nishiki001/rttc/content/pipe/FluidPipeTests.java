@@ -1,5 +1,10 @@
 package io.github.nishiki001.rttc.content.pipe;
 
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.inventory.ClickType;
+import net.minecraft.nbt.CompoundTag;
+import java.util.List;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.fluid.TankBlockEntity;
 import io.github.nishiki001.rttc.content.fluid.TankMaterial;
@@ -42,7 +47,7 @@ public final class FluidPipeTests {
 
     private static void row(GameTestHelper h, int length) {
         for (int i = 0; i < length; i++) {
-            place(h, FIRST.east(i), ModBlocks.FLUID_PIPE.get());
+            place(h, FIRST.east(i), ModBlocks.TITANIUM_FLUID_PIPE.get());
         }
     }
 
@@ -97,7 +102,7 @@ public final class FluidPipeTests {
     @GameTest(template = EMPTY)
     public static void fluidPipesNoticeChanges(GameTestHelper h) {
         row(h, 3);
-        place(h, FIRST.above(), ModBlocks.FLUID_PIPE.get());
+        place(h, FIRST.above(), ModBlocks.TITANIUM_FLUID_PIPE.get());
         TankBlockEntity tank = tank(h, FIRST.above().east());
         h.assertTrue(push(h, Fluids.WATER, 1_000_000, FluidAction.SIMULATE) == 16000, "should count the tank once");
         push(h, Fluids.WATER, 1000, FluidAction.EXECUTE);
@@ -107,7 +112,7 @@ public final class FluidPipeTests {
         tank = tank(h, FIRST.east(3));
         h.destroyBlock(FIRST.east());
         h.assertTrue(push(h, Fluids.WATER, 1000, FluidAction.EXECUTE) == 0, "the row is broken");
-        place(h, FIRST.east(), ModBlocks.FLUID_PIPE.get());
+        place(h, FIRST.east(), ModBlocks.TITANIUM_FLUID_PIPE.get());
         h.assertTrue(push(h, Fluids.WATER, 1000, FluidAction.EXECUTE) == 1000 && tank.tank.getFluidAmount() == 1000, "the row is whole again");
         BlockState lonely = h.getBlockState(FIRST.east());
         h.assertTrue(lonely.getValue(FluidPipeBlock.EAST) && !lonely.getValue(FluidPipeBlock.NORTH), "arms only where something is");
@@ -132,7 +137,7 @@ public final class FluidPipeTests {
         row(h, 2);
         BlockPos at = FIRST.east(2), behind = at.east();
         h.setBlock(at, ModBlocks.FLUID_VALVE.get().defaultBlockState().setValue(FluidValveBlock.FACING, Direction.EAST));
-        place(h, behind, ModBlocks.FLUID_PIPE.get());
+        place(h, behind, ModBlocks.TITANIUM_FLUID_PIPE.get());
         TankBlockEntity tank = tank(h, behind.above());
         h.assertTrue(PipeShapeBlock.isConnected(h.getBlockState(behind), Direction.WEST) && PipeShapeBlock.isConnected(h.getBlockState(at.west()), Direction.EAST), "connected");
         h.assertTrue(push(h, Fluids.WATER, 1000, FluidAction.SIMULATE) == 1000 && push(h, Fluids.WATER, 1000, FluidAction.EXECUTE) == 1000 && tank.tank.getFluidAmount() == 1000, "through");
@@ -163,6 +168,105 @@ public final class FluidPipeTests {
         IFluidHandler line = h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(FIRST), Direction.WEST);
         h.assertTrue(((FluidPassage) line).fill(new FluidStack(Fluids.WATER, 500), FluidAction.EXECUTE, false) == 0, "no storage behind it either");
         h.assertTrue(push(h, Fluids.WATER, 500, FluidAction.EXECUTE) == 500 && last.tank.getFluidAmount() == 500, "then the rest");
+        h.succeed();
+    }
+
+    private static IFluidHandler entrance(GameTestHelper h, BlockPos pipe, Direction side) {
+        return h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(pipe), side);
+    }
+
+    /** What nobody used is kept for a second, for pumps that push now and then, and no more. One pipe of bronze makes a line of bronze. */
+    @GameTest(template = EMPTY)
+    public static void weakestFluidPipeDecides(GameTestHelper h) {
+        int bronze = FluidPipeMaterial.BRONZE.flow, gold = FluidPipeMaterial.GOLD.flow;
+        for (int i = 0; i < 3; i++) {
+            place(h, FIRST.east(i), ModBlocks.GOLDEN_FLUID_PIPE.get());
+        }
+        TankBlockEntity tank = tank(h, FIRST.east(3));
+        h.assertTrue(push(h, Fluids.WATER, 100_000, FluidAction.SIMULATE) == 20 * gold && push(h, Fluids.WATER, 100_000, FluidAction.EXECUTE) == 20 * gold, "a second of gold");
+        h.assertTrue(push(h, Fluids.WATER, 100, FluidAction.EXECUTE) == 0, "no more in the same tick");
+        place(h, FIRST.east(), ModBlocks.FLUID_PIPE.get());
+        push(h, Fluids.WATER, 100_000, FluidAction.EXECUTE);
+        tank.tank.setFluid(FluidStack.EMPTY);
+        int[] ticks = {0};
+        h.onEachTick(() -> {
+            if (ticks[0] < 40) {
+                ticks[0]++;
+                push(h, Fluids.WATER, 1000, FluidAction.EXECUTE);
+            }
+        });
+        h.runAfterDelay(45, () -> {
+            int got = tank.tank.getFluidAmount();
+            h.assertTrue(got >= 39 * bronze && got <= 41 * bronze, "40 ticks of bronze are " + 40 * bronze + ", got " + got);
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = EMPTY)
+    public static void stoneFluidPipesKeepToThemselves(GameTestHelper h) {
+        place(h, FIRST, ModBlocks.STONE_FLUID_PIPE.get());
+        place(h, FIRST.east(), ModBlocks.FLUID_PIPE.get());
+        h.assertFalse(PipeShapeBlock.isConnected(h.getBlockState(FIRST), Direction.EAST) || PipeShapeBlock.isConnected(h.getBlockState(FIRST.east()), Direction.WEST), "stone and bronze stay apart");
+        place(h, FIRST.above(), ModBlocks.GOLDEN_FLUID_PIPE.get());
+        place(h, FIRST.above().east(), ModBlocks.FLUID_EXTRACTOR_PIPE.get());
+        h.assertTrue(PipeShapeBlock.isConnected(h.getBlockState(FIRST), Direction.UP) && PipeShapeBlock.isConnected(h.getBlockState(FIRST.east()), Direction.UP), "but both go with gold and with wood");
+        h.succeed();
+    }
+
+    /** Water has a side of its own, lava goes where nothing is chosen, nothing goes back, and a full side holds up only its own fluid. */
+    @GameTest(template = EMPTY)
+    public static void diamondFluidPipeSorts(GameTestHelper h) {
+        place(h, FIRST, ModBlocks.GOLDEN_FLUID_PIPE.get());
+        BlockPos at = FIRST.east();
+        TankBlockEntity right = tank(h, at.east()), up = tank(h, at.above());
+        place(h, at, ModBlocks.SORTING_FLUID_PIPE.get());
+        SortingFluidPipeBlockEntity pipe = h.getBlockEntity(at);
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        SortingPipeMenu menu = (SortingPipeMenu) pipe.createMenu(1, player.getInventory(), player);
+        int east = Direction.EAST.ordinal() * SidePictures.PER_SIDE;
+        menu.setCarried(new ItemStack(Items.STONE));
+        menu.clicked(east, 0, ClickType.PICKUP, player);
+        h.assertTrue(pipe.wanted.getItem(east).isEmpty(), "a stone holds no fluid");
+        menu.setCarried(new ItemStack(Items.WATER_BUCKET));
+        menu.clicked(east, 0, ClickType.PICKUP, player);
+        h.assertTrue(pipe.wanted.getItem(east).is(Items.WATER_BUCKET) && menu.getCarried().is(Items.WATER_BUCKET), "only a picture of it");
+        h.assertTrue(push(h, Fluids.WATER, 1000, FluidAction.EXECUTE) == 1000 && right.tank.getFluidAmount() == 1000 && up.tank.isEmpty(), "water to the right");
+        h.assertTrue(push(h, Fluids.LAVA, 1000, FluidAction.EXECUTE) == 1000 && up.tank.getFluid().is(Fluids.LAVA) && up.tank.getFluidAmount() == 1000, "lava anywhere else");
+        right.tank.setFluid(new FluidStack(Fluids.WATER, right.tank.getCapacity()));
+        h.assertTrue(push(h, Fluids.WATER, 500, FluidAction.EXECUTE) == 0 && push(h, Fluids.LAVA, 500, FluidAction.EXECUTE) == 500, "only the water has to wait");
+        h.assertTrue(entrance(h, at, Direction.UP).fill(new FluidStack(Fluids.LAVA, 100), FluidAction.EXECUTE) == 0, "never back to where it came from");
+        CompoundTag saved = pipe.saveWithoutMetadata(h.getLevel().registryAccess());
+        h.destroyBlock(at);
+        place(h, at, ModBlocks.SORTING_FLUID_PIPE.get());
+        h.getBlockEntity(at).loadWithComponents(saved, h.getLevel().registryAccess());
+        h.assertTrue(push(h, Fluids.WATER, 100, FluidAction.EXECUTE) == 0, "remembers it after loading");
+        h.succeed();
+    }
+
+    /** Two of them in a ring of pipes: it ends, and nothing is made or lost. */
+    @GameTest(template = EMPTY)
+    public static void diamondFluidPipesInARing(GameTestHelper h) {
+        for (BlockPos pos : List.of(FIRST, FIRST.south(), FIRST.east(2), FIRST.east(2).south())) {
+            place(h, pos, ModBlocks.GOLDEN_FLUID_PIPE.get());
+        }
+        TankBlockEntity tank = tank(h, FIRST.east(3));
+        place(h, FIRST.east(), ModBlocks.SORTING_FLUID_PIPE.get());
+        place(h, FIRST.east().south(), ModBlocks.SORTING_FLUID_PIPE.get());
+        int taken = push(h, Fluids.WATER, 900, FluidAction.EXECUTE);
+        h.assertTrue(taken == 900 && tank.tank.getFluidAmount() == 900, "took " + taken + ", and there are " + tank.tank.getFluidAmount());
+        h.succeed();
+    }
+
+    /** An extractor pipe right at a diamond one, without a line between them. */
+    @GameTest(template = EMPTY)
+    public static void extractorIntoDiamondFluidPipe(GameTestHelper h) {
+        TankBlockEntity from = tank(h, FIRST), to = tank(h, FIRST.east(3));
+        from.tank.setFluid(new FluidStack(Fluids.WATER, 5000));
+        place(h, FIRST.east(), ModBlocks.FLUID_EXTRACTOR_PIPE.get());
+        place(h, FIRST.east(2), ModBlocks.SORTING_FLUID_PIPE.get());
+        FluidExtractorPipeBlockEntity extractor = h.getBlockEntity(FIRST.east());
+        h.assertTrue(extractor.problem(h.getLevel()) == null && extractor.extract(h.getLevel(), 0, false), "should work");
+        h.assertTrue(to.tank.getFluidAmount() == ActuatorBlockEntity.MB && from.tank.getFluidAmount() == 5000 - ActuatorBlockEntity.MB, "one stroke, got " + to.tank.getFluidAmount());
         h.succeed();
     }
 }

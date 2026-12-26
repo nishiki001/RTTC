@@ -118,7 +118,30 @@ In a Diamond Pipe an item's own picture is stronger than a card. If several card
 
 ![Water flows from one tank to the other](images/fluid_pipes.png)
 
-Copper pipes carry water, steam, lava and everything else that is fluid. They hold nothing themselves: what goes in at one end is at the others at once. They are sealed with [beeswax](Bees.md): that is the thin **pale yellow line** along their edges, which pipes for items don't have. You can **see what flows** through the holes in
+**Pipes for items and a little [beeswax](Bees.md) make pipes for fluids:** water, steam, lava and everything else. The wax is the thin **pale yellow line** along their edges. They hold nothing themselves: what goes in at one end is at the others at once.
+
+| | Carries at most | Enough for |
+|---|---|---|
+| **Stone** | 20 mB a tick, 400 a second | two small boilers |
+| **Bronze** | 50 mB a tick, 1000 a second | a [large boiler](Steam.md#large-boilers) of bronze, and every steam machine on it |
+| **Golden** | 200 mB a tick, 4000 a second | two [steam turbines](Nuclear.md#steam-turbine) |
+| **Diamond** | as much as gold | [sorts](#diamond-fluid-pipe) |
+| **Titanium** | 1000 mB a tick, 20 buckets a second | whatever you have |
+
+- **The weakest pipe of a line decides for all of it.** So don't mend a golden line with bronze.
+- The limit is for everything together that goes into one line. Two lines side by side carry twice as much. Stone and bronze don't connect to each other, so they can lie next to each other.
+- Hold a pipe over a slot to read its limit. A [Line Tester](Gear.md#line-tester) tells you that of a whole line.
+
+Eight Stone, Bronze or Golden Pipes with a Beeswax in the middle make eight for fluids. The best is made like a pipe for items:
+
+**8 Titanium Fluid Pipes**
+
+| | | |
+|---|---|---|
+| | Beeswax | |
+| Titanium Plate | Glass | Titanium Plate |
+
+ You can **see what flows** through the holes in
 their walls; some seconds after the last of it they look empty again.
 
 [Pumps](Steam.md#pump) push into them, and [boilers](Steam.md#boiler) push steam into a pipe on **top** of them. It goes to everything the pipes touch, in
@@ -127,6 +150,14 @@ equal shares. **Machines come first**, and tanks get what is left.
 A line can have up to 512 pipes in all. Use separate lines for water and steam: an empty tank takes whatever comes first. A tank on a steam line stores
 steam, but it only gives it back through a [Fluid Extractor Pipe](#taking-things-out) or a Mechanical Actuator.
 
+## Diamond Fluid Pipe
+
+**Sorts fluids**, as the Diamond Pipe sorts items: a Diamond Pipe and a Beeswax, anywhere in the grid. Right-click it. Each side has a colour, and in the screen a row of that colour. **Click a row with a full bucket**, and that fluid goes to that side and nowhere else. You keep the bucket. Every other fluid goes to the sides whose rows are empty.
+
+- So the four products of a [Distillation Tower](Oil.md#distillation-tower) can share one line and part at the end of it.
+- If a side is full, only its own fluid has to wait.
+- It joins no lines: each side counts for itself.
+
 ## Fluid Valve
 
 ![One valve open, one shut, and one for the overflow](images/fluid_valve.png)
@@ -134,7 +165,7 @@ steam, but it only gives it back through a [Fluid Extractor Pipe](#taking-things
 | | | |
 |---|---|---|
 | | Lever | |
-| Copper Plate | Fluid Pipe | Copper Plate |
+| Copper Plate | Bronze Fluid Pipe | Copper Plate |
 
 **Decides what flows where.** Put it between two fluid pipes, or right in front of a machine or tank. It lets water, steam and everything else through **only the way its arrow points**: away from the pipe that you clicked. A [wrench](Gear.md#wrench) turns it.
 
@@ -149,7 +180,7 @@ steam, but it only gives it back through a [Fluid Extractor Pipe](#taking-things
 
 | | | |
 |---|---|---|
-| Copper Plate | Fluid Pipe | Copper Plate |
+| Copper Plate | Bronze Fluid Pipe | Copper Plate |
 | Copper Plate | Bucket | Copper Plate |
 | Iron Plate | Iron Plate | Iron Plate |
 

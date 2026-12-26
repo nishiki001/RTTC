@@ -58,7 +58,7 @@ For everything around the house. It seats one and burns diesel like the car.
 | | | |
 |---|---|---|
 | Steel Plate | Gauge | Steel Plate |
-| Fluid Pipe | Copper Tank | Fluid Pipe |
+| Bronze Fluid Pipe | Copper Tank | Bronze Fluid Pipe |
 | Steel Plate | Steel Plate | Steel Plate |
 
 Holds 16 buckets of diesel, from buckets or from [pipes](Pipes.md). Every **road car, mower and [diesel locomotive](Trains.md#diesel-locomotive)** within 3 blocks gets a bucket a second. Put one at your station.

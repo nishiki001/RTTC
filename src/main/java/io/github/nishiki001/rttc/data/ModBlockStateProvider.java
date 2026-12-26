@@ -60,6 +60,7 @@ import io.github.nishiki001.rttc.content.party.LaserProjectorBlock;
 import io.github.nishiki001.rttc.content.pipe.FluidValveBlock;
 import io.github.nishiki001.rttc.content.pipe.ItemPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.OneWayPipeBlock;
+import io.github.nishiki001.rttc.content.pipe.SortingFluidPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.SortingPipeBlock;
 import io.github.nishiki001.rttc.content.race.RacePostBlock;
 import io.github.nishiki001.rttc.content.radio.RadioBlock;
@@ -610,7 +611,9 @@ public class ModBlockStateProvider extends BlockStateProvider {
         }
         ModelFile dark = models().cubeAll("electric_lamp", modLoc("block/electric_lamp")), light = models().cubeAll("electric_lamp_on", modLoc("block/electric_lamp_on"));
         getVariantBuilder(ModBlocks.LAMP.get()).forAllStates(state -> ConfiguredModel.builder().modelFile(state.getValue(LampBlock.LIT) ? light : dark).build());
-        pipe(ModBlocks.FLUID_PIPE.get(), "fluid_pipe");
+        for (var pipe : List.of(ModBlocks.FLUID_PIPE, ModBlocks.STONE_FLUID_PIPE, ModBlocks.GOLDEN_FLUID_PIPE, ModBlocks.TITANIUM_FLUID_PIPE, ModBlocks.SORTING_FLUID_PIPE)) {
+            pipe(pipe.get(), pipe.getId().getPath());
+        }
         pipe(ModBlocks.FLUID_EXTRACTOR_PIPE.get(), "wooden_fluid_pipe");
         simpleBlock(ModBlocks.PUMP.get(), models().cubeBottomTop("pump", modLoc("block/pump_side"), modLoc("block/boiler_top"), modLoc("block/boiler_top")));
         drill();
@@ -1089,7 +1092,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 pipe.part().modelFile(itemPipeArm(name)).rotationX(x).rotationY(y).addModel().condition(connected, true).condition(OneWayPipeBlock.OUT, others).end()
                         .part().modelFile(itemPipeArm(name + "_out")).rotationX(x).rotationY(y).addModel().condition(connected, true).condition(OneWayPipeBlock.OUT, side).end();
             } else {
-                String arm = block instanceof SortingPipeBlock ? name + "_" + side.getSerializedName() : name;
+                String arm = block instanceof SortingPipeBlock || block instanceof SortingFluidPipeBlock ? name + "_" + side.getSerializedName() : name;
                 pipe.part().modelFile(block instanceof ItemPipeBlock ? itemPipeArm(arm) : pipeArm(arm)).rotationX(x).rotationY(y).addModel().condition(connected, true).end();
             }
         }

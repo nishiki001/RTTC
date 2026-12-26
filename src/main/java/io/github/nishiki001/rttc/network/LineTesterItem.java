@@ -81,6 +81,9 @@ public class LineTesterItem extends Item {
         } else if (!network.isComplete()) {
             text.append(" ").append(Component.translatable("message.rttc.line_tester.unloaded"));
         }
+        if (network.detail() != null) {
+            text.append(" ").append(network.detail());
+        }
         Component state = Described.of(level, pos);
         return state == null ? text : text.append(" ").append(state);
     }

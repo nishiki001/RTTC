@@ -21,7 +21,9 @@ PIPES = {"item_pipe": (233, 160, 84), "golden_pipe": (245, 218, 98), "stone_pipe
 CABLES = {"copper_cable": ((222, 128, 72), .74), "insulated_copper_cable": ((58, 52, 48), .6), "superconducting_cable": ((150, 200, 224), .74)}
 WINDINGS = {"copper_winding": (220, 110, 48), "gold_winding": (240, 196, 44)}
 # Made from the pipe for items, which has to be drawn first.
-FLUID_PIPES = {"fluid_pipe": "item_pipe", "wooden_fluid_pipe": "wooden_pipe"}
+FLUID_PIPES = {"fluid_pipe": "item_pipe", "wooden_fluid_pipe": "wooden_pipe", "stone_fluid_pipe": "stone_pipe", "golden_fluid_pipe": "golden_pipe",
+               **{"diamond_fluid_pipe" + side: "diamond_pipe" + side for side in ("", "_down", "_up", "_north", "_south", "_west", "_east")}}
+TITANIUM_PIPE = (170, 176, 216)
 WAX = (246, 232, 160, 255)
 
 
@@ -166,6 +168,8 @@ def restyle(name, im):
         return winding(WINDINGS[name])
     if name in CABLES:
         return cable(*CABLES[name])
+    if name == "titanium_fluid_pipe":  # there is none for items
+        return waxed(flat(Image.open(OUT / "block/item_pipe.png"), TITANIUM_PIPE))
     if name in FLUID_PIPES:
         return waxed(Image.open(OUT / f"block/{FLUID_PIPES[name]}.png").convert("RGBA"))
     if name in PIPES or name.startswith("diamond_pipe"):
@@ -182,4 +186,4 @@ def restyle(name, im):
 if __name__ == "__main__":
     for arg in sys.argv[1:]:
         path = OUT / f"{arg if '/' in arg else 'block/' + arg}.png"
-        restyle(path.stem, Image.open(path)).save(path, optimize=True)
+        restyle(path.stem, Image.open(path) if path.exists() else None).save(path, optimize=True)

@@ -2,19 +2,17 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "G": {
-      "tag": "c:glass_blocks/colorless"
-    },
     "P": {
-      "tag": "c:plates/copper"
+      "item": "rttc:item_pipe"
     },
     "W": {
       "item": "rttc:beeswax"
     }
   },
   "pattern": [
-    " W ",
-    "PGP"
+    "PPP",
+    "PWP",
+    "PPP"
   ],
   "result": {
     "count": 8,

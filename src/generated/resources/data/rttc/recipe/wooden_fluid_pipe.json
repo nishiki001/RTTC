@@ -3,10 +3,10 @@
   "category": "misc",
   "ingredients": [
     {
-      "item": "rttc:fluid_pipe"
+      "item": "rttc:wooden_pipe"
     },
     {
-      "tag": "minecraft:planks"
+      "item": "rttc:beeswax"
     }
   ],
   "result": {

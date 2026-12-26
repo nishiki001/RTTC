@@ -13,6 +13,8 @@ import io.github.nishiki001.rttc.network.BlockNetworks;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import java.util.List;
 import javax.annotation.Nullable;
+import io.github.nishiki001.rttc.content.pipe.FluidPipeBlock;
+import io.github.nishiki001.rttc.content.pipe.SortingFluidPipeBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -116,7 +118,7 @@ public record Reading(double part, String big, Component text, List<Line> list) 
             EnergyStore store = port.store();
             return of("energy", store.energy() / 1000, store.capacity() / 1000);
         }
-        IFluidHandler tanks = state.is(ModBlocks.FLUID_PIPE) ? null : level.getCapability(Capabilities.FluidHandler.BLOCK, pos, state, entity, side);
+        IFluidHandler tanks = state.getBlock() instanceof FluidPipeBlock || state.getBlock() instanceof SortingFluidPipeBlock ? null : level.getCapability(Capabilities.FluidHandler.BLOCK, pos, state, entity, side);
         if (tanks != null) {
             long amount = 0, capacity = 0;
             for (int i = 0; i < tanks.getTanks(); i++) {

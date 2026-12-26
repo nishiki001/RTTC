@@ -223,8 +223,10 @@ The [vat](Leather.md) makes leather from rotten flesh.
 | 8 Golden Pipes | Gold Ingot, Glass, Gold Ingot in a row |
 | 8 Diamond Pipes | Diamond, Glass, Diamond in a row |
 | 8 Extractor Pipes | Planks, Glass, Planks in a row |
-| 8 Fluid Pipes | Copper Plate, Glass, Copper Plate in a row, and [Beeswax](Bees.md) over the glass |
-| 1 Fluid Extractor Pipe | Fluid Pipe and Planks, anywhere in the grid |
+| 8 Stone, Bronze or Golden Fluid Pipes | 8 pipes of the same kind around a [Beeswax](Bees.md) |
+| 8 Titanium Fluid Pipes | Titanium Plate, Glass, Titanium Plate in a row, and Beeswax over the glass |
+| 1 Diamond Fluid Pipe | Diamond Pipe and Beeswax, anywhere in the grid |
+| 1 Fluid Extractor Pipe | Extractor Pipe and Beeswax, anywhere in the grid |
 
 Mechanical Actuator:
 
@@ -239,7 +241,7 @@ Mechanical Actuator:
 
 **2 Bronze-Encased Adobe Bricks:** 2 Bronze Plates and 2 Adobe Bricks blocks in a square, the plates in opposite corners.
 
-**Fluid Hatch:** Bronze Casing and Fluid Pipe, anywhere in the grid.
+**Fluid Hatch:** Bronze Casing and Bronze Fluid Pipe, anywhere in the grid.
 
 **Large Boiler:** a Boiler with 4 Bronze Casings around it, one on each side.
 
@@ -415,7 +417,7 @@ You get the bucket back. Stairs and slabs are made like other wooden ones.
 | | | |
 |---|---|---|
 | Copper Plate | Iron Bars | Copper Plate |
-| | Fluid Pipe | |
+| | Bronze Fluid Pipe | |
 
 **Steam Whistle**
 
@@ -933,8 +935,8 @@ Each **Nova Suit** piece upgrades the Eclipse piece in the middle and keeps its 
 
 | | | |
 |---|---|---|
-| Copper Plate | Fluid Pipe | Copper Plate |
-| Copper Plate | Fluid Pipe | Copper Plate |
+| Copper Plate | Bronze Fluid Pipe | Copper Plate |
+| Copper Plate | Bronze Fluid Pipe | Copper Plate |
 
 **Neutron Reflector**
 

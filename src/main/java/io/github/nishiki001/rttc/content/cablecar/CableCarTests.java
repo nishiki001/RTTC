@@ -98,7 +98,9 @@ public final class CableCarTests {
             }
             h.assertFalse(car.board(cows[4]), "but not for a fifth");
             h.assertTrue(station.demand() == CableCarStationBlockEntity.POWER, "needs power now");
-            h.startSequence().thenWaitUntil(() -> h.assertTrue(h.relativeVec(car.position()).y > START.getY() - 0.5 && station.waiting() != car, "should go up, is at " + h.relativeVec(car.position()) + (car.stuck ? ", stuck" : ""))).thenWaitUntil(() -> {
+            h.startSequence().thenWaitUntil(() -> h.assertTrue(station.waiting() != car, "should leave")).thenExecute(() -> car.speed = 0.001) // as if the wheel had only just begun to turn
+                    .thenWaitUntil(() -> h.assertTrue(h.relativeVec(car.position()).y > START.getY() - 0.5 && station.waiting() != car, "should go up, is at " + h.relativeVec(car.position()) + (car.stuck ? ", stuck" : ""))).thenWaitUntil(() -> {
+                h.assertTrue(car.speed > 0.1, "should be as fast as the wheel by now, is at " + car.speed);
                 h.assertTrue(car.isRemoved() && !cows[0].isPassenger(), "should have arrived, is at " + h.relativeVec(car.position()));
                 for (int i = 0; i < 4; i++) {
                     Vec3 place = h.relativeVec(cows[i].position());

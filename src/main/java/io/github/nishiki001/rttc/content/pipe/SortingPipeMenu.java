@@ -18,7 +18,7 @@ public class SortingPipeMenu extends AbstractContainerMenu {
 
     /** On the client. */
     public SortingPipeMenu(int id, Inventory inventory) {
-        this(id, inventory, new SimpleContainer(ROWS * SortingPipeBlockEntity.PER_SIDE));
+        this(id, inventory, new SimpleContainer(ROWS * SidePictures.PER_SIDE));
     }
 
     SortingPipeMenu(int id, Inventory inventory, Container wanted) {
@@ -50,7 +50,9 @@ public class SortingPipeMenu extends AbstractContainerMenu {
         if (slot < 0 || slot >= this.wanted.getContainerSize()) {
             super.clicked(slot, button, type, player);
         } else if (type == ClickType.PICKUP || type == ClickType.QUICK_MOVE) {
-            this.wanted.setItem(slot, getCarried().copyWithCount(1));
+            if (this.wanted.canPlaceItem(slot, getCarried())) {
+                this.wanted.setItem(slot, getCarried().copyWithCount(1));
+            }
         } else if (type == ClickType.QUICK_CRAFT) {
             super.clicked(slot, button, type, player); // keeps track of dragging over other slots
         }

@@ -23,7 +23,7 @@ public class FluidExtractorPipeBlockEntity extends FluidPipeBlockEntity implemen
     @Nullable
     private IFluidHandler source(ServerLevel level, Direction side) {
         IFluidHandler tank = FluidPipeBlock.isConnected(getBlockState(), side) ? this.tanks.at(level, side) : null;
-        return tank instanceof FluidPipeBlock.Entrance ? null : tank;
+        return tank instanceof FluidPassage ? null : tank;
     }
 
     @Override
@@ -43,7 +43,7 @@ public class FluidExtractorPipeBlockEntity extends FluidPipeBlockEntity implemen
         boolean source = false, goal = false;
         for (Direction side : Direction.values()) {
             source |= source(level, side) != null;
-            goal |= FluidPipeBlock.isConnected(getBlockState(), side) && this.tanks.at(level, side) instanceof FluidPipeBlock.Entrance;
+            goal |= FluidPipeBlock.isConnected(getBlockState(), side) && this.tanks.at(level, side) instanceof FluidPassage;
         }
         return !source ? Extractor.noSource() : !goal ? Extractor.noGoal() : null;
     }

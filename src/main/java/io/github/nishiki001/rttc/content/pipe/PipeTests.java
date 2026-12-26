@@ -388,7 +388,7 @@ public final class PipeTests {
     @GameTest(template = EMPTY, timeoutTicks = 300)
     public static void diamondPipesSort(GameTestHelper h) {
         SortingPipeBlockEntity pipe = (SortingPipeBlockEntity) cross(h, PipeMaterial.DIAMOND);
-        int north = Direction.NORTH.ordinal() * SortingPipeBlockEntity.PER_SIDE, south = Direction.SOUTH.ordinal() * SortingPipeBlockEntity.PER_SIDE;
+        int north = Direction.NORTH.ordinal() * SidePictures.PER_SIDE, south = Direction.SOUTH.ordinal() * SidePictures.PER_SIDE;
         pipe.wanted.setItem(north + 3, new ItemStack(Items.COBBLESTONE));
         pipe.wanted.setItem(south, new ItemStack(Items.COAL));
         pipe.loadWithComponents(pipe.saveWithoutMetadata(h.getLevel().registryAccess()), h.getLevel().registryAccess()); // it must remember
@@ -417,7 +417,7 @@ public final class PipeTests {
     @GameTest(template = EMPTY, timeoutTicks = 100)
     public static void sortingCardsStandForKinds(GameTestHelper h) {
         SortingPipeBlockEntity pipe = (SortingPipeBlockEntity) cross(h, PipeMaterial.DIAMOND);
-        int north = Direction.NORTH.ordinal() * SortingPipeBlockEntity.PER_SIDE, south = Direction.SOUTH.ordinal() * SortingPipeBlockEntity.PER_SIDE, east = Direction.EAST.ordinal() * SortingPipeBlockEntity.PER_SIDE;
+        int north = Direction.NORTH.ordinal() * SidePictures.PER_SIDE, south = Direction.SOUTH.ordinal() * SidePictures.PER_SIDE, east = Direction.EAST.ordinal() * SidePictures.PER_SIDE;
         pipe.wanted.setItem(north, card(Kind.GEAR));
         pipe.wanted.setItem(south, card(Kind.ENCHANTED));
         pipe.wanted.setItem(east, new ItemStack(Items.IRON_AXE));

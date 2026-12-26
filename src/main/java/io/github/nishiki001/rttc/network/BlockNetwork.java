@@ -10,6 +10,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
@@ -192,6 +193,12 @@ public abstract class BlockNetwork {
             }
         }
         return List.copyOf(found);
+    }
+
+    /** More for the line tester, or null. */
+    @Nullable
+    protected Component detail() {
+        return null;
     }
 
     public final int size() {

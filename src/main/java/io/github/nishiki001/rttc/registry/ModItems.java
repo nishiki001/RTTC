@@ -180,7 +180,9 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> FLUID_HATCH = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.FLUID_HATCH);
     public static final DeferredItem<BlockItem> STEAM_BLOOMERY = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STEAM_BLOOMERY);
     public static final DeferredItem<BlockItem> STEAM_CRUCIBLE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STEAM_CRUCIBLE);
-    public static final DeferredItem<BlockItem> FLUID_PIPE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.FLUID_PIPE);
+    public static final DeferredItem<BlockItem> FLUID_PIPE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.FLUID_PIPE), STONE_FLUID_PIPE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STONE_FLUID_PIPE),
+            GOLDEN_FLUID_PIPE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.GOLDEN_FLUID_PIPE), TITANIUM_FLUID_PIPE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.TITANIUM_FLUID_PIPE),
+            SORTING_FLUID_PIPE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SORTING_FLUID_PIPE);
     public static final DeferredItem<BlockItem> FLUID_VALVE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.FLUID_VALVE);
     public static final DeferredItem<BlockItem> FLUID_SPOUT = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.FLUID_SPOUT);
     public static final DeferredItem<BlockItem> FLUID_EXTRACTOR_PIPE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.FLUID_EXTRACTOR_PIPE);

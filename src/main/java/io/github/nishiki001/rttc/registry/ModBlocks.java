@@ -205,7 +205,9 @@ import io.github.nishiki001.rttc.content.pipe.FluidSpoutBlock;
 import io.github.nishiki001.rttc.content.pipe.FluidValveBlock;
 import io.github.nishiki001.rttc.content.pipe.ItemPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.OneWayPipeBlock;
+import io.github.nishiki001.rttc.content.pipe.FluidPipeMaterial;
 import io.github.nishiki001.rttc.content.pipe.PipeMaterial;
+import io.github.nishiki001.rttc.content.pipe.SortingFluidPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.PipeShapeBlock;
 import io.github.nishiki001.rttc.content.pipe.SortingPipeBlock;
 import io.github.nishiki001.rttc.content.pocket.PocketRoomBlock;
@@ -616,7 +618,9 @@ public final class ModBlocks {
     public static final DeferredBlock<ActuatorBlock> ACTUATOR = ModRegistries.BLOCKS.register("mechanical_actuator",
             () -> new ActuatorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.5F, 6.0F).sound(SoundType.METAL).noOcclusion().pushReaction(PushReaction.BLOCK)));
 
-    public static final DeferredBlock<FluidPipeBlock> FLUID_PIPE = ModRegistries.BLOCKS.register("fluid_pipe", () -> new FluidPipeBlock(pipe()));
+    public static final DeferredBlock<FluidPipeBlock> FLUID_PIPE = fluidPipe(FluidPipeMaterial.BRONZE), STONE_FLUID_PIPE = fluidPipe(FluidPipeMaterial.STONE),
+            GOLDEN_FLUID_PIPE = fluidPipe(FluidPipeMaterial.GOLD), TITANIUM_FLUID_PIPE = fluidPipe(FluidPipeMaterial.TITANIUM);
+    public static final DeferredBlock<SortingFluidPipeBlock> SORTING_FLUID_PIPE = ModRegistries.BLOCKS.register("diamond_fluid_pipe", () -> new SortingFluidPipeBlock(pipe()));
     public static final DeferredBlock<FluidValveBlock> FLUID_VALVE = ModRegistries.BLOCKS.register("fluid_valve", () -> new FluidValveBlock(pipe()));
     public static final DeferredBlock<FluidSpoutBlock> FLUID_SPOUT = ModRegistries.BLOCKS.register("fluid_spout", () -> new FluidSpoutBlock(sheetMetal().noOcclusion()));
     public static final DeferredBlock<FluidExtractorPipeBlock> FLUID_EXTRACTOR_PIPE = ModRegistries.BLOCKS.register("wooden_fluid_pipe", () -> new FluidExtractorPipeBlock(pipe()));
@@ -816,7 +820,7 @@ public final class ModBlocks {
     public static final DeferredBlock<TransparentBlock> GREENHOUSE_GLASS = ModRegistries.BLOCKS.register("greenhouse_glass",
             () -> new TransparentBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS).strength(0.5F, 3)));
     /** To go through a wall of glass. */
-    public static final DeferredBlock<FluidPipeBlock> GLASS_FLUID_PIPE = ModRegistries.BLOCKS.register("fluid_pipe_in_glass", () -> PipeShapeBlock.inGlass(new FluidPipeBlock(pipe())));
+    public static final DeferredBlock<FluidPipeBlock> GLASS_FLUID_PIPE = ModRegistries.BLOCKS.register("fluid_pipe_in_glass", () -> PipeShapeBlock.inGlass(new FluidPipeBlock(FluidPipeMaterial.BRONZE, pipe())));
     public static final DeferredBlock<ItemPipeBlock> GLASS_ITEM_PIPE = ModRegistries.BLOCKS.register("item_pipe_in_glass", () -> PipeShapeBlock.inGlass(new ItemPipeBlock(PipeMaterial.BRONZE, pipe())));
     public static final DeferredBlock<CableBlock> GLASS_CABLE = ModRegistries.BLOCKS.register("cable_in_glass", () -> PipeShapeBlock.inGlass(new CableBlock(true, cable().strength(0.5F).sound(SoundType.GLASS))));
     public static final DeferredBlock<Block> HAZARD_BLOCK = ModRegistries.BLOCKS.register("hazard_block", () -> new Block(sheetMetal().mapColor(MapColor.COLOR_YELLOW)));
@@ -934,6 +938,10 @@ public final class ModBlocks {
     public static final Map<ChestMetal, DeferredBlock<MetalChestBlock>> METAL_CHESTS = metalChests();
     public static final Map<TankMaterial, DeferredBlock<TankBlock>> TANKS = tanks();
     public static final Map<CrateMaterial, DeferredBlock<CrateBlock>> CRATES = crates();
+
+    private static DeferredBlock<FluidPipeBlock> fluidPipe(FluidPipeMaterial material) {
+        return ModRegistries.BLOCKS.register(material.id, () -> new FluidPipeBlock(material, pipe()));
+    }
 
     private static Map<PipeMaterial, DeferredBlock<ItemPipeBlock>> itemPipes() {
         Map<PipeMaterial, DeferredBlock<ItemPipeBlock>> pipes = new EnumMap<>(PipeMaterial.class);

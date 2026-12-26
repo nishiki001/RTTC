@@ -52,7 +52,7 @@ With a [Vaporizer](#vaporizer) in your mine or workshop, everybody there digs fa
 |---|---|---|
 | Iron Bars | Iron Bars | Iron Bars |
 | Circuit | Machine Casing | Circuit |
-| Iron Plate | Fluid Pipe | Iron Plate |
+| Iron Plate | Bronze Fluid Pipe | Iron Plate |
 
 **Whoever is within 8 blocks has the effects of the potion in it**, for as long as they stay and 10 to 15 seconds longer. The potion comes from a pipe or from a vat right beside it, on any side. It needs **200 W with 100 V**, and only while a player is near.
 

@@ -715,7 +715,7 @@ public final class SteamTests {
         BlockPos pipe = h.absolutePos(BOILER.above()), tank = BOILER.above().east();
         h.runAfterDelay(25, () -> {
             h.setBlock(tank, ModBlocks.TANKS.get(TankMaterial.GLASS).get());
-            h.getLevel().setBlockAndUpdate(pipe, Block.updateFromNeighbourShapes(ModBlocks.FLUID_PIPE.get().defaultBlockState(), h.getLevel(), pipe));
+            h.getLevel().setBlockAndUpdate(pipe, Block.updateFromNeighbourShapes(ModBlocks.GOLDEN_FLUID_PIPE.get().defaultBlockState(), h.getLevel(), pipe));
         });
         h.runAfterDelay(110, () -> {
             int stored = h.<TankBlockEntity>getBlockEntity(tank).tank.getFluidAmount(), left = get(h, boiler, "steam");

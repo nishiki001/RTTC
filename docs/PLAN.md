@@ -646,8 +646,8 @@ Progress:
 - [x] 1. Textures, Steel Casing, refinery flush
 - [x] 2a. Removed: Solar Tower, Particle Collider, Leaching Plant, Atmosphere Spire, Supply Cannon, Dredge, Chain Lift Rail, Hologram Table, Bumper Cars, Water Slide, Shooting Gallery
 - [x] 2b. One large boiler (its walls decide), one refinery (a button decides)
-- Open: `cableCarGoesOverAPylon` failed once in many runs, the car stopped after 2 blocks; next time it says whether something was in its way
-- [ ] 3. Fluid pipes with limits; Obsidian, Redstone and choosing Extractor Pipe (Item Collector goes)
+- [x] 3a. Fluid pipes of stone, bronze, gold, titanium and a sorting one of diamond, with limits. Also fixed: a cable car that left while its engine was still starting crept along all the way
+- [ ] 3b. Obsidian, Redstone and choosing Extractor Pipe (Item Collector goes)
 - [ ] 4. Request pipes (Quantum Storage and Store Desk go)
 - [ ] 5. Upgrade cards (Electrolysis Hall goes), covers, electric sword
 - [ ] 6. Implosion Compressor, marble, basalt, creative tabs, Seed Press and Export Depot as one block, dam screen

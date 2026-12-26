@@ -208,6 +208,7 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.ACTUATOR.get(), SteamRenderers.Actuator::new);
             e.registerBlockEntityRenderer(ModBlockEntities.TANK.get(), TankRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.FLUID_PIPE.get(), FluidPipeRenderer::new);
+            e.registerBlockEntityRenderer(ModBlockEntities.SORTING_FLUID_PIPE.get(), FluidPipeRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.FLUID_EXTRACTOR_PIPE.get(), FluidPipeRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.SHEARER.get(), ShearerRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.PRINTING_PRESS.get(), PrintingPressRenderer::new);

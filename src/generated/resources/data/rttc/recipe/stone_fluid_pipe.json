@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "rttc:stone_pipe"
+    },
+    "W": {
+      "item": "rttc:beeswax"
+    }
+  },
+  "pattern": [
+    "PPP",
+    "PWP",
+    "PPP"
+  ],
+  "result": {
+    "count": 8,
+    "id": "rttc:stone_fluid_pipe"
+  }
+}

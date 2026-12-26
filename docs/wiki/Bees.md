@@ -198,6 +198,6 @@ From wild bees to **Void Bees** it takes ten pairs, so 50 minutes of breeding: O
 
 | You get | From |
 |---|---|
-| 8 [Fluid Pipes](Pipes.md#fluid-pipes) | Beeswax over a row of Copper Plate, Glass, Copper Plate |
+| 8 [Fluid Pipes](Pipes.md#fluid-pipes) | Beeswax in the middle of 8 Stone, Bronze or Golden Pipes |
 | 2 Candles | String over Beeswax |
 | Honey Bottle | 3 Honey and a Glass Bottle |
