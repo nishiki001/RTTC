@@ -21,7 +21,7 @@ public class AlternatorBlock extends FacingMachineBlock implements MultiblockCon
     public static final MultiblockPattern PATTERN = MultiblockPattern.builder()
             .layer("MTM", "WSW", "MCM")
             .layer("MMM", "WWW", "MMM")
-            .controller('C').block('M', ModBlocks.MACHINE_CASING).wall('W', ModBlocks.WINDING, List.of(ModBlocks.GOLD_WINDING, ModBlocks.SUPERCONDUCTING_WINDING)).block('S', ModBlocks.STEEL_BLOCK).block('T', ModBlocks.POWER_TERMINAL)
+            .controller('C').block('M', ModBlocks.STEEL_CASING).wall('W', ModBlocks.WINDING, List.of(ModBlocks.GOLD_WINDING, ModBlocks.SUPERCONDUCTING_WINDING)).block('S', ModBlocks.STEEL_BLOCK).block('T', ModBlocks.POWER_TERMINAL)
             .build();
 
     public AlternatorBlock(Properties properties) {

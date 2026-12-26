@@ -183,6 +183,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("item.rttc.copper_coil", "Copper Coil");
         add("item.rttc.circuit", "Circuit");
         add("block.rttc.machine_casing", "Machine Casing");
+        add("block.rttc.steel_casing", "Steel Casing");
         add("block.rttc.copper_cable", "Copper Cable");
         add("block.rttc.insulated_copper_cable", "Insulated Copper Cable");
         add("block.rttc.accumulator", "Accumulator");

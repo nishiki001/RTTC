@@ -663,6 +663,8 @@ public final class ModBlocks {
     public static final DeferredBlock<TeslaCoilBlock> TESLA_COIL = ModRegistries.BLOCKS.register("tesla_coil", () -> new TeslaCoilBlock(electricMachine()));
     public static final DeferredBlock<MotorBlock> MOTOR = ModRegistries.BLOCKS.register("electric_motor", () -> new MotorBlock(electricMachine()));
     public static final DeferredBlock<QuarryBlock> QUARRY = ModRegistries.BLOCKS.register("quarry", () -> new QuarryBlock(electricMachine()));
+    /** What the big generators and the strong boiler are made of. */
+    public static final DeferredBlock<Block> STEEL_CASING = ModRegistries.BLOCKS.register("steel_casing", () -> new Block(electricMachine()));
     public static final DeferredBlock<Block> REACTOR_CASING = ModRegistries.BLOCKS.register("reactor_casing", () -> new Block(electricMachine()));
     public static final DeferredBlock<ReactorBlock> REACTOR = ModRegistries.BLOCKS.register("nuclear_reactor",
             () -> new ReactorBlock(electricMachine().lightLevel(s -> s.getValue(ReactorBlock.LIT) ? 10 : 0)));

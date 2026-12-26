@@ -632,15 +632,15 @@ Numbers are those of the PDF. What isn't named here stays as it is.
 - Later, together and in detail: dam and water turbine (9), biofuel (14); maybe dredge (24)
 
 ### R40 Review against Tekkit (2026-12-25)
-Anton: Tekkit Classic is the main benchmark for the vibe, GregTech 4 the right kind of GregTech, GTNH not. Answer of 2026-12-26 to the review; **still a discussion, build nothing before a go.**
+Anton: Tekkit Classic is the main benchmark for the vibe, GregTech 4 the right kind of GregTech, GTNH not. Answer of 2026-12-26 to the review; **go given the same day: build all of it**, in this order: textures, removals, pipes and machines.
 - **Textures** (the main point): casings, coils and pipes are too soft and modern. Mock-ups shown; the direction is open. No painting of machines
 - Yes: upgrade cards, one large boiler (casings decide), refinery with the bio recipes, several creative tabs, covers, marble, basalt in the Overworld, electric sword, Implosion Compressor (Industrial TNT)
 - Remove: Electrolysis Hall (after the upgrade cards), Solar Tower, Particle Collider, Leaching Plant with the tripling, Atmosphere Spire, Supply Cannon, Chain Lift Rail, Hologram Table, Bumper Cars, Water Slide, Shooting Gallery
 - Don't touch: early game, Steam Bloomery and Crucible, Geothermal Well with Heat Exchanger, Terraformer, Robot Arm, Induction Spire. No minimap
 - Decided on 2026-12-26: request pipes (Provider, Request, Crafting, Supplier, Storage) replace Quantum Storage and Store Desk; Obsidian Pipe replaces the Item Collector; Redstone Pipe; an Extractor Pipe that takes only what you choose; Implosion Compressor with gem powders, and diamonds from coal, but so dear that it is only for a pinch; Arc Furnace stays; Dredge goes; Warp Gate stays the only teleporter; Fermenter and Mixing Tank stay multiblocks (Anton really likes them)
 - Textures: the third round is nearly right (scripts and rules move to `scripts/art` when it is built). Casings with one diagonal sheen and four quiet rivets, as GregTech; pipes and cables in one flat, slightly pale colour, pipes without a ring at the open end; no red; no stripes on the Reactor Casing (yellow corners suggested); fronts as they are, only neutral gray instead of blue-gray
-- Fluid pipes as in BuildCraft: item pipe + beeswax for stone, bronze (replaces the copper one), golden and diamond; the wooden one exists; iron and tin aren't needed. Limits for stone and bronze are only suggested
-- Implosion Compressor out of Machine Casings, with one striped block or a striped ring on top at most
+- Fluid pipes as in BuildCraft: item pipe + beeswax for stone, bronze (replaces the copper one), golden and diamond, and a tier above gold; the wooden one exists; iron and tin aren't needed. **Every one has a limit in mB a tick**, also the best
+- Implosion Compressor out of Machine Casings with one striped block on top. Reactor Casing with yellow corners, no stripe on the reactor's controller either. The refinery's controller flush with the machine. Turbine and alternator steel gray
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

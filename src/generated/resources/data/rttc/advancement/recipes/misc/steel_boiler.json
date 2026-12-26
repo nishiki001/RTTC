@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "rttc:machine_casing"
+            "items": "rttc:steel_casing"
           }
         ]
       },

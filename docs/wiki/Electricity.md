@@ -303,7 +303,7 @@ casing is left. A bare cable with 1000 V hurts six times as much, too.
 ![Alternator](images/structures/alternator.png)
 
 Turns the 16000 Nm of a whole [beam engine](Steam.md#beam-engine) or [diesel engine](Oil.md#diesel-engine) into **48 kW** with 1000 V, as much as 40 dynamos. The steel shaft goes in at the front of the controller, and the cable connects to the Power Terminal at
-the back. It takes 10 Machine Casings, 5 Copper Windings, 1 Block of Steel and 1 Power Terminal:
+the back. It takes 10 [Steel Casings](Recipes.md), 5 Copper Windings, 1 Block of Steel and 1 Power Terminal:
 
 | Layer | Back | Middle | Front |
 |---|---|---|---|

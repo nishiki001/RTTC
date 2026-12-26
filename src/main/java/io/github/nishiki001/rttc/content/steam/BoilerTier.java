@@ -9,7 +9,7 @@ import net.minecraft.world.level.block.Block;
 /** What a {@link LargeBoilerBlock large boiler} is made of. All have the same shape: a firebox of bricks and a tall kettle on it. */
 public enum BoilerTier {
     BRONZE(4, 3, 1200, ModBlocks.BRONZE_CASING, ModBlocks.ENCASED_ADOBE_BRICKS),
-    STEEL(8, 5, 1800, ModBlocks.MACHINE_CASING, ModBlocks.ENCASED_FIRE_BRICKS);
+    STEEL(8, 5, 1800, ModBlocks.STEEL_CASING, ModBlocks.ENCASED_FIRE_BRICKS);
 
     /** How many small boilers it is worth, and how many of them it burns the coal of. */
     public final int size, coal;

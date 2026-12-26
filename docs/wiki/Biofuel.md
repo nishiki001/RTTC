@@ -67,7 +67,7 @@ You need **22 Treated Planks, 8 Hardened Glass, 2 Fluid Hatches, 1 Item Hatch an
 | Plant Oil Bucket | Machine Casing | Ethanol Bucket |
 | Steel Plate | Circuit | Steel Plate |
 
-Makes 50 mB of **biodiesel** a second out of **40 mB of plant oil and 10 mB of ethanol**, with **2 kW at 100 V**. It is built exactly like a [Refinery](Oil.md#refinery), with the Bio Refinery block in front: **13 Machine Casings, 8 Hardened Glass and 3 Fluid Hatches**.
+Makes 50 mB of **biodiesel** a second out of **40 mB of plant oil and 10 mB of ethanol**, with **2 kW at 100 V**. It is built exactly like a [Refinery](Oil.md#refinery), with the Bio Refinery block in its place: **12 Machine Casings, 8 Hardened Glass and 3 Fluid Hatches**.
 
 - **Plant oil and ethanol** go in at the sides. It doesn't matter which one goes where, and both can come through one pipe.
 - **Biodiesel** comes out at the back.

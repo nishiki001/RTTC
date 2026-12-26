@@ -103,7 +103,7 @@ public final class BiofuelTests {
         ElectricTests.build(h, AT, ModBlocks.BIO_REFINERY.get());
         BioRefineryBlockEntity refinery = h.getBlockEntity(AT);
         refinery.energy.set(refinery.energy.capacity());
-        IFluidHandler left = tank(h, AT.south().west()), right = tank(h, AT.south().east()), back = tank(h, AT.south(2));
+        IFluidHandler left = tank(h, AT.west()), right = tank(h, AT.east()), back = tank(h, AT.south());
         h.assertTrue(left.fill(new FluidStack(ModFluids.PLANT_OIL.source, 100), DO) == 100 && right.fill(new FluidStack(ModFluids.PLANT_OIL.source, 20), DO) == 20, "oil on both sides");
         h.assertTrue(left.fill(new FluidStack(ModFluids.ETHANOL.source, 100), DO) == 100 && left.fill(new FluidStack(Fluids.WATER, 100), DO) == 0, "ethanol too, but no water");
         h.assertTrue(back.fill(new FluidStack(ModFluids.ETHANOL.source, 100), DO) == 0, "nothing goes in at the back");

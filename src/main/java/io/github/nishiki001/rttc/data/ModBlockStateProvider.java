@@ -218,7 +218,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         agitatedVat();
         boiler(ModBlocks.BOILER.get(), "boiler", "bronze_casing", "boiler_top");
         boiler(ModBlocks.LARGE_BOILER.get(), "large_boiler", "bronze_casing", "bronze_casing");
-        boiler(ModBlocks.STEEL_BOILER.get(), "steel_boiler", "machine_casing", "machine_casing");
+        boiler(ModBlocks.STEEL_BOILER.get(), "steel_boiler", "steel_casing", "steel_casing");
         steamEngine();
         tripHammer();
         stampMill();
@@ -625,6 +625,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 modLoc("block/line_transformer_top"))).toArray(ModelFile[]::new);
         horizontalBlock(ModBlocks.LINE_TRANSFORMER.get(), state -> lineTransformer[state.getValue(TransformerBlock.POWERED) ? 1 : 0]);
         simpleBlock(ModBlocks.MACHINE_CASING.get());
+        simpleBlock(ModBlocks.STEEL_CASING.get());
         for (DeferredBlock<ElectricMachineBlock> machine : List.of(ModBlocks.MACERATOR, ModBlocks.ELECTRIC_FURNACE, ModBlocks.PLATE_PRESS, ModBlocks.ELECTROLYZER, ModBlocks.RECYCLER)) {
             String name = machine.getId().getPath();
             ModelFile off = electricMachine(name, name + "_front"), on = electricMachine(name + "_on", name + "_front_on");

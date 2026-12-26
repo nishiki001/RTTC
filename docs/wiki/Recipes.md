@@ -243,7 +243,7 @@ Mechanical Actuator:
 
 **Large Bronze Boiler:** a Boiler with 4 Bronze Casings around it, one on each side.
 
-**Large Steel Boiler:** the same with 4 [Machine Casings](Electricity.md).
+**Large Steel Boiler:** the same with 4 Steel Casings.
 
 **Steam Bloomery, Steam Crucible:** the plain Bloomery or Crucible block with 4 Bronze Plates around it, one on each side.
 
@@ -464,6 +464,8 @@ You get the bucket back. Stairs and slabs are made like other wooden ones.
 | Copper Cable | Redstone Dust | Copper Cable |
 | Tin Ingot | Treated Planks | Tin Ingot |
 | Copper Cable | Redstone Dust | Copper Cable |
+
+**2 Steel Casings:** 4 Steel Plates in a square. The big generators and the strong boiler are made of them.
 
 **Machine Casing** (2)
 

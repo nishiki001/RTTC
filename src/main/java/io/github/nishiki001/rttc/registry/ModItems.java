@@ -463,6 +463,7 @@ public final class ModItems {
     public static final DeferredItem<Item> COPPER_COIL = ModRegistries.ITEMS.registerSimpleItem("copper_coil");
     public static final DeferredItem<Item> BULLET = ModRegistries.ITEMS.registerSimpleItem("bullet");
     public static final DeferredItem<Item> CIRCUIT = ModRegistries.ITEMS.registerSimpleItem("circuit");
+    public static final DeferredItem<BlockItem> STEEL_CASING = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STEEL_CASING);
     public static final DeferredItem<BlockItem> MACHINE_CASING = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MACHINE_CASING);
     public static final DeferredItem<AccumulatorItem> ACCUMULATOR = ModRegistries.ITEMS.registerItem("accumulator", p -> new AccumulatorItem(ModBlocks.ACCUMULATOR.get(), p));
     /** The electric blocks without anything special about their items. */

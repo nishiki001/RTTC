@@ -2,7 +2,7 @@
   "parent": "minecraft:block/orientable",
   "textures": {
     "front": "rttc:block/steel_boiler_front",
-    "side": "rttc:block/machine_casing",
-    "top": "rttc:block/machine_casing"
+    "side": "rttc:block/steel_casing",
+    "top": "rttc:block/steel_casing"
   }
 }

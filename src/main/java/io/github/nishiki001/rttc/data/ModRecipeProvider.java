@@ -265,8 +265,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("B B").pattern("BPB").pattern("B B").define('B', Items.BRICK).define('P', ModTags.BRONZE_PLATES).unlockedBy("has_plate", has(ModTags.BRONZE_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.STEEL_BOILER)
                 .pattern(" C ").pattern("CBC").pattern(" C ")
-                .define('C', ModItems.MACHINE_CASING).define('B', ModBlocks.BOILER)
-                .unlockedBy("has_casing", has(ModItems.MACHINE_CASING))
+                .define('C', ModItems.STEEL_CASING).define('B', ModBlocks.BOILER)
+                .unlockedBy("has_casing", has(ModItems.STEEL_CASING))
                 .save(output);
         steamHearth(output, ModItems.STEAM_BLOOMERY, ModItems.BLOOMERY);
         steamHearth(output, ModItems.STEAM_CRUCIBLE, ModItems.CRUCIBLE);
@@ -490,6 +490,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("CRC").pattern("TPT").pattern("CRC")
                 .define('C', ModItems.COPPER_CABLE).define('R', Tags.Items.DUSTS_REDSTONE).define('T', ModTags.TIN_INGOTS).define('P', ModItems.TREATED_PLANKS)
                 .unlockedBy("has_cable", has(ModItems.COPPER_CABLE)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.STEEL_CASING, 2)
+                .pattern("SS").pattern("SS").define('S', ModTags.STEEL_PLATES).unlockedBy("has_plate", has(ModTags.STEEL_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.MACHINE_CASING, 2)
                 .pattern("SIS").pattern("I I").pattern("SIS")
                 .define('S', ModTags.STEEL_PLATES).define('I', ModTags.IRON_PLATES)

@@ -54,7 +54,7 @@ A tall kettle on a firebox, in two sizes of power. Both are **3 wide, 3 deep and
 | Holds | 16 buckets of water | 32 buckets of water |
 | Hot after | 1 minute of fire | 1.5 minutes of fire |
 | `F`, the firebox | 7 Bronze-Encased Adobe Bricks | 7 Steel-Encased Fire Bricks |
-| `C`, the walls | 24 Bronze Casings | 24 Machine Casings |
+| `C`, the walls | 24 Bronze Casings | 24 Steel Casings |
 | `H` | 2 Fluid Hatches | 2 Fluid Hatches |
 
 `B` is the block of the boiler itself ([recipes](Recipes.md#shafts-and-machines)), `.` stays empty.

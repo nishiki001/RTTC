@@ -181,7 +181,7 @@ public final class OilTests {
     /** Kerosene in at the back, as much rocket fuel out at the sides; nothing without a wall. */
     @GameTest(template = EMPTY, timeoutTicks = 300)
     public static void refineryMakesRocketFuel(GameTestHelper h) {
-        BlockPos at = new BlockPos(3, 1, 2), back = at.south(2), left = at.south().east(), right = at.south().west(), wall = at.south().above(3);
+        BlockPos at = new BlockPos(3, 1, 2), back = at.south(), left = at.east(), right = at.west(), wall = at.south().above(3);
         ElectricTests.build(h, at, ModBlocks.REFINERY.get());
         h.setBlock(left.east(), ModBlocks.TANKS.get(TankMaterial.COPPER).get());
         RefineryBlockEntity refinery = h.getBlockEntity(at);

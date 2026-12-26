@@ -28,10 +28,10 @@ import net.minecraft.world.phys.BlockHitResult;
 public class RefineryBlock extends FacingElectricBlock implements MultiblockController {
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
     public static final MultiblockPattern PATTERN = MultiblockPattern.builder()
-            .layer("MHM", "HMH", " C ")
-            .layer("GMG", "GMG", "   ")
-            .layer("GMG", "GMG", "   ")
-            .layer("MMM", "MMM", "   ")
+            .layer("MHM", "HCH")
+            .layer("GMG", "GMG")
+            .layer("GMG", "GMG")
+            .layer("MMM", "MMM")
             .controller('C').block('M', ModBlocks.MACHINE_CASING).block('G', ModBlocks.HARDENED_GLASS, () -> Blocks.GLASS).block('H', ModBlocks.FLUID_HATCH)
             .build();
 
@@ -57,15 +57,15 @@ public class RefineryBlock extends FacingElectricBlock implements MultiblockCont
     }
 
     public static BlockPos backHatch(BlockPos pos, Direction facing) {
-        return pos.relative(facing.getOpposite(), 2);
+        return pos.relative(facing.getOpposite());
     }
 
     public static BlockPos leftHatch(BlockPos pos, Direction facing) {
-        return pos.relative(facing.getOpposite()).relative(facing.getClockWise());
+        return pos.relative(facing.getClockWise());
     }
 
     public static BlockPos rightHatch(BlockPos pos, Direction facing) {
-        return pos.relative(facing.getOpposite()).relative(facing.getCounterClockWise());
+        return pos.relative(facing.getCounterClockWise());
     }
 
     @Override

@@ -57,7 +57,7 @@ uranium again.
 
 ![Steam Turbine](images/structures/steam_turbine.png)
 
-A multiblock 3 wide, 3 high and 4 deep. Steam goes in at the top, and a cable at the **Power Terminal** at the back gets the power, with 1000 V and no shaft in between. It uses 1600 mB of steam a second, as much as two large
+A multiblock of [Steel Casings](Recipes.md), 3 wide, 3 high and 4 deep. Steam goes in at the top, and a cable at the **Power Terminal** at the back gets the power, with 1000 V and no shaft in between. It uses 1600 mB of steam a second, as much as two large
 bronze boilers or one of steel make, so it works without a reactor too. While nobody needs power it uses no steam.
 
 It needs a **rotor**: right-click the front block with one. A better one makes more of the same steam:

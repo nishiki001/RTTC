@@ -40,7 +40,7 @@ public class SteamTurbineBlock extends FacingElectricBlock implements Multiblock
             .layer("MMM", "MMM", "MMM", "MMM")
             .layer("XTX", "G.G", "G.G", "XCX")
             .layer("MMM", "MMM", "MHM", "MMM")
-            .controller('C').block('M', ModBlocks.MACHINE_CASING).wall('X', ModBlocks.MACHINE_CASING, List.of(ModBlocks.FLUID_HATCH)).block('G', ModBlocks.HARDENED_GLASS, () -> Blocks.GLASS).block('T', ModBlocks.POWER_TERMINAL).block('H', ModBlocks.FLUID_HATCH).clear('.')
+            .controller('C').block('M', ModBlocks.STEEL_CASING).wall('X', ModBlocks.STEEL_CASING, List.of(ModBlocks.FLUID_HATCH)).block('G', ModBlocks.HARDENED_GLASS, () -> Blocks.GLASS).block('T', ModBlocks.POWER_TERMINAL).block('H', ModBlocks.FLUID_HATCH).clear('.')
             .build();
 
     public SteamTurbineBlock(Properties properties) {
