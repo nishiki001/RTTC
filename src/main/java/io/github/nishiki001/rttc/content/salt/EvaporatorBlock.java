@@ -6,8 +6,6 @@ import io.github.nishiki001.rttc.machine.Described;
 import io.github.nishiki001.rttc.multiblock.MultiblockController;
 import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import io.github.nishiki001.rttc.registry.ModBlocks;
-import java.util.List;
-import java.util.stream.IntStream;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.util.RandomSource;
@@ -30,10 +28,8 @@ public class EvaporatorBlock extends FacingElectricBlock implements MultiblockCo
     public static final BooleanProperty FILLED = BooleanProperty.create("filled");
     /** From the controller to the middle. */
     static final int RADIUS = 2;
-    private static final String FULL = "MMMMM", RIM = "M...M";
-    /** So many rims of mirrors fit on top of each other. */
-    static final int MOST = 5;
-    static final List<MultiblockPattern> SIZES = IntStream.rangeClosed(1, MOST).mapToObj(EvaporatorBlock::pan).toList();
+    static final MultiblockPattern PATTERN = MultiblockPattern.builder().layer("WWIWW", "WWWWW", "OWWWO", "WWWWW", "WWCWW").layer("MMMMM", "M...M", "M...M", "M...M", "MMMMM")
+            .controller('C').block('W', ModBlocks.ADOBE_BRICKS).block('I', ModBlocks.FLUID_HATCH).block('O', ModBlocks.FLUID_HATCH, ModBlocks.ADOBE_BRICKS).block('M', ModBlocks.MIRROR).clear('.').build();
 
     public EvaporatorBlock(Properties properties) {
         super(properties);
@@ -51,23 +47,9 @@ public class EvaporatorBlock extends FacingElectricBlock implements MultiblockCo
         builder.add(LIT, FILLED);
     }
 
-    private static MultiblockPattern pan(int rims) {
-        MultiblockPattern.Builder pattern = MultiblockPattern.builder().layer("WWIWW", "WWWWW", "OWWWO", "WWWWW", "WWCWW");
-        for (int i = 0; i < rims; i++) {
-            pattern.layer(FULL, RIM, RIM, RIM, FULL);
-        }
-        return pattern.controller('C').block('W', ModBlocks.ADOBE_BRICKS).block('I', ModBlocks.FLUID_HATCH).block('O', ModBlocks.FLUID_HATCH, ModBlocks.ADOBE_BRICKS).block('M', ModBlocks.MIRROR).clear('.')
-                .build();
-    }
-
     @Override
     public MultiblockPattern multiblock() {
-        return SIZES.getFirst();
-    }
-
-    @Override
-    public List<MultiblockPattern> sizes() {
-        return SIZES;
+        return PATTERN;
     }
 
     /** Of the pan's floor. */

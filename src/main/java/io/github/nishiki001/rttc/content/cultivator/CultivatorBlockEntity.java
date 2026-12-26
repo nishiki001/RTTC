@@ -151,11 +151,11 @@ public class CultivatorBlockEntity extends ElectricBlockEntity implements Hatche
         long time = this.level.getGameTime() + (this.worldPosition.hashCode() & 0xFF);
         boolean look = time % SECOND == 0 || !this.looked; // at once after loading
         int speed = this.tower == null ? 1 : this.tower.speed();
-        boolean visit = time * speed % Tower.INTERVAL < speed;
-        if (!look && !visit) {
+        int visits = (int) ((time + 1) * speed / Tower.INTERVAL - time * speed / Tower.INTERVAL);
+        if (!look && visits == 0) {
             return;
         }
-        this.state = step((ServerLevel) this.level, look, visit);
+        this.state = step((ServerLevel) this.level, look, visits);
         if (getBlockState().getValue(CultivatorBlock.LIT) != this.state.works()) {
             this.level.setBlockAndUpdate(this.worldPosition, getBlockState().setValue(CultivatorBlock.LIT, this.state.works()));
         }
@@ -170,7 +170,7 @@ public class CultivatorBlockEntity extends ElectricBlockEntity implements Hatche
         return false;
     }
 
-    private State step(ServerLevel level, boolean look, boolean visit) {
+    private State step(ServerLevel level, boolean look, int visits) {
         for (int i = 0; look && i < Field.QUARTERS; i++) {
             hasRoom(i); // or tries again
         }
@@ -190,13 +190,13 @@ public class CultivatorBlockEntity extends ElectricBlockEntity implements Hatche
         if (this.energy.energy() < NEEDED) {
             return State.NO_POWER;
         }
-        for (int i = 0; visit && i < Field.QUARTERS; i++) {
+        for (int i = 0; visits > 0 && i < Field.QUARTERS; i++) {
             if (isFelling(i) && hasRoom(i)) {
                 cutTree(level, i);
                 break;
             }
         }
-        if (visit) {
+        for (int i = 0; i < visits && this.energy.energy() >= NEEDED; i++) {
             visitNext(level);
         }
         int problems = problems();

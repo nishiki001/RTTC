@@ -1,14 +1,11 @@
 package io.github.nishiki001.rttc.data;
 
-import io.github.nishiki001.rttc.content.fluid.TankMaterial;
-import io.github.nishiki001.rttc.content.orchard.Fruit;
-import io.github.nishiki001.rttc.content.moon.OxygenVentBlock;
-import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
-import net.minecraft.world.level.block.DoorBlock;
-import net.minecraft.world.level.block.ObserverBlock;
 import com.google.common.hash.Hashing;
 import com.google.common.hash.HashingOutputStream;
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.content.fluid.TankMaterial;
+import io.github.nishiki001.rttc.content.moon.OxygenVentBlock;
+import io.github.nishiki001.rttc.content.orchard.Fruit;
 import io.github.nishiki001.rttc.content.radio.RadioBlock;
 import io.github.nishiki001.rttc.content.worldgen.Ruins;
 import io.github.nishiki001.rttc.kinetic.KineticMaterial;
@@ -42,8 +39,10 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.ChestBlock;
+import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.LadderBlock;
 import net.minecraft.world.level.block.LeverBlock;
+import net.minecraft.world.level.block.ObserverBlock;
 import net.minecraft.world.level.block.RailBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.StairBlock;
@@ -51,6 +50,7 @@ import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.AttachFace;
 import net.minecraft.world.level.block.state.properties.BedPart;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.Half;
 import net.minecraft.world.level.block.state.properties.RailShape;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -162,11 +162,11 @@ final class RuinProvider implements DataProvider {
 
     /** Somebody wanted to stay. Then a stone fell through the roof. */
     private static Drawing outpost() {
-        return new Drawing().with('_', Blocks.AIR).with('b', ModBlocks.MOON_BRICKS.get()).with('g', Blocks.GLASS).with('L', ModBlocks.LIFE_SUPPORT.get()).with('A', ModBlocks.ACCUMULATOR.get()).with('l', ModBlocks.MOON_LAMP.get())
+        return new Drawing().with('_', Blocks.AIR).with('b', ModBlocks.MOON_BRICKS.get()).with('g', Blocks.GLASS).with('V', ModBlocks.OXYGEN_VENT.get().defaultBlockState().setValue(OxygenVentBlock.FACING, Direction.NORTH)).with('T', ModBlocks.TANKS.get(TankMaterial.GLASS).get()).with('A', ModBlocks.ACCUMULATOR.get()).with('l', ModBlocks.MOON_LAMP.get())
                 .with('p', ModBlocks.SOLAR_PANEL.get()).with('v', ModBlocks.INVERTER.get()).with('s', ModBlocks.MOON_STONE.get()).with('t', Blocks.CRAFTING_TABLE).with('k', Blocks.BOOKSHELF).with('n', bed(BedPart.HEAD)).with('u', bed(BedPart.FOOT))
                 .with('P', Blocks.POTTED_DEAD_BUSH).with('R', Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.UP), loot(Ruins.MOON_LOOT))
                 .layer("...........", ".bbbbbbbbb.", ".bbbbbbbbb.", ".bblbbbbbb.", ".bbbbbbsbb.", ".bbbbbbbbb.", ".bbbbbbbbb.", ".....b.....")
-                .layer("___________", "_bbbbbbbbb_", "_bn_kkt_Rb_", "_bu_____Pb_", "_b____sssb_", "_b_____s_b_", "_bLA_____b_", "_bbbb_bbbb_")
+                .layer("___________", "_bbbbbbbbb_", "_bn_kkt_Rb_", "_bu_____Pb_", "_b____sssb_", "_b_____s_b_", "_bVA_____b_", "_bTbb_bbbb_")
                 .layer("___________", "_bbgggggbb_", "_b_______b_", "_g_______g_", "_g____s__g_", "_g_______b_", "_b________s", "_bbbb_bbbb_")
                 .layer("___________", "_bbbbbbbbb_", "_b_______b_", "_b_______b_", "_b_______b_", "_b_______b_", "_b_______b_", "_bbbbbbbbb_")
                 .layer("___________", "_bbbbbbbbb_", "_bbbbbbbbb_", "_bbbbb__bb_", "_bbbb____b_", "_bbbbb__bb_", "_bbbbbbbbb_", "_bbbbbbbbb_")
@@ -232,10 +232,10 @@ final class RuinProvider implements DataProvider {
     /** Somebody lived here for a while, on sunshine. */
     private static Drawing station() {
         return new Drawing().with('_', Blocks.AIR).with('T', ModBlocks.TITANIUM_SHELL.get()).with('g', Blocks.GLASS).with('l', ModBlocks.MOON_LAMP.get()).with('p', ModBlocks.SOLAR_PANEL.get()).with('i', Blocks.IRON_BARS).with('A', ModBlocks.ACCUMULATOR.get())
-                .with('L', ModBlocks.LIFE_SUPPORT.get()).with('t', Blocks.CRAFTING_TABLE).with('k', Blocks.BOOKSHELF).with('n', bed(BedPart.HEAD)).with('u', bed(BedPart.FOOT)).with('P', Blocks.POTTED_DEAD_BUSH)
+                .with('V', ModBlocks.OXYGEN_VENT.get().defaultBlockState().setValue(OxygenVentBlock.FACING, Direction.NORTH)).with('O', ModBlocks.TANKS.get(TankMaterial.GLASS).get()).with('t', Blocks.CRAFTING_TABLE).with('k', Blocks.BOOKSHELF).with('n', bed(BedPart.HEAD)).with('u', bed(BedPart.FOOT)).with('P', Blocks.POTTED_DEAD_BUSH)
                 .with('R', Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.UP), loot(Ruins.BELT_LOOT))
                 .layer("_________________", "_____TTTTTTT_____", "_____TTTlTTT_____", "_____TTTTTTT_____", "_____TTT_TTT_____", "_____TTTTTTT_____", "_________________")
-                .layer("_________________", "_____TTTTTTT_____", "_____Tn_tkRT_____", "iiiiiTu____Tiiiii", "_____T_____T_____", "_____TTL_ATT_____", "_________________")
+                .layer("_________________", "_____TTTTTTT_____", "_____Tn_tkRT_____", "iiiiiTu____Tiiiii", "_____T_____T_____", "_____TTV_ATT_____", "_______O_________")
                 .layer("_________________", "_____TgggggT_____", "ppppiT_____Tipp_p", "pppp_g_____g_pppp", "ppppiT_____Ti_ppp", "_____Tg___gT_____", "_________________")
                 .layer("_________________", "_____TTTTTTT_____", "_____TTTTTTT_____", "_____TTlTlTT_____", "_____TTT__TT_____", "_____TTTTTTT_____", "_________________")
                 .layer("_________________", "_________________", "_________________", "________i________", "_________________", "_________________", "_________________");

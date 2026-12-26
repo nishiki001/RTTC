@@ -34,7 +34,7 @@ WAX = (246, 232, 160, 255)
 # On a casing of steel: the big generators.
 STEEL_FRONTS = "steam_turbine_front", "alternator_front"
 # Hardly any casing to see, but there is one.
-FORCED = ("lava_generator_front", "life_support", "life_support_on", "life_support_top", "lightning_tower_front", "lightning_tower_top", "moon_field", "moon_field_on")
+FORCED = ("lava_generator_front", "aura_top", "lightning_tower_front", "lightning_tower_top", "moon_field", "moon_field_on")
 # Metal of their own that only happens to have the colours of a casing.
 OWN_METAL = re.compile(r"shaft|gearbox|clutch|conveyor|keypad|steel_|roller_shutter|weather_station|encased|corrugated|solar_panel_side|rocket")
 # Blue or violet because of what they are.

@@ -80,7 +80,6 @@ import io.github.nishiki001.rttc.content.steam.SmokestackBlock;
 import io.github.nishiki001.rttc.content.steam.SteamCannonBlock;
 import io.github.nishiki001.rttc.content.telescope.PeriscopeTubeBlock;
 import io.github.nishiki001.rttc.content.toy.ToyRailsBlock;
-import io.github.nishiki001.rttc.content.ward.BrazierBlock;
 import io.github.nishiki001.rttc.content.wood.ParquetPattern;
 import io.github.nishiki001.rttc.content.wood.TableBlock;
 import io.github.nishiki001.rttc.content.wood.TwoWoodsBlock;
@@ -275,7 +274,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
         horizontalBlock(ModBlocks.LIGHTNING_TOWER.get(), models().orientable("lightning_tower", modLoc("block/machine_casing"), modLoc("block/lightning_tower"), modLoc("block/lightning_tower_top")));
         pizza();
         hangGlider();
-        auraBlock(ModBlocks.LIFE_SUPPORT);
         auraBlock(ModBlocks.MOON_FIELD);
         simpleBlock(ModBlocks.MOON_BRICKS.get());
         ModelFile office = models().orientable("parcel_office", modLoc("block/parcel_office_side"), modLoc("block/parcel_office_front"), modLoc("block/parcel_office_top"));
@@ -2380,8 +2378,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
 
     private void auraBlock(DeferredBlock<AuraBlock> machine) {
         String name = machine.getId().getPath();
-        ModelFile off = models().cubeBottomTop(name, modLoc("block/" + name), modLoc("block/machine_casing"), modLoc("block/life_support_top"));
-        ModelFile on = models().cubeBottomTop(name + "_on", modLoc("block/" + name + "_on"), modLoc("block/machine_casing"), modLoc("block/life_support_top"));
+        ModelFile off = models().cubeBottomTop(name, modLoc("block/" + name), modLoc("block/machine_casing"), modLoc("block/aura_top"));
+        ModelFile on = models().cubeBottomTop(name + "_on", modLoc("block/" + name + "_on"), modLoc("block/machine_casing"), modLoc("block/aura_top"));
         getVariantBuilder(machine.get()).forAllStates(state -> ConfiguredModel.builder().modelFile(state.getValue(AuraBlock.LIT) ? on : off).build());
     }
 
@@ -3946,32 +3944,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
         }
     }
 
-    /** A bowl on a foot, with a blue flame in it. */
-    private void brazier() {
-        ModelFile[] models = new ModelFile[2];
-        for (int lit = 0; lit < 2; lit++) {
-            BlockModelBuilder model = models().withExistingParent(lit == 1 ? "brazier_lit" : "brazier", mcLoc("block/block")).texture("particle", mcLoc("block/anvil")).texture("iron", mcLoc("block/anvil"))
-                    .texture("inside", mcLoc(lit == 1 ? "block/magma" : "block/coal_block")).renderType("cutout");
-            model.element().from(4, 0, 4).to(12, 2, 12).allFaces((side, face) -> face.texture("#iron")).end();
-            model.element().from(6.5F, 2, 6.5F).to(9.5F, 7, 9.5F).allFaces((side, face) -> face.texture("#iron")).end();
-            model.element().from(3, 7, 3).to(13, 9, 13).allFaces((side, face) -> face.texture("#iron")).end();
-            model.element().from(1, 9, 1).to(15, 12, 3).allFaces((side, face) -> face.texture("#iron")).end();
-            model.element().from(1, 9, 13).to(15, 12, 15).allFaces((side, face) -> face.texture("#iron")).end();
-            model.element().from(1, 9, 3).to(3, 12, 13).allFaces((side, face) -> face.texture("#iron")).end();
-            model.element().from(13, 9, 3).to(15, 12, 13).allFaces((side, face) -> face.texture("#iron")).end();
-            model.element().from(3, 9, 3).to(13, 11, 13).face(Direction.UP).texture("#inside").end().end();
-            if (lit == 1) {
-                model.texture("flame", mcLoc("block/soul_campfire_fire"));
-                for (int turn = -45; turn <= 45; turn += 90) {
-                    model.element().from(1.5F, 10, 8).to(14.5F, 24, 8).shade(false).rotation().origin(8, 8, 8).axis(Direction.Axis.Y).angle(turn).end()
-                            .face(Direction.NORTH).texture("#flame").uvs(0, 0, 16, 16).end().face(Direction.SOUTH).texture("#flame").uvs(0, 0, 16, 16).end().end();
-                }
-            }
-            models[lit] = model;
-        }
-        getVariantBuilder(ModBlocks.BRAZIER.get()).forAllStates(state -> ConfiguredModel.builder().modelFile(models[state.getValue(BrazierBlock.LIT) ? 1 : 0]).build());
-    }
-
     /** A tank on four legs, and a nozzle over the plate where things stand. */
     private void fluidSpout() {
         BlockModelBuilder model = models().withExistingParent("fluid_spout", mcLoc("block/block")).texture("particle", modLoc("block/fluid_spout")).texture("all", modLoc("block/fluid_spout"));
@@ -4006,7 +3978,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     private void factory() {
-        brazier();
         fluidValve();
         fluidSpout();
         simpleBlock(ModBlocks.HAZARD_BLOCK.get());

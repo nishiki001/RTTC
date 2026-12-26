@@ -464,6 +464,12 @@ public class ModRecipeProvider extends RecipeProvider {
                 .save(upgradeOutput(output));
     }
 
+    /** A new head and more batteries for a drill or a chainsaw, which keeps its charge. */
+    private static void betterTool(RecipeOutput output, ItemLike tool, TagKey<Item> plates, ItemLike better) {
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, better).pattern(" P ").pattern("PTP").pattern("BCB").define('P', plates).define('T', tool).define('B', ModItems.BATTERY).define('C', ModItems.CIRCUIT)
+                .unlockedBy("has_plate", has(plates)).save(upgradeOutput(output));
+    }
+
     /** Wraps shaped recipes as {@link UpgradeRecipe} so components on the upgraded item are kept. */
     private static RecipeOutput upgradeOutput(RecipeOutput output) {
         return new RecipeOutput() {
@@ -820,6 +826,10 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("SSK").pattern("SSC").pattern("  B")
                 .define('S', ModTags.STEEL_PLATES).define('K', ModItems.COPPER_COIL).define('C', ModItems.CIRCUIT).define('B', ModItems.BATTERY)
                 .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
+        betterTool(output, ModItems.ELECTRIC_DRILL, ModTags.TITANIUM_PLATES, ModItems.TITANIUM_DRILL);
+        betterTool(output, ModItems.TITANIUM_DRILL, ModTags.NIOBIUM_PLATES, ModItems.NIOBIUM_DRILL);
+        betterTool(output, ModItems.CHAINSAW, ModTags.TITANIUM_PLATES, ModItems.TITANIUM_CHAINSAW);
+        betterTool(output, ModItems.TITANIUM_CHAINSAW, ModTags.NIOBIUM_PLATES, ModItems.NIOBIUM_CHAINSAW);
         ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.ELECTRIC_SWORD).pattern(" D ").pattern(" S ").pattern("KBC").define('D', Tags.Items.GEMS_DIAMOND)
                 .define('S', ModTags.STEEL_PLATES).define('K', ModItems.COPPER_COIL).define('B', ModItems.BATTERY).define('C', ModItems.CIRCUIT)
                 .unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
@@ -1300,8 +1310,6 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.ROAD_ARROW, 16).pattern(" W ").pattern("W W").pattern(" W ").define('W', Tags.Items.DYES_WHITE).unlockedBy("has_asphalt", has(ModItems.ASPHALT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.ROAD_CROSSING, 16).pattern("W W").pattern("W W").define('W', Tags.Items.DYES_WHITE).unlockedBy("has_asphalt", has(ModItems.ASPHALT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.ROAD_PARKING, 16).pattern("WW").pattern("WW").pattern("W ").define('W', Tags.Items.DYES_WHITE).unlockedBy("has_asphalt", has(ModItems.ASPHALT)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.LIFE_SUPPORT).pattern("LGL").pattern("CMC").pattern("SBS").define('L', ItemTags.LEAVES).define('G', Tags.Items.GLASS_BLOCKS).define('C', ModItems.CIRCUIT)
-                .define('M', ModBlocks.MACHINE_CASING).define('S', ModTags.STEEL_PLATES).define('B', ModItems.BATTERY).unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.KEG).pattern("PPP").pattern("I C").pattern("PPP").define('P', ItemTags.PLANKS).define('I', ModTags.IRON_PLATES).define('C', Tags.Items.INGOTS_COPPER)
                 .unlockedBy("has_plate", has(ModTags.IRON_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.LAVA_LAMP).pattern("I").pattern("G").pattern("T").define('I', ModTags.IRON_PLATES).define('G', Tags.Items.GLASS_BLOCKS).define('T', Items.TORCH)
@@ -1388,8 +1396,6 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_iron_plate", has(ModTags.IRON_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.LIGHTNING_TOWER).pattern("SOS").pattern("OAO").pattern("SCS").define('S', ModTags.STEEL_PLATES).define('O', ModItems.COPPER_COIL).define('A', ModItems.ACCUMULATOR).define('C', ModBlocks.MACHINE_CASING)
                 .unlockedBy("has_accumulator", has(ModItems.ACCUMULATOR)).save(output);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.BRAZIER).pattern("BSB").pattern("PPP").pattern(" P ").define('B', Items.IRON_BARS).define('S', ModItems.SULPHUR)
-                .define('P', ModTags.IRON_PLATES).unlockedBy("has_sulphur", has(ModItems.SULPHUR)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.RELAY, 2).pattern(" E ").pattern("CMC").pattern(" E ").define('E', Tags.Items.ENDER_PEARLS).define('C', ModItems.CIRCUIT)
                 .define('M', ModBlocks.MACHINE_CASING).unlockedBy("has_circuit", has(ModItems.CIRCUIT)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.THERMOPILE).pattern("CIC").pattern("IOI").pattern("CIC").define('C', ModTags.COPPER_PLATES).define('I', ModTags.IRON_PLATES).define('O', ModItems.COPPER_COIL)

@@ -1,7 +1,6 @@
 package io.github.nishiki001.rttc.content.lighthouse;
 
 import io.github.nishiki001.rttc.RTTC;
-import io.github.nishiki001.rttc.content.ward.SpawnWards;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
@@ -22,11 +21,11 @@ public final class LighthouseTests {
 
     private LighthouseTests() {}
 
-    private static boolean kept(GameTestHelper h, EntityType<? extends Mob> type) {
+    private static boolean kept(GameTestHelper h, EntityType<? extends Mob> type, MobSpawnType how) {
         Mob mob = type.create(h.getLevel());
         Vec3 place = h.absoluteVec(GROUND.getCenter());
         mob.moveTo(place.x, h.absolutePos(GROUND).getY(), place.z);
-        return !EventHooks.checkSpawnPosition(mob, h.getLevel(), MobSpawnType.NATURAL);
+        return !EventHooks.checkSpawnPosition(mob, h.getLevel(), how);
     }
 
     /** Only with power and at night. Then no monster appears under the sky, but animals do, and monsters under a roof. */
@@ -41,8 +40,9 @@ public final class LighthouseTests {
             lamp.energy.set(lamp.energy.capacity());
         }).thenWaitUntil(() -> h.assertBlockProperty(AT, LighthouseBlock.LIT, true)).thenExecute(() -> {
             h.assertTrue(lamp.energy.energy() < lamp.energy.capacity(), "should use power");
-            h.assertTrue(kept(h, EntityType.HUSK), "no monster in its light");
-            h.assertFalse(SpawnWards.isSafe(h.getLevel(), h.absolutePos(AT).east(SpawnWards.LIGHT.radius + 1)), "not that far");
+            h.assertTrue(kept(h, EntityType.HUSK, MobSpawnType.NATURAL), "no monster in its light");
+            h.assertFalse(kept(h, EntityType.HUSK, MobSpawnType.SPAWNER), "spawners don't care");
+            h.assertFalse(SpawnWards.isSafe(h.getLevel(), h.absolutePos(AT).east(SpawnWards.RADIUS + 1)), "not that far");
             h.setBlock(GROUND.above(3), Blocks.STONE);
         }).thenWaitUntil(() -> h.assertFalse(SpawnWards.isSafe(h.getLevel(), h.absolutePos(GROUND)), "not under a roof")).thenExecute(() -> {
             h.setBlock(GROUND.above(3), Blocks.AIR);

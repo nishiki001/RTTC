@@ -1,17 +1,17 @@
 package io.github.nishiki001.rttc.content.bank;
 
-import io.github.nishiki001.rttc.electric.EnergyHatchBlockEntity;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.field.ProjectorBlockEntity;
 import io.github.nishiki001.rttc.content.storm.LightningTowerBlockEntity;
 import io.github.nishiki001.rttc.electric.Cooling;
 import io.github.nishiki001.rttc.electric.ElectricNetworks;
+import io.github.nishiki001.rttc.electric.EnergyHatchBlockEntity;
 import io.github.nishiki001.rttc.electric.Voltage;
-import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModDataComponents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
@@ -30,7 +30,7 @@ public final class BankTests {
 
     /** The small one, with a terminal at each side of the controller. */
     private static BatteryBankBlockEntity bank(GameTestHelper h) {
-        BatteryBankBlock.SIZES.getFirst().forEach(AT, Direction.NORTH, (pos, part) -> h.setBlock(pos, part.block().get()));
+        BatteryBankBlock.size(3, 2).forEach(AT, Direction.NORTH, (pos, part) -> h.setBlock(pos, part.block().get()));
         h.setBlock(LEFT, ModBlocks.ENERGY_HATCH.get());
         h.setBlock(RIGHT, ModBlocks.ENERGY_HATCH.get());
         h.setBlock(AT, ModBlocks.BATTERY_BANK.get());
@@ -130,18 +130,54 @@ public final class BankTests {
         h.assertTrue(bank.energy.capacity() == 33 * MJ && bank.energy.energy() == 18 * MJ, "niobium four times as much again");
         h.setBlock(cell, ModBlocks.LITHIUM_CELL.get());
         bank.look();
-        h.assertTrue(bank.collectComponents().getOrDefault(ModDataComponents.ENERGY.get(), 0) == 18 * MJ, "goes along in the item");
+        h.assertTrue(bank.collectComponents().getOrDefault(ModDataComponents.BANK_ENERGY.get(), 0L) == 18 * MJ, "goes along in the item");
         var tag = bank.saveWithoutMetadata(h.getLevel().registryAccess());
         bank.energy.set(0);
         bank.loadWithComponents(tag, h.getLevel().registryAccess());
         h.assertTrue(bank.energy.energy() == 18 * MJ && bank.energy.capacity() == 21 * MJ, "is saved");
         h.setBlock(AT, Blocks.AIR);
         h.assertTrue(terminal.superPort().available() == 0, "without its bank");
-        int before = 0;
-        for (MultiblockPattern size : BatteryBankBlock.SIZES) {
-            h.assertTrue(size.materials().get(ModBlocks.SODIUM_CELL.get()) == before + 18, "18 more each");
-            before += 18;
+        h.succeed();
+    }
+
+    /** Three widths, any height, and all kinds of cells together. A row more or less, and it goes on with what fits. */
+    @GameTest(template = "empty")
+    public static void bankGrowsRowByRow(GameTestHelper h) {
+        BlockPos at = new BlockPos(3, 2, 0);
+        for (int width : BatteryBankBlock.WIDTHS) {
+            h.assertTrue(BatteryBankBlock.size(width, 5).materials().get(ModBlocks.SODIUM_CELL.get()) == 5 * width * width, width + " wide");
         }
+        BatteryBankBlock.size(5, 1).forEach(at, Direction.NORTH, (pos, part) -> h.setBlock(pos, part.block().get()));
+        h.setBlock(at, ModBlocks.BATTERY_BANK.get());
+        BatteryBankBlockEntity bank = h.getBlockEntity(at);
+        bank.look();
+        h.assertTrue(bank.isWhole() && bank.energy.capacity() == 25 * MJ, "one row, " + bank.energy.capacity());
+        bank.energy.set(25 * MJ);
+        BlockPos.betweenClosed(at.offset(-2, 2, 0), at.offset(2, 2, 4)).forEach(pos -> h.setBlock(pos, ModBlocks.NIOBIUM_CELL.get()));
+        bank.look();
+        h.assertTrue(!bank.isWhole() && bank.energy.energy() == 25 * MJ, "without its roof");
+        BlockPos.betweenClosed(at.offset(-2, 3, 0), at.offset(2, 3, 4)).forEach(pos -> h.setBlock(pos, ModBlocks.MACHINE_CASING.get()));
+        bank.look();
+        h.assertTrue(bank.isWhole() && bank.energy.capacity() == 425.0 * MJ && bank.energy.energy() == 25 * MJ, "a row of niobium on top, " + bank.energy.capacity());
+        BlockPos outside = at.offset(2, 1, 4);
+        h.setBlock(outside, Blocks.AIR);
+        bank.look();
+        h.assertTrue(!bank.isWhole() && bank.energy.capacity() == 425.0 * MJ, "a cell is missing: not a smaller bank, although there is one inside");
+        h.setBlock(outside, ModBlocks.LITHIUM_CELL.get());
+        bank.look();
+        h.assertTrue(bank.isWhole() && bank.energy.capacity() == 428.0 * MJ, "whole again");
+        BatteryBankBlock.size(5, 2).forEach(at, Direction.NORTH, (pos, part) -> {
+            if (Math.abs(pos.getX() - at.getX()) > 1 || pos.getZ() - at.getZ() > 2) {
+                h.setBlock(pos, Blocks.AIR);
+            }
+        });
+        bank.look();
+        h.assertTrue(bank.isWhole() && bank.energy.capacity() == 153.0 * MJ && bank.energy.energy() == 25 * MJ, "a smaller one, when all that was around it is gone: " + bank.energy.capacity());
+        BatteryBankBlockEntity loaded = new BatteryBankBlockEntity(h.absolutePos(at), bank.getBlockState());
+        bank.energy.resize(7L * 7 * BatteryBankBlock.MOST_ROWS * BatteryCellBlock.NIOBIUM);
+        bank.energy.set(bank.energy.capacity());
+        loaded.applyComponents(bank.collectComponents(), DataComponentPatch.EMPTY);
+        h.assertTrue(loaded.energy.energy() == 7.0 * 7 * BatteryBankBlock.MOST_ROWS * BatteryCellBlock.NIOBIUM, "the largest one goes along whole, " + loaded.energy.energy());
         h.succeed();
     }
 }

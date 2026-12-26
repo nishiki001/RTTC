@@ -14,7 +14,7 @@ The flight takes a minute. Your rocket lands with you, as on the Moon, and needs
 
 The rocket itself is back **after about 10 minutes**, twice as long as from the Moon. It brings **48 to 80 Mars Stone and 8 to 16 Ice**, but no niobium: for that, somebody has to go.
 
-**Take with you:** an [Eclipse Suit](Gear.md#eclipse-suit) with oxygen, a diamond pickaxe and food. If you want to stay: a [life support](Moon.md#life-support) or an [oxygen vent](Moon.md#oxygen-vent), and something for power.
+**Take with you:** an [Eclipse Suit](Gear.md#eclipse-suit) with oxygen, a diamond pickaxe and food. If you want to stay: an [oxygen vent](Moon.md#oxygen-vent), and something for power.
 
 ## On Mars
 

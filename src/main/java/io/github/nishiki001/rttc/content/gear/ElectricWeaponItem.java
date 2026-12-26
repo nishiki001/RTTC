@@ -23,8 +23,8 @@ public class ElectricWeaponItem extends ElectricToolItem {
     private final ItemAttributeModifiers attributes;
 
     /** damage is what it adds to that of the hand. */
-    protected ElectricWeaponItem(Tool tool, int damage, Properties properties) {
-        super(tool, properties);
+    protected ElectricWeaponItem(Tool tool, ToolTier tier, int damage, Properties properties) {
+        super(tool, tier, properties);
         this.attributes = ItemAttributeModifiers.builder()
                 .add(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_ID, damage, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
                 .add(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_ID, -2.4, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND).build();
@@ -32,7 +32,7 @@ public class ElectricWeaponItem extends ElectricToolItem {
 
     /** Sweeps like every sword. */
     public static ElectricWeaponItem sword(Properties properties) {
-        return new ElectricWeaponItem(SwordItem.createToolProperties(), SWORD_DAMAGE - 1, properties) {
+        return new ElectricWeaponItem(SwordItem.createToolProperties(), ToolTier.STEEL, SWORD_DAMAGE - 1, properties) {
             @Override
             public boolean canPerformAction(ItemStack stack, ItemAbility ability) {
                 return ItemAbilities.DEFAULT_SWORD_ACTIONS.contains(ability) && works(stack);

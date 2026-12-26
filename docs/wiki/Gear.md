@@ -162,8 +162,6 @@ A pickaxe and shovel in one, faster than diamond, and it never breaks. It digs w
 
 It runs on steam: right-click a [boiler](Steam.md) with steam in it. A full drill holds 4000 mB, enough for **400 blocks**. Without steam it is no better than your hand.
 
-**3 x 3:** sneak and right-click, and it digs nine blocks at once, half as fast. Each of them costs steam. Only what it can dig, nothing much harder than the block in the middle, and never a chest or a machine. Sneak while you dig for just one. The [Electric Drill](#electric-drill) does the same.
-
 ## Steam Whistle
 
 Put it on top of a boiler or a fluid pipe with steam. Right-click it or give it a redstone signal to blow it; you can hear it 96 blocks away. Sneak and right-click to tune it: there are
@@ -194,7 +192,15 @@ carries electricity to a place without cables.
 
 ## Electric Drill
 
-Like the Rock Drill, but still faster, and it digs what **diamond** can, obsidian too. A full one holds 50 kJ, enough for **500 blocks**. It also digs [3 x 3](#rock-drill).
+Like the Rock Drill, but still faster, and it digs what **diamond** can, obsidian too. There are three, and each is made out of the one before and keeps its charge:
+
+| Drill | Head | Digs at once | Holds |
+|---|---|---|---|
+| **Electric Drill** | steel | 1 block | 50 kJ, for 500 blocks |
+| **Titanium Drill** | [titanium](Titanium.md) | up to **3 x 3** | 150 kJ, for 1500 blocks |
+| **Niobium Drill** | [niobium](Mars.md#niobium) | up to **5 x 5** | 400 kJ, for 4000 blocks |
+
+**3 x 3 and 5 x 5:** sneak and right-click to choose. It then digs half as fast, and each block costs energy. Only what it can dig, nothing much harder than the block in the middle, and never a chest or a machine. Sneak while you dig for just one. If you dig straight ahead with 5 x 5, the floor stays.
 
 ## Electric Sword
 
@@ -202,8 +208,15 @@ Like the Rock Drill, but still faster, and it digs what **diamond** can, obsidia
 
 ## Chainsaw
 
-Cut the lowest log and **the whole tree comes down**. Sneak to cut only one. It leaves houses alone: logs that didn't grow there stay. 50 kJ are enough for 500 logs. It also cuts leaves fast, and hits as hard as a
-diamond axe, as long as it has energy.
+Cuts wood and leaves faster than an axe, and hits as hard as one of diamond, as long as it has energy. Every log costs 0.1 kJ. There are three:
+
+| Chainsaw | Chain | Cuts | Holds |
+|---|---|---|---|
+| **Chainsaw** | steel | one log at a time | 50 kJ |
+| **Titanium Chainsaw** | [titanium](Titanium.md) | **the whole tree** above the log that you cut | 150 kJ |
+| **Niobium Chainsaw** | [niobium](Mars.md#niobium) | the whole tree **with its leaves**, so you have the saplings at once | 400 kJ |
+
+Sneak to cut only one log. They leave houses alone: logs that didn't grow there stay.
 
 ## Ore Scanner
 
@@ -322,7 +335,7 @@ The space suit, upgraded from a Volt Suit with [Titanium Plates](Titanium.md) an
 | **Eclipse Suit** | 1600 kJ | 20 armour, 12 toughness, 0.4 knockback resistance (netherite) | 40% | 2000 mB oxygen |
 | **[Nova Suit](#nova-suit)** | 4000 kJ | 20 armour, 16 toughness, 0.8 knockback resistance | 85% | 4000 mB oxygen |
 
-- **Breathing:** the chestplate holds **2000 mB of oxygen**. While you wear both the **Eclipse Helmet and Eclipse Chestplate** and both have charge, you breathe from it [on the Moon](Moon.md) and under water at **1 mB a second** (about **33 minutes** on one tank). Where there is already air — on the surface, by your rocket, near a life support or inside a sealed room — it uses nothing.
+- **Breathing:** the chestplate holds **2000 mB of oxygen**. While you wear both the **Eclipse Helmet and Eclipse Chestplate** and both have charge, you breathe from it [on the Moon](Moon.md) and under water at **1 mB a second** (about **33 minutes** on one tank). Where there is already air — on the surface, by your rocket or inside a sealed room — it uses nothing.
 - **Filling:** right-click any [tank](Tanks.md) or [Electrolyzer](Electricity.md#machines) that holds oxygen with the chestplate in hand. Standing in the air of a running [Oxygen Vent](Moon.md#oxygen-vent) also refills a worn chestplate by itself at **20 mB a second** from the vent's tank.
 
 ## Nova Suit

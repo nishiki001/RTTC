@@ -31,20 +31,21 @@ import net.minecraft.world.phys.shapes.Shapes;
 public abstract class PoweredToolItem extends Item {
     public static final int BAR_WIDTH = 13;
 
-    /** How much slower it digs nine at once, and how much harder than the one in the middle the others may be. */
+    /** How much slower it digs many at once, and how much harder than the one in the middle the others may be. */
     private static final float WIDE_SPEED = 0.5F, HARDER = 3;
 
-    private final boolean drill;
+    private final int reach;
     private boolean digging; // breaking the others comes back here for each of them
 
-    /** A drill can dig 3 x 3. */
-    protected PoweredToolItem(Tool tool, boolean drill, Properties properties) {
+    /** reach is how many blocks on every side of the one in the middle it can dig at once: with 1, that is 3 x 3. */
+    protected PoweredToolItem(Tool tool, int reach, Properties properties) {
         super(properties.stacksTo(1).component(DataComponents.TOOL, tool));
-        this.drill = drill;
+        this.reach = reach;
     }
 
-    private boolean isWide(ItemStack stack) {
-        return this.drill && stack.getOrDefault(ModDataComponents.MODE, 0) > 0;
+    /** What the player has chosen, up to what it can. */
+    private int reach(ItemStack stack) {
+        return Math.min(this.reach, stack.getOrDefault(ModDataComponents.MODE, 0));
     }
 
     /** Whether there is enough in it for one more block. */
@@ -59,7 +60,7 @@ public abstract class PoweredToolItem extends Item {
     @Override
     public float getDestroySpeed(ItemStack stack, BlockState state) {
         float speed = works(stack) ? super.getDestroySpeed(stack, state) : 1;
-        return speed > 1 && isWide(stack) ? speed * WIDE_SPEED : speed;
+        return speed > 1 && reach(stack) > 0 ? speed * WIDE_SPEED : speed;
     }
 
     @Override
@@ -72,7 +73,7 @@ public abstract class PoweredToolItem extends Item {
         if (!level.isClientSide && works(stack) && state.getDestroySpeed(level, pos) != 0 && !(miner instanceof Player player && player.hasInfiniteMaterials())) {
             pay(stack);
         }
-        if (miner instanceof ServerPlayer player && !this.digging && isWide(stack) && !player.isShiftKeyDown() && super.isCorrectToolForDrops(stack, state)) {
+        if (miner instanceof ServerPlayer player && !this.digging && reach(stack) > 0 && !player.isShiftKeyDown() && super.isCorrectToolForDrops(stack, state)) {
             this.digging = true;
             try {
                 digAround(stack, player, state, pos);
@@ -90,8 +91,9 @@ public abstract class PoweredToolItem extends Item {
         BlockHitResult hit = Shapes.block().clip(eye, eye.add(way.scale(player.blockInteractionRange() + 1)), pos);
         Direction.Axis axis = (hit == null ? Direction.getNearest(way) : hit.getDirection()).getAxis();
         float hardest = HARDER * dug.getDestroySpeed(level, pos);
-        for (BlockPos other : BlockPos.betweenClosed(pos.offset(axis == Direction.Axis.X ? 0 : -1, axis == Direction.Axis.Y ? 0 : -1, axis == Direction.Axis.Z ? 0 : -1),
-                pos.offset(axis == Direction.Axis.X ? 0 : 1, axis == Direction.Axis.Y ? 0 : 1, axis == Direction.Axis.Z ? 0 : 1))) {
+        int reach = reach(stack), x = axis == Direction.Axis.X ? 0 : reach, y = axis == Direction.Axis.Y ? 0 : reach, z = axis == Direction.Axis.Z ? 0 : reach;
+        BlockPos middle = pos.above(Math.max(0, y - 1)); // so that the floor stays when one looks straight ahead
+        for (BlockPos other : BlockPos.betweenClosed(middle.offset(-x, -y, -z), middle.offset(x, y, z))) {
             BlockState state = level.getBlockState(other);
             if (works(stack) && !other.equals(pos) && Digging.isDiggable(level, other, state) && super.getDestroySpeed(stack, state) > 1 && isCorrectToolForDrops(stack, state)
                     && state.getDestroySpeed(level, other) <= hardest) {
@@ -100,32 +102,34 @@ public abstract class PoweredToolItem extends Item {
         }
     }
 
-    /** Sneaking switches a drill between one block and 3 x 3. */
+    /** Sneaking switches between one block and all that it can dig at once. */
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (!this.drill || !player.isSecondaryUseActive()) {
+        if (this.reach == 0 || !player.isSecondaryUseActive()) {
             return super.use(level, player, hand);
         }
         if (!level.isClientSide) {
-            if (isWide(stack)) {
+            int next = (reach(stack) + 1) % (this.reach + 1);
+            if (next == 0) {
                 stack.remove(ModDataComponents.MODE);
             } else {
-                stack.set(ModDataComponents.MODE, 1);
+                stack.set(ModDataComponents.MODE, next);
             }
             player.displayClientMessage(size(stack), true);
-            level.playSound(null, player.blockPosition(), SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.PLAYERS, 0.3F, isWide(stack) ? 1 : 1.4F);
+            level.playSound(null, player.blockPosition(), SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.PLAYERS, 0.3F, next == 0 ? 1.4F : 1);
         }
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
     }
 
     private Component size(ItemStack stack) {
-        return Component.translatable(isWide(stack) ? "tooltip.rttc.drill.wide" : "tooltip.rttc.drill.single");
+        int width = 2 * reach(stack) + 1;
+        return Component.translatable("tooltip.rttc.drill." + (width == 1 ? "single" : "wide"), width);
     }
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
-        if (this.drill) {
+        if (this.reach > 0) {
             lines.add(size(stack).copy().withStyle(ChatFormatting.GRAY));
         }
     }

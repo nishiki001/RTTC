@@ -10,27 +10,29 @@ import net.minecraft.world.item.component.Tool;
 
 /** Charged in an accumulator or by a battery. The electric drill is just this. */
 public class ElectricToolItem extends PoweredToolItem implements EnergyItem {
-    /** In J: enough for 500 blocks. */
-    public static final int CAPACITY = 50_000, PER_BLOCK = 100;
-    protected static final float SPEED = 12;
+    /** In J. */
+    public static final int PER_BLOCK = 100;
 
-    protected ElectricToolItem(Tool tool, Properties properties) {
-        this(tool, false, properties);
+    protected final ToolTier tier;
+
+    protected ElectricToolItem(Tool tool, ToolTier tier, Properties properties) {
+        this(tool, tier, 0, properties);
     }
 
-    private ElectricToolItem(Tool tool, boolean drill, Properties properties) {
-        super(tool, drill, properties);
+    private ElectricToolItem(Tool tool, ToolTier tier, int reach, Properties properties) {
+        super(tool, reach, properties);
+        this.tier = tier;
     }
 
     /** Pickaxe and shovel in one, as good as diamond and faster. */
-    public static ElectricToolItem drill(Properties properties) {
-        return new ElectricToolItem(new Tool(List.of(Tool.Rule.deniesDrops(BlockTags.INCORRECT_FOR_DIAMOND_TOOL), Tool.Rule.minesAndDrops(BlockTags.MINEABLE_WITH_PICKAXE, SPEED),
-                Tool.Rule.minesAndDrops(BlockTags.MINEABLE_WITH_SHOVEL, SPEED)), 1, 0), true, properties);
+    public static ElectricToolItem drill(ToolTier tier, Properties properties) {
+        return new ElectricToolItem(new Tool(List.of(Tool.Rule.deniesDrops(BlockTags.INCORRECT_FOR_DIAMOND_TOOL), Tool.Rule.minesAndDrops(BlockTags.MINEABLE_WITH_PICKAXE, tier.speed),
+                Tool.Rule.minesAndDrops(BlockTags.MINEABLE_WITH_SHOVEL, tier.speed)), 1, 0), tier, tier.reach, properties);
     }
 
     @Override
     public int capacity() {
-        return CAPACITY;
+        return this.tier.capacity;
     }
 
     @Override

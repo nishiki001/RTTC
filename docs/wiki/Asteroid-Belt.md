@@ -55,7 +55,7 @@ Asteroid Stone is a plain building block, with stairs, slabs and walls.
 About one every 200 blocks, and their lamps still burn. In the barrel are circuits, titanium plates, food and dynamite, and always one better thing: 3 to 7 **star crystals**, niobium, diamonds, golden apples, or very rarely a part of an [Eclipse Suit](Gear.md#eclipse-suit).
 
 - **A freighter**, full of holes. Take the hull with you: titanium shells are useful.
-- **A station** with a bed, a life support and most of its solar panels.
+- **A station** with a bed, an [oxygen vent](Moon.md#oxygen-vent) and most of its solar panels.
 
 ## Light Bridge
 

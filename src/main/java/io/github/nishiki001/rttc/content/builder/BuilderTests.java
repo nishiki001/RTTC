@@ -313,7 +313,7 @@ public final class BuilderTests {
             if (!(block instanceof MultiblockController controller)) {
                 continue;
             }
-            for (MultiblockPattern pattern : controller.sizes()) {
+            for (MultiblockPattern pattern : controller.shown()) {
                 Plan plan = Plan.of(block, pattern);
                 Map<BlockPos, BlockState> drawn = new HashMap<>();
                 BlockPos front = null;
@@ -343,7 +343,7 @@ public final class BuilderTests {
         h.setBlock(at, ModBlocks.BATTERY_BANK.get());
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.BLUEPRINT.get()));
         List<Blueprint> sizes = new ArrayList<>();
-        for (int i = 0; i <= ModBlocks.BATTERY_BANK.get().sizes().size(); i++) {
+        for (int i = 0; i <= ModBlocks.BATTERY_BANK.get().shown().size(); i++) {
             sizes.add(draw(h, player, at).get(ModDataComponents.BLUEPRINT));
         }
         h.assertTrue(sizes.getFirst().equals(sizes.getLast()) && sizes.stream().distinct().count() == sizes.size() - 1, "each size once, and the first one again");
@@ -380,10 +380,10 @@ public final class BuilderTests {
                     int count = 0;
                     for (Block block : BuiltInRegistries.BLOCK) {
                         if (block instanceof MultiblockController controller) {
-                            for (MultiblockPattern pattern : controller.sizes()) {
+                            for (MultiblockPattern pattern : controller.shown()) {
                                 String problem = buildFromBlueprint(level, at, block, pattern, Direction.from2DDataValue(count++));
                                 if (problem != null) {
-                                    wrong.add(BuiltInRegistries.BLOCK.getKey(block).getPath() + " " + controller.sizes().indexOf(pattern) + ": " + problem);
+                                    wrong.add(BuiltInRegistries.BLOCK.getKey(block).getPath() + " " + controller.shown().indexOf(pattern) + ": " + problem);
                                 }
                             }
                         }

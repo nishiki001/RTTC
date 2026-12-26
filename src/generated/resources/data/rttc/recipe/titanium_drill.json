@@ -1,0 +1,27 @@
+{
+  "type": "rttc:upgrade",
+  "category": "equipment",
+  "key": {
+    "B": {
+      "item": "rttc:battery"
+    },
+    "C": {
+      "item": "rttc:circuit"
+    },
+    "P": {
+      "tag": "c:plates/titanium"
+    },
+    "T": {
+      "item": "rttc:electric_drill"
+    }
+  },
+  "pattern": [
+    " P ",
+    "PTP",
+    "BCB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:titanium_drill"
+  }
+}

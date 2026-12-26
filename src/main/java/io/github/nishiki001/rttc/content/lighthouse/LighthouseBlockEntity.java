@@ -1,6 +1,5 @@
 package io.github.nishiki001.rttc.content.lighthouse;
 
-import io.github.nishiki001.rttc.content.ward.SpawnWards;
 import io.github.nishiki001.rttc.electric.ElectricBlockEntity;
 import io.github.nishiki001.rttc.electric.ElectricPort;
 import io.github.nishiki001.rttc.electric.EnergyStore;
@@ -37,7 +36,7 @@ public class LighthouseBlockEntity extends ElectricBlockEntity implements Descri
             setChanged();
         }
         if (on != isLit()) {
-            SpawnWards.LIGHT.set(level, this.worldPosition, on);
+            SpawnWards.set(level, this.worldPosition, on);
             level.setBlockAndUpdate(this.worldPosition, getBlockState().setValue(LighthouseBlock.LIT, on));
         }
     }
@@ -50,14 +49,14 @@ public class LighthouseBlockEntity extends ElectricBlockEntity implements Descri
     public void onLoad() {
         super.onLoad();
         if (this.level instanceof ServerLevel && isLit()) {
-            SpawnWards.LIGHT.set(this.level, this.worldPosition, true);
+            SpawnWards.set(this.level, this.worldPosition, true);
         }
     }
 
     @Override
     public void setRemoved() { // also when the chunk unloads
         if (this.level instanceof ServerLevel) {
-            SpawnWards.LIGHT.set(this.level, this.worldPosition, false);
+            SpawnWards.set(this.level, this.worldPosition, false);
         }
         super.setRemoved();
     }
@@ -65,6 +64,6 @@ public class LighthouseBlockEntity extends ElectricBlockEntity implements Descri
     @Override
     public Component describe() {
         String is = isLit() ? "on" : this.energy.energy() < WATTS ? "no_power" : "day";
-        return Component.translatable("message.rttc.lighthouse." + is, SpawnWards.LIGHT.radius);
+        return Component.translatable("message.rttc.lighthouse." + is, SpawnWards.RADIUS);
     }
 }

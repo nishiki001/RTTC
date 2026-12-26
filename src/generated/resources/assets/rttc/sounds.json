@@ -44,6 +44,15 @@
     ],
     "subtitle": "subtitles.rttc.calliope"
   },
+  "diesel_engine": {
+    "sounds": [
+      {
+        "attenuation_distance": 40,
+        "name": "rttc:diesel_engine"
+      }
+    ],
+    "subtitle": "subtitles.rttc.diesel_engine"
+  },
   "flaps": {
     "sounds": [
       "rttc:flaps"

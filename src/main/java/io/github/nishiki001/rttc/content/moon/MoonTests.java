@@ -399,23 +399,6 @@ public final class MoonTests {
     }
 
     @GameTest(template = "empty")
-    public static void lifeSupportNeedsPower(GameTestHelper h) {
-        h.setBlock(AT, ModBlocks.LIFE_SUPPORT.get());
-        LifeSupportBlockEntity support = h.getBlockEntity(AT);
-        Vec3 near = Vec3.atCenterOf(h.absolutePos(AT.above(2)));
-        support.second(h.getLevel(), true);
-        h.assertTrue(!h.getBlockState(AT).getValue(AuraBlock.LIT) && !AirSupplies.of(h.getLevel()).reach(near, h.getLevel().getGameTime()), "nothing without power");
-        Vec3 far = Vec3.atCenterOf(h.absolutePos(AT.above(LifeSupportBlockEntity.REACH + 1)));
-        support.energy.set(1000);
-        support.second(h.getLevel(), false);
-        h.assertTrue(support.energy.energy() == 1000, "nobody there: costs nothing");
-        support.second(h.getLevel(), true);
-        h.assertTrue(support.energy.energy() == 1000 - LifeSupportBlockEntity.WATTS && h.getBlockState(AT).getValue(AuraBlock.LIT) && AirSupplies.of(h.getLevel()).reach(near, h.getLevel().getGameTime()), "air");
-        h.assertFalse(AirSupplies.of(h.getLevel()).reach(far, h.getLevel().getGameTime()), "only a tent, not a hall");
-        h.succeed();
-    }
-
-    @GameTest(template = "empty")
     public static void lightOnTheMoonOnly(GameTestHelper h) {
         var zombie = h.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(3, 2, 3));
         double before = zombie.getAttributeValue(Attributes.GRAVITY), fall = zombie.getAttributeValue(Attributes.SAFE_FALL_DISTANCE);

@@ -70,7 +70,7 @@ public final class ModCreativeTabs {
                         ModItems.HANG_GLIDER, ModBlocks.LAUNCH_PAD, ModBlocks.ROAD_LINE, ModBlocks.FINISH_LINE, ModBlocks.RACE_POST, ModBlocks.ROAD_ARROW,
                         ModBlocks.ROAD_CROSSING, ModBlocks.ROAD_PARKING, ModBlocks.FUEL_PUMP, ModBlocks.ASPHALT, ModBlocks.ASPHALT_SLAB, ModBlocks.STREET_LAMP);
                 case BUILDING -> List.of(ModBlocks.SLEEPING_BAG, ModBlocks.HAMMOCK, ModBlocks.LASER_PROJECTOR, ModBlocks.STAR_PROJECTOR, ModBlocks.FOUNTAIN_JET,
-                        ModBlocks.DRAUGHTS_TABLE, ModBlocks.ORRERY, ModBlocks.GOLF_HOLE, ModBlocks.BRAZIER, ModBlocks.CUPBOARD, ModBlocks.WIND_CHIMES,
+                        ModBlocks.DRAUGHTS_TABLE, ModBlocks.ORRERY, ModBlocks.GOLF_HOLE, ModBlocks.CUPBOARD, ModBlocks.WIND_CHIMES,
                         ModBlocks.PRESENT, ModBlocks.SHOWCASE, ModBlocks.AQUARIUM, ModBlocks.NEON_SIGN, ModBlocks.SKY_SIGN, ModBlocks.PHONOGRAPH, ModBlocks.SPEAKER,
                         ModBlocks.TOY_RAILS, ModBlocks.DISPLAY_BOARD, ModBlocks.MAP_BOARD, ModBlocks.NOTICE_BOARD, ModBlocks.STATION_CLOCK, ModBlocks.CUCKOO_CLOCK,
                         ModBlocks.TOWER_BELL, ModBlocks.KEYPAD, ModBlocks.HOURGLASS, ModBlocks.GARLAND_HOOK, ModItems.STRING_LIGHTS, ModItems.BUNTING, ModBlocks.WHISTLE,
@@ -259,7 +259,6 @@ public final class ModCreativeTabs {
         out.accept(ModItems.LAVA_GENERATOR.get());
         out.accept(ModItems.THERMOPILE.get());
         out.accept(ModItems.RELAY.get());
-        out.accept(ModItems.BRAZIER.get());
         ModItems.BIOFUEL.forEach(out::accept);
         ModItems.FUSION.forEach(out::accept);
         for (DyeColor colour : DyeColor.values()) {
@@ -281,7 +280,6 @@ public final class ModCreativeTabs {
         out.accept(ModItems.ENDER_TANK.get());
         out.accept(ModItems.RECALL_DEVICE.get());
         out.accept(ModItems.MOON_CRYSTAL.get());
-        out.accept(ModItems.LIFE_SUPPORT.get());
         out.accept(ModItems.OXYGEN_VENT.get());
         ModItems.GREENHOUSE.forEach(out::accept);
         out.accept(ModItems.TERRAFORMER.get());
@@ -425,7 +423,7 @@ public final class ModCreativeTabs {
         out.accept(ModItems.LINE_TESTER.get());
         out.accept(ModItems.LINKING_TOOL.get());
         ModItems.NUCLEAR.forEach(out::accept);
-        List.of(ModItems.SPEED_CARD, ModItems.SORTING_CARD, ModItems.BATTERY, ModItems.ELECTRIC_DRILL, ModItems.CHAINSAW, ModItems.ELECTRIC_SWORD, ModItems.BLUEPRINT, ModItems.STASIS_CAPSULE, ModItems.HAND_TRUCK, ModItems.EXCHANGER, ModItems.MAGNET, ModItems.ORE_SCANNER, ModItems.MINING_LASER, ModItems.TRACTOR_BEAM, ModItems.JETPACK, ModItems.GOGGLES, ModItems.ELECTRIC_LEGGINGS, ModItems.SPRING_BOOTS, ModItems.VOLT_HELMET, ModItems.VOLT_CHESTPLATE, ModItems.VOLT_LEGGINGS, ModItems.VOLT_BOOTS, ModItems.ECLIPSE_HELMET, ModItems.ECLIPSE_CHESTPLATE, ModItems.ECLIPSE_LEGGINGS, ModItems.ECLIPSE_BOOTS, ModItems.NOVA_HELMET, ModItems.NOVA_CHESTPLATE, ModItems.NOVA_LEGGINGS, ModItems.NOVA_BOOTS, ModItems.ZERO_G_CHESTPLATE).forEach(i -> out.accept(PoweredSuit.full(i.toStack())));
+        List.of(ModItems.SPEED_CARD, ModItems.SORTING_CARD, ModItems.BATTERY, ModItems.ELECTRIC_DRILL, ModItems.TITANIUM_DRILL, ModItems.NIOBIUM_DRILL, ModItems.CHAINSAW, ModItems.TITANIUM_CHAINSAW, ModItems.NIOBIUM_CHAINSAW, ModItems.ELECTRIC_SWORD, ModItems.BLUEPRINT, ModItems.STASIS_CAPSULE, ModItems.HAND_TRUCK, ModItems.EXCHANGER, ModItems.MAGNET, ModItems.ORE_SCANNER, ModItems.MINING_LASER, ModItems.TRACTOR_BEAM, ModItems.JETPACK, ModItems.GOGGLES, ModItems.ELECTRIC_LEGGINGS, ModItems.SPRING_BOOTS, ModItems.VOLT_HELMET, ModItems.VOLT_CHESTPLATE, ModItems.VOLT_LEGGINGS, ModItems.VOLT_BOOTS, ModItems.ECLIPSE_HELMET, ModItems.ECLIPSE_CHESTPLATE, ModItems.ECLIPSE_LEGGINGS, ModItems.ECLIPSE_BOOTS, ModItems.NOVA_HELMET, ModItems.NOVA_CHESTPLATE, ModItems.NOVA_LEGGINGS, ModItems.NOVA_BOOTS, ModItems.ZERO_G_CHESTPLATE).forEach(i -> out.accept(PoweredSuit.full(i.toStack())));
         out.accept(ModItems.TANK_CART.get());
         out.accept(ModItems.PASSENGER_CARRIAGE.get());
         out.accept(ModItems.SNOW_PLOUGH.get());

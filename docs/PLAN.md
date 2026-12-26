@@ -730,13 +730,13 @@ Progress:
 
 **Changes**
 - [x] Mechanical Actuator: no holes on its sides and back; a redstone signal stops it.
-- [ ] Diesel Engine sounds like an engine, and loud.
-- [ ] Evaporator with one rim of mirrors again.
-- [ ] Battery Bank: 3 x 3, 5 x 5 or 7 x 7, any height, cells mixed.
-- [ ] Cultivator: a larger field for the 5 x 5 one.
-- [ ] Brazier and Life Support go; Lighthouse and Oxygen Vent stay.
-- [ ] Electric Drill and Chainsaw in three tiers: steel, titanium (3 x 3, whole trees), niobium (5 x 5).
-- [ ] Coarse dirt to dirt with a hoe in the Mechanical Hand: check. Acidity Sensor, Cultivator Motor, 7.9 of 20 at the Water Turbine: say clearly what they are.
+- [x] Diesel Engine sounds like an engine, and loud.
+- [x] Evaporator with one rim of mirrors again.
+- [x] Battery Bank: 3 x 3, 5 x 5 or 7 x 7, any height, cells mixed.
+- [x] Cultivator: a larger field for the 5 x 5 one.
+- [x] Brazier and Life Support go; Lighthouse and Oxygen Vent stay.
+- [x] Electric Drill and Chainsaw in three tiers: steel, titanium (3 x 3, whole trees), niobium (5 x 5).
+- [x] Coarse dirt to dirt with a hoe in the Mechanical Hand: check. Acidity Sensor, Cultivator Motor, 7.9 of 20 at the Water Turbine: say clearly what they are.
 **Only of the showcase:** some gates, shutters and setups stand the wrong way round.
 
 ## Milestones

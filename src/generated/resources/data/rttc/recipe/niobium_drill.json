@@ -1,0 +1,27 @@
+{
+  "type": "rttc:upgrade",
+  "category": "equipment",
+  "key": {
+    "B": {
+      "item": "rttc:battery"
+    },
+    "C": {
+      "item": "rttc:circuit"
+    },
+    "P": {
+      "tag": "c:plates/niobium"
+    },
+    "T": {
+      "item": "rttc:titanium_drill"
+    }
+  },
+  "pattern": [
+    " P ",
+    "PTP",
+    "BCB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "rttc:niobium_drill"
+  }
+}

@@ -56,6 +56,7 @@ import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.LeavesBlock;
@@ -207,7 +208,7 @@ public final class GearTests {
         EnergyItem.full(drill);
         h.assertTrue(drill.isCorrectToolForDrops(obsidian), "is as good as diamond");
         drill.getItem().mineBlock(drill, h.getLevel(), obsidian, h.absolutePos(BlockPos.ZERO), player);
-        h.assertTrue(EnergyItem.energy(drill) == ElectricToolItem.CAPACITY - ElectricToolItem.PER_BLOCK, "a block costs energy");
+        h.assertTrue(EnergyItem.energy(drill) == ToolTier.STEEL.capacity - ElectricToolItem.PER_BLOCK, "a block costs energy");
         h.succeed();
     }
 
@@ -232,10 +233,10 @@ public final class GearTests {
     /** Nine at once, but nothing much harder, nothing with something inside and no wood, and all of it is paid for. */
     @GameTest(template = EMPTY)
     public static void drillDigsThreeByThree(GameTestHelper h) {
-        ItemStack drill = new ItemStack(ModItems.ELECTRIC_DRILL.get());
+        ItemStack drill = new ItemStack(ModItems.TITANIUM_DRILL.get());
         EnergyItem.full(drill);
         ServerPlayer player = wall(h, drill);
-        h.assertTrue(drill.getDestroySpeed(Blocks.STONE.defaultBlockState()) == ElectricToolItem.SPEED / 2, "should be slower");
+        h.assertTrue(drill.getDestroySpeed(Blocks.STONE.defaultBlockState()) == ToolTier.TITANIUM.speed / 2, "should be slower");
         player.gameMode.destroyBlock(h.absolutePos(new BlockPos(3, 3, 3)));
         h.assertBlockPresent(Blocks.OBSIDIAN, new BlockPos(2, 2, 3));
         h.assertBlockPresent(Blocks.FURNACE, new BlockPos(4, 2, 3));
@@ -244,22 +245,49 @@ public final class GearTests {
             h.assertBlockPresent(Blocks.AIR, gone);
         }
         BlockPos.betweenClosed(new BlockPos(2, 2, 2), new BlockPos(4, 4, 2)).forEach(pos -> h.assertBlockPresent(Blocks.STONE, pos));
-        h.assertTrue(EnergyItem.energy(drill) == ElectricToolItem.CAPACITY - 6 * ElectricToolItem.PER_BLOCK, "each of the six costs energy");
+        h.assertTrue(EnergyItem.energy(drill) == ToolTier.TITANIUM.capacity - 6 * ElectricToolItem.PER_BLOCK, "each of the six costs energy");
+        h.succeed();
+    }
+
+    /** Steel digs only one block. Niobium digs up to 5 x 5, but not the floor that the player stands on. */
+    @GameTest(template = EMPTY)
+    public static void betterDrillsDigMore(GameTestHelper h) {
+        for (DeferredItem<?> plain : List.of(ModItems.ELECTRIC_DRILL, ModItems.ROCK_DRILL)) {
+            ItemStack drill = new ItemStack(plain.get());
+            wall(h, drill);
+            h.assertFalse(drill.has(ModDataComponents.MODE.get()), plain.getId() + " has no other size");
+        }
+        ItemStack drill = new ItemStack(ModItems.NIOBIUM_DRILL.get());
+        EnergyItem.full(drill);
+        ServerPlayer player = wall(h, drill);
+        h.assertTrue(drill.get(ModDataComponents.MODE.get()) == 1, "first 3 x 3");
+        player.setShiftKeyDown(true);
+        drill.use(h.getLevel(), player, InteractionHand.MAIN_HAND);
+        h.assertTrue(drill.get(ModDataComponents.MODE.get()) == 2, "then 5 x 5");
+        BlockPos.betweenClosed(new BlockPos(1, 1, 3), new BlockPos(5, 6, 3)).forEach(pos -> h.setBlock(pos, Blocks.STONE));
+        player.setShiftKeyDown(false);
+        player.gameMode.destroyBlock(h.absolutePos(new BlockPos(3, 3, 3)));
+        BlockPos.betweenClosed(new BlockPos(1, 2, 3), new BlockPos(5, 6, 3)).forEach(pos -> h.assertBlockPresent(Blocks.AIR, pos));
+        BlockPos.betweenClosed(new BlockPos(1, 1, 3), new BlockPos(5, 1, 3)).forEach(pos -> h.assertBlockPresent(Blocks.STONE, pos));
+        h.assertTrue(EnergyItem.energy(drill) == ToolTier.NIOBIUM.capacity - 25 * ElectricToolItem.PER_BLOCK, "each of the 25 costs energy");
+        player.setShiftKeyDown(true);
+        drill.use(h.getLevel(), player, InteractionHand.MAIN_HAND);
+        h.assertFalse(drill.has(ModDataComponents.MODE.get()), "and back to one");
         h.succeed();
     }
 
     /** When it runs empty it stops, and sneaking digs just one. */
     @GameTest(template = EMPTY)
     public static void drillStopsWhenEmptyOrSneaking(GameTestHelper h) {
-        ItemStack drill = new ItemStack(ModItems.ROCK_DRILL.get());
-        RockDrillItem.tank(drill).fill(new FluidStack(ModFluids.STEAM, 4 * RockDrillItem.PER_BLOCK), IFluidHandler.FluidAction.EXECUTE);
+        ItemStack drill = new ItemStack(ModItems.TITANIUM_DRILL.get());
+        EnergyItem.charge(drill, 4 * ElectricToolItem.PER_BLOCK);
         ServerPlayer player = wall(h, drill);
         player.setShiftKeyDown(true);
         player.gameMode.destroyBlock(h.absolutePos(new BlockPos(3, 3, 3)));
-        h.assertTrue(RockDrillItem.steam(drill) == 3 * RockDrillItem.PER_BLOCK, "just one while sneaking");
+        h.assertTrue(EnergyItem.energy(drill) == 3 * ElectricToolItem.PER_BLOCK, "just one while sneaking");
         player.setShiftKeyDown(false);
         player.gameMode.destroyBlock(h.absolutePos(new BlockPos(3, 3, 2)));
-        h.assertTrue(RockDrillItem.steam(drill) == 0, "uses it up");
+        h.assertTrue(EnergyItem.energy(drill) == 0, "uses it up");
         int left = 0;
         for (BlockPos pos : BlockPos.betweenClosed(new BlockPos(2, 2, 2), new BlockPos(4, 4, 2))) {
             left += h.getBlockState(pos).is(Blocks.STONE) ? 1 : 0;
@@ -367,9 +395,9 @@ public final class GearTests {
         }
     }
 
-    private static ServerPlayer lumberjack(GameTestHelper h, int joules) {
+    private static ServerPlayer lumberjack(GameTestHelper h, ItemLike kind, int joules) {
         ServerPlayer player = FakePlayerFactory.get(h.getLevel(), new GameProfile(UUID.randomUUID(), "lumberjack"));
-        ItemStack saw = new ItemStack(ModItems.CHAINSAW.get());
+        ItemStack saw = new ItemStack(kind);
         EnergyItem.charge(saw, joules);
         player.setItemInHand(InteractionHand.MAIN_HAND, saw);
         return player;
@@ -395,7 +423,7 @@ public final class GearTests {
     @GameTest(template = EMPTY)
     public static void chainsawFellsTheTree(GameTestHelper h) {
         tree(h);
-        ServerPlayer player = lumberjack(h, 1000);
+        ServerPlayer player = lumberjack(h, ModItems.TITANIUM_CHAINSAW, 1000);
         player.gameMode.destroyBlock(h.absolutePos(new BlockPos(3, 2, 3)));
         for (int y = 2; y < 6; y++) {
             h.assertBlockPresent(Blocks.AIR, new BlockPos(3, y, 3));
@@ -405,14 +433,29 @@ public final class GearTests {
         h.succeed();
     }
 
+    /** One of steel cuts log by log, one of niobium takes the leaves as well. */
+    @GameTest(template = EMPTY)
+    public static void chainsawsOfSteelAndNiobium(GameTestHelper h) {
+        tree(h);
+        lumberjack(h, ModItems.CHAINSAW, 1000).gameMode.destroyBlock(h.absolutePos(new BlockPos(3, 2, 3)));
+        h.assertBlockPresent(Blocks.AIR, new BlockPos(3, 2, 3));
+        h.assertBlockPresent(Blocks.OAK_LOG, new BlockPos(3, 3, 3));
+        h.assertBlockPresent(Blocks.OAK_LEAVES, new BlockPos(4, 5, 3));
+        lumberjack(h, ModItems.NIOBIUM_CHAINSAW, 10_000).gameMode.destroyBlock(h.absolutePos(new BlockPos(3, 3, 3)));
+        for (BlockPos pos : new BlockPos[] {new BlockPos(3, 3, 3), new BlockPos(3, 5, 3), new BlockPos(4, 5, 3), new BlockPos(3, 5, 2)}) {
+            h.assertBlockPresent(Blocks.AIR, pos);
+        }
+        h.succeed();
+    }
+
     /** Not more than it has energy for, and only one while sneaking. */
     @GameTest(template = EMPTY)
     public static void chainsawStopsWhenEmptyOrSneaking(GameTestHelper h) {
         tree(h);
-        lumberjack(h, 200).gameMode.destroyBlock(h.absolutePos(new BlockPos(3, 2, 3)));
+        lumberjack(h, ModItems.TITANIUM_CHAINSAW, 200).gameMode.destroyBlock(h.absolutePos(new BlockPos(3, 2, 3)));
         h.assertBlockPresent(Blocks.AIR, new BlockPos(3, 3, 3));
         h.assertBlockPresent(Blocks.OAK_LOG, new BlockPos(3, 4, 3));
-        ServerPlayer sneaking = lumberjack(h, 1000);
+        ServerPlayer sneaking = lumberjack(h, ModItems.TITANIUM_CHAINSAW, 1000);
         sneaking.setShiftKeyDown(true);
         sneaking.gameMode.destroyBlock(h.absolutePos(new BlockPos(3, 4, 3)));
         h.assertBlockPresent(Blocks.OAK_LOG, new BlockPos(3, 5, 3));

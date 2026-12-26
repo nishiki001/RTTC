@@ -55,14 +55,14 @@ public class BlueprintItem extends Item {
     /** Which size of this multiblock is on it, or -1. */
     private static int drawnSize(Block block, MultiblockController controller, ItemStack stack) {
         String id = stack.get(ModDataComponents.BLUEPRINT).id();
-        return IntStream.range(0, controller.sizes().size()).filter(i -> Plan.of(block, controller.sizes().get(i)).id().equals(id)).findFirst().orElse(-1);
+        return IntStream.range(0, controller.shown().size()).filter(i -> Plan.of(block, controller.shown().get(i)).id().equals(id)).findFirst().orElse(-1);
     }
 
     /** The size that somebody seems to be building, or the next one if it is on the blueprint already. */
     private static Component draw(ServerLevel level, BlockPos pos, BlockState state, MultiblockController controller, Player player, ItemStack stack, InteractionHand hand) {
-        List<MultiblockPattern> sizes = controller.sizes();
+        List<MultiblockPattern> sizes = controller.shown();
         int size = stack.has(ModDataComponents.BLUEPRINT) ? (drawnSize(state.getBlock(), controller, stack) + 1) % sizes.size()
-                : sizes.indexOf(controller.closest(level, pos, state.getOptionalValue(BlockStateProperties.HORIZONTAL_FACING).orElse(Direction.NORTH)));
+                : Math.max(0, sizes.indexOf(controller.closest(sizes, level, pos, state.getOptionalValue(BlockStateProperties.HORIZONTAL_FACING).orElse(Direction.NORTH))));
         Blueprint blueprint = Plan.of(state.getBlock(), sizes.get(size)).write(level.getServer());
         give(level, pos, player, stack, hand, blueprint);
         Component drawn = Component.translatable("message.rttc.blueprint.drawn", state.getBlock().getName(), blueprint.width(), blueprint.depth(), blueprint.height());

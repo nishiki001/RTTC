@@ -274,7 +274,7 @@ That makes 8 **Greenhouse Glass**. Any other glass block does as well.
 |---|---|---|---|---|
 | 3×3 | **15×15** | 33 | 8 | 5 a second |
 | 4×4 | **22×22** | 55 | 12 | 10 a second |
-| 5×5 | **29×29** | 81 | 16 | 15 a second |
+| 5×5 | **45×45** | 81 | 16 | 30 a second |
 
 ![The three sizes](images/cultivator_sizes.png)
 
@@ -313,7 +313,7 @@ That makes 8 **Greenhouse Glass**. Any other glass block does as well.
 - **Water:** without it, plants only grow as fast as usual.
 - **[Fertilizer](#fertilizer):** twice the help of water alone. One is enough for 100 plants, and a Mulch for 25.
 - **[Bees](Bees.md):** a busy hive that stands in a quarter with a plan helps the whole field.
-- **Modules** go into the tower in place of bricks, like hatches:
+- **Modules** go into the tower in place of bricks, like hatches. They are upgrades, and it works without any:
 
 | Module | |
 |---|---|

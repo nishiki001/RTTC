@@ -12,7 +12,6 @@ import io.github.nishiki001.rttc.content.rail.Timetable;
 import io.github.nishiki001.rttc.content.rail.Trains;
 import io.github.nishiki001.rttc.content.redstone.SignalNetworks;
 import io.github.nishiki001.rttc.content.storm.LightningTowers;
-import io.github.nishiki001.rttc.content.ward.SpawnWards;
 import io.github.nishiki001.rttc.electric.ElectricNetworks;
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
 import java.util.HashMap;
@@ -73,9 +72,9 @@ public final class ModAttachments {
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<Set<BlockPos>>> JAMMERS =
             ModRegistries.ATTACHMENT_TYPES.register("jammers", () -> AttachmentType.<Set<BlockPos>>builder(() -> new HashSet<>()).build());
 
-    /** Server levels only: every lighthouse and brazier that burns. Not saved, they add themselves. */
-    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Map<BlockPos, SpawnWards>>> SPAWN_WARDS =
-            ModRegistries.ATTACHMENT_TYPES.register("spawn_wards", () -> AttachmentType.<Map<BlockPos, SpawnWards>>builder(() -> new HashMap<>()).build());
+    /** Server levels only: every lighthouse that burns. Not saved, they add themselves. */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Set<BlockPos>>> SPAWN_WARDS =
+            ModRegistries.ATTACHMENT_TYPES.register("spawn_wards", () -> AttachmentType.<Set<BlockPos>>builder(() -> new HashSet<>()).build());
 
     /** Server levels only, not saved. */
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<WaterRights>> WATER_RIGHTS =

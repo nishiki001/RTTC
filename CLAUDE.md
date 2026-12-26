@@ -35,7 +35,7 @@ The mod must be fast, free of bugs and uniform.
 - `machine/HangingBlock`: small things on a wall, floor or ceiling (gauge, display board, alarm, neon tube).
 - `rope/`: ropes and wires between two blocks: what they hang on extends `RopeEnd` (zip line post, power line insulator).
 - `multiblock/`: the shared multiblock system. Declare a `MultiblockPattern`; never write a shape check for one machine. The
-  controller's block implements `MultiblockController`, which also gives it a 3D page in JEI; it can have several `sizes`. Pipes and cables connect to a `FluidHatchBlock`, `ItemHatchBlock` or `electric/EnergyHatchBlock`.
+  controller's block implements `MultiblockController`, which also gives it a 3D page in JEI; it can have several `sizes`. Pipes, cables and shafts connect to a `FluidHatchBlock`, `ItemHatchBlock`, `electric/EnergyHatchBlock` or `kinetic/ShaftHatchBlock` (`ShaftHatchOwner`), never to the controller. Hatches take the look of the wall around them (`HatchWall`: a new wall block goes in there).
 - `hearth/`: multiblocks with a charcoal fire and a screen (bloomery, crucible, and their steam versions in `content/steam/`). A new one extends `HearthBlock`, `HearthBlockEntity`, `HearthMenu`
   and `client/HearthScreen`.
 - `network/`: connected blocks found by flood fill, one `BlockNetworks` per kind and level. Shafts, fluid pipes and cables use it.

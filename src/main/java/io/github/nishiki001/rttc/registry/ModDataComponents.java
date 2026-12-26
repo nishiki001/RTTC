@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.registry;
 
+import com.mojang.serialization.Codec;
 import io.github.nishiki001.rttc.content.builder.Blueprint;
 import io.github.nishiki001.rttc.content.drinks.KegContent;
 import io.github.nishiki001.rttc.content.games.GolfRound;
@@ -44,6 +45,10 @@ public final class ModDataComponents {
     /** Joules in a battery and everything that has one. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> ENERGY = ModRegistries.DATA_COMPONENTS
             .registerComponentType("energy", b -> b.persistent(ExtraCodecs.NON_NEGATIVE_INT).networkSynchronized(ByteBufCodecs.VAR_INT));
+
+    /** Joules that a battery bank took along. It holds more than an int. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Long>> BANK_ENERGY = ModRegistries.DATA_COMPONENTS
+            .registerComponentType("bank_energy", b -> b.persistent(Codec.LONG).networkSynchronized(ByteBufCodecs.VAR_LONG));
 
     /** On goggles whose wearer doesn't want to see in the dark now. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Unit>> NIGHT_VISION_OFF = ModRegistries.DATA_COMPONENTS

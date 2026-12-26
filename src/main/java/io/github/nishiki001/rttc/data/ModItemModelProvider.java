@@ -135,8 +135,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         ModItems.ECLIPSE_SUIT.forEach(piece -> basicItem(piece.get()));
         ModItems.NOVA_SUIT.forEach(piece -> basicItem(piece.get()));
         basicItem(ModItems.ZERO_G_CHESTPLATE.get());
-        handheldItem(ModItems.ELECTRIC_DRILL.get());
-        handheldItem(ModItems.CHAINSAW.get());
+        List.of(ModItems.ELECTRIC_DRILL, ModItems.TITANIUM_DRILL, ModItems.NIOBIUM_DRILL, ModItems.CHAINSAW, ModItems.TITANIUM_CHAINSAW, ModItems.NIOBIUM_CHAINSAW).forEach(tool -> handheldItem(tool.get()));
         handheldItem(ModItems.ELECTRIC_SWORD.get());
         handheldItem(ModItems.MINING_LASER.get());
         handheldItem(ModItems.TRACTOR_BEAM.get());
@@ -237,7 +236,6 @@ public class ModItemModelProvider extends ItemModelProvider {
         simpleBlockItem(ModBlocks.RELAY.get());
         withExistingParent("fluid_valve", modLoc("block/fluid_valve_open"));
         simpleBlockItem(ModBlocks.FLUID_SPOUT.get());
-        withExistingParent("brazier", modLoc("block/brazier_lit"));
         simpleBlockItem(ModBlocks.LIGHTNING_TOWER.get());
         withExistingParent("disco_floor", modLoc("block/disco_floor_0"));
         simpleBlockItem(ModBlocks.ENDER_TANK.get());
@@ -259,7 +257,6 @@ public class ModItemModelProvider extends ItemModelProvider {
         simpleBlockItem(ModBlocks.MARE_STONE.get());
         simpleBlockItem(ModBlocks.ILMENITE_ORE.get());
         basicItem(ModItems.ILMENITE.get());
-        simpleBlockItem(ModBlocks.LIFE_SUPPORT.get());
         simpleBlockItem(ModBlocks.OXYGEN_VENT.get());
         simpleBlockItem(ModBlocks.GREENHOUSE.get());
         simpleBlockItem(ModBlocks.TERRAFORMER.get());

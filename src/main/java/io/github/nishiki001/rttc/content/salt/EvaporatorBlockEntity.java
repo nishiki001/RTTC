@@ -10,7 +10,6 @@ import io.github.nishiki001.rttc.machine.Panelled;
 import io.github.nishiki001.rttc.multiblock.HatchedMultiblock;
 import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
-import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import it.unimi.dsi.fastutil.HashCommon;
 import javax.annotation.Nullable;
@@ -29,7 +28,7 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 /** Works once a second. */
 public class EvaporatorBlockEntity extends BlockEntity implements Panelled, HatchedMultiblock, ElectricBlock.Ticking, Described {
-    /** In mB of brine a second; both together add up. The sun once for each rim of mirrors. */
+    /** In mB of brine a second; both together add up. */
     public static final int SUN = 50, FIRE = 25;
     /** How much water becomes one of brine. */
     static final int WATER = 2;
@@ -52,7 +51,7 @@ public class EvaporatorBlockEntity extends BlockEntity implements Panelled, Hatc
         BlockState state = getBlockState();
         boolean works = false, filled = false;
         if ((!this.water.isEmpty() || !this.brine.isEmpty())
-                && EvaporatorBlock.SIZES.getFirst().status(level, this.worldPosition, state.getValue(EvaporatorBlock.FACING)) == MultiblockPattern.Status.FORMED) {
+                && EvaporatorBlock.PATTERN.status(level, this.worldPosition, state.getValue(EvaporatorBlock.FACING)) == MultiblockPattern.Status.FORMED) {
             filled = true;
             int made = Math.min(rate(level), Math.min(this.brine.getSpace(), this.water.getFluidAmount() / WATER));
             if (made > 0) {
@@ -72,26 +71,7 @@ public class EvaporatorBlockEntity extends BlockEntity implements Panelled, Hatc
         BlockPos middle = EvaporatorBlock.middle(getBlockState(), this.worldPosition), pan = middle.above();
         boolean sun = level.dimensionType().hasSkyLight() && level.isDay() && level.canSeeSky(pan) && !level.isRainingAt(pan);
         boolean fire = BlockPos.betweenClosedStream(middle.offset(-1, -1, -1), middle.offset(1, -1, 1)).anyMatch(pos -> HotTubBlock.warms(level.getBlockState(pos)));
-        return (sun ? SUN * rims(level, pan) : 0) + (fire ? FIRE : 0);
-    }
-
-    /** How many whole ones stand on each other. */
-    private static int rims(ServerLevel level, BlockPos pan) {
-        int rims = 1; // or it wouldn't be a pan
-        while (rims < EvaporatorBlock.MOST && isRim(level, pan.above(rims))) {
-            rims++;
-        }
-        return rims;
-    }
-
-    private static boolean isRim(ServerLevel level, BlockPos middle) {
-        int far = EvaporatorBlock.RADIUS;
-        for (BlockPos pos : BlockPos.betweenClosed(middle.offset(-far, 0, -far), middle.offset(far, 0, far))) {
-            if (Math.max(Math.abs(pos.getX() - middle.getX()), Math.abs(pos.getZ() - middle.getZ())) == far && !(level.isLoaded(pos) && level.getBlockState(pos).is(ModBlocks.MIRROR))) {
-                return false;
-            }
-        }
-        return true;
+        return (sun ? SUN : 0) + (fire ? FIRE : 0);
     }
 
     @Override

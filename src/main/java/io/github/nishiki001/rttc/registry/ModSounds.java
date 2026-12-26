@@ -18,6 +18,11 @@ public final class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> CALLIOPE =
             ModRegistries.SOUND_EVENTS.register("calliope", () -> SoundEvent.createFixedRangeEvent(RTTC.id("calliope"), CALLIOPE_RANGE));
 
+    /** In blocks, and in ticks until it begins again: it fades into itself. */
+    public static final int ENGINE_RANGE = 40, ENGINE_LASTS = 40;
+    public static final DeferredHolder<SoundEvent, SoundEvent> DIESEL_ENGINE =
+            ModRegistries.SOUND_EVENTS.register("diesel_engine", () -> SoundEvent.createFixedRangeEvent(RTTC.id("diesel_engine"), ENGINE_RANGE));
+
     /** Of a split-flap board. */
     public static final DeferredHolder<SoundEvent, SoundEvent> FLAPS = ModRegistries.SOUND_EVENTS.register("flaps", id -> SoundEvent.createVariableRangeEvent(id));
 

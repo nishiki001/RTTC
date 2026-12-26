@@ -18,6 +18,11 @@ public interface MultiblockController {
         return List.of(multiblock());
     }
 
+    /** Those that get a page in JEI and a blueprint: all of them, unless there are so many that a few examples say more. */
+    default List<MultiblockPattern> shown() {
+        return sizes();
+    }
+
     /** Whether any of the sizes is there. */
     default MultiblockPattern.Status status(Level level, BlockPos pos, Direction facing) {
         MultiblockPattern.Status best = MultiblockPattern.Status.INCOMPLETE;
@@ -33,7 +38,10 @@ public interface MultiblockController {
 
     /** The size that somebody seems to be building. */
     default MultiblockPattern closest(Level level, BlockPos pos, Direction facing) {
-        List<MultiblockPattern> sizes = sizes();
+        return closest(sizes(), level, pos, facing);
+    }
+
+    default MultiblockPattern closest(List<MultiblockPattern> sizes, Level level, BlockPos pos, Direction facing) {
         MultiblockPattern closest = sizes.getFirst();
         double most = sizes.size() == 1 ? 1 : closest.progress(level, pos, facing);
         for (MultiblockPattern size : sizes.subList(1, sizes.size())) {

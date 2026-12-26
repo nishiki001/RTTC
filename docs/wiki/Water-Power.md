@@ -173,13 +173,14 @@ It also plants saplings and seeds.
 | Wheat, seeds, carrots | feeds the animals that stand there |
 | Bone Meal | makes crops grow, and stops when they are ripe |
 | An axe | strips logs, for example those that a Block Placer puts there |
-| A hoe | tills dirt: let it look down with a block of air in between |
+| A hoe | tills dirt. Coarse dirt becomes dirt first, and farmland with the next use: let it look down with a block of air in between |
 | Dye | dyes sheep |
 | What a machine takes when you click it | puts it in |
 
 - It holds one stack: right-click it, use its slot, or let hoppers and pipes fill it. One use a second at 1 rad/s, for 200 Nm.
 - Tools wear as in your own hand.
 - A **redstone signal stops** it. With a [Step Controller](Logic.md#step-controller) it works only when you want.
+- **Dirt out of gravel:** 2 dirt and 2 gravel make 4 coarse dirt. A [Block Placer](#block-breaker-and-block-placer) puts it down, the hand hoes it, a Block Breaker digs it up. Farmland gives dirt, too, so the timing doesn't matter.
 - It **doesn't** pull levers, push buttons, trade or hit, and it can't use what you have to hold down, like food or a bow. It takes no leads.
 
 ## Automating the saw and millstone

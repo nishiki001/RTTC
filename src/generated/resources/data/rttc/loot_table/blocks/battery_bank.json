@@ -16,7 +16,7 @@
               "function": "minecraft:copy_components",
               "include": [
                 "minecraft:custom_name",
-                "rttc:energy"
+                "rttc:bank_energy"
               ],
               "source": "block_entity"
             }

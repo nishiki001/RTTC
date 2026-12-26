@@ -96,7 +96,7 @@ There is a seat for one. Launch, and then **press Climb in while it counts down*
 | [Rocket fuel](Oil.md#refinery) | 8 buckets | 16 buckets |
 | Asphalt for a pad | 9 blocks (3 x 3) | 25 blocks (5 x 5) |
 
-Better take a [diving helmet](Gear.md#diving-helmet), too — or an [Eclipse Suit](Gear.md#eclipse-suit) once you have [titanium](Titanium.md) — or a life support, blocks and a pickaxe.
+Better take a [diving helmet](Gear.md#diving-helmet), too — or an [Eclipse Suit](Gear.md#eclipse-suit) once you have [titanium](Titanium.md) — or an [oxygen vent](#oxygen-vent) with a tank of oxygen for it, blocks and a pickaxe.
 
 **Your rocket lands with you** and waits there. Nobody can break it, and there is air around it. To fly home:
 
@@ -164,13 +164,13 @@ The **Orbital Dock** stands on the Moon, on Mars or in the asteroid belt. It is 
 
 ## On the Moon
 
-![Life support, solar panels, a lander and an outpost](images/moon.png)
+![Solar panels, a lander and an outpost](images/moon.png)
 
-- **There is nothing to breathe.** After 15 seconds you begin to lose health. There is air for 8 blocks around your rocket, for 4 around a running [life support](#life-support), inside a closed room with an [oxygen vent](#oxygen-vent), in a charged [Eclipse Suit](Gear.md#eclipse-suit) (helmet and chestplate, 33 minutes on one tank of oxygen), and in a diving helmet for as long as it lasts. The helmet fills up again where there is air.
+- **There is nothing to breathe.** After 15 seconds you begin to lose health. There is air for 8 blocks around your rocket, inside a closed room with an [oxygen vent](#oxygen-vent), in a charged [Eclipse Suit](Gear.md#eclipse-suit) (helmet and chestplate, 33 minutes on one tank of oxygen), and in a diving helmet for as long as it lasts. The helmet fills up again where there is air.
 - A potion of Water Breathing or a Turtle Shell doesn't help: there is nothing to breathe in the water, either.
 - **Everything alive is light**: you jump more than twice as high, and may fall 8 blocks further. Moon boots come on top of that.
 - The sun always shines, so a Solar Panel always gives 100 W, a Moon Panel nothing. There is no wind for a windmill, and beds explode.
-- **Crops and trees only grow where there is air**, and bone meal does nothing without it, so build a [greenhouse](Farming.md#greenhouse), or put a life support or an oxygen vent next to them. A life support only runs while somebody is within 12 blocks, and so do your crops.
+- **Crops and trees only grow where there is air**, and bone meal does nothing without it, so build a [greenhouse](Farming.md#greenhouse), or a closed room with an oxygen vent.
 - No monsters.
 
 | Block | Where | Gives |
@@ -191,27 +191,17 @@ The dark spots that one sees from home: **maria**, wide and flat basins where la
 
 - **Ilmenite Ore** gives [titanium without a Mixing Tank and without water](Titanium.md#from-ilmenite).
 - **Lava tubes**: long caves below the ground, the only ones on the Moon. Some are open to the sky. Close off a piece of one and put an [oxygen vent](#oxygen-vent) in, and you have a hall without building one. It is dark in there, so bring lamps.
-- **Ice** in the walls of the tubes and around them. Break a block of it without Silk Touch and it is a **water source**. Two of them in a trench, with one block between them, fill the middle again and again, so nobody has to fly water to the Moon for [Lunar Solution](Titanium.md) or [oxygen](#life-support).
+- **Ice** in the walls of the tubes and around them. Break a block of it without Silk Touch and it is a **water source**. Two of them in a trench, with one block between them, fill the middle again and again, so nobody has to fly water to the Moon for [Lunar Solution](Titanium.md) or [oxygen](#oxygen-vent).
 
 ### Ruins
 
 You aren't the first. About one every 250 blocks stands what others have left:
 
 - **A lander**, with a flag beside it. The chest is in the cabin.
-- **An outpost** out of moon bricks, with a hole in its roof. The life support, the accumulator four solar panels and their inverter are still good.
+- **An outpost** out of moon bricks, with a hole in its roof. The oxygen vent, its tank, the accumulator, four solar panels and their inverter are still good.
 - **A black monolith**, very rarely. Look below it.
 
 There is canned food, coffee, circuits, steel plates and batteries, and always one better thing: moon crystals, diamonds, a [diving helmet](Gear.md#diving-helmet), moon boots, a [magnet](Gear.md#magnet) or a record.
-
-### Life Support
-
-| | | |
-|---|---|---|
-| Oak Leaves | Glass | Oak Leaves |
-| Circuit | Machine Casing | Circuit |
-| Steel Plate | Battery | Steel Plate |
-
-Any leaves will do. It makes air for **4 blocks around it**, on the Moon and under water: enough for a tent, and it needs no oxygen. For a real base take an [Oxygen Vent](#oxygen-vent). **300 W at 100 V**, but only while somebody is near, and it stores enough for a minute. Three Solar Panels and an [Inverter](Electricity.md#inverter) keep it going.
 
 ### Oxygen Vent
 

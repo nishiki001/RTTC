@@ -151,26 +151,7 @@ def ore(ramp, stone=ground):
 save("block/moon_dust", dust)
 save("block/moon_cheese_ore", ore(CHEESE))
 save("block/moon_crystal_ore", ore(CRYSTAL))
-LEAF = [(20, 60, 16), (40, 104, 30), (70, 150, 46), (120, 200, 80)]
-
-
-def support(on):
-    """A plant behind glass."""
-    def pixel(x, y):
-        rim = min(x, y, 15 - x, 15 - y)
-        if rim < 3:
-            return shade(STEEL, 0.8 if min(x, y) == 0 else 0.15 if max(x, y) == 15 or rim == 2 else 0.5)
-        if y > 10:
-            return (92, 62, 38) if (x + y) % 3 else (70, 46, 28)
-        if (x - 7.5) ** 2 + (y - 7) ** 2 < 11 + noise.uniform(-3, 3) or x in (7, 8) and y > 8:
-            return shade(LEAF, (0.75 if on else 0.35) + noise.uniform(-0.2, 0.2))
-        return (190, 236, 200) if on else (52, 66, 74)
-    return pixel
-
-
-save("block/life_support", support(False))
-save("block/life_support_on", support(True))
-save("block/life_support_top", lambda x, y: shade(STEEL, 0.8 if min(x, y) == 0 else 0.15 if max(x, y) == 15 else 0.5 if min(x, y) < 3 or max(x, y) > 12 else 0.05 if y % 2 else 0.6))
+save("block/aura_top", lambda x, y: shade(STEEL, 0.8 if min(x, y) == 0 else 0.15 if max(x, y) == 15 else 0.5 if min(x, y) < 3 or max(x, y) > 12 else 0.05 if y % 2 else 0.6))
 rows("item/moon_crystal", {c: shade(CRYSTAL, v) for c, v in zip("dmlw", (0, 0.35, 0.65, 1))}, """
 .......dd.......
 ......dwld......

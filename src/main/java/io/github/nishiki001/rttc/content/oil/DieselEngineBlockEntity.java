@@ -12,14 +12,16 @@ import io.github.nishiki001.rttc.multiblock.HatchedMultiblock;
 import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import io.github.nishiki001.rttc.multiblock.MultiblockWatch;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
-import java.util.Locale;
+import io.github.nishiki001.rttc.registry.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
@@ -38,6 +40,7 @@ public class DieselEngineBlockEntity extends BlockEntity implements Panelled, Ki
     private final MultiblockWatch watch = new MultiblockWatch(DieselEngineBlock.PATTERN);
     /** On the client. */
     public final Spin spin = new Spin(36);
+    private int untilSound;
     private boolean whole, stopped, fuelled;
     private double burnt; // less than a mB, not taken from the tank yet
     private long lastTick;
@@ -54,6 +57,16 @@ public class DieselEngineBlockEntity extends BlockEntity implements Panelled, Ki
     @Override
     public int speed() {
         return SPEED;
+    }
+
+    void clientTick(boolean turning) {
+        this.spin.tick(turning);
+        this.untilSound = turning ? this.untilSound - 1 : 0;
+        if (turning && this.untilSound <= 0) {
+            this.untilSound = ModSounds.ENGINE_LASTS;
+            Vec3 middle = Vec3.atCenterOf(this.worldPosition.relative(getBlockState().getValue(FacingMachineBlock.FACING).getOpposite(), DieselEngineBlock.LENGTH / 2));
+            this.level.playLocalSound(middle.x, middle.y, middle.z, ModSounds.DIESEL_ENGINE.get(), SoundSource.BLOCKS, 1, 1, false);
+        }
     }
 
     void serverTick() {

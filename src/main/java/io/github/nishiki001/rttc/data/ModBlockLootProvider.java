@@ -122,7 +122,6 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.LAVA_GENERATOR.get());
         dropSelf(ModBlocks.THERMOPILE.get());
         dropSelf(ModBlocks.RELAY.get());
-        dropSelf(ModBlocks.BRAZIER.get());
         dropSelf(ModBlocks.LIGHTNING_TOWER.get());
         dropSelf(ModBlocks.DISCO_FLOOR.get());
         dyed(ModBlocks.ENDER_CRATE.get());
@@ -153,7 +152,6 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         add(ModBlocks.ARCADE_MACHINE.get(), block -> createSinglePropConditionTable(block, TwoHigh.HALF, DoubleBlockHalf.LOWER));
         dropSelf(ModBlocks.MOON_FIELD.get());
         dropSelf(ModBlocks.MOON_LAMP.get());
-        dropSelf(ModBlocks.LIFE_SUPPORT.get());
         dropSelf(ModBlocks.OXYGEN_VENT.get());
         dropSelf(ModBlocks.ROAD_LINE.get());
         dropSelf(ModBlocks.FINISH_LINE.get());
@@ -323,7 +321,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         add(ModBlocks.URANIUM_ORE.get(), block -> createOreDrop(block, ModItems.RAW_URANIUM.get()));
         add(ModBlocks.DEEPSLATE_URANIUM_ORE.get(), block -> createOreDrop(block, ModItems.RAW_URANIUM.get()));
         dropWith(ModBlocks.ACCUMULATOR.get(), ModDataComponents.ENERGY.get());
-        dropWith(ModBlocks.BATTERY_BANK.get(), ModDataComponents.ENERGY.get());
+        dropWith(ModBlocks.BATTERY_BANK.get(), ModDataComponents.BANK_ENERGY.get());
         dropSelf(ModBlocks.DRILL.get());
         ModBlocks.ITEM_PIPES.values().forEach(pipe -> dropSelf(pipe.get()));
         dropSelf(ModBlocks.ACTUATOR.get());

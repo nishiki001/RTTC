@@ -16,6 +16,7 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.FarmBlock;
@@ -177,12 +178,21 @@ public final class ArmTests {
     /** Over the gap below it: tills the dirt, and the hoe wears. */
     @GameTest(template = EMPTY, timeoutTicks = 100)
     public static void handTillsBelow(GameTestHelper h) {
+        till(h, Blocks.DIRT, Blocks.FARMLAND);
+    }
+
+    /** With the first use. The second one tills that dirt. */
+    @GameTest(template = EMPTY, timeoutTicks = 100)
+    public static void handMakesDirtOfCoarseDirt(GameTestHelper h) {
+        till(h, Blocks.COARSE_DIRT, Blocks.DIRT);
+    }
+
+    private static void till(GameTestHelper h, Block from, Block to) {
         MechanicalHandBlockEntity hand = hand(h, Direction.DOWN, new ItemStack(Items.IRON_HOE));
-        h.setBlock(POS.below(2), Blocks.DIRT);
-        h.runAfterDelay(50, () -> {
-            h.assertBlockPresent(Blocks.FARMLAND, POS.below(2));
+        h.setBlock(POS.below(2), from);
+        h.succeedWhen(() -> {
+            h.assertBlockPresent(to, POS.below(2));
             h.assertTrue(holds(hand, Items.IRON_HOE, 1) && hand.items.getStackInSlot(0).getDamageValue() == 1, "worn by one");
-            h.succeed();
         });
     }
 

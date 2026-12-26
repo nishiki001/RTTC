@@ -45,7 +45,7 @@ final class MultiblockCategory extends AbstractRecipeCategory<MultiblockCategory
         return BuiltInRegistries.BLOCK.stream()
                 .filter(MultiblockController.class::isInstance)
                 .flatMap(block -> {
-                    List<MultiblockPattern> sizes = ((MultiblockController) block).sizes();
+                    List<MultiblockPattern> sizes = ((MultiblockController) block).shown();
                     return IntStream.range(0, sizes.size()).mapToObj(i -> new Page(block, sizes.get(i), i));
                 })
                 .toList();

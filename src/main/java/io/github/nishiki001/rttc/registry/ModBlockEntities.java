@@ -110,7 +110,6 @@ import io.github.nishiki001.rttc.content.logic.WatcherBlockEntity;
 import io.github.nishiki001.rttc.content.monster.MonsterMachineBlockEntity;
 import io.github.nishiki001.rttc.content.moon.GreenhouseBlockEntity;
 import io.github.nishiki001.rttc.content.moon.LandedRocketBlockEntity;
-import io.github.nishiki001.rttc.content.moon.LifeSupportBlockEntity;
 import io.github.nishiki001.rttc.content.moon.MissionControlBlockEntity;
 import io.github.nishiki001.rttc.content.moon.MixingTankBlockEntity;
 import io.github.nishiki001.rttc.content.moon.MoonFieldBlockEntity;
@@ -194,7 +193,6 @@ import io.github.nishiki001.rttc.content.telescope.OrreryBlockEntity;
 import io.github.nishiki001.rttc.content.thermal.ThermopileBlockEntity;
 import io.github.nishiki001.rttc.content.toy.ToyTrainBlockEntity;
 import io.github.nishiki001.rttc.content.trade.TradingPostBlockEntity;
-import io.github.nishiki001.rttc.content.ward.BrazierBlockEntity;
 import io.github.nishiki001.rttc.content.weather.WeatherStationBlockEntity;
 import io.github.nishiki001.rttc.content.windpower.WindTurbineBlockEntity;
 import io.github.nishiki001.rttc.content.wood.CupboardBlockEntity;
@@ -392,8 +390,6 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(TradingPostBlockEntity::new, ModBlocks.TRADING_POST.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FluidSpoutBlockEntity>> FLUID_SPOUT = ModRegistries.BLOCK_ENTITY_TYPES.register("fluid_spout",
             () -> BlockEntityType.Builder.of(FluidSpoutBlockEntity::new, ModBlocks.FLUID_SPOUT.get()).build(null));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BrazierBlockEntity>> BRAZIER = ModRegistries.BLOCK_ENTITY_TYPES.register("brazier",
-            () -> BlockEntityType.Builder.of(BrazierBlockEntity::new, ModBlocks.BRAZIER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RelayBlockEntity>> RELAY = ModRegistries.BLOCK_ENTITY_TYPES.register("relay",
             () -> BlockEntityType.Builder.of(RelayBlockEntity::new, ModBlocks.RELAY.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ThermopileBlockEntity>> THERMOPILE = ModRegistries.BLOCK_ENTITY_TYPES.register("thermopile",
@@ -430,8 +426,6 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(FuelPumpBlockEntity::new, ModBlocks.FUEL_PUMP.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LighthouseBlockEntity>> LIGHTHOUSE = ModRegistries.BLOCK_ENTITY_TYPES.register("lighthouse",
             () -> BlockEntityType.Builder.of(LighthouseBlockEntity::new, ModBlocks.LIGHTHOUSE.get()).build(null));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LifeSupportBlockEntity>> LIFE_SUPPORT = ModRegistries.BLOCK_ENTITY_TYPES.register("life_support",
-            () -> BlockEntityType.Builder.of(LifeSupportBlockEntity::new, ModBlocks.LIFE_SUPPORT.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TerraformerBlockEntity>> TERRAFORMER = ModRegistries.BLOCK_ENTITY_TYPES.register("terraformer",
             () -> BlockEntityType.Builder.of(TerraformerBlockEntity::new, ModBlocks.TERRAFORMER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GreenhouseBlockEntity>> GREENHOUSE = ModRegistries.BLOCK_ENTITY_TYPES.register("greenhouse_control",
@@ -743,7 +737,6 @@ public final class ModBlockEntities {
         event.registerBlockEntity(ElectricPort.CAPABILITY, FREEZER.get(), (freezer, side) -> freezer.port);
         event.registerBlockEntity(ElectricPort.CAPABILITY, MELTER.get(), (melter, side) -> melter.port);
         event.registerBlockEntity(ElectricPort.CAPABILITY, CARRIER_MOTOR.get(), (motor, side) -> motor.port);
-        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, BRAZIER.get(), (brazier, side) -> brazier.fuel);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, FLUID_SPOUT.get(), (spout, side) -> spout.items);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, FLUID_SPOUT.get(), (spout, side) -> spout.tank());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, MELTER.get(), (melter, side) -> melter.in);
@@ -786,7 +779,6 @@ public final class ModBlockEntities {
         workVehicle(event, ModEntities.MOWER.get());
         event.registerEntity(Capabilities.ItemHandler.ENTITY, ModEntities.TRAILER.get(), (trailer, context) -> new InvWrapper(trailer.cargo));
         event.registerEntity(Capabilities.ItemHandler.ENTITY_AUTOMATION, ModEntities.TRAILER.get(), (trailer, side) -> new InvWrapper(trailer.cargo));
-        event.registerBlockEntity(ElectricPort.CAPABILITY, LIFE_SUPPORT.get(), (support, side) -> support.port);
         event.registerBlockEntity(ElectricPort.CAPABILITY, LIGHTHOUSE.get(), (lamp, side) -> lamp.port);
         for (Supplier<? extends BlockEntityType<? extends OxygenVentBlockEntity>> type : List.<Supplier<? extends BlockEntityType<? extends OxygenVentBlockEntity>>>of(OXYGEN_VENT, GREENHOUSE)) {
             event.registerBlockEntity(ElectricPort.CAPABILITY, type.get(), (vent, side) -> vent.port);

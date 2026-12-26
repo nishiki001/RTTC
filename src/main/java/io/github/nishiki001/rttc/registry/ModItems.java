@@ -47,6 +47,7 @@ import io.github.nishiki001.rttc.content.gear.PocketWorkbenchItem;
 import io.github.nishiki001.rttc.content.gear.PoweredArmorItem;
 import io.github.nishiki001.rttc.content.gear.PoweredSuit;
 import io.github.nishiki001.rttc.content.gear.RockDrillItem;
+import io.github.nishiki001.rttc.content.gear.ToolTier;
 import io.github.nishiki001.rttc.content.gear.TractorBeamItem;
 import io.github.nishiki001.rttc.content.gear.WrenchItem;
 import io.github.nishiki001.rttc.content.gear.ZeroGItem;
@@ -334,7 +335,6 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> FINISH_LINE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.FINISH_LINE);
     public static final DeferredItem<BlockItem> RACE_POST = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.RACE_POST);
     public static final DeferredItem<BlockItem> ROAD_LINE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ROAD_LINE);
-    public static final DeferredItem<BlockItem> LIFE_SUPPORT = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.LIFE_SUPPORT);
     /** The control first, then the glass and what goes through it. */
     public static final DeferredItem<BlockItem> TERRAFORMER = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.TERRAFORMER);
     public static final List<DeferredItem<BlockItem>> GREENHOUSE = Stream.of(ModBlocks.GREENHOUSE, ModBlocks.GREENHOUSE_GLASS, ModBlocks.GLASS_FLUID_PIPE, ModBlocks.GLASS_ITEM_PIPE, ModBlocks.GLASS_CABLE)
@@ -390,7 +390,6 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> LAVA_GENERATOR = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.LAVA_GENERATOR);
     public static final DeferredItem<BlockItem> THERMOPILE = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.THERMOPILE);
     public static final DeferredItem<BlockItem> RELAY = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.RELAY);
-    public static final DeferredItem<BlockItem> BRAZIER = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.BRAZIER);
     public static final DeferredItem<BlockItem> PIZZA = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.PIZZA);
     public static final DeferredItem<Item> CHEESE = ModRegistries.ITEMS.registerSimpleItem("cheese", new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.6F).build()));
     public static final DeferredItem<Item> RAW_PIZZA = ModRegistries.ITEMS.registerSimpleItem("raw_pizza");
@@ -420,7 +419,9 @@ public final class ModItems {
     public static final DeferredItem<CartItem> HANDCAR = ModRegistries.ITEMS.registerItem("handcar", p -> new CartItem(ModEntities.HANDCAR, p));
     public static final DeferredItem<CartItem> TANK_CART = ModRegistries.ITEMS.registerItem("tank_cart", p -> new CartItem(ModEntities.TANK_CART, p));
     public static final DeferredItem<BatteryItem> BATTERY = ModRegistries.ITEMS.registerItem("battery", BatteryItem::new);
-    public static final DeferredItem<ElectricToolItem> ELECTRIC_DRILL = ModRegistries.ITEMS.registerItem("electric_drill", ElectricToolItem::drill);
+    public static final DeferredItem<ElectricToolItem> ELECTRIC_DRILL = ModRegistries.ITEMS.registerItem("electric_drill", p -> ElectricToolItem.drill(ToolTier.STEEL, p));
+    public static final DeferredItem<ElectricToolItem> TITANIUM_DRILL = ModRegistries.ITEMS.registerItem("titanium_drill", p -> ElectricToolItem.drill(ToolTier.TITANIUM, p));
+    public static final DeferredItem<ElectricToolItem> NIOBIUM_DRILL = ModRegistries.ITEMS.registerItem("niobium_drill", p -> ElectricToolItem.drill(ToolTier.NIOBIUM, p));
     public static final DeferredItem<BlueprintItem> BLUEPRINT = ModRegistries.ITEMS.registerItem("blueprint", BlueprintItem::new);
     public static final DeferredItem<MagnetItem> MAGNET = ModRegistries.ITEMS.registerItem("magnet", MagnetItem::new);
     public static final DeferredItem<SortingCardItem> SORTING_CARD = ModRegistries.ITEMS.registerItem("sorting_card", SortingCardItem::new);
@@ -431,7 +432,9 @@ public final class ModItems {
     public static final DeferredItem<TractorBeamItem> TRACTOR_BEAM = ModRegistries.ITEMS.registerItem("tractor_beam", TractorBeamItem::new);
     public static final DeferredItem<MiningLaserItem> MINING_LASER = ModRegistries.ITEMS.registerItem("mining_laser", MiningLaserItem::new);
     public static final DeferredItem<ElectricWeaponItem> ELECTRIC_SWORD = ModRegistries.ITEMS.registerItem("electric_sword", ElectricWeaponItem::sword);
-    public static final DeferredItem<ChainsawItem> CHAINSAW = ModRegistries.ITEMS.registerItem("chainsaw", ChainsawItem::new);
+    public static final DeferredItem<ChainsawItem> CHAINSAW = ModRegistries.ITEMS.registerItem("chainsaw", p -> new ChainsawItem(ToolTier.STEEL, p));
+    public static final DeferredItem<ChainsawItem> TITANIUM_CHAINSAW = ModRegistries.ITEMS.registerItem("titanium_chainsaw", p -> new ChainsawItem(ToolTier.TITANIUM, p));
+    public static final DeferredItem<ChainsawItem> NIOBIUM_CHAINSAW = ModRegistries.ITEMS.registerItem("niobium_chainsaw", p -> new ChainsawItem(ToolTier.NIOBIUM, p));
     public static final DeferredItem<PoweredArmorItem> GOGGLES = ModRegistries.ITEMS.registerItem("goggles",
             p -> new PoweredArmorItem(ModArmorMaterials.ELECTRIC, ArmorItem.Type.HELMET, ElectricGear.GOGGLES, p));
     public static final DeferredItem<PoweredArmorItem> ELECTRIC_LEGGINGS = ModRegistries.ITEMS.registerItem("electric_leggings",

@@ -160,7 +160,6 @@ import io.github.nishiki001.rttc.content.monster.MonsterMachineBlock;
 import io.github.nishiki001.rttc.content.moon.AuraBlock;
 import io.github.nishiki001.rttc.content.moon.GreenhouseBlock;
 import io.github.nishiki001.rttc.content.moon.LandedRocketBlock;
-import io.github.nishiki001.rttc.content.moon.LifeSupportBlockEntity;
 import io.github.nishiki001.rttc.content.moon.MissionControlBlock;
 import io.github.nishiki001.rttc.content.moon.MixingTankBlock;
 import io.github.nishiki001.rttc.content.moon.MoonFieldBlockEntity;
@@ -265,7 +264,6 @@ import io.github.nishiki001.rttc.content.toy.ToyRailsBlock;
 import io.github.nishiki001.rttc.content.trade.TradingPostBlock;
 import io.github.nishiki001.rttc.content.tube.PassengerTubeBlock;
 import io.github.nishiki001.rttc.content.village.DraftingTableBlock;
-import io.github.nishiki001.rttc.content.ward.BrazierBlock;
 import io.github.nishiki001.rttc.content.weather.WeatherStationBlock;
 import io.github.nishiki001.rttc.content.windpower.WindTurbineBlock;
 import io.github.nishiki001.rttc.content.wood.ChairBlock;
@@ -506,7 +504,6 @@ public final class ModBlocks {
     public static final DeferredBlock<RacePostBlock> RACE_POST = ModRegistries.BLOCKS.register("race_post",
             () -> new RacePostBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(1.5F).noOcclusion().lightLevel(state -> state.getValue(RacePostBlock.LAMP) == RacePostBlock.Lamp.OFF ? 0 : 10)));
     public static final DeferredBlock<RoadMarkingBlock> ROAD_LINE = ModRegistries.BLOCKS.register("road_line", () -> new RoadMarkingBlock(BlockBehaviour.Properties.of().mapColor(MapColor.NONE).instabreak().noCollission().sound(SoundType.STONE).pushReaction(PushReaction.DESTROY)));
-    public static final DeferredBlock<AuraBlock> LIFE_SUPPORT = ModRegistries.BLOCKS.register("life_support", () -> new AuraBlock(LifeSupportBlockEntity::new, () -> ParticleTypes.CLOUD, electricMachine()));
     public static final DeferredBlock<GreenhouseBlock> GREENHOUSE = ModRegistries.BLOCKS.register("greenhouse_control", () -> new GreenhouseBlock(electricMachine()));
     public static final DeferredBlock<OxygenVentBlock> OXYGEN_VENT = ModRegistries.BLOCKS.register("oxygen_vent", () -> new OxygenVentBlock(electricMachine()));
     public static final DeferredBlock<AuraBlock> MOON_FIELD = ModRegistries.BLOCKS.register("moon_field", () -> new AuraBlock(MoonFieldBlockEntity::new, () -> ParticleTypes.END_ROD, electricMachine()));
@@ -529,7 +526,6 @@ public final class ModBlocks {
     public static final DeferredBlock<SaunaStoveBlock> SAUNA_STOVE = ModRegistries.BLOCKS.register("sauna_stove", () -> new SaunaStoveBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3).requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion()));
     public static final DeferredBlock<SmokeMachineBlock> SMOKE_MACHINE = ModRegistries.BLOCKS.register("smoke_machine", () -> new SmokeMachineBlock(electricMachine()));
     public static final DeferredBlock<LighthouseBlock> LIGHTHOUSE = ModRegistries.BLOCKS.register("lighthouse", () -> new LighthouseBlock(sheetMetal().noOcclusion().lightLevel(state -> state.getValue(LighthouseBlock.LIT) ? 15 : 0)));
-    public static final DeferredBlock<BrazierBlock> BRAZIER = ModRegistries.BLOCKS.register("brazier", () -> new BrazierBlock(sheetMetal().noOcclusion().lightLevel(state -> state.getValue(BrazierBlock.LIT) ? BrazierBlock.LIGHT : 0)));
     public static final DeferredBlock<StreetLampBlock> STREET_LAMP = ModRegistries.BLOCKS.register("street_lamp", () -> new StreetLampBlock(sheetMetal().noOcclusion().lightLevel(state -> state.getValue(StreetLampBlock.LIT) ? StreetLampBlock.LIGHT : 0)));
     public static final DeferredBlock<TelescopeBlock> TELESCOPE = ModRegistries.BLOCKS.register("telescope", () -> new TelescopeBlock(treatedWood().strength(1).noOcclusion()));
     public static final DeferredBlock<PeriscopeBlock> PERISCOPE = ModRegistries.BLOCKS.register("periscope", () -> new PeriscopeBlock(electricMachine().strength(1.5F).noOcclusion()));

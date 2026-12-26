@@ -99,6 +99,7 @@ Turns **kerosene into rocket fuel**, a bucket into a bucket, 50 mB a second. **[
 
 - Diesel goes into the hatch at the back. The shaft comes out of the front of the Diesel Engine block. Use **steel shafts**, others break.
 - At full power it burns **48 mB of diesel a second**, so one Distillation Tower feeds one engine and has some left. With less to do it burns less, and without work nothing.
+- **You hear it 40 blocks away**, so give it a shed of its own.
 - It starts **at once**, with a tenth of a bucket. A **redstone signal** at its front block stops it, so it makes a good reserve.
 
 ## What else

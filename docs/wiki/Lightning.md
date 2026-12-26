@@ -115,15 +115,17 @@ A new cable is as warm as the world around it. It takes about 15 seconds to cool
 | Accumulator | Machine Casing | Accumulator |
 | Steel Plate | Circuit | Steel Plate |
 
-**Stores the power of a whole thunderstorm.** It is a rack of battery cells, 3×3 blocks wide, with a floor and a roof of Machine Casings. This block goes into the middle of the front of the floor.
+**Stores the power of a whole thunderstorm.** It is a rack of battery cells with a floor and a roof of Machine Casings. This block goes into the middle of the front of the floor.
 
-| | Height | Cells | With sodium | With lithium | With niobium |
-|---|---|---|---|---|---|
-| Small | 4 blocks | 18 | 18 MJ | 72 MJ | 288 MJ |
-| Medium | 6 blocks | 36 | 36 MJ | 144 MJ | 576 MJ |
-| Large | 8 blocks | 54 | 54 MJ | 216 MJ | 864 MJ |
+**Build it as large as you like:** 3×3, 5×5 or 7×7 blocks wide, with **1 to 16 rows** of cells between floor and roof. To make it larger later, take off the roof, add a row and put the roof back on.
 
-You can mix the cells, and replace them one at a time. While one is missing, nothing goes in or out, but nothing is lost. When the bank is whole again it keeps only what its cells can hold. If you break the Battery Bank block, it takes the power along.
+| Width | Cells in a row | A row of sodium | of lithium | of niobium |
+|---|---|---|---|---|
+| 3×3 | 9 | 9 MJ | 36 MJ | 144 MJ |
+| 5×5 | 25 | 25 MJ | 100 MJ | 400 MJ |
+| 7×7 | 49 | 49 MJ | 196 MJ | 784 MJ |
+
+**Mix the cells** as you like, and replace them one at a time. While one is missing, nothing goes in or out, but nothing is lost. When the bank is whole again it keeps only what its cells can hold. If you break the Battery Bank block, it takes the power along.
 
 ### Battery cells
 
@@ -172,12 +174,12 @@ Sodium and lithium come out of an **Electrolyzer** (100 V, 2 kW, 10 seconds): a 
 | Glass | Glass |
 | Iron Plate | Iron Plate |
 
-It is 5 x 5 blocks: a floor of Adobe Bricks with the Evaporator in the middle of one side, a Fluid Hatch in the middle of the opposite side for the water, and one or two at the other sides for the brine. On top of its edge goes a rim of 16 Mirrors, and **up to four more rims** on top of that one. Right-click it, and it shows what is missing.
+It is 5 x 5 blocks: a floor of Adobe Bricks with the Evaporator in the middle of one side, a Fluid Hatch in the middle of the opposite side for the water, and one or two at the other sides for the brine. On top of its edge goes a rim of 16 Mirrors. Right-click it, and it shows what is missing.
 
-- **The sun** makes **50 mB** of brine a second for each rim of mirrors, by day, under the open sky and when it doesn't rain.
+- **The sun** makes **50 mB** of brine a second, by day, under the open sky and when it doesn't rain.
 - **Fire, lava, magma or a lit campfire under the middle** of the floor makes **25 mB** a second at any time. Both add up.
 
-So a day of sun is enough for about 30 buckets with one rim, or 60 Sodium Dust, and for 150 buckets with all five.
+So a day of sun is enough for about 30 buckets, or 60 Sodium Dust. Do you need more? Build another one next to it.
 
 ### The Electrolyzer
 

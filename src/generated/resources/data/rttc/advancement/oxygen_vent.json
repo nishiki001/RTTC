@@ -1,5 +1,5 @@
 {
-  "parent": "rttc:life_support",
+  "parent": "rttc:mission_control",
   "criteria": {
     "done": {
       "conditions": {

@@ -1,10 +1,10 @@
 package io.github.nishiki001.rttc.content.bank;
 
-import io.github.nishiki001.rttc.electric.EnergyHatchOwner;
-import io.github.nishiki001.rttc.electric.EnergyHatchBlockEntity;
 import io.github.nishiki001.rttc.content.gauge.Reading;
 import io.github.nishiki001.rttc.electric.ElectricBlockEntity;
 import io.github.nishiki001.rttc.electric.ElectricPort;
+import io.github.nishiki001.rttc.electric.EnergyHatchBlockEntity;
+import io.github.nishiki001.rttc.electric.EnergyHatchOwner;
 import io.github.nishiki001.rttc.electric.EnergyStore;
 import io.github.nishiki001.rttc.machine.Described;
 import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
@@ -52,7 +52,7 @@ public class BatteryBankBlockEntity extends ElectricBlockEntity implements Energ
     void look() {
         this.looked = true;
         Direction facing = getBlockState().getValue(BatteryBankBlock.FACING);
-        this.whole = this.sizes.look(this.level, this.worldPosition, facing) == MultiblockPattern.Status.FORMED;
+        this.whole = find(facing);
         if (!this.whole) {
             return;
         }
@@ -71,6 +71,30 @@ public class BatteryBankBlockEntity extends ElectricBlockEntity implements Energ
             this.energy.resize(joules[0]);
             setChanged();
         }
+    }
+
+    /** Every bank has a narrower one inside, so the widest one counts. And it only becomes narrower when no cell is left outside: one that is just missing must not cost what the others hold. */
+    private boolean find(Direction facing) {
+        int before = this.sizes.current(), rows = BatteryBankBlock.MOST_ROWS;
+        if (this.sizes.look(this.level, this.worldPosition, facing) != MultiblockPattern.Status.FORMED) {
+            return false;
+        }
+        int now = this.sizes.current();
+        while (now + rows < BatteryBankBlock.SIZES.size() && BatteryBankBlock.SIZES.get(now + rows).status(this.level, this.worldPosition, facing) == MultiblockPattern.Status.FORMED) {
+            now += rows;
+        }
+        if (now / rows < before / rows && hasCellsOutside(BatteryBankBlock.SIZES.get(before), BatteryBankBlock.SIZES.get(now), facing)) {
+            this.sizes.setCurrent(before);
+            return false;
+        }
+        this.sizes.setCurrent(now);
+        return true;
+    }
+
+    private boolean hasCellsOutside(MultiblockPattern wide, MultiblockPattern narrow, Direction facing) {
+        boolean[] found = {false};
+        wide.forEach(this.worldPosition, facing, (pos, part) -> found[0] |= this.level.getBlockState(pos).getBlock() instanceof BatteryCellBlock && !narrow.isWall(this.worldPosition, facing, pos));
+        return found[0];
     }
 
     @Override
@@ -107,7 +131,7 @@ public class BatteryBankBlockEntity extends ElectricBlockEntity implements Energ
     @Override
     protected void applyImplicitComponents(DataComponentInput input) {
         super.applyImplicitComponents(input);
-        int joules = input.getOrDefault(ModDataComponents.ENERGY, 0);
+        long joules = input.getOrDefault(ModDataComponents.BANK_ENERGY, 0L);
         this.energy.resize(Math.max(joules, this.energy.capacity()));
         this.energy.set(joules);
     }
@@ -116,7 +140,7 @@ public class BatteryBankBlockEntity extends ElectricBlockEntity implements Energ
     protected void collectImplicitComponents(DataComponentMap.Builder components) {
         super.collectImplicitComponents(components);
         if (this.energy.energy() >= 1) {
-            components.set(ModDataComponents.ENERGY, (int) this.energy.energy());
+            components.set(ModDataComponents.BANK_ENERGY, (long) this.energy.energy());
         }
     }
 

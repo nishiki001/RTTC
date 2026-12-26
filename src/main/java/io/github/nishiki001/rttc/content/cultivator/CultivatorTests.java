@@ -119,11 +119,11 @@ public final class CultivatorTests {
                 }
                 int middle = Field.width(size) % 2;
                 h.assertTrue(places.size() == Field.width(size) * Field.width(size) - middle, "all but the middle, if it has one");
-                h.assertTrue(trees.size() == List.of(16, 32, 60).get(size - 1), "more trees in a larger one, not " + trees.size());
+                h.assertTrue(trees.size() == List.of(16, 32, 140).get(size - 1), "more trees in a larger one, not " + trees.size());
                 for (Direction side : Direction.Plane.HORIZONTAL) {
                     int from = tower.stream().mapToInt(pos -> pos.get(side.getAxis()) * side.getAxisDirection().getStep()).max().orElseThrow();
                     int to = places.stream().mapToInt(pos -> pos.get(side.getAxis()) * side.getAxisDirection().getStep()).max().orElseThrow();
-                    h.assertTrue(to - from == 3 + 3 * size, "as much field on every side");
+                    h.assertTrue(to - from == List.of(6, 9, 20).get(size - 1), "as much field on every side");
                 }
             }
         }
@@ -276,7 +276,7 @@ public final class CultivatorTests {
             CultivatorBlockEntity machine = h.getBlockEntity(at);
             machine.look(h.getLevel());
             var player = h.makeMockPlayer(GameType.SURVIVAL);
-            h.assertTrue(((CultivatorMenu) machine.createMenu(1, player.getInventory(), player)).width() == 8 + 7 * size, "a larger field");
+            h.assertTrue(((CultivatorMenu) machine.createMenu(1, player.getInventory(), player)).width() == Field.width(size), "a larger field");
             pattern.forEach(at, Direction.NORTH, (pos, part) -> {
                 if (pos.getY() == at.getY() + 3) {
                     h.setBlock(pos, Blocks.AIR);
@@ -665,7 +665,7 @@ public final class CultivatorTests {
         h.startSequence()
                 .thenWaitUntil(() -> h.assertTrue(chunks.stream().allMatch(c -> level.getChunkSource().getChunkNow(c.x, c.z) != null), "loads"))
                 .thenExecute(() -> {
-                    BlockPos.betweenClosed(at.offset(-16, -2, -14), at.offset(16, -1, 18)).forEach(pos -> level.setBlock(pos, Blocks.DIRT.defaultBlockState(), STILL));
+                    BlockPos.betweenClosed(at.offset(-24, -2, -22), at.offset(24, -1, 26)).forEach(pos -> level.setBlock(pos, Blocks.DIRT.defaultBlockState(), STILL));
                     for (int quarter = 0; quarter < Field.QUARTERS; quarter++) {
                         List<BlockPos> free = new ArrayList<>();
                         for (int place = 0; place < field.places(); place++) {
@@ -721,7 +721,7 @@ public final class CultivatorTests {
                 .thenWaitUntil(() -> h.assertTrue(machine[0].state() == CultivatorBlockEntity.State.RUNNING, "has all it needs, but " + machine[0].state()))
                 .thenExecute(() -> {
                     h.setDayTime(6000);
-                    BlockPos.betweenClosed(at.offset(-16, -2, -14), at.offset(16, 4, 18)).forEach(pos -> level.setBlock(pos, Blocks.AIR.defaultBlockState(), STILL | Block.UPDATE_SUPPRESS_DROPS));
+                    BlockPos.betweenClosed(at.offset(-24, -2, -22), at.offset(24, 4, 26)).forEach(pos -> level.setBlock(pos, Blocks.AIR.defaultBlockState(), STILL | Block.UPDATE_SUPPRESS_DROPS));
                     chunks.forEach(c -> level.setChunkForced(c.x, c.z, false));
                 })
                 .thenSucceed();

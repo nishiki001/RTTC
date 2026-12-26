@@ -3,6 +3,6 @@
   "textures": {
     "bottom": "rttc:block/machine_casing",
     "side": "rttc:block/vaporizer",
-    "top": "rttc:block/life_support_top"
+    "top": "rttc:block/aura_top"
   }
 }
