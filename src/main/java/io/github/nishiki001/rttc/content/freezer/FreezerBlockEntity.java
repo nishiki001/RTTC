@@ -117,7 +117,7 @@ public class FreezerBlockEntity extends ElectricBlockEntity implements Described
     @Override
     public Component describe() {
         String problem = problem();
-        return Component.translatable("message.rttc.freezer." + (problem == null ? "running" : problem), this.tank.getFluidAmount() / FluidType.BUCKET_VOLUME, BUCKETS);
+        return Component.translatable("message.rttc.freezer." + (problem == null ? "running" : problem), this.tank.getFluidAmount(), this.tank.getCapacity());
     }
 
     @Override

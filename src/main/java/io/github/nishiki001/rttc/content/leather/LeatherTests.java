@@ -53,7 +53,7 @@ public final class LeatherTests {
 
     private static void fill(AgitatedVatBlockEntity vat, int buckets, int agent, int flesh) {
         vat.tank.fill(new FluidStack(Fluids.WATER, buckets * 1000), IFluidHandler.FluidAction.EXECUTE);
-        MachineFilling.insert(vat.items, new ItemStack(ModItems.TANNING_AGENT.get(), agent), false);
+        MachineFilling.insert(vat.items, new ItemStack(ModItems.SAWDUST.get(), agent), false);
         MachineFilling.insert(vat.items, new ItemStack(Items.ROTTEN_FLESH, flesh), false);
     }
 
@@ -92,7 +92,7 @@ public final class LeatherTests {
             h.assertBlockProperty(VAT, AgitatedVatBlock.SEALED, false);
             h.assertTrue(vat.items.getStackInSlot(AgitatedVatBlockEntity.RESULT).is(Items.LEATHER) && count(vat, AgitatedVatBlockEntity.RESULT) == 3, "should be 3 leather");
             h.assertTrue(count(vat, AgitatedVatBlockEntity.HIDES) == 0 && count(vat, AgitatedVatBlockEntity.AGENT) == 1 && vat.tank.getFluidAmount() == 1000,
-                    "should use 3 tanning agents and 3 buckets");
+                    "should use 3 sawdust and 3 buckets");
             h.assertFalse(vat.canSeal(), "the leather must come out first");
             h.succeed();
         });
@@ -146,13 +146,17 @@ public final class LeatherTests {
         Player player = h.makeMockPlayer(GameType.SURVIVAL);
         click(h, player, new ItemStack(Items.WATER_BUCKET));
         h.assertTrue(vat.tank.getFluidAmount() == 1000 && player.getMainHandItem().is(Items.BUCKET), "should empty the bucket");
-        click(h, player, new ItemStack(ModItems.TANNING_AGENT.get(), 6));
-        h.assertTrue(player.getMainHandItem().getCount() == 2, "should take 4 tanning agents");
+        click(h, player, new ItemStack(ModItems.SAWDUST.get(), 6));
+        h.assertTrue(player.getMainHandItem().getCount() == 2, "should take 4 sawdust");
         h.assertFalse(vat.canSeal(), "no flesh yet");
         click(h, player, new ItemStack(Items.ROTTEN_FLESH, 2));
         h.assertTrue(vat.canSeal(), "has all it needs");
-        vat.setSealed(true);
         BlockPos pos = h.absolutePos(VAT);
+        player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        player.setShiftKeyDown(true);
+        h.getBlockState(VAT).useWithoutItem(h.getLevel(), player, new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false));
+        player.setShiftKeyDown(false);
+        h.assertBlockProperty(VAT, AgitatedVatBlock.SEALED, true);
         h.assertTrue(h.getLevel().getBlockState(pos).useItemOn(new ItemStack(Items.WATER_BUCKET), h.getLevel(), player, InteractionHand.MAIN_HAND,
                 new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false)).consumesAction(), "a bucket must not be poured over the lid");
         h.assertTrue(vat.tank.getFluidAmount() == 1000, "nor into it");
@@ -163,7 +167,7 @@ public final class LeatherTests {
         h.assertTrue(creative.getCount() == 2 && vat.items.getStackInSlot(AgitatedVatBlockEntity.HIDES).getCount() == 4
                 && vat.items.getStackInSlot(AgitatedVatBlockEntity.HIDES) != creative, "a creative player keeps their own stack");
         h.destroyBlock(VAT);
-        for (Item left : new Item[] {ModItems.TANNING_AGENT.get(), Items.ROTTEN_FLESH}) {
+        for (Item left : new Item[] {ModItems.SAWDUST.get(), Items.ROTTEN_FLESH}) {
             h.assertItemEntityPresent(left, VAT, 2);
         }
         h.succeed();

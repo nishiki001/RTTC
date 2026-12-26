@@ -104,7 +104,7 @@ public final class ExportLine {
 
     Component describe() {
         return this.item != null ? Component.translatable("message.rttc.export_depot.items", this.item.getDescription(), this.delivered, this.count)
-                : Component.translatable("message.rttc.export_depot.buckets", this.fluid.getFluidType().getDescription(), this.delivered / FluidType.BUCKET_VOLUME, this.count / FluidType.BUCKET_VOLUME);
+                : Component.translatable("message.rttc.export_depot.buckets", this.fluid.getFluidType().getDescription(), this.delivered, this.count);
     }
 
     CompoundTag save() {

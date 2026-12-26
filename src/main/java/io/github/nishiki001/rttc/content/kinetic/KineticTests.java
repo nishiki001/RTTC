@@ -750,7 +750,7 @@ public final class KineticTests {
             ItemStack input = holder.value().getIngredients().getFirst().getItems()[0];
             ItemStack milled = holder.value().getResultItem(h.getLevel().registryAccess());
             if (input.is(ItemTags.LOGS)) {
-                continue; // tanning agent, which isn't crafted
+                continue; // sawdust, which isn't crafted
             }
             var crafting = CraftingInput.of(1, 1, List.of(input));
             var crafted = recipes.getRecipeFor(RecipeType.CRAFTING, crafting, h.getLevel());

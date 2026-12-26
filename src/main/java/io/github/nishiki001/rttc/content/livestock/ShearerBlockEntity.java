@@ -56,4 +56,9 @@ public class ShearerBlockEntity extends GathererBlockEntity implements Panelled 
     public void panel(Panel panel) {
         panel.shaft(this);
     }
+
+    @Override
+    public Panel.Skin skin() {
+        return Panel.Skin.WOOD;
+    }
 }

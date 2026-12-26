@@ -215,4 +215,9 @@ public class ParcelOfficeBlockEntity extends BlockEntity implements Panelled, De
         panel.gauge(Panel.Look.ENERGY, () -> this.count == 0 ? 0 : (double) this.delivered / this.count, this::describe);
         panel.button("gui.rttc.panel.pay", player -> player.getInventory().placeItemBackInInventory(takePay(Integer.MAX_VALUE, false))).button("gui.rttc.panel.refuse", player -> refuse());
     }
+
+    @Override
+    public Panel.Skin skin() {
+        return Panel.Skin.WOOD;
+    }
 }

@@ -167,7 +167,7 @@ public class RoadCar extends WheeledVehicle implements Hitch.Owner {
     }
 
     Component status() {
-        return Component.translatable("message.rttc.road_car." + (this.tank.isEmpty() ? "empty" : "fuel"), this.tank.buckets(), BUCKETS);
+        return Component.translatable("message.rttc.road_car." + (this.tank.isEmpty() ? "empty" : "fuel"), this.tank.getFluidAmount(), this.tank.getCapacity());
     }
 
     /** The driver sits on the left. */

@@ -75,7 +75,7 @@ The [Steam Drill](Steam.md#steam-drill) goes down to bedrock and takes every ore
 ## Usual mistakes
 
 - **Steam comes out at the top.** A pipe at the side of a boiler only brings water in.
-- **The pressure drops**: too many users for one boiler. Right-click it to see.
+- **The steam runs out**: too many users for one boiler. Right-click it to see.
 - **Water and steam in one line**: a tank takes whatever comes first. Use two lines.
 - **The Extractor Pipe does nothing**: it needs the actuator with a turning shaft, and another pipe or machine to lead to.
 

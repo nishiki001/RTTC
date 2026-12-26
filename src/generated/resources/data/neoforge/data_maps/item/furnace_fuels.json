@@ -24,6 +24,9 @@
     "rttc:plant_oil_bucket": {
       "burn_time": 6400
     },
+    "rttc:sawdust": {
+      "burn_time": 100
+    },
     "rttc:tar_bucket": {
       "burn_time": 4800
     }

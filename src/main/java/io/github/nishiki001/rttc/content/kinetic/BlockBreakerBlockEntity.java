@@ -114,4 +114,9 @@ public class BlockBreakerBlockEntity extends GathererBlockEntity implements Pane
     public void panel(Panel panel) {
         panel.shaft(this);
     }
+
+    @Override
+    public Panel.Skin skin() {
+        return Panel.Skin.STONE;
+    }
 }

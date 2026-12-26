@@ -655,6 +655,66 @@ Progress:
 - [x] 6. Implosion Compressor, marble, basalt, creative tabs, Export Depot as one block, dam screen (the Seed Press was one block already)
 - [x] 7. New pictures in the wiki, report
 
+### R41 Anton's walk through the showcase world (2026-12-26)
+"You have done a great job otherwise … other than that, I think we should be done with this mod." So: fix and make uniform, add little.
+
+**1. One rule for all (the biggest complaint: "you need to be consistent")**
+- [x] Early machines on shafts have no screen, like the Millstone: Saw and Agitated Vat lose theirs. The line of text when you look at them is enough.
+- [x] A screen looks like its machine: wooden planks (Printing Press), stone (Block Breaker, Block Placer, Mechanical Hand), bronze (everything on steam: boilers, engine, Trip Hammer, Stamp Mill, coffee, popcorn; the same one as the Steam Bloomery), coke oven bricks (Coke Oven), metal (electric). Also the Fluid Spout.
+- [x] Liquids are in millibuckets everywhere: screens, looking at a block, right-click. "4 buckets", "0.8 of 0 buckets" (coffee and popcorn machine) and "16.0 of 16" go.
+- [ ] Boilers and reactor show steam as a tank of steam, not "Pressure 99%". Heat in degrees or explained, not a bare percentage. "4 buckets of water, 64 coal" has to be understandable.
+- [ ] Electric multiblocks take power through a terminal or hatch in the wall, never through the controller: Distillation Tower, Refinery, Mixing Tank and any other. Geothermal Well as well: one way, not three.
+- [ ] Nothing pushes items or liquids out by itself, except pumps: Air Compressor, Crystal Vat, Matter Fabricator, item and fluid hatches. That is what the extractor pipe is for.
+
+**2. Bugs**
+- [ ] Hopper doesn't put anything on the Conveyor Belt.
+- [ ] Flood Gate says that everything below is full, and the pump that nothing next to it has room, though a pipe is connected. Then it suddenly worked.
+- [ ] Shaft of the steam engine and the shaft to the Saw turn in opposite directions (Hot Spring station).
+- [ ] Refinery: the liquid drawn inside is shifted by one block. Hatch at the back though there is one at the side.
+- [ ] Zip line: goes through blocks; a second trolley appears at the post and stays; which way it takes at a fork is unreliable.
+- [ ] Carrier Frame gets stuck when both directions are on.
+- [ ] Mars: the small return rocket at the landing place sends you home at a click. It should be the rocket you came with: it lands with you, needs fuel, and flies back.
+- [ ] Two race posts for one track count separately (finish line and start post).
+- [ ] Brewing Vat says "Empty, holds 16" while it shows liquid.
+- [ ] Steam Turbine asks for a "large boiler" when it runs on a reactor, and shows "Empty 0 of 1 buckets".
+- [ ] Light bridge and air curtain break like glass.
+- [ ] Sticky comb: JEI doesn't say which bees give it. Check all combs.
+- [ ] Crystal Vat: "Cut it now, 72" does nothing visible and nobody understands it.
+- [ ] Terraformer: one button for the climate, another for on and off. Its idle Bank Terminal talks about a Battery Bank.
+- [ ] Name on the airships reaches under the tail fin: smaller text.
+- [ ] Toolbox, wool and other odd names in the gallery: check when passing.
+
+**3. Changes**
+- [ ] Extractor pipes (items and fluids) show which side they take from, and a wrench chooses it, as in BuildCraft. How fast they are depends on the speed of the actuator.
+- [ ] Liquids take time to travel through pipes instead of being there at once.
+- [ ] Item pipes: better materials carry more (check what there is).
+- [ ] Ordering: next to "send it to me", a way to have it sent to a chosen chest.
+- [x] Tanning Agent is called Sawdust and is a weak fuel.
+- [ ] Undercrate and slowness for heavy crates are good; the Undercrate maybe later, behind steel.
+- [ ] Solar Panel weaker: 200 W is much beside a Dynamo. Beehives and the Grand Apiary too fast. Pump and quarry speed: check.
+- [ ] Core Laser: coloured focus lenses choose the ore, as in MineFactory Reloaded, instead of a sample.
+- [ ] Fermenter leaves mulch, a fertilizer.
+- [ ] Evaporator: mirrors stack up to 4 layers instead of standing around it.
+- [ ] Cultivator: the larger, the larger its field.
+- [ ] Lightning Tower: in a thunderstorm it is struck for sure, every so often between a least and a longest time.
+- [ ] Superconducting Cable shows the nitrogen in it.
+- [ ] Reactor and cooling: say clearly that steam comes out, that the turbine gives back water and what the Cooling Tower is for.
+- [ ] Sodium is a dust, not an ingot.
+- [ ] Water turbine: controller at the front, wheel on one side, shaft on the other.
+- [ ] Space Elevator is for items mostly, the Warp Gate for people: what is each for, beside the Ender Crate and Ender Tank?
+- [ ] Life Support against Oxygen Vent, Tesla Coil against Sentry Gun, Brazier against Lighthouse: each needs its reason or price.
+- [ ] The flight to Mars takes longer.
+- [ ] Bowling and darts go away.
+- [ ] Progression and balance once over: is the Dynamo early enough, is every step reachable?
+
+**4. Looks**
+- [ ] Progress arrow of the saw as a blade (only if something keeps a screen). Mechanical Hand: a palm at the front. Steam Whistle: new model. Niobium-tin coils like the other new coils, softer, like the old GregTech ones.
+- [ ] Diesel Engine: bulky and closed, with big cylinders on top. Big rocket: all of titanium, not only the lower half.
+- [ ] Relay looks odd. Steam plume on the Distillation Tower is odd.
+
+**Liked, leave alone:** Automatic Workbench, fans, crates, woodworking bench, newspaper, sorting pipe, supplier pipe, covers, pocket room, Matter Fabricator, lawn mower, car, race track, lighthouse, steamboat, balloons, hang glider, trains, maglev, radio, arcade, golf, catwalks, bunker, fusion reactor.
+**Only of the showcase:** some gates, shutters and setups stand the wrong way round.
+
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs
 - [x] M0.5 Gemini wired up and smoke-tested (`agy`, lang-key smoke test passed and reverted)

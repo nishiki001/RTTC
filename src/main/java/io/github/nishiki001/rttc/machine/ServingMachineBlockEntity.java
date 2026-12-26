@@ -145,4 +145,9 @@ public abstract class ServingMachineBlockEntity extends BlockEntity implements P
     public void panel(Panel panel) {
         panel.tank(this.tank).in(this.beans, 0).in(this.cups, 0);
     }
+
+    @Override
+    public Panel.Skin skin() {
+        return Panel.Skin.BRONZE;
+    }
 }

@@ -50,6 +50,6 @@ public class EnderTankBlock extends EnderBlock {
     public Component describe(ServerLevel level, BlockPos pos) {
         FluidTank tank = EnderChannels.of(level).fluid(level.getBlockState(pos).getValue(COLOUR));
         return super.describe(level, pos).copy().append(". ").append(tank.isEmpty() ? Component.translatable("message.rttc.ender_tank.empty")
-                : Component.translatable("message.rttc.ender_tank", tank.getFluid().getHoverName(), tank.getFluidAmount() / 1000, EnderChannels.BUCKETS));
+                : Component.translatable("message.rttc.ender_tank", tank.getFluid().getHoverName(), tank.getFluidAmount(), tank.getCapacity()));
     }
 }

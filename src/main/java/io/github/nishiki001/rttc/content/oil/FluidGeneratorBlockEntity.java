@@ -77,7 +77,7 @@ public class FluidGeneratorBlockEntity extends ElectricBlockEntity implements De
             return Component.translatable("message.rttc." + this.kind.name + ".no_fuel");
         }
         return Component.translatable("message.rttc.fluid_generator." + (this.charging ? "running" : "idle"), this.kind.watts, this.fuel.isEmpty() ? "" : this.fuel.getFluid().getHoverName(),
-                String.format(Locale.ROOT, "%.1f", this.fuel.getFluidAmount() / (float) FluidType.BUCKET_VOLUME));
+                this.fuel.getFluidAmount());
     }
 
     @Override

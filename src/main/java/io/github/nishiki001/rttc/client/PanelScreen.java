@@ -6,6 +6,7 @@ import io.github.nishiki001.rttc.machine.PanelMenu;
 import io.github.nishiki001.rttc.machine.PanelPayload;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
@@ -25,7 +26,7 @@ import org.lwjgl.glfw.GLFW;
 
 /** Of every {@link io.github.nishiki001.rttc.machine.Panelled} machine. Drawn from parts, by scripts/art/electric.py. */
 public class PanelScreen extends MachineScreen<PanelMenu> {
-    private static final ResourceLocation BACKGROUND = RTTC.id("panel/background"), SLOT = RTTC.id("electric/slot"), SHAFT = RTTC.id("panel/shaft");
+    private static final ResourceLocation SHAFT = RTTC.id("panel/shaft");
     private static final ResourceLocation ENERGY = RTTC.id("electric/gauge"), HEAT = RTTC.id("electric/heat"), ARROW = RTTC.id("electric/arrow"), ARROW_FULL = RTTC.id("electric/arrow_full");
     private static final int GAUGE_Y = PanelMenu.TOP + 2, ARROW_H = 17, ARROW_Y = PanelMenu.TOP + (PanelMenu.HEIGHT - ARROW_H) / 2;
     private static final int FRAME = 0xFF39404C, EMPTY = 0xFF20242C, TITLE = 0x404040, TEXT = 0x20242C;
@@ -34,13 +35,17 @@ public class PanelScreen extends MachineScreen<PanelMenu> {
     private static final float SMALL = 0.75F;
     private static final int MARGIN = 8, LINE = 9, LINES = 3, BUTTON_H = 18, NUMBER_H = 16, DIGITS = 8;
 
+    private final ResourceLocation background, slot;
     private final List<Button> buttons = new ArrayList<>();
     private final List<EditBox> numbers = new ArrayList<>();
     /** What the server knows, or null before it has told. */
     private Integer[] known;
 
     public PanelScreen(PanelMenu menu, Inventory inventory, Component title) {
-        super(menu, inventory, title, BACKGROUND);
+        super(menu, inventory, title, null); // drawn from parts below
+        String skin = menu.skin == Panel.Skin.METAL ? "" : "_" + menu.skin.name().toLowerCase(Locale.ROOT);
+        this.background = RTTC.id("panel/background" + skin);
+        this.slot = skin.isEmpty() ? RTTC.id("electric/slot") : RTTC.id("panel/slot" + skin);
         this.imageWidth = menu.imageWidth;
         this.imageHeight = menu.imageHeight;
     }
@@ -160,9 +165,9 @@ public class PanelScreen extends MachineScreen<PanelMenu> {
     @Override
     protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
         int x = this.leftPos, y = this.topPos;
-        g.blitSprite(BACKGROUND, x, y, this.imageWidth, this.imageHeight);
+        g.blitSprite(this.background, x, y, this.imageWidth, this.imageHeight);
         for (Slot slot : this.menu.slots) {
-            g.blitSprite(SLOT, x + slot.x - 1, y + slot.y - 1, 18, 18);
+            g.blitSprite(this.slot, x + slot.x - 1, y + slot.y - 1, 18, 18);
             if (this.menu.isPicture(slot) || this.menu.isCard(slot)) {
                 g.fill(x + slot.x, y + slot.y, x + slot.x + 16, y + slot.y + 16, this.menu.isCard(slot) ? CARD : PICTURE);
             }

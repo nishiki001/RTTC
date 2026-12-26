@@ -87,7 +87,7 @@ public class DieselEngineBlockEntity extends BlockEntity implements Panelled, Ki
     public Component details() {
         KineticNetwork network = KineticNetworks.at((ServerLevel) this.level, this.worldPosition);
         return network == null || !network.isTurning() ? null : Component.translatable("message.rttc.diesel_engine.running", network.demand(), network.supply(),
-                String.format(Locale.ROOT, "%.1f", this.diesel.getFluidAmount() / (float) FluidType.BUCKET_VOLUME));
+                this.diesel.getFluidAmount());
     }
 
     @Nullable

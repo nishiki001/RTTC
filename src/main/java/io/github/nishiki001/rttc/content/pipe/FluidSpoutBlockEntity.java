@@ -238,4 +238,9 @@ public class FluidSpoutBlockEntity extends BlockEntity implements ElectricBlock.
         this.out.deserializeNBT(registries, tag.getCompound("out"));
         this.empties = tag.getBoolean("empties");
     }
+
+    @Override
+    public Panel.Skin skin() {
+        return Panel.Skin.WOOD;
+    }
 }

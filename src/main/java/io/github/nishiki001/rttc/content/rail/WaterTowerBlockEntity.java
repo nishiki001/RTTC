@@ -180,4 +180,9 @@ public class WaterTowerBlockEntity extends BlockEntity implements ElectricBlock.
     public ClientboundBlockEntityDataPacket getUpdatePacket() {
         return ClientboundBlockEntityDataPacket.create(this);
     }
+
+    @Override
+    public Panel.Skin skin() {
+        return Panel.Skin.WOOD;
+    }
 }

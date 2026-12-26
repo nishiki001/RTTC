@@ -1,11 +1,11 @@
 package io.github.nishiki001.rttc.machine;
 
 import io.github.nishiki001.rttc.RTTC;
-import io.github.nishiki001.rttc.content.leather.AgitatedVatBlock;
-import io.github.nishiki001.rttc.content.leather.AgitatedVatBlockEntity;
+import io.github.nishiki001.rttc.content.pipe.FluidSpoutBlockEntity;
 import io.github.nishiki001.rttc.content.steam.BoilerBlockEntity;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.netty.buffer.Unpooled;
+import net.minecraft.network.chat.Component;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
@@ -92,27 +92,31 @@ public final class PanelTests {
         h.succeed();
     }
 
-    /** What a sealed vat holds stays in it, and a button that isn't there does nothing. */
+    /** A button does what it says, and one that isn't there does nothing. */
     @GameTest(template = EMPTY)
-    public static void panelButtonsAndLocks(GameTestHelper h) {
-        h.setBlock(AT, ModBlocks.AGITATED_VAT.get());
-        AgitatedVatBlockEntity vat = h.getBlockEntity(AT);
-        vat.items.setStackInSlot(AgitatedVatBlockEntity.HIDES, new ItemStack(Items.ROTTEN_FLESH, 2));
+    public static void panelButtons(GameTestHelper h) {
+        h.setBlock(AT, ModBlocks.FLUID_SPOUT.get());
+        FluidSpoutBlockEntity spout = h.getBlockEntity(AT);
         ServerPlayer player = h.makeMockServerPlayerInLevel();
         player.setGameMode(GameType.SURVIVAL);
-        PanelMenu menu = open(player, vat);
-        menu.clickMenuButton(player, 0);
-        h.assertBlockProperty(AT, AgitatedVatBlock.SEALED, false);
-        h.setBlock(AT, h.getBlockState(AT).setValue(AgitatedVatBlock.SEALED, true));
-        menu.clicked(AgitatedVatBlockEntity.HIDES, 0, ClickType.QUICK_MOVE, player);
-        h.assertTrue(vat.items.getStackInSlot(AgitatedVatBlockEntity.HIDES).getCount() == 2, "is locked while sealed");
-        h.assertFalse(menu.clickMenuButton(player, 2) || menu.clickMenuButton(player, -1), "there are only two buttons");
-        h.assertTrue(menu.clickMenuButton(player, 0), "opens it");
-        h.assertBlockProperty(AT, AgitatedVatBlock.SEALED, false);
-        menu.clicked(AgitatedVatBlockEntity.HIDES, 0, ClickType.QUICK_MOVE, player);
-        h.assertTrue(player.getInventory().countItem(Items.ROTTEN_FLESH) == 2, "and now they come out");
+        PanelMenu menu = open(player, spout);
+        Component before = menu.read().buttons().getFirst();
+        h.assertFalse(menu.clickMenuButton(player, 1) || menu.clickMenuButton(player, -1), "there is only one button");
+        h.assertTrue(menu.read().buttons().getFirst().equals(before), "nothing has changed yet");
+        h.assertTrue(menu.clickMenuButton(player, 0) && !menu.read().buttons().getFirst().equals(before), "fills instead of emptying, or the other way round");
         player.discard();
         h.getLevel().getServer().getPlayerList().remove(player);
+        h.succeed();
+    }
+
+    /** Small tanks are shown exactly: the popcorn machine once said "0 of 0 buckets". */
+    @GameTest(template = EMPTY)
+    public static void panelShowsMillibuckets(GameTestHelper h) {
+        h.setBlock(AT, ModBlocks.POPCORN_MACHINE.get());
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        BlockEntity machine = h.getBlockEntity(AT);
+        String text = open(player, machine).read().gauges().getFirst().text().getString();
+        h.assertTrue(text.endsWith("0 of 800 mB"), "says " + text);
         h.succeed();
     }
 

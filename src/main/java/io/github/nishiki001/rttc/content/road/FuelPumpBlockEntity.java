@@ -56,7 +56,7 @@ public class FuelPumpBlockEntity extends BlockEntity implements Panelled, Descri
 
     @Override
     public Component describe() {
-        return Component.translatable("message.rttc.fuel_pump", this.tank.isEmpty() ? ModFluids.DIESEL.source.get().getFluidType().getDescription() : this.tank.getFluid().getHoverName(), String.format(Locale.ROOT, "%.1f", this.tank.getFluidAmount() / (float) FluidType.BUCKET_VOLUME), BUCKETS);
+        return Component.translatable("message.rttc.fuel_pump", this.tank.isEmpty() ? ModFluids.DIESEL.source.get().getFluidType().getDescription() : this.tank.getFluid().getHoverName(), this.tank.getFluidAmount(), this.tank.getCapacity());
     }
 
     @Override

@@ -126,4 +126,9 @@ public class SteamEngineBlockEntity extends BlockEntity implements Panelled, Kin
         panel.shaft(this);
         this.steam.panel(panel);
     }
+
+    @Override
+    public Panel.Skin skin() {
+        return Panel.Skin.BRONZE;
+    }
 }

@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.news;
 
+import io.github.nishiki001.rttc.machine.Panel;
 import io.github.nishiki001.rttc.kinetic.KineticPart;
 import io.github.nishiki001.rttc.kinetic.ProcessorBlockEntity;
 import io.github.nishiki001.rttc.kinetic.Spin;
@@ -49,5 +50,10 @@ public class PrintingPressBlockEntity extends ProcessorBlockEntity<PrintingRecip
     /** Of the lower roller, in degrees. The other one turns against it. */
     public float angle(float partialTick) {
         return this.spin.angle(partialTick);
+    }
+
+    @Override
+    public Panel.Skin skin() {
+        return Panel.Skin.WOOD;
     }
 }

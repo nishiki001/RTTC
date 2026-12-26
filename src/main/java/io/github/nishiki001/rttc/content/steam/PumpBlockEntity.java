@@ -321,4 +321,9 @@ public class PumpBlockEntity extends BlockEntity implements Panelled, KineticMac
     public void panel(Panel panel) {
         panel.shaft(this).button(() -> Component.translatable("gui.rttc.pump." + (this.draining ? "pump" : "drain")), player -> change());
     }
+
+    @Override
+    public Panel.Skin skin() {
+        return Panel.Skin.BRONZE;
+    }
 }

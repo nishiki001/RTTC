@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_tanning_agent": {
+    "has_sawdust": {
       "conditions": {
         "items": [
           {
-            "items": "rttc:tanning_agent"
+            "items": "rttc:sawdust"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_tanning_agent"
+      "has_sawdust"
     ]
   ],
   "rewards": {

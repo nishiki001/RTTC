@@ -12,7 +12,7 @@ A dial for the side of anything. The needle shows how full or how busy that thin
 
 | On | It shows |
 |---|---|
-| [Boiler](Steam.md) | the pressure |
+| [Boiler](Steam.md) | how much steam is in it |
 | [Shaft](Water-Power.md#parts) or a machine on shafts | how much of the power is used |
 | [Cable](Electricity.md) | how much of what the sources make is used |
 | [Accumulator](Electricity.md#accumulator) or an electric machine | how much electricity it holds |

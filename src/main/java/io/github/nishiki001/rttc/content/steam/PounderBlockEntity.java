@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.steam;
 
+import io.github.nishiki001.rttc.machine.Panel;
 import io.github.nishiki001.rttc.kinetic.KineticPart;
 import io.github.nishiki001.rttc.kinetic.ProcessingRecipe;
 import io.github.nishiki001.rttc.kinetic.ProcessorBlockEntity;
@@ -43,5 +44,10 @@ public abstract class PounderBlockEntity<R extends ProcessingRecipe> extends Pro
     /** How high a head is, from 0 to 1, when its cam has turned this far: lifted slowly, then it drops. */
     public static float lift(float turn) {
         return turn < 0.8F ? turn / 0.8F : Math.max(0, 1 - (turn - 0.8F) / 0.1F);
+    }
+
+    @Override
+    public Panel.Skin skin() {
+        return Panel.Skin.BRONZE;
     }
 }

@@ -20,7 +20,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
 
-/** What a bucket of water and a tanning agent do in the agitated vat. */
+/** What a bucket of water and a sawdust do in the agitated vat. */
 final class TanningCategory extends AbstractRecipeCategory<RecipeHolder<TanningRecipe>> {
     private static final int WIDTH = 140, HEIGHT = 40, ARROW_TICKS = 200;
 

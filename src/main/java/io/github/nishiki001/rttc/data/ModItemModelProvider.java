@@ -51,7 +51,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.FLOUR.get());
         basicItem(ModItems.BRICK_DUST.get());
         basicItem(ModItems.FIRE_CLAY.get());
-        basicItem(ModItems.TANNING_AGENT.get());
+        basicItem(ModItems.SAWDUST.get());
         basicItem(ModItems.FLAX_SEEDS.get());
         basicItem(ModItems.MAIZE.get());
         basicItem(ModItems.POPCORN.get());

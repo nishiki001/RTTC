@@ -210,7 +210,7 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.AGITATED_VAT.get())
                 .pattern("W W").pattern("WIW").pattern("WSW")
                 .define('W', ModItems.SIDING.get()).define('I', ModTags.IRON_PLATES).define('S', woodenShaft)
-                .unlockedBy("has_tanning_agent", has(ModItems.TANNING_AGENT.get()))
+                .unlockedBy("has_sawdust", has(ModItems.SAWDUST.get()))
                 .save(output);
         new SingleItemRecipeBuilder(RecipeCategory.MISC, TanningRecipe::new, Ingredient.of(Items.ROTTEN_FLESH), Items.LEATHER, 1)
                 .unlockedBy("has_flesh", has(Items.ROTTEN_FLESH)).save(output, RTTC.id("tanning/leather"));
@@ -1506,7 +1506,7 @@ public class ModRecipeProvider extends RecipeProvider {
 
     /** Twice what crafting gives, for everything that crafting grinds. */
     private static void milling(RecipeOutput output) {
-        new SingleItemRecipeBuilder(RecipeCategory.MISC, MillingRecipe::new, Ingredient.of(ItemTags.LOGS), ModItems.TANNING_AGENT.get(), 1)
+        new SingleItemRecipeBuilder(RecipeCategory.MISC, MillingRecipe::new, Ingredient.of(ItemTags.LOGS), ModItems.SAWDUST.get(), 1)
                 .unlockedBy("has_log", has(ItemTags.LOGS)).save(output, RTTC.id("milling/logs"));
         milling(output, Items.BONE, Items.BONE_MEAL, 6);
         milling(output, Items.BLAZE_ROD, Items.BLAZE_POWDER, 4);

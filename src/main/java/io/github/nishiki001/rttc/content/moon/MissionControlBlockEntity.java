@@ -576,10 +576,10 @@ public class MissionControlBlockEntity extends ElectricBlockEntity implements Ha
             }
         }
         if (!parts && this.tank.getSpace() > 0) {
-            missing.add(Component.translatable("message.rttc.moon.fuel", Mth.positiveCeilDiv(this.tank.getSpace(), FluidType.BUCKET_VOLUME)));
+            missing.add(Component.translatable("message.rttc.moon.fuel", this.tank.getSpace()));
         }
         if (!parts && this.rocket.oxygen > 0 && this.oxygen.getSpace() > 0) {
-            missing.add(Component.translatable("message.rttc.moon.oxygen", Mth.positiveCeilDiv(this.oxygen.getSpace(), FluidType.BUCKET_VOLUME)));
+            missing.add(Component.translatable("message.rttc.moon.oxygen", this.oxygen.getSpace()));
         }
         if (!parts && this.energy.energy() < this.rocket.energy) {
             missing.add(Component.translatable("message.rttc.moon.power", (int) (100 * this.energy.energy() / this.rocket.energy)));

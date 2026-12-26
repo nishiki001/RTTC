@@ -598,7 +598,7 @@ public final class ModItems {
     public static final DeferredItem<CartItem> DIESEL_LOCOMOTIVE = ModRegistries.ITEMS.registerItem("diesel_locomotive", p -> new CartItem(ModEntities.DIESEL_LOCOMOTIVE, p));
 
     /** Ground bark; turns rotten flesh into leather. */
-    public static final DeferredItem<Item> TANNING_AGENT = ModRegistries.ITEMS.registerSimpleItem("tanning_agent");
+    public static final DeferredItem<Item> SAWDUST = ModRegistries.ITEMS.registerSimpleItem("sawdust");
     public static final DeferredItem<BlockItem> WOODWORKING_BENCH = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.WOODWORKING_BENCH);
     public static final DeferredItem<BlockItem> TABLE_LAMP = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.TABLE_LAMP, DyedBlock.item());
     public static final DeferredItem<BlockItem> SCARECROW = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.SCARECROW, DyedBlock.item());

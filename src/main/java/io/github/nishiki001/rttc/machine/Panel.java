@@ -7,7 +7,6 @@ import io.github.nishiki001.rttc.kinetic.KineticNetworks;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
-import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
 import java.util.function.DoubleSupplier;
 import java.util.function.IntConsumer;
@@ -21,7 +20,6 @@ import net.minecraft.world.Container;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import net.neoforged.neoforge.items.IItemHandlerModifiable;
 import net.neoforged.neoforge.items.wrapper.InvWrapper;
@@ -29,6 +27,9 @@ import net.neoforged.neoforge.items.wrapper.InvWrapper;
 /** What is on the screen of a {@link Panelled} machine: gauges, then what goes in, an arrow, what comes out, one line of text, and buttons. */
 public final class Panel {
     public enum Look { ENERGY, HEAT, SHAFT, FLUID }
+
+    /** What the screen is made of: the same as the machine. */
+    public enum Skin { METAL, WOOD, STONE, BRONZE, COKE_OVEN }
 
     record Gauge(Look look, DoubleSupplier level, Supplier<FluidStack> fluid, Supplier<Component> text) {}
 
@@ -60,7 +61,6 @@ public final class Panel {
     final List<Number> numbers = new ArrayList<>();
     @Nullable
     DoubleSupplier progress;
-    BooleanSupplier locked = () -> false;
 
     /** level goes from 0 to 1; text is for the tooltip. */
     public Panel gauge(Look look, DoubleSupplier level, Supplier<Component> text) {
@@ -80,7 +80,7 @@ public final class Panel {
     public Panel tank(FluidTank tank) {
         return stack(() -> tank.isEmpty() ? FluidStack.EMPTY : tank.getFluid().copyWithAmount(1), () -> tank.getCapacity() == 0 ? 0 : tank.getFluidAmount() / (double) tank.getCapacity(),
                 () -> Component.translatable("gui.rttc.panel.tank", tank.isEmpty() ? Component.translatable("gui.rttc.panel.empty") : tank.getFluid().getHoverName(),
-                        String.format(Locale.ROOT, "%.1f", tank.getFluidAmount() / (float) FluidType.BUCKET_VOLUME), tank.getCapacity() / FluidType.BUCKET_VOLUME));
+                        tank.getFluidAmount(), tank.getCapacity()));
     }
 
     public Panel graph(Supplier<Lines> graph) {
@@ -174,12 +174,6 @@ public final class Panel {
     /** From 0 to 1. */
     public Panel progress(DoubleSupplier progress) {
         this.progress = progress;
-        return this;
-    }
-
-    /** While it is, nobody can move anything in its slots. */
-    public Panel lockedWhile(BooleanSupplier locked) {
-        this.locked = locked;
         return this;
     }
 

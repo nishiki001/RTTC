@@ -80,7 +80,7 @@ public class SteamLocomotive extends Locomotive {
     Component status() {
         String key = this.tank.isEmpty() ? "no_water" : !hasFuel() ? "no_fuel" : isRunning() ? "on" : "off";
         return Component.translatable("message.rttc.locomotive." + key, this.fuel.count(),
-                String.format(Locale.ROOT, "%.1f", this.tank.getFluidAmount() / (float) FluidType.BUCKET_VOLUME), BUCKETS);
+                this.tank.getFluidAmount(), this.tank.getCapacity());
     }
 
     @Override

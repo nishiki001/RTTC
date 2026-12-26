@@ -160,7 +160,7 @@ Holds air for **5 minutes** under water. It fills up in 10 seconds once your hea
 
 A pickaxe and shovel in one, faster than diamond, and it never breaks. It digs what iron tools can dig, so no obsidian.
 
-It runs on steam: right-click a [boiler](Steam.md) that has pressure. A full drill holds 4000 mB, enough for **400 blocks**. Without steam it is no better than your hand.
+It runs on steam: right-click a [boiler](Steam.md) with steam in it. A full drill holds 4000 mB, enough for **400 blocks**. Without steam it is no better than your hand.
 
 **3 x 3:** sneak and right-click, and it digs nine blocks at once, half as fast. Each of them costs steam. Only what it can dig, nothing much harder than the block in the middle, and never a chest or a machine. Sneak while you dig for just one. The [Electric Drill](#electric-drill) does the same.
 

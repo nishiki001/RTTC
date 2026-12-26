@@ -69,7 +69,7 @@ public class DieselLocomotive extends Locomotive {
     @Override
     Component status() {
         return Component.translatable("message.rttc.diesel_locomotive." + (this.tank.isEmpty() ? "no_fuel" : isRunning() ? "on" : "off"),
-                this.tank.buckets(), BUCKETS);
+                this.tank.getFluidAmount(), this.tank.getCapacity());
     }
 
     @Override

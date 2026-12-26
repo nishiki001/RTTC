@@ -64,11 +64,6 @@ public final class DieselTank extends FluidTank {
         }
     }
 
-    /** For the player. */
-    public String buckets() {
-        return String.format(Locale.ROOT, "%.1f", getFluidAmount() / (float) FluidType.BUCKET_VOLUME);
-    }
-
     public void save(CompoundTag tag, HolderLookup.Provider registries) {
         tag.put(KEY, writeToNBT(registries, new CompoundTag()));
     }

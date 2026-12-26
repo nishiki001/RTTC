@@ -33,4 +33,4 @@ solid = {(x, y): sum(powder.getpixel((x, y))[:3]) for x in range(16) for y in ra
 low, high = min(solid.values()), max(solid.values())
 for at, level in solid.items():
     powder.putpixel(at, (*shade(BARK, (level - low) / (high - low)), 255))
-powder.save(OUT / "item/tanning_agent.png", optimize=True)
+powder.save(OUT / "item/sawdust.png", optimize=True)

@@ -30,6 +30,7 @@ public final class PanelMenu extends MachineMenu {
     /** Wider than WIDTH if it shows a lot. */
     public final int imageWidth;
     public final int gauges, graphs, buttons, numbers, gaugesX, arrowX, firstPicture, ownSlots, imageHeight;
+    public final Panel.Skin skin;
     private final int firstCard, firstOutput;
     private final BlockEntity machine;
     private final Player player;
@@ -47,6 +48,7 @@ public final class PanelMenu extends MachineMenu {
         this.machine = machine;
         this.player = inventory.player;
         ((Panelled) machine).panel(this.panel);
+        this.skin = ((Panelled) machine).skin();
         this.gauges = this.panel.gauges.size();
         this.graphs = this.panel.graphs.size();
         this.buttons = this.panel.buttons.size();
@@ -235,12 +237,12 @@ public final class PanelMenu extends MachineMenu {
 
         @Override
         public boolean mayPlace(ItemStack stack) {
-            return this.input && !PanelMenu.this.panel.locked.getAsBoolean() && this.place.items().isItemValid(this.place.slot(), stack);
+            return this.input && this.place.items().isItemValid(this.place.slot(), stack);
         }
 
         @Override
         public boolean mayPickup(Player player) {
-            return !isPicture(this) && !PanelMenu.this.panel.locked.getAsBoolean();
+            return !isPicture(this);
         }
 
         @Override

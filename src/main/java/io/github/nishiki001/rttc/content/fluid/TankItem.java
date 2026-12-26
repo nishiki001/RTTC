@@ -28,9 +28,8 @@ public class TankItem extends BlockItem {
     }
 
     public static Component describe(FluidStack fluid, TankMaterial material) {
-        return fluid.isEmpty() ? Component.translatable("message.rttc.tank.empty", material.buckets)
-                : Component.translatable("message.rttc.tank.fluid", String.format(Locale.ROOT, "%.1f", fluid.getAmount() / (float) FluidType.BUCKET_VOLUME),
-                        material.buckets, fluid.getHoverName());
+        return fluid.isEmpty() ? Component.translatable("message.rttc.tank.empty", material.buckets * FluidType.BUCKET_VOLUME)
+                : Component.translatable("message.rttc.tank.fluid", fluid.getAmount(), material.buckets * FluidType.BUCKET_VOLUME, fluid.getHoverName());
     }
 
     @Override

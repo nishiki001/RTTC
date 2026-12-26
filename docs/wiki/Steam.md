@@ -7,11 +7,11 @@ times as fast on steam. You need bronze plates, so build a [crucible](Crucible.m
 
 Give it water with a bucket (it holds 4) and **coal, charcoal, blocks of coal or [dried peat](Farming.md#peat)** by hand or hopper. It lights itself.
 
-- It builds up pressure, which takes about 50 seconds from cold to full. Machines start at half pressure.
+- It fills up with steam, 2000 mB, which takes about 50 seconds from cold to full. Machines start when it is half full.
 - What uses the steam either **touches the boiler**, or gets it through [fluid pipes](Pipes.md#fluid-pipes). Steam goes into pipes only at the
   **top of the boiler**.
-- One boiler makes enough for **two** steam users at full work. With more, the pressure drops.
-- Machines come first: a [tank](Tanks.md) only gets the steam above half pressure.
+- One boiler makes enough for **two** steam users at full work. With more, it runs empty.
+- Machines come first: a [tank](Tanks.md) only gets steam when the boiler is more than half full.
 - When it is full, or nobody uses the steam, the fire goes out and it uses nothing.
 - A bucket of water lasts 2.5 minutes of fire, a piece of coal 80 seconds.
 - Right-click for its screen: coal, water, steam, and how it is doing. It can't explode.
@@ -36,7 +36,7 @@ A round pool with a pale rim of **Sinter**, and a white plume that shoots up now
 Put it on the vent. It gives **200 mB of steam a second, as much as a Boiler, without coal or water**: enough for two steam users, for ever.
 
 - What uses the steam **touches the hood**, or gets it through [fluid pipes](Pipes.md#fluid-pipes). Pipes may start at the top or at any side.
-- Machines that touch it come first. Pipes and [tanks](Tanks.md) get what is above half pressure, as with a boiler.
+- Machines that touch it come first. Pipes and [tanks](Tanks.md) only get steam when it is more than half full, as with a boiler.
 - Nobody can carry a vent home. So either you build your workshop at the spring, or you lead the steam to it. For more steam in one place you need boilers, or much later a [Geothermal Well](Nuclear.md#geothermal-well).
 
 ## Large Boilers
@@ -273,7 +273,7 @@ Put it on top of a boiler, or lead a [fluid pipe](Pipes.md#fluid-pipes) with ste
 
 **What for?** Over a river or a wall it is the quickest way for you, and it brings the output of a mine to a field next to your base without rails or pipes. In short:
 
-1. Boiler below, water and coal in it. Wait until it has pressure.
+1. Boiler below, water and coal in it. Wait until it is half full of steam.
 2. Place the cannon so that it looks where you want to go. Aim with sneak and right-click.
 3. Stand on top and press a button next to it, or load it with a stack and right-click it with an empty hand.
 

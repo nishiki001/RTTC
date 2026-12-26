@@ -35,6 +35,7 @@ import org.jetbrains.annotations.Nullable;
  */
 public class BoilerBlockEntity extends BlockEntity implements Panelled, SteamSource {
     /** For a boiler of size 1. Steam is counted in ticks of one user. */
+    private static final int COLD = 20;
     public static final int FULL = 2000, READY = FULL / 2, STEAM_PER_TICK = 2;
     /** One tick of one user as a fluid, in mB. */
     public static final int MB = 5;
@@ -206,7 +207,12 @@ public class BoilerBlockEntity extends BlockEntity implements Panelled, SteamSou
         return this.burning > 0;
     }
 
-    /** Its pressure. */
+    /** Of the water, in °C, from a cold morning to boiling. */
+    private int degrees() {
+        return this.warmUp == 0 ? 100 : COLD + (100 - COLD) * this.heat / this.warmUp;
+    }
+
+    /** Its steam. */
     @Override
     public Reading reading() {
         return new Reading(this.steam / (double) (FULL * this.size), describe());
@@ -214,8 +220,7 @@ public class BoilerBlockEntity extends BlockEntity implements Panelled, SteamSou
 
     @Override
     public Component describe() {
-        Object[] numbers = {100 * this.steam / (FULL * this.size), String.format(Locale.ROOT, "%.1f", this.tank.getFluidAmount() / (float) FluidType.BUCKET_VOLUME), BUCKETS * this.size,
-                this.fuel.count(), this.warmUp == 0 ? 100 : 100 * this.heat / this.warmUp};
+        Object[] numbers = {this.steam, FULL * this.size, this.tank.getFluidAmount(), this.tank.getCapacity(), this.fuel.count(), degrees()};
         String key = this.tank.getFluidAmount() < WATER ? "no_water" : this.burning <= 0 && !hasFuel() ? "no_fuel" : this.heat < this.warmUp && getBlockState().getValue(BoilerBlock.LIT) ? "warming" : "status";
         return Component.translatable("message.rttc.boiler." + key, numbers);
     }
@@ -250,8 +255,13 @@ public class BoilerBlockEntity extends BlockEntity implements Panelled, SteamSou
     public void panel(Panel panel) {
         panel.in(this.fuel, 0).tank(this.tank);
         if (this.warmUp > 0) {
-            panel.gauge(Panel.Look.HEAT, () -> (double) this.heat / this.warmUp, () -> Component.translatable("gui.rttc.panel.heat", 100 * this.heat / this.warmUp));
+            panel.gauge(Panel.Look.HEAT, () -> (double) this.heat / this.warmUp, () -> Component.translatable("gui.rttc.panel.boiler_heat", degrees()));
         }
-        panel.fluid(ModFluids.STEAM, () -> this.steam / (double) (FULL * this.size), () -> Component.translatable("gui.rttc.panel.steam", 100 * this.steam / (FULL * this.size)));
+        panel.fluid(ModFluids.STEAM, () -> this.steam / (double) (FULL * this.size), () -> Component.translatable("gui.rttc.panel.tank", ModFluids.STEAM.get().getFluidType().getDescription(), this.steam, FULL * this.size));
+    }
+
+    @Override
+    public Panel.Skin skin() {
+        return Panel.Skin.BRONZE;
     }
 }

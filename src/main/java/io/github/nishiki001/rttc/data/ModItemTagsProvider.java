@@ -100,7 +100,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(ItemTags.CHICKEN_FOOD).add(ModItems.MAIZE.get(), ModItems.FLAX_SEEDS.get(), ModItems.RAPESEED.get(), ModItems.RICE.get());
         tag(Tags.Items.CROPS).add(ModItems.RICE.get());
         tag(Tags.Items.FOODS_BREAD).add(ModItems.RICE_BREAD.get());
-        tag(ModTags.TANNING_AGENTS).add(ModItems.TANNING_AGENT.get());
+        tag(ModTags.TANNING_AGENTS).add(ModItems.SAWDUST.get());
         tag(Tags.Items.TOOLS_WRENCH).add(ModItems.WRENCH.get());
         tag(Tags.Items.TOOLS).add(ModItems.HAMMER.get());
         ModItems.NEON_TUBES.forEach(tube -> tag(ModTags.NEON_TUBES).add(tube.get()));

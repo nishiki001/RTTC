@@ -21,6 +21,10 @@ public interface Panelled {
     /** Says what is on it, in the same order on both sides. What the parts show is only asked on the server, and only while somebody looks. */
     void panel(Panel panel);
 
+    default Panel.Skin skin() {
+        return Panel.Skin.METAL;
+    }
+
     /** For useWithoutItem, whatever is in the hand, as with a furnace. A multiblock first tells what is missing. */
     static InteractionResult open(Level level, BlockPos pos, Player player) {
         if (level instanceof ServerLevel server) {

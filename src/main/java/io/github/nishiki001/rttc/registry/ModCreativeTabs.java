@@ -154,7 +154,7 @@ public final class ModCreativeTabs {
         out.accept(ModItems.FLUID_VALVE.get());
         out.accept(ModItems.FLUID_SPOUT.get());
         out.accept(ModItems.FLUID_EXTRACTOR_PIPE.get());
-        out.accept(ModItems.TANNING_AGENT.get());
+        out.accept(ModItems.SAWDUST.get());
         out.accept(ModItems.FLAX_SEEDS.get());
         out.accept(ModItems.MAIZE.get());
         out.accept(ModItems.RAPESEED.get());

@@ -851,3 +851,8 @@
 - **2026-12-26: Five creative tabs** (R40, step 6). `ModCreativeTabs.everything` stays one list in the order of progression, and `Tab.usual` sorts by kind (a pipe, a rail, a block with a block entity). Only exceptions are listed by name, so a new machine is in the right tab by itself. A test says if an item is in none.
 - **2026-12-26: Export Depot is one block** (R40, step 6): the shed did nothing that a block can't, and there were too many multiblocks. The board moved to its front, pipes connect at every side.
 - **2026-12-26: Weathered and waxed copper blocks count as the copper block in every multiblock.** Outside Classic worlds the Tesla Coil, Lightning Tower and Induction Spire stopped by themselves once a block turned green. It is in `MultiblockPattern` and not an `instead`, which JEI would show as seven more blocks.
+- **2026-12-26: Screens look like their machine** (R41, Anton). `Panelled.skin()` names the material: wood, stone, bronze, coke oven bricks or metal. The shared screen only swaps two sprites, drawn by `scripts/art/panel_skins.py` out of the blocks' own textures.
+- **2026-12-26: Liquids are in mB wherever the player reads a number** (R41). Buckets hid small tanks ("0.8 of 0"). A boiler shows steam in mB and its water in °C, no longer "pressure %".
+- **2026-12-26: Saw and Agitated Vat have no screen** (R41): crude machines on a shaft are used by hand and say how they are doing in one line. The vat's lid is sneak and right-click, as before the shared screen.
+- **2026-12-26: The Tanning Agent is Sawdust**, and burns for half an item.
+- `scripts/art/electric.py` no longer matches the approved textures of R40: don't run it as a whole.

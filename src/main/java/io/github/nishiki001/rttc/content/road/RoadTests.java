@@ -124,7 +124,7 @@ public final class RoadTests {
         player.setXRot(90);
         player.getMainHandItem().use(h.getLevel(), player, InteractionHand.MAIN_HAND);
         RoadCar again = h.getEntities(ModEntities.ROAD_CAR.get()).getFirst();
-        h.assertTrue(again.colour() == DyeColor.BLUE && again.status().getString().contains("1.0"), "should be the same car: " + again.status().getString());
+        h.assertTrue(again.colour() == DyeColor.BLUE && again.status().getString().contains("1000 of"), "should be the same car: " + again.status().getString());
         h.succeed();
     }
 
@@ -142,7 +142,7 @@ public final class RoadTests {
         for (int i = 0; i < 5; i++) {
             pump.pump();
         }
-        h.assertTrue(pump.tank.getFluidAmount() == 1500 && car.status().getString().contains("4.0"), "should be full, " + car.status().getString());
+        h.assertTrue(pump.tank.getFluidAmount() == 1500 && car.status().getString().contains("4000 of"), "should be full, " + car.status().getString());
         h.succeed();
     }
 

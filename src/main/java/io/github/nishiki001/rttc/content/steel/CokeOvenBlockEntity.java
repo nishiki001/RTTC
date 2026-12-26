@@ -109,10 +109,8 @@ public class CokeOvenBlockEntity extends BlockEntity implements Panelled, Hatche
     @Override
     public Component describe() {
         ItemStack input = this.items.getStackInSlot(INPUT);
-        String buckets = String.format(Locale.ROOT, "%.2f", this.tank.getFluidAmount() / (float) FluidType.BUCKET_VOLUME);
-        return input.isEmpty() ? Component.translatable("message.rttc.coke_oven.empty", buckets, CAPACITY / FluidType.BUCKET_VOLUME)
-                : Component.translatable("message.rttc.coke_oven.working", 100 * this.progress / TICKS, input.getCount(), input.getHoverName(), buckets,
-                        CAPACITY / FluidType.BUCKET_VOLUME);
+        return input.isEmpty() ? Component.translatable("message.rttc.coke_oven.empty", this.tank.getFluidAmount(), CAPACITY)
+                : Component.translatable("message.rttc.coke_oven.working", 100 * this.progress / TICKS, input.getCount(), input.getHoverName(), this.tank.getFluidAmount(), CAPACITY);
     }
 
     @Override
@@ -134,5 +132,10 @@ public class CokeOvenBlockEntity extends BlockEntity implements Panelled, Hatche
     @Override
     public void panel(Panel panel) {
         panel.in(this.items, INPUT).progress(() -> (double) this.progress / TICKS).out(this.items, OUTPUT).tank(this.tank);
+    }
+
+    @Override
+    public Panel.Skin skin() {
+        return Panel.Skin.COKE_OVEN;
     }
 }

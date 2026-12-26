@@ -84,9 +84,9 @@ public class ModLanguageProvider extends LanguageProvider {
         add("item.rttc.siding", "Wooden Siding");
         add("item.rttc.flour", "Flour");
         add("block.rttc.agitated_vat", "Agitated Vat");
-        add("item.rttc.tanning_agent", "Tanning Agent");
-        add("message.rttc.agitated_vat.open", "%s / %s buckets of water, %s tanning agent, %s rotten flesh");
-        add("message.rttc.agitated_vat.ready", "%s / %s buckets of water, %s tanning agent, %s rotten flesh. Ready to be sealed");
+        add("item.rttc.sawdust", "Sawdust");
+        add("message.rttc.agitated_vat.open", "Water: %s of %s mB, %s sawdust, %s rotten flesh");
+        add("message.rttc.agitated_vat.ready", "Water: %s of %s mB, %s sawdust, %s rotten flesh. Sneak and right-click to put the lid on");
         add("message.rttc.agitated_vat.working", "%s%% done, about %s min left");
         add("jei.rttc.agitated_vat", "%s min at %s Nm, 1 rad/s");
         add("block.rttc.boiler", "Boiler");
@@ -584,8 +584,8 @@ public class ModLanguageProvider extends LanguageProvider {
         add("item.rttc.locomotive", "Steam Locomotive");
         add("entity.rttc.locomotive", "Steam Locomotive");
         add("jei.rttc.locomotive", "Pulls or pushes minecarts. Fill it with coal and water, sneak and right-click to start or stop it, or get in and use the forward and back keys. Right-click a cart with a chain to couple it to the next one. A powered rail without power is a stop.");
-        add("message.rttc.locomotive.on", "Driving: %1$s coal, %2$s of %3$s buckets of water");
-        add("message.rttc.locomotive.off", "Stopped: %1$s coal, %2$s of %3$s buckets of water");
+        add("message.rttc.locomotive.on", "Driving. Coal: %1$s. Water: %2$s of %3$s mB");
+        add("message.rttc.locomotive.off", "Stopped. Coal: %1$s. Water: %2$s of %3$s mB");
         add("message.rttc.locomotive.no_water", "It has no water");
         add("message.rttc.locomotive.no_fuel", "It has no coal");
         add("message.rttc.train.full", "This cart is coupled at both ends");
@@ -735,8 +735,8 @@ public class ModLanguageProvider extends LanguageProvider {
         add("item.rttc.steel_sword", "Steel Sword");
         add("gui.rttc.blast_furnace.no_input", "Needs iron ingots");
         add("jei.rttc.blast_furnace.steam", "Steam: %s s");
-        add("message.rttc.coke_oven.empty", "Needs coal. Creosote: %s / %s buckets");
-        add("message.rttc.coke_oven.working", "%s%% done, %s %s left. Creosote: %s / %s buckets");
+        add("message.rttc.coke_oven.empty", "Needs coal. Creosote: %s of %s mB");
+        add("message.rttc.coke_oven.working", "%s%% done, %s %s left. Creosote: %s of %s mB");
         add("jei.rttc.coking", "%s s each, needs no fuel");
         add("block.rttc.steam_crucible", "Steam Crucible");
         add("block.rttc.pump", "Pump");
@@ -777,8 +777,8 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.lightning_tower.incomplete", "Something of the tower is missing");
         add("message.rttc.lightning_tower.no_sky", "Something is above its tip");
         add("message.rttc.lightning_tower.shadow", "A higher tower within %s blocks takes the lightning");
-        add("message.rttc.fluid_generator.running", "Running: %s W. %s: %s buckets");
-        add("message.rttc.fluid_generator.idle", "Nobody needs its power. %2$s: %3$s buckets");
+        add("message.rttc.fluid_generator.running", "Running: %s W. %s: %s mB");
+        add("message.rttc.fluid_generator.idle", "Nobody needs its power. %2$s: %3$s mB");
         add("message.rttc.lava_generator.no_fuel", "Needs lava");
         add("jei.rttc.hang_glider", "Hold it in either hand while you fall: it stops the fall and carries you forwards, where you look. It needs air, so not on the Moon.");
         add("jei.rttc.lightning_tower", "Draws lightning out of thunderstorms, more often the higher its tip is. There are three sizes. A strike lasts for 2 seconds, and what is not used or stored by then is lost. 1000 V, and up to 1 MW into ordinary cables. The better its coils, the more of a strike they keep.\n\nOnly one tower works within 64 blocks. A Storm Rocket can call the storm.");
@@ -794,7 +794,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("entity.rttc.grapple_hook", "Grappling Hook");
         add("tooltip.rttc.ender_channel", "Channel: %s");
         add("tooltip.rttc.grappling_hook", "Pulls you up to %s blocks");
-        add("message.rttc.ender_tank", "%s, %s of %s buckets");
+        add("message.rttc.ender_tank", "%s: %s of %s mB");
         add("message.rttc.ender_tank.empty", "Empty");
         add("message.rttc.grappling_hook.nothing", "Nothing to hold on to within %s blocks");
         add("jei.rttc.ender_crate", "All Ender Crates of one colour share the same 27 slots, in every dimension. Dye it to change the colour. Pipes and hoppers work.");
@@ -906,7 +906,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.aquarium.full", "This tank is full");
         add("block.rttc.fuel_pump", "Fuel Pump");
         add("jei.rttc.fuel_pump", "Fill it with diesel. It fills road cars and diesel locomotives that stop within 3 blocks.");
-        add("message.rttc.fuel_pump", "%s: %s of %s buckets");
+        add("message.rttc.fuel_pump", "%s: %s of %s mB");
         add("block.rttc.finish_line", "Finish Line");
         add("block.rttc.race_post", "Race Post");
         add("block.rttc.toy_rails", "Toy Rails");
@@ -980,8 +980,8 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.skates", "Twice as fast on ice, but a quarter slower everywhere else.");
         add("item.rttc.snowball_gun", "Snowball Gun");
         add("jei.rttc.snowball_gun", "Hold right-click to throw the snowballs that you carry, almost 7 a second. It also makes 4 of each Snow Block.");
-        add("message.rttc.road_car.fuel", "Diesel: %s of %s buckets");
-        add("message.rttc.road_car.empty", "No diesel. It takes up to %2$s buckets");
+        add("message.rttc.road_car.fuel", "Diesel: %s of %s mB");
+        add("message.rttc.road_car.empty", "No diesel. It takes up to %2$s mB");
         add("block.rttc.mission_control", "Mission Control");
         add("block.rttc.moon_stone", "Moon Stone");
         add("block.rttc.moon_bricks", "Moon Bricks");
@@ -992,8 +992,8 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jukebox_song.rttc.moonlight", "RTTC - Moonlight");
         add("message.rttc.moon.parts", "The rocket still needs %s");
         add("message.rttc.moon.supplies", "For the flight it still needs %s");
-        add("message.rttc.moon.fuel", "%s buckets of rocket fuel");
-        add("message.rttc.moon.oxygen", "%s buckets of oxygen");
+        add("message.rttc.moon.fuel", "%s mB of rocket fuel");
+        add("message.rttc.moon.oxygen", "%s mB of oxygen");
         add("message.rttc.moon.power", "power at 1000 V (%s %% charged)");
         add("message.rttc.moon.cargo", "Unload the rocket first");
         add("message.rttc.moon.ready", "All systems go");
@@ -1037,10 +1037,10 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.neon_sign", "Hang it on a wall. A Name Tag that was named in an anvil writes on it, a dye changes the colour, and you keep the tag. Redstone puts it out.");
         add("block.rttc.freezer", "Freezer");
         add("jei.rttc.freezer", "Makes ice out of a bucket of water, or obsidian out of a bucket of lava, in 5 seconds with 100 V and 800 W. Out of compressed air it makes liquid nitrogen. It all comes out at the front.");
-        add("message.rttc.freezer.running", "Running. Buckets: %s of %s");
+        add("message.rttc.freezer.running", "Running. Inside: %s of %s mB");
         add("message.rttc.freezer.full", "No room in front");
         add("message.rttc.freezer.empty", "Needs water, lava or compressed air");
-        add("message.rttc.freezer.no_power", "Needs 800 W with 100 V. Buckets: %s of %s");
+        add("message.rttc.freezer.no_power", "Needs 800 W with 100 V. Inside: %s of %s mB");
         add("block.rttc.melter", "Melter");
         add("block.rttc.carrier_frame", "Carrier Frame");
         add("block.rttc.carrier_rail", "Carrier Rail");
@@ -1913,7 +1913,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.trophy", "From an Export Depot, for many finished orders. Nobody can make one.");
         add("gui.rttc.export_depot.settle", "Settle: No Presents");
         add("message.rttc.export_depot.items", "%s: %s of %s");
-        add("message.rttc.export_depot.buckets", "%s: %s of %s buckets");
+        add("message.rttc.export_depot.buckets", "%s: %s of %s mB");
         add("message.rttc.export_depot.waiting", "Rank %s. %s orders done, the next one is on its way");
         add("message.rttc.export_depot.full", "Complete! Make room for the reward");
         add("message.rttc.export_depot.wanted", "Rank %s. %s%% is here, worth %s emeralds");
@@ -2115,7 +2115,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("gui.rttc.panel.burn_off.off", "Without room: stop");
         add("block.rttc.diesel_engine", "Diesel Engine");
         add("jei.rttc.diesel_engine", "16000 Nm at 4 rad/s, as strong as a beam engine: enough for one Alternator. Burns up to 48 mB of diesel a second, less with less to do. The shaft comes out of its front: use steel ones. Starts at once, and a redstone signal at its front block stops it.");
-        add("message.rttc.diesel_engine.running", "%s / %s Nm used. Diesel: %s buckets");
+        add("message.rttc.diesel_engine.running", "%s / %s Nm used. Diesel: %s mB");
         add("message.rttc.diesel_engine.no_fuel", "Needs diesel");
         add("item.rttc.superconducting_locomotive", "Superconducting Locomotive");
         add("entity.rttc.superconducting_locomotive", "Superconducting Locomotive");
@@ -2126,8 +2126,8 @@ public class ModLanguageProvider extends LanguageProvider {
         add("item.rttc.diesel_locomotive", "Diesel Locomotive");
         add("entity.rttc.diesel_locomotive", "Diesel Locomotive");
         add("jei.rttc.diesel_locomotive", "Half as fast again as the steam locomotive, and needs only diesel: 16 buckets drive it for 38 000 blocks.");
-        add("message.rttc.diesel_locomotive.on", "Driving: %s of %s buckets of diesel");
-        add("message.rttc.diesel_locomotive.off", "Stopped: %s of %s buckets of diesel");
+        add("message.rttc.diesel_locomotive.on", "Driving. Diesel: %s of %s mB");
+        add("message.rttc.diesel_locomotive.off", "Stopped. Diesel: %s of %s mB");
         add("message.rttc.diesel_locomotive.no_fuel", "It has no diesel");
         add("fluid_type.rttc.oil", "Oil");
         add("item.rttc.oil_bucket", "Oil Bucket");
@@ -2216,7 +2216,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("jei.rttc.fluid_pipe", "Carries water, steam and other fluids to everything it touches, in equal shares. Pumps push into it, and boilers from below. The weakest pipe of a line decides how much it carries: stone 20 mB a tick, bronze 50, gold 200, titanium 1000. Stone and bronze don't connect to each other.");
         add("block.rttc.drill", "Steam Drill");
         add("message.rttc.pump.running", "Pumping %s mB a second, from %s blocks below");
-        for (String[] text : new String[][] {{"empty", "Empty"}, {"tank", "%s: %s of %s buckets"}, {"energy", "%s of %s kJ"}, {"steam", "Steam: %s%%"}, {"heat", "Heat: %s%%"},
+        for (String[] text : new String[][] {{"empty", "Empty"}, {"tank", "%s: %s of %s mB"}, {"energy", "%s of %s kJ"}, {"boiler_heat", "The water has %s °C, and boils at 100 °C"},
                 {"shaft", "%s of %s Nm used, at %s rad/s"}, {"no_shaft", "The shafts stand still"}, {"incomplete", "Something of it is missing"}, {"built", "The rocket: %s%% built"}, {"kelvin", "Temperature of the cable, from %s to %s K. From the dashed line at %s K on it isn't superconducting"}, {"current", "Carries %s A. Blue is how much it could: %s A"}, {"volts", "Cables: %s V"}, {"coils", "Its coils keep %s%% of a strike"},
                 {"open", "Open"}, {"seal", "Seal"}, {"take_blueprint", "Take the blueprint"}, {"unload", "Unload"}, {"launch", "Launch"}, {"board", "Climb in"}, {"pay", "Take the pay"},
                 {"refuse", "Refuse"}, {"store_level", "Store a level"}, {"take_level", "Take a level"}}) {
@@ -2237,10 +2237,10 @@ public class ModLanguageProvider extends LanguageProvider {
         add("gui.rttc.hearth.no_steam", "No steam. It comes in through the fluid hatch at the back");
         add("gui.rttc.crucible.steam", "It takes a fire and steam");
         add("jei.rttc.crucible.steam", "Steam Crucible: %s in %s s");
-        add("message.rttc.boiler.status", "Pressure %1$s%%, %2$s / %3$s buckets of water, %4$s coal");
-        add("message.rttc.boiler.warming", "Heating up, %5$s%% so far. Pressure %1$s%%, %2$s / %3$s buckets of water, %4$s coal");
-        add("message.rttc.boiler.no_water", "Pressure %1$s%%. It needs water");
-        add("message.rttc.boiler.no_fuel", "Pressure %1$s%%, %2$s / %3$s buckets of water. It needs coal or charcoal");
+        add("message.rttc.boiler.status", "Steam: %1$s of %2$s mB. Water: %3$s of %4$s mB. Fuel: %5$s");
+        add("message.rttc.boiler.warming", "Heating up: %6$s of 100 °C. Water: %3$s of %4$s mB. Fuel: %5$s");
+        add("message.rttc.boiler.no_water", "It needs water. Steam: %1$s of %2$s mB");
+        add("message.rttc.boiler.no_fuel", "It needs coal or charcoal. Steam: %1$s of %2$s mB. Water: %3$s of %4$s mB");
         add("message.rttc.steam.no_boiler", "No steam. Its back needs a boiler or a fluid pipe with steam, a large boiler gives it only at the top");
         add("message.rttc.steam.no_steam", "Waits until the boiler is at half pressure");
         add("message.rttc.kinetic.too_slow", "Too slow: it needs %s rad/s, which takes a steam engine");
@@ -2270,8 +2270,8 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.crate.burns", "%s / %s %s, locked. When it is full, it burns what machines bring");
         add("message.rttc.gauge.crate", "%s%% full: %s / %s items");
         add("jei.rttc.crate", "Holds a lot of one kind of item. On the front: right-click puts in what you hold, or with an empty hand everything of its kind. Left-click takes a stack out, sneak and left-click one item. Sneak and right-click with an empty hand to lock it to its kind, and once more to also burn what machines bring when it is full. Break it from another side: it keeps what is inside.");
-        add("message.rttc.tank.empty", "Empty, holds %s buckets");
-        add("message.rttc.tank.fluid", "%s / %s buckets of %s");
+        add("message.rttc.tank.empty", "Empty, holds %s mB");
+        add("message.rttc.tank.fluid", "%3$s: %1$s of %2$s mB");
         for (ChestMetal metal : ChestMetal.values()) {
             add("block.rttc." + metal.id(), metal.englishName + " Chest");
         }

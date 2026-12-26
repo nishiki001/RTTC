@@ -111,7 +111,7 @@ It gives twice the bone meal, dye, sugar and blaze powder you get by hand, and 3
 | Gravel | 1 Sand |
 | Blaze Rod | 4 Blaze Powder |
 | Brick | 1 Brick Dust, for [Fire Clay](Coke-and-Steel.md#fire-bricks) |
-| Any log or stem | 1 Tanning Agent, for [leather](Leather.md) |
+| Any log or stem | 1 Sawdust, for [leather](Leather.md) and as a weak fuel |
 
 It takes items and gives them out just like the saw.
 

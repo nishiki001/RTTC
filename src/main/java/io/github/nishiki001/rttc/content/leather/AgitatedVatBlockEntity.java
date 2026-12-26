@@ -5,8 +5,6 @@ import io.github.nishiki001.rttc.kinetic.KineticNetwork;
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
 import io.github.nishiki001.rttc.kinetic.KineticPart;
 import io.github.nishiki001.rttc.kinetic.Spin;
-import io.github.nishiki001.rttc.machine.Panel;
-import io.github.nishiki001.rttc.machine.Panelled;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import io.github.nishiki001.rttc.registry.ModRecipes;
 import io.github.nishiki001.rttc.registry.ModTags;
@@ -36,9 +34,9 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * Water, tanning agent, hides and leather. Sealed, it needs power and works for {@link #TICKS}; without power it waits. Only the sealed vat ticks.
+ * Water, sawdust, hides and leather. Sealed, it needs power and works for {@link #TICKS}; without power it waits. Only the sealed vat ticks.
  */
-public class AgitatedVatBlockEntity extends BlockEntity implements Panelled, KineticMachine {
+public class AgitatedVatBlockEntity extends BlockEntity implements KineticMachine {
     public static final int POWER = 200;
     public static final int TICKS = 12000; // 10 min at 1 rad/s
     public static final int BUCKETS = 4;
@@ -120,7 +118,7 @@ public class AgitatedVatBlockEntity extends BlockEntity implements Panelled, Kin
         return this.tank.getFluidAmount() / FluidType.BUCKET_VOLUME;
     }
 
-    /** Each hide needs a bucket of water and a tanning agent. */
+    /** Each hide needs a bucket of water and a sawdust. */
     private int batch() {
         return Math.min(this.items.getStackInSlot(HIDES).getCount(), Math.min(water(), this.items.getStackInSlot(AGENT).getCount()));
     }
@@ -141,6 +139,12 @@ public class AgitatedVatBlockEntity extends BlockEntity implements Panelled, Kin
         return !this.items.getStackInSlot(RESULT).isEmpty();
     }
 
+    ItemStack takeResult() {
+        ItemStack made = this.items.getStackInSlot(RESULT);
+        this.items.setStackInSlot(RESULT, ItemStack.EMPTY);
+        return made;
+    }
+
     void dropContents(Level level, BlockPos pos) {
         for (int slot = 0; slot < SLOTS; slot++) {
             Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), this.items.getStackInSlot(slot));
@@ -156,7 +160,7 @@ public class AgitatedVatBlockEntity extends BlockEntity implements Panelled, Kin
     @Override
     public Component problem() {
         return isSealed() ? null : Component.translatable(canSeal() ? "message.rttc.agitated_vat.ready" : "message.rttc.agitated_vat.open",
-                water(), BUCKETS, this.items.getStackInSlot(AGENT).getCount(), this.items.getStackInSlot(HIDES).getCount());
+                this.tank.getFluidAmount(), this.tank.getCapacity(), this.items.getStackInSlot(AGENT).getCount(), this.items.getStackInSlot(HIDES).getCount());
     }
 
     @Nullable
@@ -186,7 +190,7 @@ public class AgitatedVatBlockEntity extends BlockEntity implements Panelled, Kin
         }
     }
 
-    /** Uses only as much water and tanning agent as it took, and takes the lid off. */
+    /** Uses only as much water and sawdust as it took, and takes the lid off. */
     private void finish() {
         int hides = batch();
         ItemStack made = recipe(this.items.getStackInSlot(HIDES)).map(r -> r.getResultItem(this.level.registryAccess()).copy()).orElse(ItemStack.EMPTY);
@@ -239,16 +243,5 @@ public class AgitatedVatBlockEntity extends BlockEntity implements Panelled, Kin
     @Override
     public ClientboundBlockEntityDataPacket getUpdatePacket() {
         return ClientboundBlockEntityDataPacket.create(this);
-    }
-
-    @Override
-    public void panel(Panel panel) {
-        panel.shaft(this).tank(this.tank).in(this.items, AGENT).in(this.items, HIDES).out(this.items, RESULT);
-        panel.progress(() -> (double) this.progress / TICKS).lockedWhile(this::isSealed);
-        panel.button(() -> Component.translatable(isSealed() ? "gui.rttc.panel.open" : "gui.rttc.panel.seal"), player -> {
-            if (isSealed() || canSeal()) {
-                setSealed(!isSealed());
-            }
-        });
     }
 }

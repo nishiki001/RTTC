@@ -229,4 +229,9 @@ public class MechanicalHandBlockEntity extends GathererBlockEntity implements Pa
     public void panel(Panel panel) {
         panel.shaft(this).in(this.items, 0);
     }
+
+    @Override
+    public Panel.Skin skin() {
+        return Panel.Skin.STONE;
+    }
 }

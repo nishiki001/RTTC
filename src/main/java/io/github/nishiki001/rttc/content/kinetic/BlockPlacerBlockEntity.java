@@ -117,4 +117,9 @@ public class BlockPlacerBlockEntity extends BlockEntity implements Panelled, Kin
     public void panel(Panel panel) {
         panel.shaft(this).in(this.items, 0);
     }
+
+    @Override
+    public Panel.Skin skin() {
+        return Panel.Skin.STONE;
+    }
 }

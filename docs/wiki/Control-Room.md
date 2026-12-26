@@ -16,7 +16,7 @@ See from one place how your machines are doing, and hear it when they aren't doi
 
 ![A display board on a wall, and one that is changing](images/display_board.png)
 
-**White letters on black flaps, which turn over with a rattle** when something changes, like the boards in old stations. It shows in big numbers what a [gauge](Gauge.md) would: the pressure of a boiler, the heat of a reactor, how full a tank, a chest or an accumulator is.
+**White letters on black flaps, which turn over with a rattle** when something changes, like the boards in old stations. It shows in big numbers what a [gauge](Gauge.md) would: the steam in a boiler, the heat of a reactor, how full a tank, a chest or an accumulator is.
 
 - Hang it on the machine itself, and it shows that. (If a click opens the machine instead, see below, and click the machine a second time.)
 - To show something **further away**, **sneak and right-click** it with the board, then hang the board on any wall up to **64 blocks** away.
