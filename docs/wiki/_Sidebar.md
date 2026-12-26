@@ -33,7 +33,6 @@
 - [Fusion Reactor](Fusion.md)
 - [Core Laser](Core-Laser.md)
 - [Warp Gate](Warp-Gate.md)
-- [Particle Collider](Particle-Collider.md)
 
 ## Moving things
 
@@ -64,7 +63,6 @@
 
 ## Getting around
 
-- [Supply Cannon](Supply-Cannon.md)
 - [Zip Line](Zip-Line.md)
 - [Cable Car](Cable-Car.md)
 - [Balloons](Balloon.md)

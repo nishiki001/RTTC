@@ -86,4 +86,4 @@ What is left over: 2 mB a second. Pull it out of a fluid hatch with a pump if yo
 
 ## What to Do with 4 MW
 
-A [Core Laser](Core-Laser.md) takes 2 MW and brings up ore forever. A [Matter Fabricator](Electricity.md#matter-fabricator) takes up to 1 MW and copies a diamond every 4 seconds with that. One reactor runs both at once, and the hall that makes its fuel. A [Particle Collider](Particle-Collider.md) takes 2 MW and turns gold into netherite.
+A [Core Laser](Core-Laser.md) takes 2 MW and brings up ore forever. A [Matter Fabricator](Electricity.md#matter-fabricator) takes up to 1 MW and copies a diamond every 4 seconds with that. One reactor runs both at once, and the hall that makes its fuel.

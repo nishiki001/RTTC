@@ -642,6 +642,15 @@ Anton: Tekkit Classic is the main benchmark for the vibe, GregTech 4 the right k
 - Fluid pipes as in BuildCraft: item pipe + beeswax for stone, bronze (replaces the copper one), golden and diamond, and a tier above gold; the wooden one exists; iron and tin aren't needed. **Every one has a limit in mB a tick**, also the best
 - Implosion Compressor out of Machine Casings with one striped block on top. Reactor Casing with yellow corners, no stripe on the reactor's controller either. The refinery's controller flush with the machine. Turbine and alternator steel gray
 
+Progress:
+- [x] 1. Textures, Steel Casing, refinery flush
+- [x] 2a. Removed: Solar Tower, Particle Collider, Leaching Plant, Atmosphere Spire, Supply Cannon, Dredge, Chain Lift Rail, Hologram Table, Bumper Cars, Water Slide, Shooting Gallery
+- [ ] 2b. One large boiler, one refinery
+- [ ] 3. Fluid pipes with limits; Obsidian, Redstone and choosing Extractor Pipe (Item Collector goes)
+- [ ] 4. Request pipes (Quantum Storage and Store Desk go)
+- [ ] 5. Upgrade cards (Electrolysis Hall goes), covers, electric sword
+- [ ] 6. Implosion Compressor, marble, basalt, creative tabs, Seed Press and Export Depot as one block, dam screen
+
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs
 - [x] M0.5 Gemini wired up and smoke-tested (`agy`, lang-key smoke test passed and reverted)

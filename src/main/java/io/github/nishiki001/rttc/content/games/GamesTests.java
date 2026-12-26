@@ -5,7 +5,6 @@ import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModDataComponents;
 import io.github.nishiki001.rttc.registry.ModEntities;
 import io.github.nishiki001.rttc.registry.ModItems;
-import java.util.List;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -315,54 +314,6 @@ public final class GamesTests {
         BlockPos pos = h.absolutePos(duck);
         h.getLevel().getBlockState(pos).onProjectileHit(h.getLevel(), h.getBlockState(duck), new BlockHitResult(Vec3.atCenterOf(pos), Direction.NORTH, pos, false), ball);
     }
-
-    /** Ducks stand up by themselves and count for the one who plays, from far enough, until the time is over. */
-    @GameTest(template = "empty", timeoutTicks = 800, batch = "gallery")
-    public static void galleryCountsDucks(GameTestHelper h) {
-        BlockPos at = new BlockPos(1, 2, 1);
-        h.setBlock(at, ModBlocks.GALLERY.get());
-        GalleryBlockEntity gallery = h.getBlockEntity(at);
-        ServerPlayer player = h.makeMockServerPlayerInLevel(), other = h.makeMockServerPlayerInLevel();
-        player.setPos(h.absoluteVec(new Vec3(3.5, 2, 0.5)));
-        gallery.begin(player);
-        List<BlockPos> ducks = List.of(new BlockPos(1, 2, 6), new BlockPos(3, 2, 6), new BlockPos(5, 2, 6), new BlockPos(6, 2, 6));
-        ducks.forEach(duck -> h.setBlock(duck, ModBlocks.POP_UP_TARGET.get().defaultBlockState().setValue(PopUpTargetBlock.UP, true)));
-        gallery.begin(player);
-        h.assertTrue(ducks.stream().noneMatch(duck -> h.getBlockState(duck).getValue(PopUpTargetBlock.UP)), "all lie down at first, and it didn't start without any");
-        int[] hits = {0, 0};
-        h.onEachTick(() -> {
-            List<BlockPos> up = ducks.stream().filter(duck -> h.getBlockState(duck).getValue(PopUpTargetBlock.UP)).toList();
-            h.assertTrue(up.size() <= GalleryBlockEntity.MOST_UP, "too many");
-            if (up.isEmpty() || h.getTick() > GalleryBlockEntity.ROUND - 10) {
-                return;
-            }
-            int before = gallery.points();
-            if (hits[0]++ == 0) {
-                shoot(h, other, up.getFirst());
-                h.assertTrue(gallery.points() == 0 && !h.getBlockState(up.getFirst()).getValue(PopUpTargetBlock.UP), "falls, but only one of them plays");
-            } else if (hits[0] == 2) {
-                Vec3 place = player.position();
-                player.setPos(Vec3.atBottomCenterOf(h.absolutePos(up.getFirst().north())));
-                shoot(h, player, up.getFirst());
-                player.setPos(place);
-                h.assertTrue(gallery.points() == 0, "too close");
-            } else {
-                shoot(h, player, up.getFirst());
-                hits[1]++;
-                h.assertTrue(gallery.points() == before + GalleryBlockEntity.QUICK_POINTS, "a quick one");
-            }
-        });
-        h.runAfterDelay(GalleryBlockEntity.ROUND + 20, () -> {
-            h.getLevel().getServer().getPlayerList().remove(player);
-            h.getLevel().getServer().getPlayerList().remove(other);
-            h.assertTrue(hits[1] > 20 && gallery.best().entries().size() == 1 && gallery.best().entries().getFirst().score() == hits[1] * GalleryBlockEntity.QUICK_POINTS, hits[1] + " hits, " + gallery.best().entries());
-            h.assertTrue(ducks.stream().noneMatch(duck -> h.getBlockState(duck).getValue(PopUpTargetBlock.UP)), "all lie down again");
-            shoot(h, player, ducks.getFirst());
-            h.assertFalse(h.getBlockState(ducks.getFirst()).getValue(PopUpTargetBlock.UP), "nothing to hit");
-            h.succeed();
-        });
-    }
-
     /** As fast as its trim it goes down evenly, one block for eight forward. Much faster, it goes over its back. On the Moon it falls like a stone. */
     @GameTest(template = "empty")
     public static void gliderFliesByItself(GameTestHelper h) {

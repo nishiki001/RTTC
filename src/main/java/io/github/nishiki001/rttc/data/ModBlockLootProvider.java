@@ -113,7 +113,6 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.BOILER.get());
         dropSelf(ModBlocks.SMOKESTACK.get());
         dropSelf(ModBlocks.STEAM_HOOD.get());
-        dropSelf(ModBlocks.DREDGE.get());
         dropSelf(ModBlocks.PEAT.get());
         dropSelf(ModBlocks.DRIED_PEAT.get());
         dropSelf(ModBlocks.SINTER.get());
@@ -138,7 +137,6 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dyed(ModBlocks.ENDER_TANK.get());
         dyed(ModBlocks.SMOKE_MACHINE.get());
         dyed(ModBlocks.TRAMPOLINE.get());
-        dyed(ModBlocks.WATER_SLIDE.get());
         dyed(ModBlocks.SOFA.get());
         dropSelf(ModBlocks.HOT_TUB.get());
         dropSelf(ModBlocks.SAUNA_STOVE.get());
@@ -207,8 +205,6 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.HEAT_EXCHANGER.get());
         dropSelf(ModBlocks.WELL_PIPE.get());
         dropSelf(ModBlocks.EVAPORATOR.get());
-        dropSelf(ModBlocks.SOLAR_TOWER.get());
-        dropSelf(ModBlocks.HELIOSTAT.get());
         dropSelf(ModBlocks.MIRROR.get());
         dropSelf(ModBlocks.SKY_SIGN.get());
         dropWith(ModBlocks.EXPERIENCE_DRAIN.get(), ModDataComponents.FLUID.get());
@@ -240,7 +236,6 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
                         .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(FruitLeavesBlock.STAGE, FruitLeavesBlock.RIPE))))));
         add(ModBlocks.TEA_BUSH.get(), block -> LootTable.lootTable().withPool(LootPool.lootPool().add(LootItem.lootTableItem(ModItems.TEA_LEAVES))));
         dropSelf(ModBlocks.RADAR.get());
-        dropSelf(ModBlocks.HOLOGRAM_TABLE.get());
         dropSelf(ModBlocks.STAR_PROJECTOR.get());
         dropSelf(ModBlocks.PHONOGRAPH.get());
         dropSelf(ModBlocks.SPEAKER.get());
@@ -260,7 +255,6 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.LAUNCH_PAD.get());
         dropSelf(ModBlocks.STATION_RAIL.get());
         dropSelf(ModBlocks.STEEL_RAIL.get());
-        dropSelf(ModBlocks.CHAIN_LIFT_RAIL.get());
         dropSelf(ModBlocks.MAGLEV_RAIL.get());
         dropSelf(ModBlocks.MAGLEV_FEEDER.get());
         dropSelf(ModBlocks.ROUTING_RAIL.get());
@@ -304,14 +298,12 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.GARLAND_HOOK.get());
         dropSelf(ModBlocks.ZIP_POST.get());
         dropSelf(ModBlocks.DART_BOARD.get());
-        dropSelf(ModBlocks.GALLERY.get());
         dropSelf(ModBlocks.DRAUGHTS_TABLE.get());
         dropSelf(ModBlocks.TELESCOPE.get());
         dropSelf(ModBlocks.PERISCOPE.get());
         dropSelf(ModBlocks.PERISCOPE_TUBE.get());
         dropSelf(ModBlocks.ORRERY.get());
         dropSelf(ModBlocks.STREET_LAMP.get());
-        dropSelf(ModBlocks.POP_UP_TARGET.get());
         dropSelf(ModBlocks.BOWLING_PINS.get());
         dropSelf(ModBlocks.CABLE_CAR_STATION.get());
         dropSelf(ModBlocks.CABLE_PYLON.get());
@@ -369,15 +361,11 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.WARP_GATE.get());
         dropSelf(ModBlocks.ARC_FURNACE.get());
         dropSelf(ModBlocks.ELECTROLYSIS_HALL.get());
-        dropSelf(ModBlocks.LEACHING_PLANT.get());
         dropSelf(ModBlocks.CRYSTAL_VAT.get());
         dropSelf(ModBlocks.GLOWCAP.get());
-        dropSelf(ModBlocks.ATMOSPHERE_SPIRE.get());
         dropSelf(ModBlocks.INDUCTION_SPIRE.get());
-        dropSelf(ModBlocks.PARTICLE_COLLIDER.get());
         dropSelf(ModBlocks.SPACE_ELEVATOR.get());
         dropSelf(ModBlocks.ORBITAL_DOCK.get());
-        dropSelf(ModBlocks.SUPPLY_CANNON.get());
         dropSelf(ModBlocks.EXPORT_DEPOT.get());
         ModBlocks.TROPHIES.forEach(trophy -> dropSelf(trophy.get()));
         dropSelf(ModBlocks.LASER_LENS.get());

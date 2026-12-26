@@ -55,7 +55,6 @@ The **[Fusion Reactor](Fusion.md)** is a ring, 21 blocks across. Most of the wor
 ## 6. And then?
 
 - A **[Core Laser](Core-Laser.md)** takes 2 MW and brings up ore for ever.
-- A **[Particle Collider](Particle-Collider.md)** makes netherite, and hearts of the sea.
 - Two **[Warp Gates](Warp-Gate.md)** are one door between two places or two planets, wide enough for a car.
 - An **[Export Depot](Trade.md#export-depot)** has orders for a whole factory, and trophies.
 - **Helium** from the reactor makes a [force field](Electricity.md#force-field-projector) hold the Wither, and lifts a pig.

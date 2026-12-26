@@ -430,23 +430,6 @@ Any wool does for both. Right-click a lamp, a lava lamp or a curtain with a dye 
 
 Makes 8. It shines and changes its colours all the time, each tile in its own order. A redstone signal switches it off. Goes well with a [phonograph](#phonograph).
 
-## Bumper Cars
-
-![Bumper cars on a disco floor](images/bumper_cars.png)
-
-| | | |
-|---|---|---|
-| Iron Plate | Leather | Iron Plate |
-| Iron Plate | Copper Winding | Iron Plate |
-| White Wool | White Wool | White Wool |
-
-Any wool will do. They drive **only on a [Disco Floor](#disco-floor) that is switched on**. Lay one as large as you like, best with a wall around it, and put some cars on it.
-
-- **Run into the others**: they fly off, and you bounce back a little. Nobody gets hurt. You see how many you have hit since you got in.
-- **Alone?** The empty ones chase whoever drives within 16 blocks.
-- A **redstone signal** at the floor stops them all, so a button or a [sequencer](#sequencer) ends the round.
-- Dye them, and press **G** for the horn. Hit one a few times to pick it up.
-
 ## Trampoline
 
 ![A big trampoline and a corner of sofas](images/trampoline.png)
@@ -458,23 +441,6 @@ Any wool will do. They drive **only on a [Disco Floor](#disco-floor) that is swi
 | Iron Ingot | | Iron Ingot |
 
 Makes 4. Any wool will do. **Jump on it, and it throws you higher each time**, up to six blocks. Sneak to stop. Several next to each other are one big one. Falling on it never hurts, from however high, so it is also good under a [zip line](Zip-Line.md) or a balloon. Dye changes the colour of its edge.
-
-## Water Slide
-
-![A red water slide winds down into a pool](images/water_slide.png)
-
-| | | |
-|---|---|---|
-| Iron Plate | | Iron Plate |
-| Iron Plate | Water Bucket | Iron Plate |
-
-Makes 8, and you keep the bucket. **Step into its beginning, and you slide down to its end.** Or right-click any part of it with an empty hand. Best with a pool at the bottom.
-
-- **Build it from the top down.** Each part takes the water the way you look when you place it, and bends by itself.
-- **For a slope, right-click the top of any part** with the next one. It goes one lower, past the end of the slide, as far as you can reach.
-- Slopes make you faster, up to 19 blocks a second. On the flat the water slows you down again. The faster you are, the farther you fly out at the end.
-- A ring of flat parts never ends: a lazy river. Sneak to get off anywhere.
-- Animals slide too. Dye it in any colour.
 
 ## Wind Chimes
 
@@ -643,33 +609,6 @@ Hang the board on a wall, stand **3 blocks away** and right-click to throw. The 
 3. Ten frames with two balls each, and the usual points: a **strike** counts your next two balls again, a **spare** the next one. The best possible game has 300.
 
 Everybody has a game of their own, and you take turns after each frame. If somebody goes away in the middle of a frame, the next one can go on. Right-click the pins with an empty hand for the eight best games.
-
-## Shooting Gallery
-
-![A gallery with ducks, some of them standing](images/gallery.png)
-
-**3 Pop-Up Ducks**
-
-| | | |
-|---|---|---|
-| | Yellow Dye | |
-| Oak Planks | Oak Planks | Oak Planks |
-| Stick | Redstone Dust | Stick |
-
-**Shooting Gallery**
-
-| | | |
-|---|---|---|
-| Red Wool | White Wool | Red Wool |
-| Oak Planks | Redstone Dust | Oak Planks |
-| Oak Planks | Oak Planks | Oak Planks |
-
-Put as many ducks as you like within **16 blocks** of the gallery, high and low. **Right-click the gallery**, and for 30 seconds they stand up here and there and lie down again.
-
-- Snowballs, arrows, [darts](#darts) and everything else that flies knocks them over. A [snowball gun](Snow.md) is made for this.
-- **10 points** a duck, **20** within its first second. Stand at least 4 blocks away.
-- Sneak and right-click for the best eight rounds. A [display board](Control-Room.md#display-board) shows them as well.
-- Right-click a duck to stand it up yourself.
 
 ## Draughts Table
 

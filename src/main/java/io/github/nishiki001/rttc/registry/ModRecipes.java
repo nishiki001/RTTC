@@ -1,6 +1,5 @@
 package io.github.nishiki001.rttc.registry;
 
-import io.github.nishiki001.rttc.content.collider.CollidingRecipe;
 import io.github.nishiki001.rttc.content.news.PrintingRecipe;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.bees.CentrifugeBlockEntity;
@@ -16,7 +15,6 @@ import io.github.nishiki001.rttc.content.electric.PressingRecipe;
 import io.github.nishiki001.rttc.content.farming.CanningRecipe;
 import io.github.nishiki001.rttc.content.kinetic.MillingRecipe;
 import io.github.nishiki001.rttc.content.kinetic.SawingRecipe;
-import io.github.nishiki001.rttc.content.leaching.LeachingRecipe;
 import io.github.nishiki001.rttc.content.leather.TanningRecipe;
 import io.github.nishiki001.rttc.content.steam.HammeringRecipe;
 import io.github.nishiki001.rttc.content.steam.StampingRecipe;
@@ -58,10 +56,6 @@ public final class ModRecipes {
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<HammeringRecipe>> HAMMERING_SERIALIZER =
             ModRegistries.RECIPE_SERIALIZERS.register("hammering", () -> new Serializer<>(HammeringRecipe::new));
 
-    public static final DeferredHolder<RecipeType<?>, RecipeType<LeachingRecipe>> LEACHING =
-            ModRegistries.RECIPE_TYPES.register("leaching", () -> RecipeType.simple(RTTC.id("leaching")));
-    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<LeachingRecipe>> LEACHING_SERIALIZER =
-            ModRegistries.RECIPE_SERIALIZERS.register("leaching", () -> new Serializer<>(LeachingRecipe::new));
     public static final DeferredHolder<RecipeType<?>, RecipeType<StampingRecipe>> STAMPING =
             ModRegistries.RECIPE_TYPES.register("stamping", () -> RecipeType.simple(RTTC.id("stamping")));
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<StampingRecipe>> STAMPING_SERIALIZER =
@@ -112,10 +106,6 @@ public final class ModRecipes {
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<PrintingRecipe>> PRINTING_SERIALIZER =
             ModRegistries.RECIPE_SERIALIZERS.register("printing", () -> new Serializer<>(PrintingRecipe::new));
 
-    public static final DeferredHolder<RecipeType<?>, RecipeType<CollidingRecipe>> COLLIDING =
-            ModRegistries.RECIPE_TYPES.register("colliding", () -> RecipeType.simple(RTTC.id("colliding")));
-    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<CollidingRecipe>> COLLIDING_SERIALIZER =
-            ModRegistries.RECIPE_SERIALIZERS.register("colliding", () -> new Serializer<>(CollidingRecipe::new));
 
     /** Vanilla's, whose constructor is protected. */
     private static final class Serializer<T extends SingleItemRecipe> extends SingleItemRecipe.Serializer<T> {

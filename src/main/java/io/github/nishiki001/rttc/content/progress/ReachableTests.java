@@ -203,7 +203,6 @@ public final class ReachableTests {
         machines.put(ModRecipes.MILLING.get(), List.of(ModBlocks.MILLSTONE));
         machines.put(ModRecipes.TANNING.get(), List.of(ModBlocks.AGITATED_VAT));
         machines.put(ModRecipes.HAMMERING.get(), List.of(built(ModBlocks.TRIP_HAMMER.get())));
-        machines.put(ModRecipes.LEACHING.get(), List.of(built(ModBlocks.LEACHING_PLANT.get())));
         machines.put(ModRecipes.STAMPING.get(), List.of(built(ModBlocks.STAMP_MILL.get())));
         machines.put(ModRecipes.ALLOYING.get(), List.of(built(ModBlocks.CRUCIBLE.get())));
         machines.put(ModRecipes.COKING.get(), List.of(built(ModBlocks.COKE_OVEN.get())));
@@ -213,7 +212,6 @@ public final class ReachableTests {
         machines.put(ModRecipes.COPYING.get(), List.of(ModBlocks.MATTER_FABRICATOR.asItem()));
         machines.put(ModRecipes.ELECTRIC_SMELTING.get(), List.of(ModBlocks.ELECTRIC_FURNACE.asItem()));
         machines.put(ModRecipes.PRINTING.get(), List.of(ModBlocks.PRINTING_PRESS.asItem()));
-        machines.put(ModRecipes.COLLIDING.get(), List.of(built(ModBlocks.PARTICLE_COLLIDER.get())));
         machines.put(ModRecipes.CENTRIFUGING.get(), List.of(ModBlocks.CENTRIFUGE.asItem()));
         return machines;
     }

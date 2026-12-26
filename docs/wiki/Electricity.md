@@ -478,30 +478,7 @@ It is 7 blocks wide, 5 deep and 5 high:
 - Everything else goes into the edge of its floor: a [Bank Terminal](Lightning.md#bank-terminal) for power, a **Fluid Hatch** for what it splits, and an **Item Hatch** for clay and Moon Dust. The Item Hatch also hands out what it makes.
 - What lies in its slot goes first, then the bath.
 
-## Leaching Plant
-
-**Three ingots from every ore.** A basin of acid with a rake that turns in it. A macerator makes two crushed ores from a raw one, this makes **three**.
-
-![The rake turns in the acid](images/leaching_plant.png)
-
-It is round, 7 blocks wide and 3 high:
-
-![Leaching Plant](images/structures/leaching_plant.png)
-
-- **Machine Casings** for the lower edge, the rim and the pillar in the middle, **Smooth Stone** for the floor and **Glass** or Reinforced Glass between.
-- It needs **raw ore, water and [sulphur](#sulphur)**. One sulphur and one bucket of water become acid by themselves, enough for **4 ores**. So a stack of ore takes 16 sulphur.
-- With **20 kW** it does **one ore a second**.
-- It takes iron, copper, gold, tin, uranium and niobium. Smelt what comes out, as usual.
-- **It never finds cobalt or neodymium**: the acid eats them up. For those you still need a [Macerator](#machines).
-- In the lower edge: a [Bank Terminal](Lightning.md#bank-terminal) for power, a **Fluid Hatch** for the water, and an **Item Hatch** for ore and sulphur, which also hands out what it makes.
-
-The controller:
-
-| | | |
-|---|---|---|
-| Steel Plate | Circuit | Steel Plate |
-| Macerator | Machine Casing | Macerator |
-| Steel Plate | Circuit | Steel Plate |
+## From the ground
 
 ### Sulphur
 

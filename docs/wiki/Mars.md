@@ -43,7 +43,7 @@ Walk far enough, 300 to 900 blocks as a rule, and the desert ends. You see it fr
 **Volcanoes.** Dark stone, a rusty sky, and cones 18 to 24 blocks high. Around them you find:
 
 - **Lava**, a whole lake in every top. It is the only lava on Mars, so this is the place for a [Geothermal Well](Nuclear.md#geothermal-well), or for any machine that burns it.
-- **Sulphur Crust** on the slopes, as good as the ore from the Nether. With a [Leaching Plant](Electricity.md#leaching-plant) you get three crushed niobium out of every raw one.
+- **Sulphur Crust** on the slopes, as good as the ore from the Nether.
 - **Three times as much niobium** in the depth as elsewhere.
 - **Magma** in the streaks on the slopes and at the bottom of the canyons. Sneak over it, or it burns you.
 
@@ -57,7 +57,7 @@ Walk far enough, 300 to 900 blocks as a rule, and the desert ends. You see it fr
 
 **About every half hour the wind gets up and the sky turns to rust.** For 4 minutes you see hardly 40 blocks far. It does no harm, but it changes what your base lives on:
 
-- **Solar Panels** and a [Solar Tower](Nuclear.md#solar-tower) get only **a fifth** of the sun. Have [batteries](Lightning.md#battery-cells), a reactor or a Geothermal Well to get through it.
+- **Solar Panels** get only **a fifth** of the sun. Have [batteries](Lightning.md#battery-cells), a reactor or a Geothermal Well to get through it.
 - **[Windmills and wind turbines](Wind-Power.md) turn**, the only time they do on Mars, and as well as in rain at home. No storm on Mars breaks their shafts.
 - **A [Lightning Tower](Lightning.md)** gets its strikes from the dust, as in a thunderstorm at home.
 - A **[Weather Station](Weather-Rockets.md#weather-station)** says when the next storm comes, and warns with redstone 2 minutes before. Let it switch over your power, or ring an [alarm](Control-Room.md#alarm) for whoever is out in the desert.

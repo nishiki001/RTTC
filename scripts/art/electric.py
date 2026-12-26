@@ -97,26 +97,6 @@ DULL = {**COLOURS, "y": (150, 132, 84), "Y": (176, 156, 98), "d": (92, 122, 132)
 for name, colours in (("evaporator_front", DULL), ("evaporator_front_on", {**DULL, "y": (244, 190, 50), "Y": (255, 236, 130), "d": (116, 186, 200), "w": (244, 250, 250)})):
     save(draw(EVAPORATOR, CASING, colours), name)
 
-SOLAR_TOWER = """
-................
-.kkkkkkkkkkkkkk.
-.kddddddddddddk.
-.kdddddYYdddddk.
-.kddddyYYyddddk.
-.kdddddwwdddddk.
-.kdddddwwdddddk.
-.kdydddwwdddydk.
-.kddydwwwwdyddk.
-.kdddywwwwydddk.
-.kddddwwwwddddk.
-.kSSddwwwwddSSk.
-.kdSSdwwwwdSSdk.
-.kddddwwwwddddk.
-.kkkkkkkkkkkkkk.
-................"""
-for name, colours in (("solar_tower_front", {**COLOURS, "d": (34, 44, 62), "y": (34, 44, 62), "Y": (70, 74, 82)}), ("solar_tower_front_on", {**COLOURS, "d": (74, 122, 170)})):
-    save(draw(SOLAR_TOWER, CASING, colours), name)
-
 GEOTHERMAL_WELL = """
 ................
 .......kk.......
@@ -1528,48 +1508,6 @@ def hall(lit):
     return pixel
 
 
-def leaching(lit):
-    """The basin from above: acid, and the arm of the rake across it."""
-    def pixel(x, y):
-        away = (x - 7.5) ** 2 + (y - 7.5) ** 2
-        if away > 42:
-            return None
-        if away > 28:
-            return shade(TITANIUM, 0.85 if x + y < 15 else 0.45)
-        if away < 3:
-            return (40, 42, 48)
-        if abs(x - y) < 1 or abs(x - y) == 1 and away < 12:
-            return (150, 154, 164)
-        if lit and (x * 3 + y * 5) % 7 == 0:
-            return (214, 220, 196)
-        return (150, 158, 120) if lit else (86, 92, 72)
-    return pixel
-
-
-front("leaching_plant_front", leaching(False))
-front("leaching_plant_front_on", leaching(True))
-
-
-def spire(lit):
-    """The tower below its dome."""
-    def pixel(x, y):
-        if not (1 <= x <= 14 and 2 <= y <= 13):
-            return None
-        if y == 13:
-            return shade(TITANIUM, 0.6)
-        away = ((x - 7.5) ** 2 + (y - 12.5) ** 2) ** 0.5
-        if 5.6 < away < 6.7 or y == 12 and away < 6.7:
-            return ((150, 226, 255) if (x + y) % 3 else (222, 248, 255)) if lit else (62, 84, 100)
-        if x in (7, 8) and y > 7 or y == 9 and 5 < x < 10:
-            return shade(TITANIUM, 0.95 if x < 8 else 0.7)
-        return (24, 44, 74) if lit and away < 6 else (12, 14, 24)
-    return pixel
-
-
-front("atmosphere_spire_front", spire(False))
-front("atmosphere_spire_front_on", spire(True))
-
-
 def induction(lit):
     """The coil with its ring, and arcs on both sides."""
     def pixel(x, y):
@@ -1849,21 +1787,6 @@ def warp_gate(lit):
     return pixel
 
 
-def collider(lit):
-    """The ring from above, with a crash in its detector at the bottom."""
-    def pixel(x, y):
-        if not (2 <= x <= 13 and 2 <= y <= 13):
-            return None
-        far = ((x - 7.5) ** 2 + (y - 7.5) ** 2) ** 0.5
-        if y >= 11 and 5 <= x <= 10:
-            crash = abs(x - 7.5) + abs(y - 12) < 1.6
-            return ((255, 255, 255) if lit else (70, 72, 88)) if crash else shade(TITANIUM, 0.95 if y == 11 else 0.6)
-        if 4 <= far < 5.2:
-            return ((90, 200, 255) if x < 7.5 else (255, 140, 80)) if lit else (52, 56, 74)
-        return shade(TITANIUM, 0.8 if y < 8 else 0.5) if 3 <= far < 6.4 else (22, 20, 28)
-    return pixel
-
-
 def terraformer(lit):
     """A window: snow, meadow and desert next to each other, under the sun."""
     def pixel(x, y):
@@ -1904,77 +1827,10 @@ def tunnel(lit, tower):
 for name, tower in (("space_elevator", True), ("orbital_dock", False)):
     front(name + "_front", tunnel(False, tower))
     front(name + "_front_on", tunnel(True, tower))
-def cannon(lit):
-    """A barrel with coils that points at the sky."""
-    def pixel(x, y):
-        if not (2 <= x <= 13 and 2 <= y <= 13):
-            return None
-        if y == 13 or x in (4, 11) and y > 10:
-            return shade(TITANIUM, 0.4)
-        if 6 <= x <= 9 and y > 3:
-            if y in (5, 8, 11):
-                return (200, 240, 255) if lit else shade(COPPER, 0.6)
-            return (96, 200, 255) if lit and x in (7, 8) else shade(TITANIUM, 0.85 if x == 6 else 0.6 if x < 9 else 0.35)
-        if x in (5, 10) and y in (5, 8, 11):
-            return (96, 200, 255) if lit else shade(COPPER, 0.35)
-        return (240, 240, 250) if (x * 7 + y * 5) % 23 == 0 else (16, 16, 30)
-    return pixel
-
-
-front("supply_cannon_front", cannon(False))
-front("supply_cannon_front_on", cannon(True))
-
-FLARE_RED, POD_RED = (206, 52, 40), (190, 60, 44)
-im = Image.new("RGBA", (16, 16))
-for y in range(6, 16):  # where the model of a torch looks for it
-    for x in (7, 8):
-        im.putpixel((x, y), (*((255, 250, 220) if y == 6 else (255, 190, 90) if y == 7 else (230, 230, 226) if y == 11 else tuple(c - 40 * (x - 7) for c in FLARE_RED)), 255))
-save(im, "supply_flare_lit")
-im = draw("""
-................
-...........yY...
-..........yYYy..
-.........rRYy...
-........rRRr....
-.......rRRr.....
-......wRRr......
-.....rwwr.......
-....rRRw........
-...rRRr.........
-...kRr..........
-....k...........
-................
-................
-................
-................""", colours={**COLOURS, "r": (140, 30, 24), "R": FLARE_RED})
-save(im, "supply_flare", "item")
-
-
-def pod_side(x, y):
-    """A capsule, scorched below, with a red stripe and a hatch."""
-    if y in (0, 15) or x in (0, 15):
-        return shade(TITANIUM, 0.3)
-    if y in (4, 5):
-        return POD_RED
-    if 5 <= x <= 10 and 7 <= y <= 12:
-        return shade(TITANIUM, 0.35) if x in (5, 10) or y in (7, 12) else shade(TITANIUM, 0.95 if x + y < 17 else 0.8)
-    level = 0.8 if (x * 5 + y * 3) % 7 else 0.65
-    return shade(TITANIUM, max(0.15, level - max(0, y - 11 + (x * 3 % 4)) * 0.12))
-
-
-def pod_end(x, y):
-    away = max(abs(x - 7.5), abs(y - 7.5))
-    return shade(TITANIUM, 0.3) if away > 7 else POD_RED if 4 < away < 6 else shade(TITANIUM, 0.8 if away > 2 else 0.45)
-
-
-front("supply_pod", pod_side)
-front("supply_pod_end", pod_end)
 
 CYAN, CYAN_DARK, NIGHT = (96, 232, 226), (30, 116, 128), (14, 22, 34)
 
 
-front("particle_collider_front", collider(False))
-front("particle_collider_front_on", collider(True))
 front("warp_gate_front", warp_gate(False))
 front("warp_gate_front_on", warp_gate(True))
 front("core_laser_front", core(False))

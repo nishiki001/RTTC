@@ -61,7 +61,6 @@ import net.neoforged.neoforge.common.NeoForge;
 @Mod(value = RTTC.MODID, dist = Dist.CLIENT)
 public final class RTTCClient {
     /** Of an item, which is in no biome. */
-    private static final int WATER = 0xFF3F76E4;
 
     public RTTCClient(IEventBus modBus, ModContainer container) {
         modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(() -> {
@@ -124,12 +123,10 @@ public final class RTTCClient {
             e.registerEntityRenderer(ModEntities.GRAPPLE_HOOK.get(), GrappleHookRenderer::new);
             e.registerEntityRenderer(ModEntities.ZIP_SEAT.get(), NoopRenderer::new);
             e.registerEntityRenderer(ModEntities.SOFA_SEAT.get(), NoopRenderer::new);
-            e.registerEntityRenderer(ModEntities.SLIDE_RIDE.get(), NoopRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.DISPLAY_BOARD.get(), DisplayBoardRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.MAP_BOARD.get(), MapBoardRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.NOTICE_BOARD.get(), NoticeBoardRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.LEVEL_CROSSING.get(), LevelCrossingRenderer::new);
-            e.registerBlockEntityRenderer(ModBlockEntities.HOLOGRAM_TABLE.get(), context -> new HologramTableRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.STAR_PROJECTOR.get(), context -> new StarProjectorRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.ROBOT_ARM.get(), RobotArmRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.RADAR.get(), RadarRenderer::new);
@@ -159,7 +156,6 @@ public final class RTTCClient {
             e.registerEntityRenderer(ModEntities.MOWER.get(), MowerRenderer::new);
             e.registerEntityRenderer(ModEntities.TRAILER.get(), TrailerRenderer::new);
             e.registerEntityRenderer(ModEntities.SLEDGE.get(), SledgeRenderer::new);
-            e.registerEntityRenderer(ModEntities.BUMPER_CAR.get(), BumperCarRenderer::new);
             e.registerEntityRenderer(ModEntities.TANK_CART.get(), TankCartRenderer::new);
             e.registerEntityRenderer(ModEntities.LOCOMOTIVE.get(), context -> new PaintedCartRenderer<>(context, PaintedCartRenderer.STEAM));
             e.registerEntityRenderer(ModEntities.SUPERCONDUCTING_LOCOMOTIVE.get(), context -> new PaintedCartRenderer<>(context, PaintedCartRenderer.SUPERCONDUCTING));
@@ -187,14 +183,9 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.LOADING_STATION.get(), LoadingStationRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.FUSION_REACTOR.get(), FusionReactorRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.ARC_FURNACE.get(), ArcFurnaceRenderer::new);
-            e.registerBlockEntityRenderer(ModBlockEntities.PARTICLE_COLLIDER.get(), ParticleColliderRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.ELECTROLYSIS_HALL.get(), ElectrolysisHallRenderer::new);
-            e.registerBlockEntityRenderer(ModBlockEntities.LEACHING_PLANT.get(), LeachingPlantRenderer::new);
-            e.registerBlockEntityRenderer(ModBlockEntities.ATMOSPHERE_SPIRE.get(), AtmosphereSpireRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.INDUCTION_SPIRE.get(), InductionSpireRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.MATTER_FABRICATOR.get(), MatterFabricatorRenderer::new);
-            e.registerBlockEntityRenderer(ModBlockEntities.SUPPLY_CANNON.get(), SupplyCannonRenderer::new);
-            e.registerBlockEntityRenderer(ModBlockEntities.SUPPLY_POD.get(), SupplyPodRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.WARP_GATE.get(), WarpGateRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.CORE_LASER.get(), CoreLaserRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.SPACE_ELEVATOR.get(), SkyTunnelRenderer::new);
@@ -208,11 +199,8 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.STEAM_TURBINE.get(), NuclearRenderers.Turbine::new);
             e.registerBlockEntityRenderer(ModBlockEntities.WATER_TURBINE.get(), context -> new WaterTurbineRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.CRYSTAL_VAT.get(), context -> new CrystalVatRenderer());
-            e.registerBlockEntityRenderer(ModBlockEntities.DREDGE.get(), context -> new DredgeRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.WIND_TURBINE.get(), context -> new WindTurbineRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.EVAPORATOR.get(), context -> new EvaporatorRenderer());
-            e.registerBlockEntityRenderer(ModBlockEntities.SOLAR_TOWER.get(), SolarRenderers.Tower::new);
-            e.registerBlockEntityRenderer(ModBlockEntities.HELIOSTAT.get(), SolarRenderers.Heliostat::new);
             e.registerBlockEntityRenderer(ModBlockEntities.SKY_SIGN.get(), SkySignRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.ORRERY.get(), context -> new OrreryRenderer());
             e.registerBlockEntityRenderer(ModBlockEntities.ITEM_PIPE.get(), ItemPipeRenderer::new);
@@ -274,7 +262,6 @@ public final class RTTCClient {
             e.register(HangGliderLayer.WING);
             e.register(SearchlightRenderer.LAMP);
             e.register(SearchlightRenderer.LIT);
-            e.register(SolarRenderers.Heliostat.MIRROR);
             e.register(RobotArmRenderer.LINK);
             e.register(RobotArmRenderer.CLAW);
             e.register(RotorRenderer.WaterWheel.WHEEL);
@@ -325,7 +312,6 @@ public final class RTTCClient {
             TrailerRenderer.LOADS.forEach(e::register);
             e.register(MowerRenderer.DECK);
             e.register(SledgeRenderer.MODEL);
-            e.register(BumperCarRenderer.BODY);
             e.register(ToyTrainRenderer.ENGINE);
             e.register(ToyTrainRenderer.WAGON);
             e.register(DraughtsRenderer.MAN);
@@ -350,7 +336,7 @@ public final class RTTCClient {
             e.register(CablePostRenderer.ARM);
             e.register(CablePostRenderer.WHEEL);
             e.register(LiftCageRenderer.ROPE);
-            Stream.of(BucketChain.LINK, BucketChain.BUCKET, DredgeRenderer.LADDER, DredgeRenderer.ROLLER, DredgeRenderer.LOAD, CrystalVatRenderer.CRYSTAL).forEach(e::register);
+            e.register(CrystalVatRenderer.CRYSTAL);
             e.register(RopeRenderer.WIRE);
             e.register(PowerLineRenderer.ALUMINIUM);
             e.register(GarlandRenderer.STRING);
@@ -406,9 +392,6 @@ public final class RTTCClient {
             return color == 0 ? -1 : DyeColor.byId(color - 1).getTextureDiffuseColor();
         }, ModBlocks.ROUTING_RAIL.get()));
         modBus.addListener(RegisterColorHandlersEvent.Block.class, e -> e.register((state, level, pos, layer) -> level != null && pos != null ? BiomeColors.getAverageWaterColor(level, pos) : -1, ModBlocks.HOT_TUB.get()));
-        modBus.addListener(RegisterColorHandlersEvent.Block.class, e -> e.register((state, level, pos, layer) -> layer == 0 ? state.getValue(DyedBlock.COLOUR).getTextureDiffuseColor()
-                : level != null && pos != null ? BiomeColors.getAverageWaterColor(level, pos) : WATER, ModBlocks.WATER_SLIDE.get()));
-        modBus.addListener(RegisterColorHandlersEvent.Item.class, e -> e.register((stack, layer) -> layer == 0 ? DyedBlock.colour(stack).getTextureDiffuseColor() : WATER, ModBlocks.WATER_SLIDE));
         modBus.addListener(RegisterColorHandlersEvent.Block.class, e -> e.register((state, level, pos, layer) -> state.getValue(DyedBlock.COLOUR).getTextureDiffuseColor(), ModBlocks.ENDER_CRATE.get(), ModBlocks.ENDER_TANK.get(), ModBlocks.SMOKE_MACHINE.get(), ModBlocks.LASER_PROJECTOR.get(), ModBlocks.LIGHTHOUSE.get(), ModBlocks.TRAMPOLINE.get(), ModBlocks.SOFA.get(), ModBlocks.TABLE_LAMP.get(), ModBlocks.SCARECROW.get(), ModBlocks.LAVA_LAMP.get(), ModBlocks.PRESENT.get(), ModBlocks.CURTAIN.get(), ModBlocks.GOLF_HOLE.get()));
         modBus.addListener(RegisterColorHandlersEvent.Item.class, e -> e.register((stack, layer) -> DyedBlock.colour(stack).getTextureDiffuseColor(), ModBlocks.ENDER_CRATE, ModBlocks.ENDER_TANK, ModBlocks.SMOKE_MACHINE, ModBlocks.LASER_PROJECTOR, ModBlocks.LIGHTHOUSE, ModBlocks.TRAMPOLINE, ModBlocks.SOFA, ModBlocks.TABLE_LAMP, ModBlocks.SCARECROW, ModBlocks.LAVA_LAMP, ModBlocks.PRESENT, ModBlocks.CURTAIN, ModBlocks.GOLF_HOLE));
         modBus.addListener(RegisterColorHandlersEvent.Block.class, e -> e.register((state, level, pos, knob) ->

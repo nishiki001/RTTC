@@ -116,7 +116,6 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.BUILDERS_WAND.get());
                         out.accept(ModItems.POCKET_WORKBENCH.get());
                         out.accept(ModItems.TRAMPOLINE.get());
-                        out.accept(ModItems.WATER_SLIDE.get());
                         out.accept(ModItems.SOFA.get());
                         out.accept(ModItems.HOT_TUB.get());
                         out.accept(ModItems.SAUNA_STOVE.get());
@@ -129,13 +128,11 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.BALLOON.get());
                         out.accept(ModItems.KITE.get());
                         out.accept(ModItems.DART_BOARD.get());
-                        out.accept(ModItems.GALLERY.get());
                         out.accept(ModItems.DRAUGHTS_TABLE.get());
                         out.accept(ModItems.TELESCOPE.get());
                         out.accept(ModItems.PERISCOPE.get());
                         out.accept(ModItems.PERISCOPE_TUBE.get());
                         out.accept(ModItems.ORRERY.get());
-                        out.accept(ModItems.POP_UP_TARGET.get());
                         out.accept(ModItems.DART.get());
                         out.accept(ModItems.BOWLING_PINS.get());
                         out.accept(ModItems.BOWLING_BALL.get());
@@ -152,11 +149,9 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.BRAZIER.get());
                         ModItems.BIOFUEL.forEach(out::accept);
                         ModItems.FUSION.forEach(out::accept);
-                        out.accept(ModItems.SUPPLY_FLARE.get());
                         out.accept(ModItems.LIGHTNING_TOWER.get());
                         out.accept(ModItems.GRAPPLING_HOOK.get());
                         out.accept(ModItems.DISCO_FLOOR.get());
-                        out.accept(ModItems.BUMPER_CAR.get());
                         out.accept(ModItems.WOODWORKING_BENCH.get());
                         ModItems.WOODWORK.forEach(out::accept);
                         out.accept(ModItems.TABLE_LAMP.get());
@@ -250,7 +245,6 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.FRUIT_SALAD.get());
                         out.accept(ModItems.FERTILIZER.get());
                         out.accept(ModItems.RADAR.get());
-                        out.accept(ModItems.HOLOGRAM_TABLE.get());
                         out.accept(ModItems.PAINT_SPRAYER.get());
                         out.accept(ModItems.PHONOGRAPH.get());
                         out.accept(ModItems.SPEAKER.get());
@@ -305,8 +299,6 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.WELL_PIPE.get());
                         out.accept(ModItems.HEAT_EXCHANGER.get());
                         out.accept(ModItems.EVAPORATOR.get());
-                        out.accept(ModItems.SOLAR_TOWER.get());
-                        out.accept(ModItems.HELIOSTAT.get());
                         out.accept(ModItems.MIRROR.get());
                         out.accept(ModItems.LITHIUM.get());
                         out.accept(ModItems.SCRAP.get());
@@ -332,7 +324,6 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.LAUNCH_PAD.get());
                         out.accept(ModItems.ROUTING_RAIL.get());
                         out.accept(ModItems.STEEL_RAIL.get());
-                        out.accept(ModItems.CHAIN_LIFT_RAIL.get());
                         out.accept(ModItems.MAGLEV_RAIL.get());
                         out.accept(ModItems.MAGLEV_FEEDER.get());
                         out.accept(ModItems.ENDER_POUCH.get());

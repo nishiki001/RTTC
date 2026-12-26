@@ -1,9 +1,0 @@
-{
-  "parent": "minecraft:block/orientable_with_bottom",
-  "textures": {
-    "bottom": "minecraft:block/spruce_planks",
-    "front": "rttc:block/gallery_front",
-    "side": "rttc:block/gallery_side",
-    "top": "minecraft:block/spruce_planks"
-  }
-}
