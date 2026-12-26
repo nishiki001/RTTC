@@ -1,8 +1,5 @@
 package io.github.nishiki001.rttc.compat.jei;
 
-import io.github.nishiki001.rttc.content.cover.CoverItem;
-import io.github.nishiki001.rttc.content.electric.ImplosionCompressorBlockEntity;
-import io.github.nishiki001.rttc.content.news.PrintingPressBlockEntity;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.client.BlastFurnaceScreen;
 import io.github.nishiki001.rttc.client.BloomeryScreen;
@@ -10,13 +7,16 @@ import io.github.nishiki001.rttc.client.CrucibleScreen;
 import io.github.nishiki001.rttc.client.KeyNames;
 import io.github.nishiki001.rttc.client.RequestScreen;
 import io.github.nishiki001.rttc.content.bees.CentrifugeBlockEntity;
+import io.github.nishiki001.rttc.content.cover.CoverItem;
 import io.github.nishiki001.rttc.content.electric.ElectricFurnaceBlockEntity;
 import io.github.nishiki001.rttc.content.electric.ElectrolyzerBlockEntity;
+import io.github.nishiki001.rttc.content.electric.ImplosionCompressorBlockEntity;
 import io.github.nishiki001.rttc.content.electric.MaceratorBlockEntity;
 import io.github.nishiki001.rttc.content.electric.PlatePressBlockEntity;
 import io.github.nishiki001.rttc.content.fabricator.MatterFabricatorBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.MillstoneBlockEntity;
 import io.github.nishiki001.rttc.content.kinetic.SawBlockEntity;
+import io.github.nishiki001.rttc.content.news.PrintingPressBlockEntity;
 import io.github.nishiki001.rttc.content.steam.StampMillBlockEntity;
 import io.github.nishiki001.rttc.content.steam.SteamEngineBlockEntity;
 import io.github.nishiki001.rttc.content.steam.TripHammerBlockEntity;
@@ -98,7 +98,7 @@ public final class RTTCJeiPlugin implements IModPlugin {
         IGuiHelper gui = registration.getJeiHelpers().getGuiHelper();
         registration.addRecipeCategories(new MultiblockCategory(gui), new SmeltingCategory(gui, SmeltingCategory.BLOOMERY, ModBlocks.BLOOMERY.get()),
                 new SmeltingCategory(gui, SmeltingCategory.BLAST_FURNACE, ModBlocks.BLAST_FURNACE.get()), new AlloyingCategory(gui), new TanningCategory(gui),
-                new CokingCategory(gui));
+                new CokingCategory(gui), new BeeCategory(gui));
         MACHINES.forEach(m -> registration.addRecipeCategories(m.category(gui)));
     }
 
@@ -110,6 +110,7 @@ public final class RTTCJeiPlugin implements IModPlugin {
         registration.addRecipes(AlloyingCategory.type(), AlloyingCategory.recipes());
         registration.addRecipes(TanningCategory.type(), TanningCategory.recipes());
         registration.addRecipes(CokingCategory.type(), CokingCategory.recipes());
+        registration.addRecipes(BeeCategory.TYPE, BeeCategory.recipes());
         registration.addItemStackInfo(List.of(ModItems.STONE_FLUID_PIPE.toStack(), ModItems.FLUID_PIPE.toStack(), ModItems.GOLDEN_FLUID_PIPE.toStack(), ModItems.TITANIUM_FLUID_PIPE.toStack()), KeyNames.translate("jei.rttc.fluid_pipe"));
         registration.addItemStackInfo(new ItemStack(ModItems.SORTING_FLUID_PIPE.get()), KeyNames.translate("jei.rttc.diamond_fluid_pipe"));
         registration.addItemStackInfo(new ItemStack(ModItems.FLUID_EXTRACTOR_PIPE.get()), KeyNames.translate("jei.rttc.wooden_fluid_pipe"));
@@ -172,6 +173,7 @@ public final class RTTCJeiPlugin implements IModPlugin {
         registration.addRecipeCatalysts(SmeltingCategory.BLOOMERY, ModBlocks.BLOOMERY.get(), ModBlocks.STEAM_BLOOMERY.get());
         registration.addRecipeCatalysts(AlloyingCategory.type(), ModBlocks.CRUCIBLE.get(), ModBlocks.STEAM_CRUCIBLE.get());
         registration.addRecipeCatalysts(CokingCategory.type(), ModBlocks.COKE_OVEN.get());
+        registration.addRecipeCatalysts(BeeCategory.TYPE, ModBlocks.BEEHOUSE.get(), ModBlocks.APIARY.get(), ModBlocks.BEE_TOWER.get(), ModBlocks.GRAND_APIARY.get());
         registration.addRecipeCatalysts(TanningCategory.type(), ModBlocks.AGITATED_VAT.get());
         MACHINES.forEach(m -> m.addCatalyst(registration));
         registration.addRecipeCatalysts(RecipeTypes.SMELTING, ModBlocks.ELECTRIC_FURNACE.get(), ModBlocks.ARC_FURNACE.get());

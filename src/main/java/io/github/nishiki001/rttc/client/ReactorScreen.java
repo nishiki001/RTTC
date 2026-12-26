@@ -12,31 +12,34 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 
-/** Rods that get too hot are red, the others green, already while one is still planning. Drawn by scripts/art/electric.py. */
+/** Rods that get too hot are red, the others green, already while one is still planning. Drawn by scripts/art/electric.py and reactor_steam.py. */
 public class ReactorScreen extends MachineScreen<ReactorMenu> {
-    private static final ResourceLocation HEAT = RTTC.id("electric/heat"), WATER = RTTC.id("electric/water");
+    private static final ResourceLocation HEAT = RTTC.id("electric/heat"), WATER = RTTC.id("electric/water"), STEAM = RTTC.id("electric/steam");
     private static final int GAUGE_Y = ReactorMenu.CORE_Y + 1, GAUGE_W = 12, HEAT_X = 11;
     private static final int LINE = 9, TITLE = 0x404040, TEXT = 0x20242C, BAD = 0xA01010;
     private static final int GOOD_ROD = 0x6040D040, HOT_ROD = 0x90F02010;
     private static final int STEAM_PER_TURBINE = SteamTurbineBlockEntity.USERS * BoilerBlockEntity.MB * 20;
 
-    private final int gaugeHeight, waterX;
+    private final int gaugeHeight, waterX, steamX;
 
     public ReactorScreen(ReactorMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title, RTTC.id("textures/gui/reactor_" + menu.width + ".png"));
         this.imageWidth = menu.imageWidth;
         this.imageHeight = menu.imageHeight;
         this.gaugeHeight = 18 * menu.width - 2;
-        this.waterX = menu.imageWidth - 23;
+        this.waterX = menu.imageWidth - 39;
+        this.steamX = menu.imageWidth - 23;
     }
 
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         super.render(g, mouseX, mouseY, partialTick);
         if (isHovering(HEAT_X, GAUGE_Y, GAUGE_W, this.gaugeHeight, mouseX, mouseY)) {
-            g.renderTooltip(this.font, Component.translatable("gui.rttc.reactor.heat", 100 * this.menu.heat() / ReactorBlockEntity.MAX_HEAT), mouseX, mouseY);
+            g.renderTooltip(this.font, Component.translatable("gui.rttc.reactor.heat", ReactorBlockEntity.degrees(this.menu.heat()), ReactorBlockEntity.degrees(ReactorBlockEntity.MAX_HEAT)), mouseX, mouseY);
         } else if (isHovering(this.waterX, GAUGE_Y, GAUGE_W, this.gaugeHeight, mouseX, mouseY)) {
-            g.renderTooltip(this.font, Component.translatable("gui.rttc.reactor.water", Math.round(100 * this.menu.water())), mouseX, mouseY);
+            g.renderTooltip(this.font, Component.translatable("gui.rttc.reactor.water", this.menu.water(), ReactorBlockEntity.CAPACITY), mouseX, mouseY);
+        } else if (isHovering(this.steamX, GAUGE_Y, GAUGE_W, this.gaugeHeight, mouseX, mouseY)) {
+            g.renderTooltip(this.font, Component.translatable("gui.rttc.reactor.steam_tank", this.menu.steam(), ReactorBlockEntity.CAPACITY), mouseX, mouseY);
         }
     }
 
@@ -45,7 +48,8 @@ public class ReactorScreen extends MachineScreen<ReactorMenu> {
         super.renderBg(g, partialTick, mouseX, mouseY);
         int x = this.leftPos, y = this.topPos;
         gauge(g, HEAT, HEAT_X, GAUGE_Y, GAUGE_W, this.gaugeHeight, (float) this.menu.heat() / ReactorBlockEntity.MAX_HEAT);
-        gauge(g, WATER, this.waterX, GAUGE_Y, GAUGE_W, this.gaugeHeight, this.menu.water());
+        gauge(g, WATER, this.waterX, GAUGE_Y, GAUGE_W, this.gaugeHeight, (float) this.menu.water() / ReactorBlockEntity.CAPACITY);
+        gauge(g, STEAM, this.steamX, GAUGE_Y, GAUGE_W, this.gaugeHeight, (float) this.menu.steam() / ReactorBlockEntity.CAPACITY);
         ReactorCore core = this.menu.core();
         for (int row = 0; row < this.menu.width; row++) {
             for (int column = 0; column < this.menu.width; column++) {

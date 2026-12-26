@@ -13,12 +13,14 @@ import java.util.function.IntConsumer;
 import java.util.function.IntSupplier;
 import java.util.function.Supplier;
 import javax.annotation.Nullable;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import net.neoforged.neoforge.items.IItemHandlerModifiable;
@@ -77,9 +79,13 @@ public final class Panel {
         return this;
     }
 
+    /** An empty one says what belongs in it, if that is only one thing. */
     public Panel tank(FluidTank tank) {
+        List<FluidStack> fitting = BuiltInRegistries.FLUID.stream().filter(fluid -> fluid != Fluids.EMPTY && fluid.isSource(fluid.defaultFluidState())).map(fluid -> new FluidStack(fluid, 1))
+                .filter(tank::isFluidValid).limit(2).toList();
+        Component empty = fitting.size() == 1 ? fitting.getFirst().getHoverName() : Component.translatable("gui.rttc.panel.empty");
         return stack(() -> tank.isEmpty() ? FluidStack.EMPTY : tank.getFluid().copyWithAmount(1), () -> tank.getCapacity() == 0 ? 0 : tank.getFluidAmount() / (double) tank.getCapacity(),
-                () -> Component.translatable("gui.rttc.panel.tank", tank.isEmpty() ? Component.translatable("gui.rttc.panel.empty") : tank.getFluid().getHoverName(),
+                () -> Component.translatable("gui.rttc.panel.tank", tank.isEmpty() ? empty : tank.getFluid().getHoverName(),
                         tank.getFluidAmount(), tank.getCapacity()));
     }
 

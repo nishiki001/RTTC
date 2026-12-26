@@ -2,8 +2,8 @@ package io.github.nishiki001.rttc.content.climate;
 
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.ServerSettings;
-import io.github.nishiki001.rttc.electric.EnergyHatchBlockEntity;
 import io.github.nishiki001.rttc.content.electric.ElectricTests;
+import io.github.nishiki001.rttc.electric.EnergyHatchBlockEntity;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import java.util.HashMap;
 import java.util.List;
@@ -210,6 +210,7 @@ public final class TerraformerTests {
                     machine[0] = h.getBlockEntity(at);
                     terminal[0] = h.getBlockEntity(at.east());
                     machine[0].energy.add(machine[0].energy.capacity());
+                    machine[0].turn(true);
                     machine[0].set(LandClimate.SNOW, 16);
                 })
                 .thenExecuteAfter(60, () -> h.assertTrue(machine[0].energy.energy() == machine[0].energy.capacity(), "not at once"))
@@ -224,6 +225,7 @@ public final class TerraformerTests {
                     h.assertTrue(biome(level, near).is(Biomes.SNOWY_PLAINS), "should be snowy, not " + biome(level, near));
                     h.assertTrue(biome(level, far).equals(before), "too far away");
                     h.assertBlockPresent(Blocks.SNOW, at.offset(2, 0, 1));
+                    machine[0].turn(true);
                     machine[0].set(LandClimate.SNOW, 16);
                     left[0] = machine[0].energy.energy();
                 })

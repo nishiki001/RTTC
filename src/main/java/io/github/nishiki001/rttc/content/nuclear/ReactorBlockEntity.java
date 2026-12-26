@@ -55,17 +55,18 @@ public class ReactorBlockEntity extends BaseContainerBlockEntity implements Worl
     public static final int FRESH = 0, EMPTIED = 1, CORE = 2, SLOTS = CORE + ReactorCore.SIZE;
     /** How much heat it can take, and from where on it sounds the alarm. */
     public static final int MAX_HEAT = 20_000, ALARM = MAX_HEAT * 7 / 10;
+    private static final int WORKING_DEGREES = 300, MELTING_DEGREES = 2800;
     /** What it loses in a second in which nothing heats it up. */
     private static final int REST_COOLING = 100;
     /** In mB for each heat that is carried away. */
     public static final int WATER = 1, STEAM = 30;
-    static final int CAPACITY = 16 * FluidType.BUCKET_VOLUME;
+    public static final int CAPACITY = 16 * FluidType.BUCKET_VOLUME;
     private static final int SECOND = 20, PUSH_INTERVAL = 10;
     /** For each block that it is wide. */
     private static final float BLAST = 1.8F;
     /** So many places of lava for each place that a row of the core has. */
     private static final int LAVA = 2;
-    static final int DATA_HEAT = 0, DATA_WATER = 1, DATA_STATE = 2, DATA_SIZE = 3;
+    static final int DATA_HEAT = 0, DATA_WATER = 1, DATA_STATE = 2, DATA_STEAM = 3, DATA_SIZE = 4;
     /** Heat is sent in these, because menus send 16 bits. */
     static final int DATA_UNIT = 10;
     private static final int[] TOP = {FRESH}, OTHER = {FRESH, EMPTIED};
@@ -91,6 +92,7 @@ public class ReactorBlockEntity extends BaseContainerBlockEntity implements Worl
             return switch (index) {
                 case DATA_HEAT -> ReactorBlockEntity.this.heat / DATA_UNIT;
                 case DATA_WATER -> ReactorBlockEntity.this.water.getFluidAmount();
+                case DATA_STEAM -> ReactorBlockEntity.this.steam.getFluidAmount();
                 default -> ReactorBlockEntity.this.state.ordinal();
             };
         }
@@ -268,6 +270,11 @@ public class ReactorBlockEntity extends BaseContainerBlockEntity implements Worl
         return this.width;
     }
 
+    /** Of the core, in °C, from water that just boils under pressure to where it melts. */
+    public static int degrees(int heat) {
+        return WORKING_DEGREES + (int) ((long) (MELTING_DEGREES - WORKING_DEGREES) * heat / MAX_HEAT);
+    }
+
     int heat() {
         return this.heat;
     }
@@ -279,7 +286,7 @@ public class ReactorBlockEntity extends BaseContainerBlockEntity implements Worl
     /** For comparators: the alarm begins at 10. */
     @Override
     public Reading reading() {
-        return Reading.of("heat", this.heat, MAX_HEAT);
+        return new Reading(this.heat / (double) MAX_HEAT, Component.translatable("message.rttc.gauge.core", degrees(this.heat), degrees(MAX_HEAT)));
     }
 
     int signal() {

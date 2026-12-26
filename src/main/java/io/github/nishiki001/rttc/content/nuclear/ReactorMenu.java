@@ -14,6 +14,8 @@ import net.minecraft.world.inventory.SimpleContainerData;
 public class ReactorMenu extends MachineMenu {
     /** Of the places in the core on the screen; all other places on it depend on how wide the core is. */
     public static final int CORE_Y = 17;
+    /** For the steam gauge at the right. */
+    private static final int STEAM_WIDTH = 16;
     public final int width, coreX, slotsX, imageWidth, imageHeight;
     private final Container reactor;
     private final ContainerData data;
@@ -27,10 +29,10 @@ public class ReactorMenu extends MachineMenu {
         this.reactor = reactor;
         this.data = data;
         this.width = width;
-        this.imageWidth = Math.max(176, 18 * width + 86);
+        this.imageWidth = Math.max(176, 18 * width + 86) + STEAM_WIDTH;
         this.imageHeight = 18 * width + 122;
-        this.coreX = (this.imageWidth - 20 - 18 * width) / 2;
-        this.slotsX = this.imageWidth - 46;
+        this.coreX = (this.imageWidth - STEAM_WIDTH - 20 - 18 * width) / 2;
+        this.slotsX = this.imageWidth - STEAM_WIDTH - 46;
         int middle = CORE_Y + 9 * width - 9, apart = Math.min(27, 9 * width - 9);
         addSlot(new LimitedSlot(reactor, ReactorBlockEntity.FRESH, this.slotsX, middle - apart, 64, s -> s.getItem() instanceof FuelRodItem));
         addSlot(new LimitedSlot(reactor, ReactorBlockEntity.EMPTIED, this.slotsX, middle + apart, 64, s -> false));
@@ -51,9 +53,14 @@ public class ReactorMenu extends MachineMenu {
         return this.data.get(ReactorBlockEntity.DATA_HEAT) * ReactorBlockEntity.DATA_UNIT;
     }
 
-    /** From 0 to 1. */
-    public float water() {
-        return (float) this.data.get(ReactorBlockEntity.DATA_WATER) / ReactorBlockEntity.CAPACITY;
+    /** In mB. */
+    public int water() {
+        return this.data.get(ReactorBlockEntity.DATA_WATER);
+    }
+
+    /** In mB. */
+    public int steam() {
+        return this.data.get(ReactorBlockEntity.DATA_STEAM);
     }
 
     public ReactorBlockEntity.State state() {

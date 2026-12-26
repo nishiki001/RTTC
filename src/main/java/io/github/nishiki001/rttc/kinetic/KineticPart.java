@@ -17,7 +17,7 @@ public interface KineticPart {
     /** Set by the network on every part that has it, while there is power. For animated textures. */
     BooleanProperty TURNING = BooleanProperty.create("turning");
 
-    /** On sources with a visible direction, next to HORIZONTAL_AXIS: which way it turns. Set by the network, the same for all that lie along one axis. */
+    /** On parts with a visible direction, next to an axis: which way it turns. East and south are forwards. Set by the network, the same for all that lie along one axis. */
     BooleanProperty REVERSED = BooleanProperty.create("reversed");
 
     /** On parts whose look or work on the client depends on it: how fast it turns, in rad/s. Set by the network, and kept while it stands still. */

@@ -1,50 +1,102 @@
 {
   "variants": {
-    "axis=x,engaged=false,turning=false": {
+    "axis=x,engaged=false,reversed=false,turning=false": {
       "model": "rttc:block/iron_clutch_apart",
       "x": 90,
       "y": 90
     },
-    "axis=x,engaged=false,turning=true": {
+    "axis=x,engaged=false,reversed=false,turning=true": {
       "model": "rttc:block/iron_clutch_apart",
       "x": 90,
       "y": 90
     },
-    "axis=x,engaged=true,turning=false": {
+    "axis=x,engaged=false,reversed=true,turning=false": {
+      "model": "rttc:block/iron_clutch_apart",
+      "x": 90,
+      "y": 270
+    },
+    "axis=x,engaged=false,reversed=true,turning=true": {
+      "model": "rttc:block/iron_clutch_apart",
+      "x": 90,
+      "y": 270
+    },
+    "axis=x,engaged=true,reversed=false,turning=false": {
       "model": "rttc:block/iron_clutch",
       "x": 90,
       "y": 90
     },
-    "axis=x,engaged=true,turning=true": {
+    "axis=x,engaged=true,reversed=false,turning=true": {
       "model": "rttc:block/iron_clutch_turning",
       "x": 90,
       "y": 90
     },
-    "axis=y,engaged=false,turning=false": {
+    "axis=x,engaged=true,reversed=true,turning=false": {
+      "model": "rttc:block/iron_clutch",
+      "x": 90,
+      "y": 270
+    },
+    "axis=x,engaged=true,reversed=true,turning=true": {
+      "model": "rttc:block/iron_clutch_turning",
+      "x": 90,
+      "y": 270
+    },
+    "axis=y,engaged=false,reversed=false,turning=false": {
       "model": "rttc:block/iron_clutch_apart"
     },
-    "axis=y,engaged=false,turning=true": {
+    "axis=y,engaged=false,reversed=false,turning=true": {
       "model": "rttc:block/iron_clutch_apart"
     },
-    "axis=y,engaged=true,turning=false": {
+    "axis=y,engaged=false,reversed=true,turning=false": {
+      "model": "rttc:block/iron_clutch_apart"
+    },
+    "axis=y,engaged=false,reversed=true,turning=true": {
+      "model": "rttc:block/iron_clutch_apart"
+    },
+    "axis=y,engaged=true,reversed=false,turning=false": {
       "model": "rttc:block/iron_clutch"
     },
-    "axis=y,engaged=true,turning=true": {
+    "axis=y,engaged=true,reversed=false,turning=true": {
       "model": "rttc:block/iron_clutch_turning"
     },
-    "axis=z,engaged=false,turning=false": {
+    "axis=y,engaged=true,reversed=true,turning=false": {
+      "model": "rttc:block/iron_clutch"
+    },
+    "axis=y,engaged=true,reversed=true,turning=true": {
+      "model": "rttc:block/iron_clutch_turning"
+    },
+    "axis=z,engaged=false,reversed=false,turning=false": {
+      "model": "rttc:block/iron_clutch_apart",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,engaged=false,reversed=false,turning=true": {
+      "model": "rttc:block/iron_clutch_apart",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,engaged=false,reversed=true,turning=false": {
       "model": "rttc:block/iron_clutch_apart",
       "x": 90
     },
-    "axis=z,engaged=false,turning=true": {
+    "axis=z,engaged=false,reversed=true,turning=true": {
       "model": "rttc:block/iron_clutch_apart",
       "x": 90
     },
-    "axis=z,engaged=true,turning=false": {
+    "axis=z,engaged=true,reversed=false,turning=false": {
+      "model": "rttc:block/iron_clutch",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,engaged=true,reversed=false,turning=true": {
+      "model": "rttc:block/iron_clutch_turning",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,engaged=true,reversed=true,turning=false": {
       "model": "rttc:block/iron_clutch",
       "x": 90
     },
-    "axis=z,engaged=true,turning=true": {
+    "axis=z,engaged=true,reversed=true,turning=true": {
       "model": "rttc:block/iron_clutch_turning",
       "x": 90
     }

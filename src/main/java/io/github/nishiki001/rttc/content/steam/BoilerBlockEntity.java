@@ -8,7 +8,6 @@ import io.github.nishiki001.rttc.machine.Panelled;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import it.unimi.dsi.fastutil.HashCommon;
-import java.util.Locale;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -220,7 +219,7 @@ public class BoilerBlockEntity extends BlockEntity implements Panelled, SteamSou
 
     @Override
     public Component describe() {
-        Object[] numbers = {this.steam, FULL * this.size, this.tank.getFluidAmount(), this.tank.getCapacity(), this.fuel.count(), degrees()};
+        Object[] numbers = {MB * this.steam, MB * FULL * this.size, this.tank.getFluidAmount(), this.tank.getCapacity(), this.fuel.count(), degrees()};
         String key = this.tank.getFluidAmount() < WATER ? "no_water" : this.burning <= 0 && !hasFuel() ? "no_fuel" : this.heat < this.warmUp && getBlockState().getValue(BoilerBlock.LIT) ? "warming" : "status";
         return Component.translatable("message.rttc.boiler." + key, numbers);
     }
@@ -257,7 +256,7 @@ public class BoilerBlockEntity extends BlockEntity implements Panelled, SteamSou
         if (this.warmUp > 0) {
             panel.gauge(Panel.Look.HEAT, () -> (double) this.heat / this.warmUp, () -> Component.translatable("gui.rttc.panel.boiler_heat", degrees()));
         }
-        panel.fluid(ModFluids.STEAM, () -> this.steam / (double) (FULL * this.size), () -> Component.translatable("gui.rttc.panel.tank", ModFluids.STEAM.get().getFluidType().getDescription(), this.steam, FULL * this.size));
+        panel.fluid(ModFluids.STEAM, () -> this.steam / (double) (FULL * this.size), () -> Component.translatable("gui.rttc.panel.tank", ModFluids.STEAM.get().getFluidType().getDescription(), MB * this.steam, MB * FULL * this.size));
     }
 
     @Override

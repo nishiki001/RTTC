@@ -93,7 +93,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.large_boiler", "Large Boiler");
         add("block.rttc.steam_engine", "Steam Engine");
         add("block.rttc.beam_engine", "Beam Engine");
-        add("message.rttc.steam.no_pipe", "Not enough steam. Lead a fluid pipe from a large boiler to the hatch at its back");
+        add("message.rttc.steam.no_pipe", "Not enough steam: needs 1600 mB a second at its steam hatch, as much as two large bronze boilers, a steel one or a reactor make");
         add("jei.rttc.beam_engine", "16000 Nm, as much as eight steam engines. Needs all the steam of a large bronze boiler at full work, less with less to do. Bronze shafts break: use steel ones.");
         add("block.rttc.trip_hammer", "Trip Hammer");
         add("block.rttc.stamp_mill", "Stamp Mill");
@@ -397,8 +397,9 @@ public class ModLanguageProvider extends LanguageProvider {
         add("gui.rttc.water_turbine.height", "Height of the lake: on average %s of %s blocks above the foot of the wheel. Raise the dam and fill it up to make it stronger");
         add("message.rttc.water_turbine.running", "%s Nm: %s/%s blocks of water, height %s/%s");
         add("jei.rttc.water_turbine", "A steel wheel 9 blocks across, in front of a dam: the lake must stand at the grates, 11 blocks above the ground. Up to 16000 Nm at 2 rad/s: the more the larger the lake is, and the higher it stands. Up to 1024 blocks count, and each one works for one turbine only. The water isn't used up. This block is the bearing, with the wheel behind it and the dam on the left or right. A steel shaft leads from it to an Alternator.");
-        add("gui.rttc.reactor.heat", "Heat: %s%%");
-        add("gui.rttc.reactor.water", "Water: %s%%");
+        add("gui.rttc.reactor.heat", "Core: %s °C. It melts at %s °C");
+        add("gui.rttc.reactor.water", "Water: %s of %s mB");
+        add("gui.rttc.reactor.steam_tank", "Steam: %s of %s mB. It leaves at the top");
         add("gui.rttc.reactor.steam", "%s mB/s of steam: %s turbines");
         add("gui.rttc.reactor.too_hot", "Too hot: %s too much");
         add("gui.rttc.reactor.empty", "No fuel");
@@ -419,7 +420,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.cooling_tower.running", "Running");
         add("message.rttc.cooling_tower.idle", "Full: nobody needs cooling water");
         add("message.rttc.cooling_tower.no_water", "Needs water, at the back of its foot");
-        add("jei.rttc.cooling_tower", "Makes cooling water out of water, 400 mB a second. A Steam Turbine that gets 100 mB of it a second makes a quarter more power from the same steam. Water goes in at the back, and cooling water comes out at the sides. It needs no power.");
+        add("jei.rttc.cooling_tower", "Makes cooling water out of water, 400 mB a second. A Steam Turbine that gets 100 mB of it a second makes a quarter more power from the same steam, and gives the warm water back for the tower. Water goes in at the back, and cooling water comes out at the sides. It needs no power.");
         add("jei.rttc.steam_turbine", "Needs a rotor, which you put into its front block with a right-click. With one of bronze it makes 96 kW, with one of steel 110 kW, and with one of titanium 122 kW, with 1000 V out of the steam of two large bronze boilers or a steel one, without a shaft. Steam goes in at the top, and the cable connects to the Power Terminal at the back. With cooling water from a Cooling Tower, through a Fluid Hatch in one of the corners beside the front or back block, it makes a quarter more.");
         add("jei.rttc.fuel_rod", "Burns for an hour in a Nuclear Reactor. Fresh ones in the upper slot at the side take the place of empty ones. An empty one can be filled again.");
         add("jei.rttc.coolant_channel", "Takes 6 heat a second from each Fuel Rod beside it in a Nuclear Reactor and makes steam out of it.");
@@ -1418,6 +1419,10 @@ public class ModLanguageProvider extends LanguageProvider {
         add("item.rttc.royal_comb", "Royal Comb");
         add("jei.rttc.chance", "%s%% chance");
         add("jei.rttc.swarm", "Smoke a Wild Nest with a Bee Smoker and break it, then its bees come along. Two swarms close together have young ones: two in one Bee Tower, or in two hives within 5 blocks with an empty one beside them. That takes 5 minutes. Of two breeds that go together comes a new one, or else more of the same.");
+        add("jei.rttc.bees", "Bees and Their Combs");
+        add("jei.rttc.bees.wild", "Lives in Wild Nests. Works in every hive");
+        add("jei.rttc.bees.bred", "Two swarms close together have it. Works in every hive");
+        add("jei.rttc.bees.picky", "Bred in a Grand Apiary, and only works there");
         add("jei.rttc.hive", "Right-click it with a swarm. Bees need flowers within 5 blocks, at most 2 higher or lower, and up to 5 different kinds make them faster. In a climate they don't like they are slow or don't work at all. Hoppers and pipes put in swarms and frames and take out combs and young swarms.");
         add("jei.rttc.frame", "Hangs in an Apiary or a Bee Tower. Frames add up, but a second Insulated Frame does nothing.");
         add("jei.rttc.pollen", "Bone meal for 3×3 plants at once.");
@@ -1775,7 +1780,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.gauge.shaft", "%s%% of the power is used: %s of %s Nm");
         add("message.rttc.gauge.energy", "%s%% charged: %s of %s kJ");
         add("message.rttc.gauge.fluid", "%s%% full: %s of %s mB");
-        add("message.rttc.gauge.heat", "%s%% of the heat it can take");
+        add("message.rttc.gauge.core", "%s °C. It melts at %s °C");
         add("message.rttc.gauge.signal", "%s of 15 on a comparator");
         add("message.rttc.gauge.mark", "Gives a redstone signal from %s%% on");
         add("message.rttc.gauge.no_mark", "Gives as much signal as it shows");
@@ -1923,15 +1928,17 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.export_depot.wanted", "Rank %s. %s%% is here, worth %s emeralds");
         add("block.rttc.terraformer", "Terraformer");
         add("jei.rttc.terraformer", "Gives the land around it another climate: the biome, with its rain or snow, and the natural ground. What you have built or planted stays. It takes 1 MJ for each 4 x 4 blocks, through Energy Hatches in its lowest layer, and is done when it has been everywhere once.");
-        add("gui.rttc.terraformer.off", "Off");
+        add("gui.rttc.terraformer.climate", "Climate: %s");
+        add("gui.rttc.terraformer.start", "Start");
+        add("gui.rttc.terraformer.stop", "Stop");
         add("gui.rttc.terraformer.meadow", "Meadow");
         add("gui.rttc.terraformer.forest", "Forest");
         add("gui.rttc.terraformer.jungle", "Jungle");
         add("gui.rttc.terraformer.desert", "Desert");
         add("gui.rttc.terraformer.snow", "Snow");
         add("gui.rttc.terraformer.original", "As it was");
-        add("gui.rttc.terraformer.range", "%s blocks far");
-        add("message.rttc.terraformer.off", "Off. Choose a climate");
+        add("gui.rttc.terraformer.range", "Range: %s blocks");
+        add("message.rttc.terraformer.off", "Off. Choose a climate and press Start");
         add("message.rttc.terraformer.not_here", "There is no weather here to change");
         add("message.rttc.terraformer.forbidden", "Not allowed on this server");
         add("message.rttc.terraformer.finished", "%s: done");
@@ -1959,7 +1966,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.crystal_vat.no_rock", "Needs Moon Rock");
         add("message.rttc.crystal_vat.no_brine", "Needs brine");
         add("message.rttc.crystal_vat.running", "Grows with %s kW");
-        add("message.rttc.crystal_vat.cut", "Cut it now: %s");
+        add("message.rttc.crystal_vat.grown", "%s. The crystal is %s%% grown and gives %s x %s");
         add("jei.rttc.crystal_vat", "Grows a crystal on a seed that it keeps, out of 32 Moon Rocks and 4 buckets of brine: 128 Nether Quartz, 64 Amethyst Shards or 12 Moon Crystals. The larger it is, the faster it gets larger, so half the time gives a quarter. It takes up to 50 kW, 11 minutes for a whole one and 43 for Moon Crystals.");
         add("block.rttc.sulphur_ore", "Sulphur Ore");
         add("item.rttc.sulphur", "Sulphur");
@@ -2247,7 +2254,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.boiler.no_water", "It needs water. Steam: %1$s of %2$s mB");
         add("message.rttc.boiler.no_fuel", "It needs coal or charcoal. Steam: %1$s of %2$s mB. Water: %3$s of %4$s mB");
         add("message.rttc.steam.no_boiler", "No steam. Its back needs a boiler or a fluid pipe with steam, a large boiler gives it only at the top");
-        add("message.rttc.steam.no_steam", "Waits until the boiler is at half pressure");
+        add("message.rttc.steam.no_steam", "Waits until the boiler is half full of steam");
         add("message.rttc.kinetic.too_slow", "Too slow: it needs %s rad/s, which takes a steam engine");
         add("block.rttc.flax", "Flax");
         add("item.rttc.flax_seeds", "Flax Seeds");

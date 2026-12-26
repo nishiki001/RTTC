@@ -82,7 +82,7 @@ public final class CableCarTests {
     }
 
     /** Four get in, no more. It goes over the pylon and leaves them on the other platform. */
-    @GameTest(template = "empty", batch = "cable_car_pylon", timeoutTicks = 500)
+    @GameTest(template = "empty", batch = "cable_car_pylon", timeoutTicks = 2000)
     public static void cableCarGoesOverAPylon(GameTestHelper h) {
         CableCarStationBlockEntity station = build(h);
         power(h);

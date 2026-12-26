@@ -1,26 +1,52 @@
 {
   "variants": {
-    "axis=x,turning=false": {
+    "axis=x,reversed=false,turning=false": {
       "model": "rttc:block/bronze_shaft",
       "x": 90,
       "y": 90
     },
-    "axis=x,turning=true": {
+    "axis=x,reversed=false,turning=true": {
       "model": "rttc:block/bronze_shaft_turning",
       "x": 90,
       "y": 90
     },
-    "axis=y,turning=false": {
+    "axis=x,reversed=true,turning=false": {
+      "model": "rttc:block/bronze_shaft",
+      "x": 90,
+      "y": 270
+    },
+    "axis=x,reversed=true,turning=true": {
+      "model": "rttc:block/bronze_shaft_turning",
+      "x": 90,
+      "y": 270
+    },
+    "axis=y,reversed=false,turning=false": {
       "model": "rttc:block/bronze_shaft"
     },
-    "axis=y,turning=true": {
+    "axis=y,reversed=false,turning=true": {
       "model": "rttc:block/bronze_shaft_turning"
     },
-    "axis=z,turning=false": {
+    "axis=y,reversed=true,turning=false": {
+      "model": "rttc:block/bronze_shaft"
+    },
+    "axis=y,reversed=true,turning=true": {
+      "model": "rttc:block/bronze_shaft_turning"
+    },
+    "axis=z,reversed=false,turning=false": {
+      "model": "rttc:block/bronze_shaft",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,reversed=false,turning=true": {
+      "model": "rttc:block/bronze_shaft_turning",
+      "x": 90,
+      "y": 180
+    },
+    "axis=z,reversed=true,turning=false": {
       "model": "rttc:block/bronze_shaft",
       "x": 90
     },
-    "axis=z,turning=true": {
+    "axis=z,reversed=true,turning=true": {
       "model": "rttc:block/bronze_shaft_turning",
       "x": 90
     }

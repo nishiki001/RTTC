@@ -662,26 +662,26 @@ Progress:
 - [x] Early machines on shafts have no screen, like the Millstone: Saw and Agitated Vat lose theirs. The line of text when you look at them is enough.
 - [x] A screen looks like its machine: wooden planks (Printing Press), stone (Block Breaker, Block Placer, Mechanical Hand), bronze (everything on steam: boilers, engine, Trip Hammer, Stamp Mill, coffee, popcorn; the same one as the Steam Bloomery), coke oven bricks (Coke Oven), metal (electric). Also the Fluid Spout.
 - [x] Liquids are in millibuckets everywhere: screens, looking at a block, right-click. "4 buckets", "0.8 of 0 buckets" (coffee and popcorn machine) and "16.0 of 16" go.
-- [ ] Boilers and reactor show steam as a tank of steam, not "Pressure 99%". Heat in degrees or explained, not a bare percentage. "4 buckets of water, 64 coal" has to be understandable.
+- [x] Boilers and reactor show steam as a tank of steam, not "Pressure 99%". Heat in degrees or explained, not a bare percentage. "4 buckets of water, 64 coal" has to be understandable.
 - [x] Electric multiblocks take power through a terminal or hatch in the wall, never through the controller: Distillation Tower, Refinery, Mixing Tank and any other. Geothermal Well as well: one way, not three.
 - [x] Nothing pushes items or liquids out by itself, except pumps: Air Compressor, Crystal Vat, Matter Fabricator, item and fluid hatches. That is what the extractor pipe is for.
 
 **2. Bugs**
 - [x] Hopper doesn't put anything on the Conveyor Belt.
 - [x] Flood Gate says that everything below is full, and the pump that nothing next to it has room, though a pipe is connected. Then it suddenly worked.
-- [ ] Shaft of the steam engine and the shaft to the Saw turn in opposite directions (Hot Spring station).
+- [x] Shaft of the steam engine and the shaft to the Saw turn in opposite directions (Hot Spring station).
 - [x] Refinery: the liquid drawn inside is shifted by one block. Hatch at the back though there is one at the side.
 - [x] Zip line: goes through blocks; a second trolley appears at the post and stays; which way it takes at a fork is unreliable. (The second trolley was the cable car: two cabins change places now.)
 - [x] Carrier Frame gets stuck when both directions are on.
 - [ ] Mars: the small return rocket at the landing place sends you home at a click. It should be the rocket you came with: it lands with you, needs fuel, and flies back.
 - [x] Two race posts for one track count separately (finish line and start post).
 - [ ] Brewing Vat says "Empty, holds 16" while it shows liquid.
-- [ ] Steam Turbine asks for a "large boiler" when it runs on a reactor, and shows "Empty 0 of 1 buckets".
-- [ ] Light bridge and air curtain break like glass.
-- [ ] Sticky comb: JEI doesn't say which bees give it. Check all combs.
-- [ ] Crystal Vat: "Cut it now, 72" does nothing visible and nobody understands it.
-- [ ] Terraformer: one button for the climate, another for on and off. Its idle Bank Terminal talks about a Battery Bank.
-- [ ] Name on the airships reaches under the tail fin: smaller text.
+- [x] Steam Turbine asks for a "large boiler" when it runs on a reactor, and shows "Empty 0 of 1 buckets".
+- [x] Light bridge and air curtain break like glass.
+- [x] Sticky comb: JEI doesn't say which bees give it. Check all combs.
+- [x] Crystal Vat: "Cut it now, 72" does nothing visible and nobody understands it.
+- [x] Terraformer: one button for the climate, another for on and off. Its idle Bank Terminal talks about a Battery Bank.
+- [x] Name on the airships reaches under the tail fin: smaller text.
 - [ ] Toolbox, wool and other odd names in the gallery: check when passing.
 
 **3. Changes**
@@ -698,7 +698,7 @@ Progress:
 - [ ] Cultivator: the larger, the larger its field.
 - [ ] Lightning Tower: in a thunderstorm it is struck for sure, every so often between a least and a longest time.
 - [ ] Superconducting Cable shows the nitrogen in it.
-- [ ] Reactor and cooling: say clearly that steam comes out, that the turbine gives back water and what the Cooling Tower is for.
+- [x] Reactor and cooling: say clearly that steam comes out, that the turbine gives back water and what the Cooling Tower is for.
 - [ ] Sodium is a dust, not an ingot.
 - [ ] Water turbine: controller at the front, wheel on one side, shaft on the other.
 - [ ] Space Elevator is for items mostly, the Warp Gate for people: what is each for, beside the Ender Crate and Ender Tank?

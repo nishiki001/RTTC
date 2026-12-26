@@ -22,9 +22,9 @@ Put an **[Energy Hatch](Electricity.md#energy-hatch)** in place of one of the ca
 
 ## Using It
 
-1. Choose a climate with the first button on its screen: **Meadow, Forest, Jungle, Desert, Snow** or **As it was**.
+1. Choose a climate with the first button on its screen: **Meadow, Forest, Jungle, Desert, Snow** or **As it was**. Nothing happens yet.
 2. Choose with the second how far it reaches: 16, 32, 48 or 64 blocks.
-3. It begins **5 seconds** after the last press, so you can go through the list first. It works from the middle outwards and stops when it has been everywhere once.
+3. Press **Start**. It begins 5 seconds later, works from the middle outwards and stops when it has been everywhere once. **Stop** switches it off, and another climate or reach makes it begin anew.
 
 **It takes a lot of power: 1 MJ for every 4 x 4 blocks.** What is already right costs nothing.
 

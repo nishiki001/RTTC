@@ -69,7 +69,7 @@ public final class SteamSupply {
     /** What is in the pipes' buffer, or in the boiler that it stands on. */
     public void panel(Panel panel) {
         panel.fluid(ModFluids.STEAM, () -> this.boiler != null ? this.boiler.reading().part() : (double) this.buffer.getFluidAmount() / this.buffer.getCapacity(),
-                () -> this.boiler != null ? this.boiler.describe() : Component.translatable("gui.rttc.panel.steam", 100 * this.buffer.getFluidAmount() / this.buffer.getCapacity()));
+                () -> this.boiler != null ? this.boiler.describe() : Component.translatable("gui.rttc.panel.tank", ModFluids.STEAM.get().getFluidType().getDescription(), this.buffer.getFluidAmount(), this.buffer.getCapacity()));
     }
 
     public void save(CompoundTag tag, HolderLookup.Provider registries) {

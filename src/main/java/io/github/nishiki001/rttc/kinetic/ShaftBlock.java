@@ -28,13 +28,13 @@ public class ShaftBlock extends TransmissionBlock implements SimpleWaterloggedBl
 
     public ShaftBlock(KineticMaterial material) {
         super(material);
-        registerDefaultState(defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.Y).setValue(BlockStateProperties.WATERLOGGED, false));
+        registerDefaultState(defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.Y).setValue(REVERSED, false).setValue(BlockStateProperties.WATERLOGGED, false));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
-        builder.add(BlockStateProperties.AXIS, BlockStateProperties.WATERLOGGED);
+        builder.add(BlockStateProperties.AXIS, REVERSED, BlockStateProperties.WATERLOGGED);
     }
 
     @Override

@@ -303,6 +303,8 @@ public final class NuclearTests {
         h.runAfterDelay(20, () -> {
             terminal.energy.set(0);
             measures[0] = true;
+            front.drain(4000, IFluidHandler.FluidAction.EXECUTE);
+            h.runAfterDelay(10, () -> h.assertTrue(front.drain(4000, IFluidHandler.FluidAction.EXECUTE).getAmount() == 10 * (SteamTurbineBlockEntity.COOLING + SteamTurbineBlockEntity.CONDENSED), "should give the warm water back"));
             h.runAfterDelay(10, () -> h.assertTrue(Math.abs(terminal.energy.energy() - 10 * tick * SteamTurbineBlockEntity.COOLED) < tick / 10, "should make a quarter more, made " + terminal.energy.energy() / tick / 10));
         });
         h.runAfterDelay(35, () -> measures[0] = false);

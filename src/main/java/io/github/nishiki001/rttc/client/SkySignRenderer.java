@@ -27,7 +27,7 @@ final class SkySignRenderer extends MovingPartRenderer<SkySignBlockEntity> {
     /** Of the hull, whose halves are 3 blocks long and have a radius of 22 pixels without it. */
     private static final float SCALE = 2.6F, HALF = 1.5F * SCALE, RADIUS = 22 / 16F * SCALE;
     /** In blocks: a pixel of a letter, and the longest line. */
-    private static final float LETTER = 0.28F, WIDEST = 13;
+    private static final float LETTER = 0.2F, WIDEST = 9;
     private static final float DRUM = 7 / 16F;
     private final Font font;
 

@@ -29,13 +29,13 @@ public class ClutchBlock extends TransmissionBlock {
 
     public ClutchBlock(KineticMaterial material) {
         super(material);
-        registerDefaultState(defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.Y).setValue(ENGAGED, true));
+        registerDefaultState(defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.Y).setValue(REVERSED, false).setValue(ENGAGED, true));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
-        builder.add(BlockStateProperties.AXIS, ENGAGED);
+        builder.add(BlockStateProperties.AXIS, REVERSED, ENGAGED);
     }
 
     @Override

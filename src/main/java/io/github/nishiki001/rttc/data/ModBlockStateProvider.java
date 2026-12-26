@@ -1,8 +1,5 @@
 package io.github.nishiki001.rttc.data;
 
-import io.github.nishiki001.rttc.content.farming.ScarecrowBlock;
-import io.github.nishiki001.rttc.content.steam.SmokestackBlock;
-import io.github.nishiki001.rttc.content.gauge.CuckooClockBlock;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.alarm.AlarmBlock;
 import io.github.nishiki001.rttc.content.bees.BeeBreed;
@@ -29,12 +26,14 @@ import io.github.nishiki001.rttc.content.factory.DiscoFloorBlock;
 import io.github.nishiki001.rttc.content.factory.NeonTubeBlock;
 import io.github.nishiki001.rttc.content.factory.ShutterBlock;
 import io.github.nishiki001.rttc.content.farming.RiceBlock;
+import io.github.nishiki001.rttc.content.farming.ScarecrowBlock;
 import io.github.nishiki001.rttc.content.field.LightBlock;
 import io.github.nishiki001.rttc.content.field.LightEmitterBlock;
 import io.github.nishiki001.rttc.content.food.PizzaBlock;
 import io.github.nishiki001.rttc.content.food.PopcornMachineBlock;
 import io.github.nishiki001.rttc.content.freezer.CryostatBlock;
 import io.github.nishiki001.rttc.content.games.BowlingPinsBlockEntity;
+import io.github.nishiki001.rttc.content.gauge.CuckooClockBlock;
 import io.github.nishiki001.rttc.content.gauge.GaugeBlock;
 import io.github.nishiki001.rttc.content.gauge.StationClockBlock;
 import io.github.nishiki001.rttc.content.gauge.TowerBellBlock;
@@ -60,8 +59,8 @@ import io.github.nishiki001.rttc.content.party.LaserProjectorBlock;
 import io.github.nishiki001.rttc.content.pipe.FluidValveBlock;
 import io.github.nishiki001.rttc.content.pipe.ItemPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.OneWayPipeBlock;
-import io.github.nishiki001.rttc.content.pipe.SortingFluidPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.RedstonePipeBlock;
+import io.github.nishiki001.rttc.content.pipe.SortingFluidPipeBlock;
 import io.github.nishiki001.rttc.content.pipe.SortingPipeBlock;
 import io.github.nishiki001.rttc.content.race.RacePostBlock;
 import io.github.nishiki001.rttc.content.radio.RadioBlock;
@@ -74,8 +73,9 @@ import io.github.nishiki001.rttc.content.road.LawnBlock;
 import io.github.nishiki001.rttc.content.road.RoadMarkingBlock;
 import io.github.nishiki001.rttc.content.road.StreetLampBlock;
 import io.github.nishiki001.rttc.content.steam.BoilerBlock;
-import io.github.nishiki001.rttc.content.steam.LargeBoilerBlock;
 import io.github.nishiki001.rttc.content.steam.CalliopeBlock;
+import io.github.nishiki001.rttc.content.steam.LargeBoilerBlock;
+import io.github.nishiki001.rttc.content.steam.SmokestackBlock;
 import io.github.nishiki001.rttc.content.steam.SteamCannonBlock;
 import io.github.nishiki001.rttc.content.telescope.PeriscopeTubeBlock;
 import io.github.nishiki001.rttc.content.toy.ToyRailsBlock;
@@ -126,7 +126,6 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.block.state.properties.RailShape;
-import net.neoforged.neoforge.common.util.TransformationHelper;
 import net.neoforged.neoforge.client.model.generators.BlockModelBuilder;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
 import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
@@ -134,6 +133,7 @@ import net.neoforged.neoforge.client.model.generators.ModelBuilder;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.client.model.generators.MultiPartBlockStateBuilder;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import net.neoforged.neoforge.common.util.TransformationHelper;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
 /** Blockstates and block models. */
@@ -654,7 +654,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         String name = material.prefix + "_shaft";
         ModelFile still = shaftModel(name, name, name + "_end"), turning = shaftModel(name + "_turning", name + "_turning", name + "_end");
         getVariantBuilder(ModBlocks.SHAFTS.get(material).get()).forAllStatesExcept(state ->
-                along(state.getValue(BlockStateProperties.AXIS), state.getValue(KineticPart.TURNING) ? turning : still), BlockStateProperties.WATERLOGGED);
+                along(state.getValue(BlockStateProperties.AXIS), state.getValue(KineticPart.REVERSED), state.getValue(KineticPart.TURNING) ? turning : still), BlockStateProperties.WATERLOGGED);
     }
 
     private BlockModelBuilder shaftModel(String name, String side, String end) {
@@ -674,8 +674,10 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     /** Turns an upright model along the axis. */
-    private static ConfiguredModel[] along(Direction.Axis axis, ModelFile model) {
-        return ConfiguredModel.builder().modelFile(model).rotationX(axis == Direction.Axis.Y ? 0 : 90).rotationY(axis == Direction.Axis.X ? 90 : 0).build();
+    /** Its top points east or south, or the other way: what turns looks as if it turned the other way then. */
+    private static ConfiguredModel[] along(Direction.Axis axis, boolean reversed, ModelFile model) {
+        int forwards = axis == Direction.Axis.X ? 90 : axis == Direction.Axis.Z ? 180 : 0;
+        return ConfiguredModel.builder().modelFile(model).rotationX(axis == Direction.Axis.Y ? 0 : 90).rotationY(reversed && axis != Direction.Axis.Y ? (forwards + 180) % 360 : forwards).build();
     }
 
     private void gearbox(KineticMaterial material) {
@@ -691,7 +693,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         ModelFile engaged = clutchModel(name, shaft, shaft + "_end", name, 4, 8, 8, 12);
         ModelFile turning = clutchModel(name + "_turning", shaft + "_turning", shaft + "_end", name, 4, 8, 8, 12);
         ModelFile apart = clutchModel(name + "_apart", shaft, shaft + "_end", name, 1, 5, 11, 15);
-        getVariantBuilder(ModBlocks.CLUTCHES.get(material).get()).forAllStates(state -> along(state.getValue(BlockStateProperties.AXIS),
+        getVariantBuilder(ModBlocks.CLUTCHES.get(material).get()).forAllStates(state -> along(state.getValue(BlockStateProperties.AXIS), state.getValue(KineticPart.REVERSED),
                 !state.getValue(ClutchBlock.ENGAGED) ? apart : state.getValue(KineticPart.TURNING) ? turning : engaged));
     }
 
@@ -812,7 +814,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
     private void rotorAxle(Block block) {
         ModelFile still = models().getExistingFile(modLoc("block/wooden_shaft")), turning = models().getExistingFile(modLoc("block/wooden_shaft_turning"));
         getVariantBuilder(block).forAllStatesExcept(state ->
-                along(state.getValue(RotorBlock.AXIS), state.getValue(KineticPart.TURNING) ? turning : still), KineticPart.REVERSED);
+                along(state.getValue(RotorBlock.AXIS), state.getValue(KineticPart.REVERSED), state.getValue(KineticPart.TURNING) ? turning : still));
     }
 
     /** Three blocks big, in the hand and in the inventory. */
@@ -3898,6 +3900,12 @@ public class ModBlockStateProvider extends BlockStateProvider {
         for (int x : new int[] {-3, 18}) {
             for (int z : new int[] {-3, 18}) {
                 largeBox(basket, "#pole", x, 15, z, x + 1, 32, z + 1);
+            }
+        }
+        BlockModelBuilder ropes = part("hot_air_balloon_ropes", "wicker").texture("pole", modLoc("block/treated_planks")); // from the poles to the cloth, two blocks up
+        for (int x : new int[] {-3, 18}) {
+            for (int z : new int[] {-3, 18}) {
+                largeBox(ropes, "#pole", x, 0, z, x + 1, 10, z + 1);
             }
         }
         largeBox(basket, "#iron", -3, 31, 7, 19, 32, 9); // the burner hangs between the poles

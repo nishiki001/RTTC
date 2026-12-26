@@ -181,7 +181,9 @@ public class CrystalVatBlockEntity extends TerminalMachineBlockEntity {
         if (this.steps < STEPS && !(hasRock() && hasBrine())) {
             return Component.translatable(key + (hasRock() ? ".no_brine" : ".no_rock"));
         }
-        return describeWork(key);
+        CrystalGrowth growth = CrystalGrowth.of(this.kind);
+        Component work = describeWork(key);
+        return growth == null || !isWhole() ? work : Component.translatable(key + ".grown", work, 100 * this.steps / STEPS, growth.pieces(STEPS), this.kind.getHoverName());
     }
 
     @Override
@@ -191,12 +193,7 @@ public class CrystalVatBlockEntity extends TerminalMachineBlockEntity {
         for (int slot = OUT; slot < SLOTS; slot++) {
             panel.out(this.items, slot);
         }
-        panel.progress(() -> (this.steps + this.done / this.joules) / STEPS)
-                .button(() -> Component.translatable("message.rttc.crystal_vat.cut", harvest().getCount()), player -> {
-                    if (!harvest().isEmpty()) {
-                        cut(player.serverLevel());
-                    }
-                });
+        panel.progress(() -> (this.steps + this.done / this.joules) / STEPS);
     }
 
     void dropCrystal() {

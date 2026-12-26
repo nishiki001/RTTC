@@ -1,10 +1,10 @@
 package io.github.nishiki001.rttc.content.climate;
 
 import io.github.nishiki001.rttc.ServerSettings;
-import io.github.nishiki001.rttc.electric.EnergyHatchBlockEntity;
-import io.github.nishiki001.rttc.electric.EnergyHatchOwner;
 import io.github.nishiki001.rttc.electric.ElectricBlockEntity;
 import io.github.nishiki001.rttc.electric.ElectricPort;
+import io.github.nishiki001.rttc.electric.EnergyHatchBlockEntity;
+import io.github.nishiki001.rttc.electric.EnergyHatchOwner;
 import io.github.nishiki001.rttc.electric.EnergyStore;
 import io.github.nishiki001.rttc.machine.Described;
 import io.github.nishiki001.rttc.machine.Panel;
@@ -45,9 +45,8 @@ public class TerraformerBlockEntity extends ElectricBlockEntity implements Descr
     private final MultiblockWatch watch = new MultiblockWatch(TerraformerBlock.PATTERN, this::findEnergyHatches);
     private boolean whole;
     private int energyHatches;
-    /** Null if it is off. */
-    @Nullable
-    private LandClimate climate;
+    private LandClimate climate = LandClimate.values()[0];
+    private boolean on;
     private int range = SMALLEST;
     private boolean finished;
     private long startsAt;
@@ -65,14 +64,19 @@ public class TerraformerBlockEntity extends ElectricBlockEntity implements Descr
 
     private void nextClimate() {
         LandClimate[] all = LandClimate.values();
-        set(this.climate == null ? all[0] : this.climate.ordinal() + 1 < all.length ? all[this.climate.ordinal() + 1] : null, this.range);
+        set(all[(this.climate.ordinal() + 1) % all.length], this.range);
     }
 
     private void nextRange() {
         set(this.climate, this.range < LARGEST ? this.range + SMALLEST : SMALLEST);
     }
 
-    void set(@Nullable LandClimate climate, int range) {
+    void turn(boolean on) {
+        this.on = on;
+        set(this.climate, this.range);
+    }
+
+    void set(LandClimate climate, int range) {
         if (this.level instanceof ServerLevel level) {
             tellPlayers(level);
             this.startsAt = level.getGameTime() + BEFORE_START;
@@ -93,7 +97,7 @@ public class TerraformerBlockEntity extends ElectricBlockEntity implements Descr
     public void serverTick() {
         ServerLevel level = (ServerLevel) this.level;
         long time = level.getGameTime() + (this.worldPosition.hashCode() & 0xFF);
-        if (this.climate == null || this.finished || !worksIn(level)) {
+        if (!this.on || this.finished || !worksIn(level)) {
             light(false);
             return;
         }
@@ -219,7 +223,7 @@ public class TerraformerBlockEntity extends ElectricBlockEntity implements Descr
     @Override
     public Component describe() {
         String key = "message.rttc.terraformer.";
-        if (this.climate == null) {
+        if (!this.on) {
             return Component.translatable(key + "off");
         }
         if (!worksIn((ServerLevel) this.level)) {
@@ -241,14 +245,16 @@ public class TerraformerBlockEntity extends ElectricBlockEntity implements Descr
     public void panel(Panel panel) {
         super.panel(panel);
         panel.progress(() -> percent() / 100.0);
-        panel.button(() -> this.climate == null ? Component.translatable("gui.rttc.terraformer.off") : this.climate.title(), player -> nextClimate());
+        panel.button(() -> Component.translatable("gui.rttc.terraformer.climate", this.climate.title()), player -> nextClimate());
         panel.button(() -> Component.translatable("gui.rttc.terraformer.range", this.range), player -> nextRange());
+        panel.button(() -> Component.translatable("gui.rttc.terraformer." + (this.on ? "stop" : "start")), player -> turn(!this.on));
     }
 
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
-        tag.putInt("climate", this.climate == null ? 0 : this.climate.ordinal() + 1);
+        tag.putInt("climate", this.climate.ordinal());
+        tag.putBoolean("on", this.on);
         tag.putInt("range", this.range);
         tag.putBoolean("finished", this.finished);
     }
@@ -256,8 +262,8 @@ public class TerraformerBlockEntity extends ElectricBlockEntity implements Descr
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
-        int climate = tag.getInt("climate");
-        this.climate = climate < 1 || climate > LandClimate.values().length ? null : LandClimate.values()[climate - 1];
+        this.climate = LandClimate.values()[Math.clamp(tag.getInt("climate"), 0, LandClimate.values().length - 1)];
+        this.on = tag.getBoolean("on");
         this.range = Math.clamp(tag.getInt("range"), SMALLEST, LARGEST);
         this.finished = tag.getBoolean("finished");
     }

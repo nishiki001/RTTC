@@ -40,13 +40,13 @@ a good start in the middle size: 48 heat, nearly enough for a turbine. In the sm
 
 ![Red rods are too hot, green ones are cooled](images/core.png)
 
-Heat that no channel takes away stays in the reactor. **At 100 % it melts down**: a big explosion, and lava where it stood. The larger the reactor, the larger the crater.
+Heat that no channel takes away stays in the reactor. The gauge at the left shows how hot the core is: 300 °C is normal. **At 2800 °C it melts down**: a big explosion, and lava where it stood. The larger the reactor, the larger the crater.
 
-- From 70 % it sounds an **alarm**.
+- From 2050 °C it sounds an **alarm**.
 - A **redstone signal** at the controller stops it, and it cools down by itself.
 - A **comparator** at the controller reads the heat. The alarm begins at 10. Together they make a reactor that switches itself off.
 - **Without water nothing is cooled.** A full tank lasts two minutes in the middle size, and only one for the best cores in the large one.
-- Steam that nobody uses blows off at the top. That is a waste, but not dangerous.
+- The two gauges at the right are its tanks for water and steam. Steam that nobody uses blows off at the top. That is a waste, but not dangerous.
 
 ### Changing the rods
 
@@ -70,6 +70,9 @@ It needs a **rotor**: right-click the front block with one. A better one makes m
 
 A right-click with another rotor swaps them, and you get the old one back. All of them are made of 8 plates around a steel shaft ([recipes](Recipes.md#nuclear-power)).
 
+Its used steam becomes **water** again, 40 mB a second. Take it out of a Fluid Hatch in one of the corners at the height of the front block, with a [Fluid Extractor Pipe](Pipes.md#taking-things-out), and lead it back to the boiler or reactor.
+Nobody has to: what has no room is gone.
+
 With [cooling water](#cooling-tower) every rotor makes a quarter more.
 
 ## Cooling Tower
@@ -87,6 +90,7 @@ With [cooling water](#cooling-tower) every rotor makes a quarter more.
 1. **Water** goes into the Fluid Hatch at the back of its foot, 400 mB a second for four turbines.
 2. A [Fluid Extractor Pipe](Pipes.md#taking-things-out) takes the **cooling water** out of the hatch at the left or right. One of them is enough: the other one can be concrete.
 3. Swap one of the **corners** of the turbine, beside its front block or at the other end at the same height, for a Fluid Hatch, and lay a pipe there. A turbine takes 100 mB a second.
+4. **Close the circle:** the turbine gives the warm water back, with the 40 mB out of its steam on top. Swap a second corner for a Fluid Hatch, and lead the water from there to the back of the tower with an extractor pipe. Then the tower never needs a pump.
 
 | Rotor | Without | With cooling water |
 |---|---|---|

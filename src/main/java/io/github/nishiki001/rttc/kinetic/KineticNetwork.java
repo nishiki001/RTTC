@@ -178,7 +178,8 @@ public final class KineticNetwork extends BlockNetwork {
             }
             BlockState now = state.setValue(KineticPart.TURNING, turning);
             if (turning && state.hasProperty(KineticPart.REVERSED)) { // a stopped one stays as it was
-                now = now.setValue(KineticPart.REVERSED, state.getValue(BlockStateProperties.HORIZONTAL_AXIS) == Direction.Axis.X ? reversedX : reversedZ);
+                Direction.Axis axis = state.getValue(state.hasProperty(BlockStateProperties.AXIS) ? BlockStateProperties.AXIS : BlockStateProperties.HORIZONTAL_AXIS);
+                now = now.setValue(KineticPart.REVERSED, axis == Direction.Axis.X && reversedX || axis == Direction.Axis.Z && reversedZ);
             }
             if (turning && state.hasProperty(KineticPart.SPEED)) {
                 now = now.setValue(KineticPart.SPEED, this.speed);

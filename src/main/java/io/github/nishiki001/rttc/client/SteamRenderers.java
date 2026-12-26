@@ -48,7 +48,8 @@ public abstract class SteamRenderers<T extends BlockEntity> extends MovingPartRe
 
         @Override
         protected void move(SteamEngineBlockEntity engine, float partialTick, PoseStack pose) {
-            pose.mulPose(Axis.ZP.rotationDegrees(engine.angle(partialTick)));
+            boolean backwards = facing(engine.getBlockState()).getAxisDirection() == Direction.AxisDirection.POSITIVE; // the same way as the shaft
+            pose.mulPose(Axis.ZP.rotationDegrees(backwards ? -engine.angle(partialTick) : engine.angle(partialTick)));
         }
     }
 
