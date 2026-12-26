@@ -5,6 +5,7 @@ import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.oil.DieselEngineBlockEntity;
 import io.github.nishiki001.rttc.content.oil.DistillationTowerBlockEntity;
 import io.github.nishiki001.rttc.content.oil.RefineryBlockEntity;
+import io.github.nishiki001.rttc.registry.ModBlocks;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
@@ -15,9 +16,9 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 
-/** What one sees through the glass of a refinery and a diesel engine. */
+/** What one sees through the glass of a refinery and a distillation tower, and what moves on a diesel engine. */
 final class OilRenderers {
-    static final ModelResourceLocation PISTON = ModelResourceLocation.standalone(RTTC.id("block/diesel_piston"));
+    static final ModelResourceLocation VALVE = ModelResourceLocation.standalone(RTTC.id("block/engine_valve"));
 
     private OilRenderers() {}
 
@@ -87,23 +88,28 @@ final class OilRenderers {
         }
     }
 
+    /** The valves on its cylinders. */
     static final class Engine extends MovingPartRenderer<DieselEngineBlockEntity> {
-        private static final int PISTONS = 4;
-        private static final float STROKE = 0.2F;
+        private static final int ROWS = 4, UP = 2;
+        private static final float STROKE = 0.1F;
 
         Engine(BlockEntityRendererProvider.Context context) {}
 
         @Override
         public void render(DieselEngineBlockEntity engine, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
             Direction facing = facing(engine.getBlockState());
-            int inside = LevelRenderer.getLightColor(engine.getLevel(), engine.getBlockPos().above().relative(facing.getOpposite()));
             pose.pushPose();
             toFront(facing, pose);
-            for (int i = 0; i < PISTONS; i++) {
-                double angle = Math.toRadians(engine.spin.angle(partialTick) + i * 180); // two and two
+            for (int i = 0; i < 2 * ROWS; i++) {
+                int side = i % 2 == 0 ? -1 : 1, row = i / 2;
+                BlockPos at = engine.getBlockPos().above(UP).relative(facing.getOpposite(), row).relative(side < 0 ? facing.getClockWise() : facing.getCounterClockWise());
+                if (!engine.getLevel().getBlockState(at).is(ModBlocks.ENGINE_CYLINDER)) {
+                    continue;
+                }
+                double angle = Math.toRadians(engine.spin.angle(partialTick) + row * 90 + (side < 0 ? 0 : 180));
                 pose.pushPose();
-                pose.translate(0, 0.8 + STROKE * Mth.cos((float) angle), 0.75 + i * 0.5);
-                draw(PISTON, pose, buffers, inside, overlay);
+                pose.translate(side, UP + STROKE * Mth.cos((float) angle), row);
+                draw(VALVE, pose, buffers, LevelRenderer.getLightColor(engine.getLevel(), at), overlay);
                 pose.popPose();
             }
             pose.popPose();
@@ -111,7 +117,7 @@ final class OilRenderers {
 
         @Override
         public AABB getRenderBoundingBox(DieselEngineBlockEntity engine) {
-            return new AABB(engine.getBlockPos()).inflate(3, 0, 3).expandTowards(0, 1, 0);
+            return new AABB(engine.getBlockPos()).inflate(3, 0, 3).expandTowards(0, 3, 0);
         }
     }
 }

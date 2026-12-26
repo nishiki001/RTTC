@@ -51,7 +51,7 @@ public final class ModCreativeTabs {
         private List<ItemLike> others() {
             return switch (this) {
                 case MACHINES -> List.of(ModBlocks.AIR_HATCH, ModBlocks.CRUCIBLE_LINING, ModItems.SIDING, ModBlocks.CONVEYOR_BELT, ModBlocks.INCLINED_BELT, ModBlocks.MACHINE_CASING,
-                        ModBlocks.STEEL_CASING, ModBlocks.BRONZE_CASING, ModBlocks.ENCASED_ADOBE_BRICKS, ModBlocks.ENCASED_FIRE_BRICKS, ModBlocks.WAXED_ADOBE_BRICKS,
+                        ModBlocks.STEEL_CASING, ModBlocks.ENGINE_CYLINDER, ModBlocks.BRONZE_CASING, ModBlocks.ENCASED_ADOBE_BRICKS, ModBlocks.ENCASED_FIRE_BRICKS, ModBlocks.WAXED_ADOBE_BRICKS,
                         ModBlocks.DIFFUSER, ModBlocks.HYGROMETER, ModBlocks.ACIDITY_SENSOR, ModBlocks.CULTIVATOR_MOTOR, ModBlocks.LASER_LENS, ModBlocks.CARRIER_FRAME,
                         ModBlocks.CARRIER_RAIL, ModBlocks.LIGHT_BRIDGE, ModItems.AIR_CURTAIN, ModBlocks.MIRROR, ModBlocks.LANDMARK, ModBlocks.LOGIC_PLATE, ModBlocks.ALARM,
                         ModItems.SPEED_CARD, ModBlocks.GREENHOUSE_GLASS, ModBlocks.WOODWORKING_BENCH, ModBlocks.DRAFTING_TABLE, ModBlocks.TREE_TAP, ModBlocks.ENDER_CRATE,
@@ -397,6 +397,7 @@ public final class ModCreativeTabs {
         out.accept(ModItems.CIRCUIT.get());
         out.accept(ModItems.MACHINE_CASING.get());
         out.accept(ModItems.STEEL_CASING.get());
+        out.accept(ModItems.ENGINE_CYLINDER.get());
         out.accept(ModItems.COPPER_CABLE.get());
         out.accept(ModItems.INSULATED_COPPER_CABLE.get());
         out.accept(ModItems.SUPERCONDUCTING_CABLE.get());

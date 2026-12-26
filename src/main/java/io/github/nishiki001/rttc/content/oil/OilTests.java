@@ -167,10 +167,10 @@ public final class OilTests {
         h.runAfterDelay(50, () -> {
             h.assertTrue(tower.oil.getFluidAmount() == 1000 && tower.energy.energy() == DistillationTowerBlockEntity.Product.TAR.watts, "that is only enough for one level");
             tower.energy.set(tower.energy.capacity());
-            h.setBlock(TOWER.south().above(5), Blocks.AIR);
+            h.setBlock(TOWER.south().above(5), Blocks.STONE);
             h.runAfterDelay(50, () -> {
-                h.assertTrue(tower.oil.getFluidAmount() == 1000, "should need its flare on top");
-                h.setBlock(TOWER.south().above(5), ModBlocks.STEEL_BEAM.get());
+                h.assertTrue(tower.oil.getFluidAmount() == 1000, "nothing may stand on top of it");
+                h.setBlock(TOWER.south().above(5), Blocks.AIR);
                 tower.steam.setFluid(new FluidStack(ModFluids.STEAM, 2 * DistillationTowerBlockEntity.STEAM - 1));
             });
             h.runAfterDelay(100, () -> {
@@ -288,7 +288,7 @@ public final class OilTests {
         });
         h.runAfterDelay(85, () -> {
             h.assertTrue(engine.supply() == 0, "a wall is missing");
-            h.setBlock(wall, ModBlocks.MACHINE_CASING.get());
+            h.setBlock(wall, ModBlocks.STEEL_CASING.get());
         });
         h.runAfterDelay(115, () -> {
             h.assertTrue(engine.supply() == DieselEngineBlockEntity.POWER, "should go on");

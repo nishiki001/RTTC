@@ -1,18 +1,22 @@
 package io.github.nishiki001.rttc.content.ender;
 
+import io.github.nishiki001.rttc.content.moon.Planet;
+import java.util.Arrays;
 import java.util.EnumMap;
 import java.util.Map;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 
-/** What is in the ender crates and tanks of each colour, once for the whole world. The blocks themselves hold nothing. */
+/** What is in the ender crates and tanks of each colour. The blocks themselves hold nothing. */
 public final class EnderChannels extends SavedData {
     public static final int ROWS = 3, BUCKETS = 16;
     private static final String FILE = "rttc_ender_channels";
@@ -35,9 +39,14 @@ public final class EnderChannels extends SavedData {
         }
     }
 
-    /** From any dimension. */
+    /** The same in the Overworld, the Nether and the End. Space is too far away for that: each planet has its own. */
     public static EnderChannels of(ServerLevel level) {
-        return level.getServer().overworld().getDataStorage().computeIfAbsent(FACTORY, FILE);
+        return level.getServer().getLevel(keeper(level.dimension())).getDataStorage().computeIfAbsent(FACTORY, FILE);
+    }
+
+    /** The world that keeps them for this one. */
+    static ResourceKey<Level> keeper(ResourceKey<Level> dimension) {
+        return Arrays.stream(Planet.values()).anyMatch(planet -> planet.level == dimension) ? dimension : Level.OVERWORLD;
     }
 
     public SimpleContainer items(DyeColor colour) {

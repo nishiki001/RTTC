@@ -169,6 +169,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         ModItems.MAGNETS.forEach(item -> basicItem(item.get()));
         simpleBlockItem(ModBlocks.MACHINE_CASING.get());
         simpleBlockItem(ModBlocks.STEEL_CASING.get());
+        simpleBlockItem(ModBlocks.ENGINE_CYLINDER.get());
         simpleBlockItem(ModBlocks.ACCUMULATOR.get());
         basicItem(ModItems.MANUAL.get());
         ModItems.DYNAMITES.forEach(item -> basicItem(item.get()));

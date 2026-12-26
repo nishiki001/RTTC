@@ -112,7 +112,7 @@ If you climb out on the way up, or the launch is called off, you are back on the
 
 ![The tunnel of a space elevator reaches up into the sky](images/space_elevator.png)
 
-**A tunnel of plasma that carries items, people and power to your base on another planet and back**, without any rocket. It takes as much power as a [Fusion Reactor](Fusion.md) can spare, so it is something for the very end.
+**A tunnel of plasma that carries items and power to your base on another planet, and items back**, without any rocket. It takes as much power as a [Fusion Reactor](Fusion.md) can spare, so it is something for the very end.
 
 It has two ends. The **Space Elevator** at home is a tower 11 blocks wide and 22 high:
 
@@ -136,6 +136,14 @@ The **Orbital Dock** stands on the Moon, on Mars or in the asteroid belt. It is 
 
 ![A dock high above the Moon](images/orbital_dock.png)
 
+| To another planet | What for |
+|---|---|
+| **Rocket** | The first flights, and people with little luggage |
+| **Space Elevator** | Goods without end: 9 stacks each way every 5 seconds, and power |
+| **[Warp Gate](Warp-Gate.md)** | People, cars and animals |
+
+[Ender Crates and Ender Tanks](Crates.md#ender-crate) don't reach that far.
+
 1. **Build both.** Their JEI pages show every layer. Nothing may be above the coil in their middle, all the way up to the sky.
 2. **Link them** with a [Linking Tool](Electricity.md#linking-tool): right-click one, fly to the other, right-click that. Each tower has one dock.
 3. **Power** goes into the tower through [Energy Hatches](Electricity.md#energy-hatch) in place of casings in the edge of its floor. Superconducting cable carries the most.
@@ -147,10 +155,8 @@ The **Orbital Dock** stands on the Moon, on Mars or in the asteroid belt. It is 
 | Opening the tunnel | 40 MJ |
 | Holding it open | 1 MW |
 | Each load, up and down together | 4 MJ |
-| Each trip with people | 4 MJ |
 | Power for the dock | 1.25 J for each J that arrives |
 
-- **Step into the tunnel** at either end, and after 3 seconds you are at the other one, with everybody else who stood in it. You come out beside the tunnel. It asks for no suit, so think of the [air](#oxygen-vent) yourself.
 - A load is up to **9 stacks each way** and goes every **5 seconds**. If there is nothing to carry, only the holding costs something.
 - **Power for the base up there:** put an [Energy Hatch](Electricity.md#energy-hatch) in place of a casing in the edge of the dock's floor, too. Up to **1 MW** comes up through the tunnel, as much as is used, and a fifth of it is lost on the way. The tunnel itself and the next load come first, so nothing is sent while the tower has less than 5 MJ. The dock keeps 4 MJ, which last a while if the tunnel closes.
 - With all of its 4 MW it opens after 10 seconds. If the power runs out, the tunnel collapses and has to be opened again.
@@ -160,7 +166,7 @@ The **Orbital Dock** stands on the Moon, on Mars or in the asteroid belt. It is 
 
 ![Life support, solar panels, a lander and an outpost](images/moon.png)
 
-- **There is nothing to breathe.** After 15 seconds you begin to lose health. There is air for 8 blocks around your rocket, around a running [life support](#life-support), inside a closed room with an [oxygen vent](#oxygen-vent), in a charged [Eclipse Suit](Gear.md#eclipse-suit) (helmet and chestplate, 33 minutes on one tank of oxygen), and in a diving helmet for as long as it lasts. The helmet fills up again where there is air.
+- **There is nothing to breathe.** After 15 seconds you begin to lose health. There is air for 8 blocks around your rocket, for 4 around a running [life support](#life-support), inside a closed room with an [oxygen vent](#oxygen-vent), in a charged [Eclipse Suit](Gear.md#eclipse-suit) (helmet and chestplate, 33 minutes on one tank of oxygen), and in a diving helmet for as long as it lasts. The helmet fills up again where there is air.
 - A potion of Water Breathing or a Turtle Shell doesn't help: there is nothing to breathe in the water, either.
 - **Everything alive is light**: you jump more than twice as high, and may fall 8 blocks further. Moon boots come on top of that.
 - The sun always shines, so a Solar Panel always gives 100 W, a Moon Panel nothing. There is no wind for a windmill, and beds explode.
@@ -205,7 +211,7 @@ There is canned food, coffee, circuits, steel plates and batteries, and always o
 | Circuit | Machine Casing | Circuit |
 | Steel Plate | Battery | Steel Plate |
 
-Any leaves will do. It makes air for 8 blocks around it, on the Moon and under water. **300 W at 100 V**, but only while somebody is near, and it stores enough for a minute. Three Solar Panels and an [Inverter](Electricity.md#inverter) keep it going.
+Any leaves will do. It makes air for **4 blocks around it**, on the Moon and under water: enough for a tent, and it needs no oxygen. For a real base take an [Oxygen Vent](#oxygen-vent). **300 W at 100 V**, but only while somebody is near, and it stores enough for a minute. Three Solar Panels and an [Inverter](Electricity.md#inverter) keep it going.
 
 ### Oxygen Vent
 

@@ -24,7 +24,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class DamTests {
     private static final String EMPTY = "empty";
-    /** The bearing, which faces north, so the wheel is south of it. High above the other tests, because it is larger than their rooms. */
+    /** The bearing. Its shaft comes out in the north, so the wheel is south of it. High above the other tests, because it is larger than their rooms. */
     private static final BlockPos AT = new BlockPos(3, 30, 1);
     /** The first block of water behind the grates, from the bearing with the dam in the east. */
     private static final BlockPos WATER = new BlockPos(6, 5, 2);
@@ -33,8 +33,9 @@ public final class DamTests {
 
     /** A wheel with the dam in the east or, as its other size, in the west. */
     private static WaterTurbineBlockEntity wheel(GameTestHelper h, int size) {
-        WaterTurbineBlock.SIZES.get(size).forEach(AT, Direction.NORTH, (pos, part) -> h.setBlock(pos, part.block() == null ? Blocks.AIR : part.block().get()));
-        h.setBlock(AT, ModBlocks.WATER_TURBINE.get());
+        Direction front = size == 0 ? Direction.WEST : Direction.EAST;
+        WaterTurbineBlock.SIZES.get(size).forEach(AT, front, (pos, part) -> h.setBlock(pos, part.block() == null ? Blocks.AIR : part.block().get()));
+        h.setBlock(AT, ModBlocks.WATER_TURBINE.get().defaultBlockState().setValue(WaterTurbineBlock.FACING, front));
         return h.getBlockEntity(AT);
     }
 
@@ -61,6 +62,7 @@ public final class DamTests {
         int all = WaterTurbineBlockEntity.power(11 + 12 + 13 + 14);
         h.runAfterDelay(50, () -> {
             h.assertTrue(wheel.supply() == all && wheel.size() == 0 && wheel.problem() == null, "should make " + all + " Nm, not " + wheel.supply());
+            h.assertTrue(WaterTurbineBlock.toShaft(h.getBlockState(AT), 0) == Direction.NORTH && !ModBlocks.WATER_TURBINE.get().connects(h.getBlockState(AT), Direction.WEST), "the shaft at its side, not at the front");
             KineticNetwork network = KineticNetworks.at(h.getLevel(), h.absolutePos(AT));
             h.assertTrue(network.speed() == 2 && h.getBlockState(AT).getValue(KineticPart.TURNING), "and turn at 2 rad/s");
             WaterTurbineBlockEntity loaded = new WaterTurbineBlockEntity(wheel.getBlockPos(), wheel.getBlockState());

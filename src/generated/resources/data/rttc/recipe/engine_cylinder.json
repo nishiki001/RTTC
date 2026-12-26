@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "minecraft:piston"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "pattern": [
+    "SPS",
+    "S S",
+    "SPS"
+  ],
+  "result": {
+    "count": 4,
+    "id": "rttc:engine_cylinder"
+  }
+}

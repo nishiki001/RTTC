@@ -90,7 +90,7 @@ public class SentryGunBlockEntity extends ElectricBlockEntity implements Describ
         FlashPayload.send(level, muzzle, at, FlashPayload.Look.BULLET);
         this.energy.use(SHOT);
         setChanged();
-        level.playSound(null, muzzle.x, muzzle.y, muzzle.z, SoundEvents.FIREWORK_ROCKET_BLAST, SoundSource.BLOCKS, 1, 1.5F + level.random.nextFloat() * 0.2F);
+        level.playSound(null, muzzle.x, muzzle.y, muzzle.z, SoundEvents.FIREWORK_ROCKET_BLAST, SoundSource.BLOCKS, 0.35F, 1.5F + level.random.nextFloat() * 0.2F);
         level.blockEvent(this.worldPosition, getBlockState().getBlock(), YAW, Mth.floor(Math.toDegrees(Mth.atan2(way.z, way.x)) * 256 / 360) & 255);
         level.blockEvent(this.worldPosition, getBlockState().getBlock(), PITCH, Mth.floor(Math.toDegrees(Mth.atan2(way.y, way.horizontalDistance()))) + 90);
     }

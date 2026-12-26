@@ -470,6 +470,7 @@ public final class ModItems {
     public static final DeferredItem<CoverItem> COVER = ModRegistries.ITEMS.registerItem("cover", CoverItem::new);
     public static final DeferredItem<Item> SPEED_CARD = ModRegistries.ITEMS.registerSimpleItem("speed_card");
     public static final DeferredItem<BlockItem> STEEL_CASING = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STEEL_CASING);
+    public static final DeferredItem<BlockItem> ENGINE_CYLINDER = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.ENGINE_CYLINDER);
     public static final DeferredItem<BlockItem> MACHINE_CASING = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MACHINE_CASING);
     public static final DeferredItem<AccumulatorItem> ACCUMULATOR = ModRegistries.ITEMS.registerItem("accumulator", p -> new AccumulatorItem(ModBlocks.ACCUMULATOR.get(), p));
     /** The electric blocks without anything special about their items. */

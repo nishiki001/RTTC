@@ -63,7 +63,7 @@ With [Provider, Storage and Request Pipes](Pipes.md#request-pipes) you have all 
 | Ender Pearl | Chest | Ender Pearl |
 | Steel Plate | Ender Pearl | Steel Plate |
 
-**All Ender Crates of the same colour have the same 27 slots**, wherever they are, also in other dimensions and [on the Moon](Moon.md). Right-click one with a dye to change its colour, so there are 16 of these stores. Everybody in the world shares them.
+**All Ender Crates of the same colour have the same 27 slots**, wherever they are, also in the Nether and the End. **They don't reach into space:** each planet has 16 stores of its own, and to get things there and back you need a rocket or a [Space Elevator](Moon.md#space-elevator). Right-click one with a dye to change its colour, so there are 16 of these stores. Everybody shares them.
 
 [Pipes](Pipes.md) and hoppers work: put the loot of a far quarry into a red one, and take it out of another red one at home. Taken down, a crate keeps its colour, and nothing is lost: the things aren't in the block.
 
@@ -75,4 +75,4 @@ With [Provider, Storage and Request Pipes](Pipes.md#request-pipes) you have all 
 | Ender Pearl | Glass Tank | Ender Pearl |
 | Steel Plate | Ender Pearl | Steel Plate |
 
-The same for liquids: **16 buckets for each colour**. An empty hand tells what is in it. Its colours have nothing to do with those of the crates.
+The same for liquids: **16 buckets for each colour**, and not into space either. An empty hand tells what is in it. Its colours have nothing to do with those of the crates.

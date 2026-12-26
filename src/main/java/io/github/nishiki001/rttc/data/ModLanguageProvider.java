@@ -193,6 +193,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("item.rttc.circuit", "Circuit");
         add("block.rttc.machine_casing", "Machine Casing");
         add("block.rttc.steel_casing", "Steel Casing");
+        add("block.rttc.engine_cylinder", "Engine Cylinder");
         add("block.rttc.copper_cable", "Copper Cable");
         add("block.rttc.insulated_copper_cable", "Insulated Copper Cable");
         add("block.rttc.accumulator", "Accumulator");
@@ -398,7 +399,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("gui.rttc.water_turbine.lake", "Water that works for it: %s of %s blocks. A larger or deeper lake makes it stronger. Only what is above the foot of the wheel counts, and only for one turbine");
         add("gui.rttc.water_turbine.height", "Height of the lake: on average %s of %s blocks above the foot of the wheel. Raise the dam and fill it up to make it stronger");
         add("message.rttc.water_turbine.running", "%s Nm: %s/%s blocks of water, height %s/%s");
-        add("jei.rttc.water_turbine", "A steel wheel 9 blocks across, in front of a dam: the lake must stand at the grates, 11 blocks above the ground. Up to 16000 Nm at 2 rad/s: the more the larger the lake is, and the higher it stands. Up to 1024 blocks count, and each one works for one turbine only. The water isn't used up. This block is the bearing, with the wheel behind it and the dam on the left or right. A steel shaft leads from it to an Alternator.");
+        add("jei.rttc.water_turbine", "A steel wheel 9 blocks across, in front of a dam: the lake must stand at the grates, 11 blocks above the ground. Up to 16000 Nm at 2 rad/s: the more the larger the lake is, and the higher it stands. Up to 1024 blocks count, and each one works for one turbine only. The water isn't used up. This block is the bearing: the dam is behind it, the wheel at its right and the shaft at its left, or the other way round. A steel shaft leads from it to an Alternator.");
         add("gui.rttc.reactor.heat", "Core: %s °C. It melts at %s °C");
         add("gui.rttc.reactor.water", "Water: %s of %s mB");
         add("gui.rttc.reactor.steam_tank", "Steam: %s of %s mB. It leaves at the top");
@@ -437,15 +438,10 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.warp_gate.blocked", "Something is in the way at the other end");
         add("block.rttc.orbital_dock", "Orbital Dock");
         add("message.rttc.linking_tool.not_fitting", "These two don't belong together");
-        add("jei.rttc.space_elevator", "A tower that presses a tunnel of plasma up into space and sends items and people through it, up to an Orbital Dock on the Moon, on Mars or in the asteroid belt, and back. 40 MJ open the tunnel, 1 MW holds it, and a load of up to 9 stacks each way takes 4 MJ and goes every 5 seconds. Items go in at the left and come out at the right. Give it power through Energy Hatches in the edge of its floor.");
+        add("jei.rttc.space_elevator", "A tower that presses a tunnel of plasma up into space and sends items and power through it, up to an Orbital Dock on the Moon, on Mars or in the asteroid belt, and back. 40 MJ open the tunnel, 1 MW holds it, and a load of up to 9 stacks each way takes 4 MJ and goes every 5 seconds. Items go in at the left and come out at the right. Give it power through Energy Hatches in the edge of its floor.");
         add("jei.rttc.orbital_dock", "The other end of a Space Elevator, for the Moon, Mars or the asteroid belt. Link the two with a Linking Tool. Items go in at the left and come out at the right. It needs no power, but the open sky above it. With an Energy Hatch in the edge of its floor it brings up to 1 MW from home.");
         add("gui.rttc.space_elevator.open", "Open Tunnel");
         add("gui.rttc.space_elevator.close", "Close Tunnel");
-        add("message.rttc.sky_station.gone", "There is no other end any more");
-        add("message.rttc.sky_station.blocked", "The other end isn't complete, or something is above it");
-        add("message.rttc.sky_station.weak", "Not enough power to carry anybody");
-        add("message.rttc.sky_station.up", "Going up. There is no air up there!");
-        add("message.rttc.sky_station.down", "Going home");
         add("message.rttc.space_elevator.incomplete", "It isn't complete");
         add("message.rttc.space_elevator.no_sky", "Something is in the way above it");
         add("message.rttc.space_elevator.not_here", "It only works at home. Up here you need an Orbital Dock");
@@ -799,11 +795,11 @@ public class ModLanguageProvider extends LanguageProvider {
         add("message.rttc.ender_tank", "%s: %s of %s mB");
         add("message.rttc.ender_tank.empty", "Empty");
         add("message.rttc.grappling_hook.nothing", "Nothing to hold on to within %s blocks");
-        add("jei.rttc.ender_crate", "All Ender Crates of one colour share the same 27 slots, in every dimension. Dye it to change the colour. Pipes and hoppers work.");
-        add("jei.rttc.ender_tank", "All Ender Tanks of one colour share the same 16 buckets, in every dimension. Dye it to change the colour. Pipes work.");
+        add("jei.rttc.ender_crate", "All Ender Crates of one colour share the same 27 slots, also in the Nether and the End, but not in space. Dye it to change the colour. Pipes and hoppers work.");
+        add("jei.rttc.ender_tank", "All Ender Tanks of one colour share the same 16 buckets, also in the Nether and the End, but not in space. Dye it to change the colour. Pipes work.");
         add("jei.rttc.grappling_hook", "Right-click a block up to 24 blocks away and it pulls you there. Sneak to let go.");
         add("jei.rttc.disco_floor", "Changes colour by itself. A redstone signal switches it off.");
-        add("jei.rttc.life_support", "Air for 8 blocks around it, on the Moon and under water. 300 W at 100 V, only while somebody is near.");
+        add("jei.rttc.life_support", "Air for 4 blocks around it, on the Moon and under water: enough for a tent, without any oxygen. 300 W at 100 V, only while somebody is near. For a base take an Oxygen Vent.");
         add("jei.rttc.oxygen_vent", "Fills a closed room of up to 4096 blocks with air, on the Moon and under water. Needs 200 W at 100 V and 1 mB of oxygen a second for each 100 blocks, from any side except the front. A redstone signal switches it off.");
         add("jei.rttc.moon_field", "Everything alive within 8 blocks is as light as on the Moon. 500 W at 100 V, only while somebody is near. A redstone signal switches it off.");
         add("block.rttc.teleport_jammer", "Teleport Jammer");

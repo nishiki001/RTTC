@@ -1,6 +1,14 @@
 # Defence
 
-For everybody who doesn't want monsters in their factory. Later there is the [Tesla coil](Electricity.md#1000-volts), too.
+For everybody who doesn't want monsters in their factory. What is best for what:
+
+| | Against | Where | Costs |
+|---|---|---|---|
+| [Brazier](#brazier) | new monsters | 32 blocks, **in caves and halls, too** | Sulphur |
+| [Lighthouse](Steamboat.md#lighthouse) | new monsters | 64 blocks, **only under the open sky** | 200 W |
+| [Sentry Gun](#sentry-gun) | those that come | 24 blocks, one after the other | **Bullets**, and a little power |
+| [Tesla Coil](Electricity.md#1000-volts) | those that come | 10 blocks, **three at once and without ammunition** | 1000 V |
+| [Force Field](Electricity.md#force-field-projector) | those that come | keeps them out altogether | 1000 V |
 
 ## Brazier
 

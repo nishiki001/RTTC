@@ -175,6 +175,7 @@ import io.github.nishiki001.rttc.content.nuclear.ReactorBlock;
 import io.github.nishiki001.rttc.content.nuclear.SteamTurbineBlock;
 import io.github.nishiki001.rttc.content.oil.DieselEngineBlock;
 import io.github.nishiki001.rttc.content.oil.DistillationTowerBlock;
+import io.github.nishiki001.rttc.content.oil.EngineCylinderBlock;
 import io.github.nishiki001.rttc.content.oil.FluidGeneratorBlock;
 import io.github.nishiki001.rttc.content.oil.RefineryBlock;
 import io.github.nishiki001.rttc.content.orchard.Fruit;
@@ -797,6 +798,7 @@ public final class ModBlocks {
     // for the looks of a factory
     public static final DeferredBlock<TransparentBlock> COPPER_SCAFFOLDING = ModRegistries.BLOCKS.register("copper_scaffolding",
             () -> new TransparentBlock(sheetMetal().mapColor(MapColor.COLOR_ORANGE).sound(SoundType.COPPER).noOcclusion().isViewBlocking((state, level, pos) -> false).isSuffocating((state, level, pos) -> false)));
+    public static final DeferredBlock<EngineCylinderBlock> ENGINE_CYLINDER = ModRegistries.BLOCKS.register("engine_cylinder", () -> new EngineCylinderBlock(sheetMetal().noOcclusion()));
     public static final DeferredBlock<SteelBeamBlock> STEEL_BEAM = ModRegistries.BLOCKS.register("steel_beam", () -> new SteelBeamBlock(sheetMetal().noOcclusion()));
     public static final DeferredBlock<CatwalkBlock> CATWALK = ModRegistries.BLOCKS.register("catwalk", () -> new CatwalkBlock(sheetMetal().noOcclusion()));
     public static final DeferredBlock<ShutterBlock> SHUTTER = ModRegistries.BLOCKS.register("roller_shutter",

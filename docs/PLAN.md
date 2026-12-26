@@ -690,7 +690,7 @@ Progress:
 - [x] Item pipes: better materials carry more (check what there is).
 - [x] Ordering: next to "send it to me", a way to have it sent to a chosen chest.
 - [x] Tanning Agent is called Sawdust and is a weak fuel.
-- [ ] Undercrate and slowness for heavy crates are good; the Undercrate maybe later, behind steel.
+- [x] Undercrate and slowness for heavy crates are good; the Undercrate maybe later, behind steel.
 - [x] Solar Panel weaker: 200 W is much beside a Dynamo. Beehives and the Grand Apiary too fast.
 - [x] Pump and quarry speed: check.
 - [x] Core Laser: coloured focus lenses choose the ore, as in MineFactory Reloaded, instead of a sample.
@@ -701,17 +701,17 @@ Progress:
 - [x] Superconducting Cable shows the nitrogen in it.
 - [x] Reactor and cooling: say clearly that steam comes out, that the turbine gives back water and what the Cooling Tower is for.
 - [x] Sodium is a dust, not an ingot.
-- [ ] Water turbine: controller at the front, wheel on one side, shaft on the other.
-- [ ] Space Elevator is for items mostly, the Warp Gate for people: what is each for, beside the Ender Crate and Ender Tank?
-- [ ] Life Support against Oxygen Vent, Tesla Coil against Sentry Gun, Brazier against Lighthouse: each needs its reason or price.
+- [x] Water turbine: controller at the front, wheel on one side, shaft on the other.
+- [x] Space Elevator is for items mostly, the Warp Gate for people: what is each for, beside the Ender Crate and Ender Tank?
+- [x] Life Support against Oxygen Vent, Tesla Coil against Sentry Gun, Brazier against Lighthouse: each needs its reason or price.
 - [x] The flight to Mars takes longer.
 - [x] Bowling and darts go away.
 - [ ] Progression and balance once over: is the Dynamo early enough, is every step reachable?
 
 **4. Looks**
 - [ ] Progress arrow of the saw as a blade (only if something keeps a screen). Mechanical Hand: a palm at the front. Steam Whistle: new model. Niobium-tin coils like the other new coils, softer, like the old GregTech ones.
-- [ ] Diesel Engine: bulky and closed, with big cylinders on top. Big rocket: all of titanium, not only the lower half.
-- [ ] Relay looks odd. Steam plume on the Distillation Tower is odd.
+- [x] Diesel Engine: bulky and closed, with big cylinders on top. Big rocket: all of titanium, not only the lower half.
+- [x] Relay looks odd. Steam plume on the Distillation Tower is odd.
 
 **Liked, leave alone:** Automatic Workbench, fans, crates, woodworking bench, newspaper, sorting pipe, supplier pipe, covers, pocket room, Matter Fabricator, lawn mower, car, race track, lighthouse, steamboat, balloons, hang glider, trains, maglev, radio, arcade, golf, catwalks, bunker, fusion reactor.
 **Only of the showcase:** some gates, shutters and setups stand the wrong way round.

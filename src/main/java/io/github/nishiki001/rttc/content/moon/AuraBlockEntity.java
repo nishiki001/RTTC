@@ -20,12 +20,18 @@ public abstract class AuraBlockEntity extends ElectricBlockEntity implements Des
     private static final int STORE = 60;
     private static final int INTERVAL = 20;
 
-    private final int watts;
+    private final int watts, reach;
     public final StorePort port = new StorePort(this, ElectricPort.Role.MACHINE, Voltage.LOW, this.energy, true);
 
     protected AuraBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, int watts) {
+        this(type, pos, state, watts, RADIUS);
+    }
+
+    /** reach is how far around it works. */
+    protected AuraBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, int watts, int reach) {
         super(type, pos, state, new EnergyStore(watts * STORE, watts / 10.0)); // twice what it uses
         this.watts = watts;
+        this.reach = reach;
     }
 
     /** Once a second, while it has power. */
@@ -56,6 +62,6 @@ public abstract class AuraBlockEntity extends ElectricBlockEntity implements Des
 
     @Override
     public Component describe() {
-        return this.energy.energy() < this.watts ? Component.translatable("message.rttc.aura.no_power") : Component.translatable(running(), RADIUS, (int) this.energy.energy() / this.watts);
+        return this.energy.energy() < this.watts ? Component.translatable("message.rttc.aura.no_power") : Component.translatable(running(), this.reach, (int) this.energy.energy() / this.watts);
     }
 }

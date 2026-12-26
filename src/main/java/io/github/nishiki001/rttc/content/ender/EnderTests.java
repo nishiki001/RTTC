@@ -1,6 +1,7 @@
 package io.github.nishiki001.rttc.content.ender;
 
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.content.moon.Planet;
 import io.github.nishiki001.rttc.content.paint.DyedBlock;
 import io.github.nishiki001.rttc.content.rail.RoutingRailBlock;
 import io.github.nishiki001.rttc.machine.Described;
@@ -18,6 +19,7 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -99,6 +101,17 @@ public final class EnderTests {
         h.setBlock(pos.below(), Blocks.STONE);
         h.setBlock(pos, ModBlocks.ROUTING_RAIL.get().defaultBlockState().setValue(RoutingRailBlock.COLOR, DyeColor.RED.getId() + 1));
         h.assertTrue(Described.of(h.getLevel(), h.absolutePos(pos)).getString().contains("Red"), "should name its colour");
+        h.succeed();
+    }
+
+    /** One store for the worlds that a portal leads to, and one for each planet. */
+    @GameTest(template = "empty")
+    public static void enderThingsDontReachSpace(GameTestHelper h) {
+        h.assertTrue(EnderChannels.keeper(Level.OVERWORLD) == Level.OVERWORLD && EnderChannels.keeper(Level.NETHER) == Level.OVERWORLD && EnderChannels.keeper(Level.END) == Level.OVERWORLD, "the same behind a portal");
+        for (Planet planet : Planet.values()) {
+            h.assertTrue(EnderChannels.keeper(planet.level) == planet.level, "but not on " + planet);
+        }
+        h.assertTrue(EnderChannels.of(h.getLevel()) == EnderChannels.of(h.getLevel().getServer().getLevel(Level.NETHER)), "really the same");
         h.succeed();
     }
 }

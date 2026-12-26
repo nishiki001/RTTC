@@ -26,10 +26,10 @@ Boils oil and catches what comes out of it. You choose how tall it is, from **on
 
 | Levels | Height | New product | A second | Power | Steam a second |
 |---|---|---|---|---|---|
-| 1 | 4 blocks | **Tar** | 20 mB | 2 kW | 50 mB |
-| 2 | 6 blocks | **Diesel** | 60 mB | 4 kW | 100 mB |
-| 3 | 8 blocks | **Petroleum Gas** | 60 mB | 8 kW | 150 mB |
-| 4 | 10 blocks | **Kerosene** | 20 mB | 12 kW | 200 mB |
+| 1 | 3 blocks | **Tar** | 20 mB | 2 kW | 50 mB |
+| 2 | 5 blocks | **Diesel** | 60 mB | 4 kW | 100 mB |
+| 3 | 7 blocks | **Petroleum Gas** | 60 mB | 8 kW | 150 mB |
+| 4 | 9 blocks | **Kerosene** | 20 mB | 12 kW | 200 mB |
 
 It always boils 100 mB of oil a second, however tall it is. What has no level of its own is lost, so a taller tower gets more out of a well.
 
@@ -37,20 +37,20 @@ It is 3 blocks wide and deep. You need the **Distillation Tower block** ([recipe
 
 | Levels | Machine Casing | Fluid Hatch | Energy Hatch | [Hardened Glass](Factory.md#hardened-glass) | [Steel Beam](Factory.md#steel-beam) |
 |---|---|---|---|---|---|
-| 1 | 13 | 3 | 1 | 4 | 5 |
-| 2 | 21 | 4 | 1 | 8 | 9 |
-| 3 | 29 | 5 | 1 | 12 | 13 |
-| 4 | 37 | 6 | 1 | 16 | 17 |
+| 1 | 13 | 3 | 1 | 4 | 4 |
+| 2 | 21 | 4 | 1 | 8 | 8 |
+| 3 | 29 | 5 | 1 | 12 | 12 |
+| 4 | 37 | 6 | 1 | 16 | 16 |
 
 `M` is Machine Casing, `H` a Fluid Hatch, `E` an [Energy Hatch](Electricity.md#energy-hatch), `G` Hardened Glass, `B` a Steel Beam, `D` the Distillation Tower block, `.` stays empty. From above:
 
-| Bottom | Each level, first layer | Each level, second layer | Very top |
-|---|---|---|---|
-| `M H M` | `B G B` | `M H M` | `. . .` |
-| `H M E` | `G . G` | `M M M` | `. B .` |
-| `M D M` | `B G B` | `M M M` | `. . .` |
+| Bottom | Each level, first layer | Each level, second layer |
+|---|---|---|
+| `M H M` | `B G B` | `M H M` |
+| `H M E` | `G . G` | `M M M` |
+| `M D M` | `B G B` | `M M M` |
 
-To add a level later, take the beam off the top and go on building there.
+Nothing may stand on top of it. To add a level later, just go on building there: it rests until the new level is whole.
 
 - **Oil** goes into the hatch at the back of the bottom layer.
 - **Steam** goes into a hatch at a side of the bottom layer, left or right. One small [boiler](Steam.md#boiler) with a [fluid pipe](Pipes.md#fluid-pipes) on top makes enough for the tallest tower.
@@ -79,15 +79,23 @@ Turns **kerosene into rocket fuel**, a bucket into a bucket, 50 mB a second. **[
 
 ![Diesel Engine](images/structures/diesel_engine.png)
 
-**16000 Nm at 4 rad/s**, as strong as a [beam engine](Steam.md#beam-engine), but without a boiler. It turns one [Alternator](Electricity.md#alternator), which makes 48 kW of it, or anything else that takes a shaft. You need **16 Machine Casings,
-4 Hardened Glass, 1 Fluid Hatch and 1 Diesel Engine block**. `M` is Machine Casing, `G` Hardened Glass, `H` the Fluid Hatch, `D` the Diesel Engine block. `.` stays empty: the pistons move there. From above:
+**16000 Nm at 4 rad/s**, as strong as a [beam engine](Steam.md#beam-engine), but without a boiler. It turns one [Alternator](Electricity.md#alternator), which makes 48 kW of it, or anything else that takes a shaft. You need **22 Steel Casings,
+8 Engine Cylinders, 1 Fluid Hatch and 1 Diesel Engine block**. `S` is Steel Casing, `C` an Engine Cylinder, `H` the Fluid Hatch, `D` the Diesel Engine block. From above:
 
-| Bottom | Top |
-|---|---|
-| `M M M` | `M H M` |
-| `M M M` | `G . G` |
-| `M M M` | `G . G` |
-| `M D M` | `M M M` |
+| Bottom | Middle | Top |
+|---|---|---|
+| `S S S` | `S H S` | `C   C` |
+| `S S S` | `S S S` | `C   C` |
+| `S S S` | `S S S` | `C   C` |
+| `S D S` | `S S S` | `C   C` |
+
+**4 Engine Cylinders**
+
+| | | |
+|---|---|---|
+| Steel Plate | Piston | Steel Plate |
+| Steel Plate | | Steel Plate |
+| Steel Plate | Piston | Steel Plate |
 
 - Diesel goes into the hatch at the back. The shaft comes out of the front of the Diesel Engine block. Use **steel shafts**, others break.
 - At full power it burns **48 mB of diesel a second**, so one Distillation Tower feeds one engine and has some left. With less to do it burns less, and without work nothing.

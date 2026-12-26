@@ -2,10 +2,10 @@ package io.github.nishiki001.rttc.content.oil;
 
 import com.mojang.serialization.MapCodec;
 import io.github.nishiki001.rttc.electric.FacingElectricBlock;
+import io.github.nishiki001.rttc.machine.Described;
 import io.github.nishiki001.rttc.multiblock.MultiblockController;
 import io.github.nishiki001.rttc.multiblock.MultiblockPattern;
 import io.github.nishiki001.rttc.registry.ModBlocks;
-import io.github.nishiki001.rttc.machine.Described;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -35,13 +35,13 @@ public class DistillationTowerBlock extends FacingElectricBlock implements Multi
         registerDefaultState(defaultBlockState().setValue(LIT, false));
     }
 
-    /** Two layers for each level: windows, and over them a ring with the hatches. */
+    /** Two layers for each level: windows, and over them a ring with the hatches. Nothing may stand on the last one, or a taller tower would still count as the lower one. */
     private static MultiblockPattern tower(int levels) {
         MultiblockPattern.Builder pattern = MultiblockPattern.builder().layer("XHX", "HME", "XCX");
         for (int i = 0; i < levels; i++) {
             pattern.layer("BGB", "G.G", "BGB").layer("XHX", "XMX", "XXX");
         }
-        return pattern.layer("   ", " B ", "   ").controller('C').block('M', ModBlocks.MACHINE_CASING).wall('X', ModBlocks.MACHINE_CASING, List.of(ModBlocks.FLUID_HATCH, ModBlocks.ENERGY_HATCH)).wall('E', ModBlocks.ENERGY_HATCH, List.of(ModBlocks.FLUID_HATCH, ModBlocks.MACHINE_CASING))
+        return pattern.layer("...", "...", "...").controller('C').block('M', ModBlocks.MACHINE_CASING).wall('X', ModBlocks.MACHINE_CASING, List.of(ModBlocks.FLUID_HATCH, ModBlocks.ENERGY_HATCH)).wall('E', ModBlocks.ENERGY_HATCH, List.of(ModBlocks.FLUID_HATCH, ModBlocks.MACHINE_CASING))
                 .block('H', ModBlocks.FLUID_HATCH, ModBlocks.MACHINE_CASING).block('G', ModBlocks.HARDENED_GLASS, () -> Blocks.GLASS).block('B', ModBlocks.STEEL_BEAM).clear('.').build();
     }
 
@@ -85,7 +85,7 @@ public class DistillationTowerBlock extends FacingElectricBlock implements Multi
             level.playLocalSound(pos, SoundEvents.BUBBLE_COLUMN_UPWARDS_AMBIENT, SoundSource.BLOCKS, 0.3F, 0.6F, false);
         }
         if (level.getBlockEntity(pos) instanceof DistillationTowerBlockEntity tower && tower.isBurning()) {
-            BlockPos top = pos.relative(state.getValue(FACING).getOpposite()).above(2 * tower.levels() + 2);
+            BlockPos top = pos.relative(state.getValue(FACING).getOpposite()).above(2 * tower.levels() + 1);
             for (int i = 0; i < 4; i++) {
                 double x = top.getX() + 0.3 + 0.4 * random.nextDouble(), z = top.getZ() + 0.3 + 0.4 * random.nextDouble();
                 level.addParticle(i == 0 ? ParticleTypes.LARGE_SMOKE : ParticleTypes.FLAME, x, top.getY() + 0.1, z, 0, 0.08, 0);

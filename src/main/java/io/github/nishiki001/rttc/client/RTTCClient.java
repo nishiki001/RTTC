@@ -349,7 +349,7 @@ public final class RTTCClient {
             e.register(LevelCrossingRenderer.LAMP);
             e.register(StampMillRenderer.STAMP);
             e.register(PumpRenderer.HOSE);
-            e.register(OilRenderers.PISTON);
+            e.register(OilRenderers.VALVE);
             MoonRocketRenderer.allStages().forEach(e::register);
             e.register(StampMillRenderer.CAM);
             e.register(StampMillRenderer.GUIDE);

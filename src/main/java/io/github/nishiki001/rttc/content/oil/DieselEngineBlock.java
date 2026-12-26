@@ -11,20 +11,20 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
-/** Four pistons that one can see from above and through the glass. Diesel in at the top of the back, and the shaft comes out of the controller's front. */
+/** A closed block of steel with two rows of cylinders on it. Diesel in at the back, and the shaft comes out of the controller's front. */
 public class DieselEngineBlock extends FacingMachineBlock implements MultiblockController {
     static final int LENGTH = 3; // from the controller to the back
     public static final MultiblockPattern PATTERN = MultiblockPattern.builder()
             .layer("MMM", "MMM", "MMM", "MCM")
-            .layer("MHM", "G.G", "G.G", "MMM")
-            .controller('C').block('M', ModBlocks.MACHINE_CASING).block('G', ModBlocks.HARDENED_GLASS, () -> Blocks.GLASS).block('H', ModBlocks.FLUID_HATCH).clear('.')
+            .layer("MHM", "MMM", "MMM", "MMM")
+            .layer("Z Z", "Z Z", "Z Z", "Z Z")
+            .controller('C').block('M', ModBlocks.STEEL_CASING).block('Z', ModBlocks.ENGINE_CYLINDER).block('H', ModBlocks.FLUID_HATCH)
             .build();
 
     public DieselEngineBlock(Properties properties) {
@@ -57,8 +57,8 @@ public class DieselEngineBlock extends FacingMachineBlock implements MultiblockC
         if (state.getValue(TURNING)) {
             level.playLocalSound(pos, SoundEvents.PISTON_CONTRACT, SoundSource.BLOCKS, 0.12F, 0.5F, false);
             Direction back = state.getValue(FACING).getOpposite();
-            BlockPos cylinder = pos.above().relative(back, 1 + random.nextInt(2));
-            level.addParticle(ParticleTypes.LARGE_SMOKE, cylinder.getX() + 0.5, cylinder.getY() + 1.1, cylinder.getZ() + 0.5, 0, 0.06, 0);
+            BlockPos valley = pos.above(2).relative(back, random.nextInt(LENGTH + 1)); // between the rows
+            level.addParticle(ParticleTypes.LARGE_SMOKE, valley.getX() + 0.5, valley.getY() + 0.3, valley.getZ() + 0.5, 0, 0.06, 0);
         }
     }
 }

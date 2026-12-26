@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import io.github.nishiki001.rttc.RTTC;
+import io.github.nishiki001.rttc.content.dam.WaterTurbineBlock;
 import io.github.nishiki001.rttc.content.dam.WaterTurbineBlockEntity;
 import io.github.nishiki001.rttc.kinetic.KineticPart;
 import java.util.ArrayList;
@@ -34,7 +35,7 @@ final class WaterTurbineRenderer extends MovingPartRenderer<WaterTurbineBlockEnt
     /** From the axle to the middle of these parts. */
     private static final float BUCKET = 3.4F, SPOKE = 1.6F;
 
-    /** Seen from the bearing with the dam on the left, from the middle of the axle, one point every half block. */
+    /** Seen from where the shaft comes out with the dam on the left, from the middle of the axle, one point every half block. */
     private static final List<Vec2> WATER = water();
     private static final float STEP = 0.5F, HALF = 1.38F;
     private static final int ACROSS = 3, OPAQUE = 0xD8;
@@ -69,7 +70,7 @@ final class WaterTurbineRenderer extends MovingPartRenderer<WaterTurbineBlockEnt
         BlockPos hub = turbine.hub();
         int bright = LevelRenderer.getLightColor(turbine.getLevel(), hub);
         pose.pushPose();
-        toFront(facing(turbine.getBlockState()), pose);
+        toFront(WaterTurbineBlock.toShaft(turbine.getBlockState(), turbine.size()), pose);
         pose.translate(0, 0, 2);
         if (turbine.size() == 1) { // the same from the other side
             pose.mulPose(Axis.YP.rotationDegrees(180));

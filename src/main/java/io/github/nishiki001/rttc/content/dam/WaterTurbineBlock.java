@@ -13,7 +13,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * A bearing of a steel wheel, 9 blocks across and 3 wide, in front of a dam. Water comes through the grates at the top, runs down a flume and falls over the
- * wheel. The shaft comes out of the bearing, so the dam is on its left or on its right: those are the two "sizes".
+ * wheel. Seen from the front, the dam is behind the bearing, the wheel at one side of it and the shaft at the other: those are the two "sizes".
  */
 public class WaterTurbineBlock extends LargeRotorBlock {
     /** From the axle: to the edge of the wheel, to the grates, and up to them. */
@@ -28,16 +28,16 @@ public class WaterTurbineBlock extends LargeRotorBlock {
     }
 
     /** Round things are easier to calculate than to type. */
-    private static MultiblockPattern wheel(boolean damOnTheRight) {
+    private static MultiblockPattern wheel(boolean onTheLeft) {
         MultiblockPattern.Builder pattern = MultiblockPattern.builder();
         for (int y = 0; y < HEIGHT; y++) {
-            String[] rows = new String[WIDE];
-            for (int across = 0; across < WIDE; across++) {
+            String[] rows = new String[LENGTH];
+            for (int from = 0; from < LENGTH; from++) {
                 StringBuilder symbols = new StringBuilder();
-                for (int from = 0; from < LENGTH; from++) {
+                for (int across = 0; across < WIDE; across++) {
                     symbols.append(part(y - TO_GRATES, from - TO_GRATES, across));
                 }
-                rows[across] = (damOnTheRight ? symbols.reverse() : symbols).toString();
+                rows[from] = (onTheLeft ? symbols : symbols.reverse()).toString();
             }
             pattern.layer(rows);
         }
@@ -57,21 +57,32 @@ public class WaterTurbineBlock extends LargeRotorBlock {
         return up * up + away * away <= RADIUS * (RADIUS + 1) || falling ? '.' : ' ';
     }
 
-    /** Where the dam is, for one of the sizes. */
-    public static Direction toDam(BlockState state, int size) {
+    public static Direction toDam(BlockState state) {
+        return state.getValue(FACING).getOpposite();
+    }
+
+    /** Where the shaft comes out, for one of the sizes. */
+    public static Direction toShaft(BlockState state, int size) {
         Direction facing = state.getValue(FACING);
         return size == 0 ? facing.getClockWise() : facing.getCounterClockWise();
     }
 
+    /** At either end of the axle; one of them is always at the wheel. */
+    @Override
+    public boolean connects(BlockState state, Direction side) {
+        return side.getAxis() == state.getValue(FACING).getClockWise().getAxis();
+    }
+
     @Override
     public BlockPos hub(BlockPos pos, BlockState state, int size) {
-        return pos.relative(state.getValue(FACING).getOpposite(), WIDE / 2);
+        return pos.relative(toShaft(state, size).getOpposite(), WIDE / 2);
     }
 
     /** Where there must be water. */
     static List<BlockPos> intakes(BlockState state, BlockPos pos, int size) {
-        BlockPos middle = pos.relative(state.getValue(FACING).getOpposite(), WIDE / 2).relative(toDam(state, size), TO_GRATES + 1).above(TO_GRATES);
-        return List.of(middle, middle.relative(state.getValue(FACING)), middle.relative(state.getValue(FACING).getOpposite()));
+        Direction shaft = toShaft(state, size);
+        BlockPos middle = pos.relative(shaft.getOpposite(), WIDE / 2).relative(toDam(state), TO_GRATES + 1).above(TO_GRATES);
+        return List.of(middle, middle.relative(shaft), middle.relative(shaft.getOpposite()));
     }
 
     /** The lowest water that counts. */

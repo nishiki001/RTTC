@@ -92,7 +92,7 @@ public class WaterTurbineBlockEntity extends LargeRotorBlockEntity {
     @Override
     protected void turning() {
         RandomSource random = this.level.random;
-        Direction away = WaterTurbineBlock.toDam(getBlockState(), size()).getOpposite(), across = away.getClockWise();
+        Direction away = WaterTurbineBlock.toDam(getBlockState()).getOpposite(), across = away.getClockWise();
         double x = hub().getX() + 0.5, y = hub().getY() + 0.5, z = hub().getZ() + 0.5;
         for (int i = 0; i < 10; i++) {
             double out = 4 + 1.6 * random.nextDouble(), aside = 4 * (random.nextDouble() - 0.5);

@@ -314,6 +314,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.SUPERCONDUCTING_CABLE.get());
         dropSelf(ModBlocks.MACHINE_CASING.get());
         dropSelf(ModBlocks.STEEL_CASING.get());
+        dropSelf(ModBlocks.ENGINE_CYLINDER.get());
         ModItems.CHARGES.forEach(item -> dropSelf(item.get().getBlock()));
         ModItems.REINFORCED.forEach(item -> dropSelf(item.get().getBlock()));
         ModItems.ELECTRIC.forEach(item -> dropSelf(item.get().getBlock()));

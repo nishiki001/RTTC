@@ -503,6 +503,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("CRC").pattern("TPT").pattern("CRC")
                 .define('C', ModItems.COPPER_CABLE).define('R', Tags.Items.DUSTS_REDSTONE).define('T', ModTags.TIN_INGOTS).define('P', ModItems.TREATED_PLANKS)
                 .unlockedBy("has_cable", has(ModItems.COPPER_CABLE)).save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.ENGINE_CYLINDER, 4).pattern("SPS").pattern("S S").pattern("SPS").define('S', ModTags.STEEL_PLATES).define('P', Items.PISTON)
+                .unlockedBy("has_plate", has(ModTags.STEEL_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.STEEL_CASING, 2)
                 .pattern("SS").pattern("SS").define('S', ModTags.STEEL_PLATES).unlockedBy("has_plate", has(ModTags.STEEL_PLATES)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.MACHINE_CASING, 2)

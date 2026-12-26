@@ -440,7 +440,7 @@ Makes 2. **A machine's six sides once more, up to 16 blocks away.** For when a m
 
 ![Water Turbine](images/structures/water_turbine.png)
 
-It takes 22 Machine Casings, 46 Stone Bricks and 3 Iron Bars. The Water Turbine itself is the **bearing** at the end of the axle: the shaft comes out of its front, the wheel is behind it, and the dam may be on its left or its right.
+It takes 22 Machine Casings, 46 Stone Bricks and 3 Iron Bars. The Water Turbine itself is the **bearing** at the end of the axle: seen from its front, the dam is behind it, the wheel at its right and the shaft comes out at its left. The other way round works, too.
 
 - **Two piers of stone bricks**, 5 high, carry the axle. The wheel itself appears when everything is there.
 - The **flume** on the top is made of casings and begins with the three **Iron Bars**, 11 blocks above the ground. They must touch the water, so leave a hole in the dam there.

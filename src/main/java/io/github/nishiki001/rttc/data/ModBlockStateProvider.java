@@ -291,13 +291,18 @@ public class ModBlockStateProvider extends BlockStateProvider {
             ModelFile off = electricMachine(name, name + "_front"), on = electricMachine(name + "_on", name + "_front_on");
             horizontalBlock(machine.get(), state -> state.getValue(BlockStateProperties.LIT) ? on : off);
         }
-        ModelFile engine = electricMachine("diesel_engine", "diesel_engine_front"), engineOn = electricMachine("diesel_engine_on", "diesel_engine_front_on");
+        ResourceLocation plates = modLoc("block/steel_casing");
+        ModelFile engine = models().orientable("diesel_engine", plates, modLoc("block/diesel_engine_front"), plates), engineOn = models().orientable("diesel_engine_on", plates, modLoc("block/diesel_engine_front_on"), plates);
         horizontalBlock(ModBlocks.DIESEL_ENGINE.get(), state -> state.getValue(KineticPart.TURNING) ? engineOn : engine);
-        BlockModelBuilder piston = part("diesel_piston", "bronze_casing").texture("iron", mcLoc("block/iron_block")).texture("dark", mcLoc("block/coal_block"));
-        box(piston, "#iron", 3, 9, 5, 13, 11, 11);
-        box(piston, "#dark", 3.5F, 8, 5.5F, 12.5F, 9, 10.5F);
-        box(piston, "#metal", 3, 5, 5, 13, 8, 11);
-        box(piston, "#iron", 7, 0, 7, 9, 5, 9);
+        BlockModelBuilder cylinder = part("engine_cylinder", "engine_cylinder").texture("head", modLoc("block/engine_cylinder_top"));
+        box(cylinder, "#metal", 1, 0, 4, 15, 11, 12); // round, more or less
+        box(cylinder, "#metal", 4, 0, 1, 12, 11, 15);
+        box(cylinder, "#metal", 2.5F, 0, 2.5F, 13.5F, 11, 13.5F);
+        box(cylinder, "#head", 1, 11, 1, 15, 14, 15);
+        simpleBlock(ModBlocks.ENGINE_CYLINDER.get(), cylinder);
+        BlockModelBuilder valve = part("engine_valve", "steel_block").texture("iron", mcLoc("block/iron_block"));
+        box(valve, "#iron", 7, 8, 7, 9, 15, 9);
+        box(valve, "#metal", 5, 15, 5, 11, 17, 11);
         box(part("pump_hose", "pump_hose"), "#metal", 6, 0, 6, 10, 16, 10);
         simpleBlock(ModBlocks.TREATED_PLANKS.get());
         stairsBlock(ModBlocks.TREATED_STAIRS.get(), modLoc("block/treated_planks"));
@@ -540,7 +545,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
         horizontalBlock(ModBlocks.REACTOR.get(), state -> state.getValue(ReactorBlock.LIT) ? running : reactor);
         ModelFile turbine = electricMachine("steam_turbine", "steam_turbine_front");
         horizontalBlock(ModBlocks.STEAM_TURBINE.get(), state -> turbine);
-        ModelFile waterTurbine = electricMachine("water_turbine", "water_turbine_front");
+        ResourceLocation casing = modLoc("block/machine_casing"), bearing = modLoc("block/casing_bearing");
+        ModelFile waterTurbine = models().cube("water_turbine", casing, casing, modLoc("block/water_turbine_front"), casing, bearing, bearing).texture("particle", casing);
         horizontalBlock(ModBlocks.WATER_TURBINE.get(), state -> waterTurbine);
         BlockModelBuilder crystal = part("crystal_vat_crystal", "crystal"); // eight sides and a point, in the colour of what grows
         for (int turn = 0; turn <= 45; turn += 45) {
@@ -2713,13 +2719,21 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     private void whistle() {
-        BlockModelBuilder model = part("whistle", "bronze_casing").texture("gold", mcLoc("block/gold_block"));
-        box(model, "#metal", 7, 0, 7, 9, 7, 9);
-        box(model, "#gold", 6, 3, 6, 10, 5, 10);
-        box(model, "#gold", 5, 7, 5, 11, 8, 11);
-        box(model, "#metal", 7, 8, 7, 9, 10, 9);
-        box(model, "#gold", 5, 10, 5, 11, 15, 11);
-        box(model, "#metal", 7, 15, 7, 9, 16, 9);
+        BlockModelBuilder model = part("whistle", "bronze_casing").texture("gold", mcLoc("block/gold_block")).texture("dark", mcLoc("block/coal_block"));
+        box(model, "#metal", 4, 0, 4, 12, 1, 12); // what it stands on, the pipe and its valve with a lever
+        box(model, "#metal", 7, 1, 7, 9, 5, 9);
+        box(model, "#metal", 6, 2, 6, 10, 4, 10);
+        box(model, "#dark", 10, 2.5F, 7.5F, 14, 3.5F, 8.5F);
+        box(model, "#gold", 13, 2, 7, 15, 4, 9);
+        box(model, "#gold", 5, 5, 6, 11, 6, 10); // the bowl that it blows out of, a gap, and the bell
+        box(model, "#gold", 6, 5, 5, 10, 6, 11);
+        box(model, "#dark", 7, 6, 7, 9, 7.5F, 9);
+        box(model, "#gold", 5, 7.5F, 6, 11, 14, 10);
+        box(model, "#gold", 6, 7.5F, 5, 10, 14, 11);
+        box(model, "#metal", 4.75F, 9, 5.75F, 11.25F, 9.75F, 10.25F);
+        box(model, "#metal", 5.75F, 9, 4.75F, 10.25F, 9.75F, 11.25F);
+        box(model, "#gold", 6, 14, 6, 10, 15, 10);
+        box(model, "#metal", 7.5F, 15, 7.5F, 8.5F, 16, 8.5F);
         simpleBlock(ModBlocks.WHISTLE.get(), model);
     }
 
