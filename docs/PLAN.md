@@ -653,7 +653,7 @@ Progress:
 - [x] 5b. Covers
 - [x] 5c. Electric sword
 - [x] 6. Implosion Compressor, marble, basalt, creative tabs, Export Depot as one block, dam screen (the Seed Press was one block already)
-- [ ] 7. New pictures in the wiki, report
+- [x] 7. New pictures in the wiki, report
 
 ## Milestones
 - [x] M0 Bootstrap: renamed template, CLAUDE.md, agents, docs

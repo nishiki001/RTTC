@@ -18,7 +18,7 @@ Take whichever is closer to your home. You can always build the other one later,
 
 ## 1a. The well
 
-![An oil well, a distillation tower and a diesel engine](images/oil.png)
+![An oil well, a distillation tower and a diesel engine](images/oil_well.png)
 
 1. Find a **black fountain** in a desert.
 2. Put a [pump](Steam.md#pump) into it at the height of the ground, with a windmill, and a big [tank](Tanks.md) next to it.
