@@ -126,6 +126,17 @@ The pipe fetches the ingredients, up to 16 rounds ahead, and takes back what is 
 
 What is left over, like the last planks of a log, goes to a Storage Pipe, or stays in the Crafting Pipe until somebody needs it.
 
+## Covers
+
+![Bricks and glass over a pipe in a wall, planks over a cable](images/covers.png)
+
+**A thin plate that looks like a block**, for one side of a pipe or cable. An **Iron Plate and any whole block** make **8 Covers** of that block: stone, planks, bricks, glass and so on, only nothing that has something inside.
+
+- **Right-click** a side of an item pipe, a fluid pipe, a cable or a redstone cable with it. You can walk on it, and a covered bare cable can't hurt you from there.
+- **A covered side is closed.** Nothing connects there, so two pipes of the same kind can lie next to each other. **Sneak** and click on an arm to put the cover at its end.
+- A **[Wrench](Gear.md#wrench)** takes a cover off again. If you break the pipe, you get its covers back. If you put a better pipe in its place, they stay.
+- Things with a screen, like a [Diamond Pipe](#sorting), still open through a cover.
+
 ## Mechanical Actuator
 
 Its **mouth** drives an Extractor Pipe or an Obsidian Pipe. It turns its mouth to the block you click when you place it.

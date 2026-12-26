@@ -14,6 +14,7 @@ import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.EmptyBlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.PipeBlock;
@@ -75,7 +76,7 @@ public class CableBlock extends PipeShapeBlock {
     @Override
     protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
         if (!this.insulated && level instanceof ServerLevel server && entity instanceof LivingEntity && entity.invulnerableTime == 0
-                && entity.getBoundingBox().intersects(state.getShape(level, pos).bounds().move(pos).inflate(0.05))) {
+                && entity.getBoundingBox().intersects(state.getShape(EmptyBlockGetter.INSTANCE, pos).bounds().move(pos).inflate(0.05))) {
             ElectricNetwork network = ElectricNetworks.at(server, pos);
             if (network != null && network.isLive()) {
                 entity.hurt(level.damageSources().source(SHOCK), network.voltage() == Voltage.LOW ? 1 : 6);

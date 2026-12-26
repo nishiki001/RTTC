@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.compat.jei;
 
+import io.github.nishiki001.rttc.content.cover.CoverItem;
 import io.github.nishiki001.rttc.content.news.PrintingPressBlockEntity;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.client.BlastFurnaceScreen;
@@ -22,6 +23,7 @@ import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModItems;
 import io.github.nishiki001.rttc.registry.ModRecipes;
+import io.github.nishiki001.rttc.registry.ModTags;
 import java.util.List;
 import java.util.Optional;
 import mezz.jei.api.IModPlugin;
@@ -30,16 +32,25 @@ import mezz.jei.api.constants.RecipeTypes;
 import mezz.jei.api.gui.builder.IClickableIngredientFactory;
 import mezz.jei.api.gui.handlers.IGuiContainerHandler;
 import mezz.jei.api.helpers.IGuiHelper;
+import mezz.jei.api.ingredients.subtypes.ISubtypeInterpreter;
+import mezz.jei.api.ingredients.subtypes.UidContext;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.registration.IGuiHandlerRegistration;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.registration.IRecipeTransferRegistration;
+import mezz.jei.api.registration.ISubtypeRegistration;
 import mezz.jei.api.runtime.IClickableIngredient;
+import net.minecraft.core.NonNullList;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.CraftingBookCategory;
+import net.minecraft.world.item.crafting.CraftingRecipe;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.ShapelessRecipe;
 import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
@@ -63,6 +74,21 @@ public final class RTTCJeiPlugin implements IModPlugin {
     @Override
     public ResourceLocation getPluginUid() {
         return RTTC.id("jei");
+    }
+
+    @Override
+    public void registerItemSubtypes(ISubtypeRegistration registration) {
+        registration.registerSubtypeInterpreter(ModItems.COVER.get(), new ISubtypeInterpreter<>() {
+            @Override
+            public Object getSubtypeData(ItemStack stack, UidContext context) {
+                return CoverItem.block(stack);
+            }
+
+            @Override
+            public String getLegacyStringSubtypeInfo(ItemStack stack, UidContext context) {
+                return CoverItem.block(stack).getDescriptionId();
+            }
+        });
     }
 
     @Override
@@ -126,6 +152,9 @@ public final class RTTCJeiPlugin implements IModPlugin {
         registration.addItemStackInfo(ModItems.ROYAL_JELLY.toStack(), KeyNames.translate("jei.rttc.royal_jelly"));
         registration.addItemStackInfo(new ItemStack(ModItems.FLAX_SEEDS.get()), KeyNames.translate("jei.rttc.flax"));
         registration.addItemStackInfo(new ItemStack(ModItems.RICE.get()), KeyNames.translate("jei.rttc.rice"));
+        registration.addItemStackInfo(CoverItem.examples(), KeyNames.translate("jei.rttc.cover"));
+        registration.addRecipes(RecipeTypes.CRAFTING, CoverItem.examples().stream().map(cover -> new RecipeHolder<CraftingRecipe>(RTTC.id("cover/" + CoverItem.block(cover).getDescriptionId()),
+                new ShapelessRecipe("", CraftingBookCategory.MISC, cover.copyWithCount(CoverItem.FROM_ONE), NonNullList.of(Ingredient.EMPTY, Ingredient.of(ModTags.IRON_PLATES), Ingredient.of(CoverItem.block(cover)))))).toList());
         MACHINES.forEach(m -> m.addRecipes(registration));
     }
 

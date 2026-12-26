@@ -162,6 +162,7 @@ public final class ReachableTests {
         step(List.of(ModBlocks.TREE_TAP, Items.GLASS_BOTTLE), ModItems.MAPLE_SYRUP);
         step(List.of(ModBlocks.RECYCLER), ModItems.SCRAP);
         step(List.of(ModItems.TIN_CAN, Items.BREAD), ModItems.CANNED_FOOD);
+        step(List.of(ModItems.IRON_PLATE, Items.STONE), ModItems.COVER);
         step(List.of(ModBlocks.COFFEE_MACHINE, ModItems.CUP, ModItems.ROASTED_COFFEE_BEANS), ModItems.COFFEE);
         step(List.of(ModItems.POPCORN_MACHINE, ModItems.MAIZE, Items.PAPER), ModItems.POPCORN);
         step(List.of(ModBlocks.COFFEE_MACHINE, ModItems.CUP, ModItems.DRIED_TEA), ModItems.TEA);

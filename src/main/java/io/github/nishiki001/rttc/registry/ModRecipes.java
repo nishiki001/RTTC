@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.cover.CoverRecipe;
 import io.github.nishiki001.rttc.content.news.PrintingRecipe;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.bees.CentrifugeBlockEntity;
@@ -48,6 +49,8 @@ public final class ModRecipes {
             ModRegistries.RECIPE_SERIALIZERS.register("upgrade", UpgradeRecipe.Serializer::new);
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<BlueprintCopyingRecipe>> BLUEPRINT_COPYING_SERIALIZER =
             ModRegistries.RECIPE_SERIALIZERS.register("blueprint_copying", () -> new SimpleCraftingRecipeSerializer<>(BlueprintCopyingRecipe::new));
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<CoverRecipe>> COVER_SERIALIZER =
+            ModRegistries.RECIPE_SERIALIZERS.register("cover", () -> new SimpleCraftingRecipeSerializer<>(CoverRecipe::new));
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<CanningRecipe>> CANNING_SERIALIZER =
             ModRegistries.RECIPE_SERIALIZERS.register("canning", () -> new SimpleCraftingRecipeSerializer<>(CanningRecipe::new));
 

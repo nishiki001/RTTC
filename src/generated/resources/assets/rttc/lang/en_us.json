@@ -1450,6 +1450,8 @@
   "item.rttc.coolant_channel": "Coolant Channel",
   "item.rttc.copper_coil": "Copper Coil",
   "item.rttc.copper_plate": "Copper Plate",
+  "item.rttc.cover": "Cover",
+  "item.rttc.cover.of": "%s Cover",
   "item.rttc.creosote_bucket": "Creosote Bucket",
   "item.rttc.crushed_copper": "Crushed Copper Ore",
   "item.rttc.crushed_gold": "Crushed Gold Ore",
@@ -1752,6 +1754,7 @@
   "jei.rttc.cooling_tower": "Makes cooling water out of water, 400 mB a second. A Steam Turbine that gets 100 mB of it a second makes a quarter more power from the same steam. Water goes in at the back, and cooling water comes out at the sides. It needs no power.",
   "jei.rttc.copper_cable": "Carries electricity from dynamos to machines. At 100 V, 1% is lost with every block. It hurts to touch while it carries power, so insulate it where people walk.",
   "jei.rttc.core_laser": "Burns a narrow shaft down to bedrock and then brings up ore from below it, forever. Every find takes 500 kJ: 4 in a second with 2 MW. What there is depends on the dimension. With an ore in its slot it finds more of that. Power goes in through Bank Terminals, ore comes out of Item Hatches.",
+  "jei.rttc.cover": "An iron plate and any whole block make 8 covers that look like that block. Right-click a side of a pipe or cable with one. It hides the pipe, you can walk on it, and nothing connects through it, so two pipes can lie next to each other. A wrench takes it off again.",
   "jei.rttc.crafting_pipe": "Put it at the front of an Automatic Workbench, or on any machine and tell it what that takes and makes. Then Request and Supplier Pipes can have it made, also out of things that have to be made first.",
   "jei.rttc.crate": "Holds a lot of one kind of item. On the front: right-click puts in what you hold, or with an empty hand everything of its kind. Left-click takes a stack out, sneak and left-click one item. Sneak and right-click with an empty hand to lock it to its kind, and once more to also burn what machines bring when it is full. Break it from another side: it keeps what is inside.",
   "jei.rttc.crucible": "%s s at %s °C",
@@ -2904,6 +2907,7 @@
   "subtitles.rttc.steam_whistle": "Steam whistle blows",
   "tooltip.rttc.battery_bank": "Holds %s kJ",
   "tooltip.rttc.builders_wand": "Adds a layer of up to %s blocks",
+  "tooltip.rttc.cover": "Goes on a pipe or cable, and closes that side. Sneak: at the end of an arm",
   "tooltip.rttc.diving_helmet": "Air for %s:%s",
   "tooltip.rttc.drill.single": "Digs 1 block. Sneak and right-click for 3 x 3",
   "tooltip.rttc.drill.wide": "Digs 3 x 3. Sneak and right-click for 1 block",
@@ -2924,6 +2928,6 @@
   "tooltip.rttc.suit_gear.helmet": "Sees in the dark",
   "tooltip.rttc.suit_gear.leggings": "Runs a third faster",
   "tooltip.rttc.suit_oxygen": "%s of %s mB oxygen",
-  "tooltip.rttc.wrench": "Turns machines. Sneak: takes them down",
+  "tooltip.rttc.wrench": "Turns machines and takes off covers. Sneak: takes machines down",
   "tooltip.rttc.zero_g": "Flies like in creative mode: press %s twice"
 }

@@ -30,6 +30,11 @@ public class PowerPoleBlock extends CableBlock implements EntityBlock {
     }
 
     @Override
+    public boolean takesCovers() {
+        return false;
+    }
+
+    @Override
     protected MapCodec<? extends PipeBlock> codec() {
         return simpleCodec(PowerPoleBlock::new);
     }

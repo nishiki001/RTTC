@@ -18,6 +18,7 @@ import io.github.nishiki001.rttc.content.builder.BuildersWandItem;
 import io.github.nishiki001.rttc.content.builder.ExchangerItem;
 import io.github.nishiki001.rttc.content.coffee.CoffeeItem;
 import io.github.nishiki001.rttc.content.coffee.TeaItem;
+import io.github.nishiki001.rttc.content.cover.CoverItem;
 import io.github.nishiki001.rttc.content.drinks.Brew;
 import io.github.nishiki001.rttc.content.drinks.BrewItem;
 import io.github.nishiki001.rttc.content.electric.AccumulatorItem;
@@ -457,6 +458,7 @@ public final class ModItems {
     public static final DeferredItem<Item> COPPER_COIL = ModRegistries.ITEMS.registerSimpleItem("copper_coil");
     public static final DeferredItem<Item> BULLET = ModRegistries.ITEMS.registerSimpleItem("bullet");
     public static final DeferredItem<Item> CIRCUIT = ModRegistries.ITEMS.registerSimpleItem("circuit");
+    public static final DeferredItem<CoverItem> COVER = ModRegistries.ITEMS.registerItem("cover", CoverItem::new);
     public static final DeferredItem<Item> SPEED_CARD = ModRegistries.ITEMS.registerSimpleItem("speed_card");
     public static final DeferredItem<BlockItem> STEEL_CASING = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.STEEL_CASING);
     public static final DeferredItem<BlockItem> MACHINE_CASING = ModRegistries.ITEMS.registerSimpleBlockItem(ModBlocks.MACHINE_CASING);

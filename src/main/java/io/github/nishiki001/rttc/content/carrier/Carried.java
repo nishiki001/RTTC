@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.carrier;
 
+import io.github.nishiki001.rttc.content.cover.PipeCovers;
 import io.github.nishiki001.rttc.kinetic.Digging;
 import io.github.nishiki001.rttc.multiblock.MultiblockController;
 import io.github.nishiki001.rttc.network.BlockNetworks;
@@ -222,6 +223,8 @@ final class Carried {
                 contents.put(to, inside.saveWithoutMetadata(level.registryAccess()));
             }
         }
+        Map<BlockPos, Map<Direction, Block>> covers = new HashMap<>();
+        this.blocks.forEach(pos -> covers.put(pos.relative(this.way), PipeCovers.take(level, pos)));
         List<ScheduledTick<Block>> ticks = takeTicks(level);
         for (BlockPos to : states.keySet()) {
             if (!this.blocks.contains(to) && !level.getBlockState(to).isAir()) {
@@ -232,6 +235,8 @@ final class Carried {
         List<BlockPos> order = new ArrayList<>(this.blocks); // dust before the block that it lies on
         order.sort(Comparator.comparing(pos -> level.getBlockState(pos).isCollisionShapeFullBlock(level, pos)));
         order.forEach(pos -> level.setBlock(pos, Blocks.AIR.defaultBlockState(), QUIET));
+        covers.values().removeIf(Map::isEmpty);
+        covers.forEach((to, there) -> PipeCovers.put(level, to, there));
         place(level, states);
         contents.forEach((to, tag) -> {
             BlockEntity inside = level.getBlockEntity(to);

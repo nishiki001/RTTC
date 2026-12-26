@@ -115,6 +115,10 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.block_breaker", "Block Breaker");
         add("block.rttc.block_placer", "Block Placer");
         add("block.rttc.mechanical_hand", "Mechanical Hand");
+        add("item.rttc.cover", "Cover");
+        add("item.rttc.cover.of", "%s Cover");
+        add("tooltip.rttc.cover", "Goes on a pipe or cable, and closes that side. Sneak: at the end of an arm");
+        add("jei.rttc.cover", "An iron plate and any whole block make 8 covers that look like that block. Right-click a side of a pipe or cable with one. It hides the pipe, you can walk on it, and nothing connects through it, so two pipes can lie next to each other. A wrench takes it off again.");
         add("item.rttc.speed_card", "Speed Card");
         add("jei.rttc.speed_card", "Goes into one of the three slots at the right of an electric machine's screen: macerator, electric furnace, plate press, electrolyzer, recycler, seed press, freezer, melter and air compressor. One makes it twice as fast, two three times, three four times. Each doubles the power that it takes.");
         add("gui.rttc.panel.card", "For a Speed Card: faster, but each doubles the power that it takes");
@@ -800,7 +804,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("block.rttc.moon_field", "Moon Field");
         add("block.rttc.moon_lamp", "Moon Lamp");
         add("item.rttc.wrench", "Wrench");
-        add("tooltip.rttc.wrench", "Turns machines. Sneak: takes them down");
+        add("tooltip.rttc.wrench", "Turns machines and takes off covers. Sneak: takes machines down");
         add("effect.rttc.moon_gravity", "Moon Gravity");
         add("message.rttc.moon_field.running", "Light as on the moon for %s blocks around while somebody is near. Power for %s seconds");
         add("block.rttc.life_support", "Life Support");

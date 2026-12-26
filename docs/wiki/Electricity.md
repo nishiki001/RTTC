@@ -38,6 +38,7 @@ One Copper Plate makes 3 **Copper Cables**. Cables connect to each other and to 
 - **Every block of cable between a dynamo and a machine costs 1%** of the power, so build them close together.
 - If there is too little power, every machine gets the same part of what it wants and **works slower**. Nothing stops.
 - **A bare cable hurts** whoever touches it while power flows. **Insulated Copper Cable**, with wool and creosote, doesn't.
+- [Covers](Pipes.md#covers) hide a cable in a wall or under the floor.
 - Right-click a cable with an empty hand to see how much is made, used and lost.
 
 ## Power lines

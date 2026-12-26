@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.pipe;
 
+import io.github.nishiki001.rttc.content.cover.PipeCovers;
 import io.github.nishiki001.rttc.kinetic.KineticNetworks;
 import io.github.nishiki001.rttc.kinetic.Neighbours;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
@@ -312,7 +313,7 @@ public class ItemPipeBlockEntity extends BlockEntity implements Reading.Source {
     /** For hoppers and machines, which can only put things in. */
     @Nullable
     public IItemHandler entrance(@Nullable Direction side) {
-        return side == null ? null : new IItemHandler() {
+        return side == null || PipeCovers.isClosed(this.level, this.worldPosition, side) ? null : new IItemHandler() {
             @Override
             public int getSlots() {
                 return 1;

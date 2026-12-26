@@ -28,6 +28,11 @@ public class PassengerTubeBlock extends PipeShapeBlock {
     }
 
     @Override
+    public boolean takesCovers() {
+        return false;
+    }
+
+    @Override
     protected MapCodec<? extends PipeBlock> codec() {
         return simpleCodec(PassengerTubeBlock::new);
     }

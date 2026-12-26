@@ -1,5 +1,7 @@
 package io.github.nishiki001.rttc.content.pipe;
 
+import io.github.nishiki001.rttc.content.cover.PipeCovers;
+import java.util.Map;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -35,7 +37,25 @@ public abstract class PipeShapeBlock extends PipeBlock {
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return this.inGlass ? Shapes.block() : super.getShape(state, level, pos, context);
+        if (this.inGlass) {
+            return Shapes.block();
+        }
+        Map<Direction, Block> covers = PipeCovers.at(level, pos);
+        VoxelShape bare = super.getShape(state, level, pos, context);
+        return covers.isEmpty() ? bare : Shapes.or(bare, PipeCovers.shape(covers));
+    }
+
+    /** Not those that are thicker, or not only a pipe. */
+    public boolean takesCovers() {
+        return !this.inGlass;
+    }
+
+    @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+        if (!PipeCovers.fitOn(newState)) {
+            PipeCovers.drop(level, pos);
+        }
+        super.onRemove(state, level, pos, newState, movedByPiston);
     }
 
     /** For those that carry something else, and say with {@link #reaches} what they connect to. */
@@ -92,6 +112,9 @@ public abstract class PipeShapeBlock extends PipeBlock {
     }
 
     private boolean connects(Level level, BlockState state, BlockState nextState, BlockPos next, Direction side) {
+        if (PipeCovers.isClosed(level, next.relative(side.getOpposite()), side) || PipeCovers.isClosed(level, next, side.getOpposite())) {
+            return false;
+        }
         return hasEnd(state, side) && (isPipe(nextState.getBlock()) ? joins(nextState.getBlock()) && ((PipeShapeBlock) nextState.getBlock()).hasEnd(nextState, side.getOpposite()) : reaches(level, nextState, next, side));
     }
 

@@ -437,6 +437,9 @@ public final class RTTCClient {
         NeoForge.EVENT_BUS.addListener(DustStormView::onFogColour);
         NeoForge.EVENT_BUS.addListener(Aurora::render);
         NeoForge.EVENT_BUS.addListener(CarrierSlide::render);
+        NeoForge.EVENT_BUS.addListener(CoverRenderer::addToSection);
+        modBus.addListener(CoverRenderer::wrapModels);
+        modBus.addListener(RegisterColorHandlersEvent.Item.class, e -> e.register(CoverRenderer::colour, ModItems.COVER));
         NeoForge.EVENT_BUS.addListener(ManualScreen::onKey);
         DevShots.registerIfRequested(); // dev only, inactive without -Drttc.devshots
     }

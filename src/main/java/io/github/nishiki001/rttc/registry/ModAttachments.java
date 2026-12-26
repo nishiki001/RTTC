@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.cover.PipeCovers;
 import io.github.nishiki001.rttc.content.dam.WaterRights;
 import io.github.nishiki001.rttc.content.electric.SolarFields;
 import io.github.nishiki001.rttc.content.kinetic.WindRotor;
@@ -91,6 +92,10 @@ public final class ModAttachments {
     /** Server levels only, not saved. */
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<Timetable>> TIMETABLE =
             ModRegistries.ATTACHMENT_TYPES.register("timetable", () -> AttachmentType.builder(Timetable::new).build());
+
+    /** On chunks. */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<PipeCovers>> PIPE_COVERS = ModRegistries.ATTACHMENT_TYPES.register("pipe_covers",
+            () -> AttachmentType.builder(() -> PipeCovers.NONE).serialize(PipeCovers.SERIALIZER).sync(PipeCovers.SYNC).build());
 
     /** On minecarts of any kind. */
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<Couplings>> COUPLINGS = ModRegistries.ATTACHMENT_TYPES.register("couplings",

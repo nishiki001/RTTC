@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.content.gear;
 
+import io.github.nishiki001.rttc.content.cover.CoverItem;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
 import io.github.nishiki001.rttc.registry.ModTags;
@@ -37,6 +38,9 @@ public class WrenchItem extends Item {
         Player player = context.getPlayer();
         if (player == null || context.getHand() != InteractionHand.MAIN_HAND || !player.mayUseItemAt(pos, context.getClickedFace(), stack)) {
             return InteractionResult.PASS;
+        }
+        if (!player.isSecondaryUseActive() && CoverItem.takeOff(context)) {
+            return InteractionResult.sidedSuccess(level.isClientSide);
         }
         if (player.isSecondaryUseActive()) {
             if (!state.is(ModTags.WRENCH_TAKES_DOWN)) {

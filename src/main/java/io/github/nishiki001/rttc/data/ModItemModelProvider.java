@@ -142,6 +142,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.LINE_TESTER.get());
         basicItem(ModItems.MAGNET.get());
         basicItem(ModItems.SPEED_CARD.get());
+        withExistingParent("cover", mcLoc("block/block")).texture("particle", mcLoc("block/stone")); // drawn by CoverRenderer
         ItemModelBuilder card = withExistingParent("sorting_card", mcLoc("item/generated")).texture("layer0", modLoc("item/sorting_card_enchanted"));
         for (Kind kind : Kind.values()) {
             String name = "sorting_card_" + kind.getSerializedName();

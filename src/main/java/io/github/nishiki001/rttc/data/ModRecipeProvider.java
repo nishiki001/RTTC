@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.data;
 
+import io.github.nishiki001.rttc.content.cover.CoverRecipe;
 import io.github.nishiki001.rttc.content.news.PrintingRecipe;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.bees.BeeBreed;
@@ -1556,6 +1557,7 @@ public class ModRecipeProvider extends RecipeProvider {
         building(ModItems.STATION_CLOCK, 3).pattern("PGP").pattern("GCG").pattern("PGP").define('P', ModTags.IRON_PLATES).define('G', Tags.Items.GLASS_PANES).define('C', Items.CLOCK)
                 .unlockedBy("has_clock", has(Items.CLOCK)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, ModItems.TIN_CAN, 8).pattern("T T").pattern(" T ").define('T', ModTags.TIN_INGOTS).unlockedBy("has_tin", has(ModTags.TIN_INGOTS)).save(output);
+        SpecialRecipeBuilder.special(CoverRecipe::new).save(output, RTTC.id("cover"));
         SpecialRecipeBuilder.special(CanningRecipe::new).save(output, RTTC.id("canning"));
         SpecialRecipeBuilder.special(BlueprintCopyingRecipe::new).save(output, RTTC.id("blueprint_copying"));
         building(ModBlocks.COPPER_SCAFFOLDING, 16).pattern("P P").pattern(" P ").pattern("P P").define('P', ModTags.COPPER_PLATES).unlockedBy("has_plate", has(ModTags.COPPER_PLATES)).save(output);

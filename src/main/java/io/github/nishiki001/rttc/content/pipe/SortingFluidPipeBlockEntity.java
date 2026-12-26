@@ -1,9 +1,11 @@
 package io.github.nishiki001.rttc.content.pipe;
 
+import io.github.nishiki001.rttc.content.cover.PipeCovers;
 import io.github.nishiki001.rttc.kinetic.Neighbours;
 import io.github.nishiki001.rttc.registry.ModBlockEntities;
 import it.unimi.dsi.fastutil.objects.Reference2IntMap;
 import it.unimi.dsi.fastutil.objects.Reference2IntOpenHashMap;
+import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -87,8 +89,9 @@ public class SortingFluidPipeBlockEntity extends FluidPipeBlockEntity implements
         return now - this.lastFlow < FluidNetwork.SHOWN;
     }
 
-    public IFluidHandler entrance(Direction side) {
-        return (FluidPassage) (fluid, action, storage) -> fill(fluid, action, side, storage);
+    @Nullable
+    public IFluidHandler entrance(@Nullable Direction side) {
+        return side == null || PipeCovers.isClosed(this.level, this.worldPosition, side) ? null : (FluidPassage) (fluid, action, storage) -> fill(fluid, action, side, storage);
     }
 
     @Override

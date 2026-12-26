@@ -29,6 +29,10 @@ public final class ModDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<SimpleFluidContent>> FLUID = ModRegistries.DATA_COMPONENTS
             .registerComponentType("fluid", b -> b.persistent(SimpleFluidContent.CODEC).networkSynchronized(SimpleFluidContent.STREAM_CODEC));
 
+    /** The block that a cover looks like. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Block>> COVER = ModRegistries.DATA_COMPONENTS
+            .registerComponentType("cover", b -> b.persistent(BuiltInRegistries.BLOCK.byNameCodec()).networkSynchronized(ByteBufCodecs.registry(Registries.BLOCK)));
+
     /** What is in a crate. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<CrateContent>> CRATE = ModRegistries.DATA_COMPONENTS
             .registerComponentType("crate", b -> b.persistent(CrateContent.CODEC).networkSynchronized(CrateContent.STREAM_CODEC));

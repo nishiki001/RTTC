@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.cover.PipeCovers;
 import io.github.nishiki001.rttc.content.rail.WaterTowerBlockEntity;
 import io.github.nishiki001.rttc.content.gear.FlamethrowerItem;
 import io.github.nishiki001.rttc.content.comfort.WindChimesBlockEntity;
@@ -846,7 +847,7 @@ public final class ModBlockEntities {
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, PUMP.get(), // holds nothing, but pipes connect to it
                 (pump, side) -> side == Direction.DOWN ? null : EmptyFluidHandler.INSTANCE);
         event.registerBlock(Capabilities.FluidHandler.BLOCK,
-                (level, pos, state, blockEntity, side) -> side == null ? null : new FluidPipeBlock.Entrance(level, pos, side),
+                (level, pos, state, blockEntity, side) -> side == null || PipeCovers.isClosed(level, pos, side) ? null : new FluidPipeBlock.Entrance(level, pos, side),
                 ModBlocks.FLUID_PIPE.get(), ModBlocks.STONE_FLUID_PIPE.get(), ModBlocks.GOLDEN_FLUID_PIPE.get(), ModBlocks.TITANIUM_FLUID_PIPE.get(), ModBlocks.GLASS_FLUID_PIPE.get());
         event.registerBlock(Capabilities.FluidHandler.BLOCK, (level, pos, state, entity, side) -> FluidValveBlock.at(level, pos, state, side), ModBlocks.FLUID_VALVE.get());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, TRIP_HAMMER.get(), SidedInvWrapper::new);
@@ -881,7 +882,7 @@ public final class ModBlockEntities {
         event.registerItem(Capabilities.FluidHandler.ITEM, (stack, context) -> FlamethrowerItem.tank(stack), ModItems.FLAMETHROWER);
         event.registerItem(Capabilities.FluidHandler.ITEM, (stack, context) -> PoweredSuit.oxygenTank(stack), ModItems.ECLIPSE_CHESTPLATE, ModItems.NOVA_CHESTPLATE, ModItems.ZERO_G_CHESTPLATE);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ITEM_PIPE.get(), ItemPipeBlockEntity::entrance);
-        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, SORTING_FLUID_PIPE.get(), (pipe, side) -> side == null ? null : pipe.entrance(side));
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, SORTING_FLUID_PIPE.get(), SortingFluidPipeBlockEntity::entrance);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, SORTING_PIPE.get(), ItemPipeBlockEntity::entrance);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, CHOOSING_PIPE.get(), ItemPipeBlockEntity::entrance);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, OBSIDIAN_PIPE.get(), ItemPipeBlockEntity::entrance);

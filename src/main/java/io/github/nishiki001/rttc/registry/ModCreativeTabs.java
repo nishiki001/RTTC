@@ -1,5 +1,6 @@
 package io.github.nishiki001.rttc.registry;
 
+import io.github.nishiki001.rttc.content.cover.CoverItem;
 import io.github.nishiki001.rttc.content.gear.PoweredSuit;
 import java.util.List;
 import net.minecraft.network.chat.Component;
@@ -307,6 +308,7 @@ public final class ModCreativeTabs {
                         out.accept(ModItems.SCRAP.get());
                         out.accept(ModItems.SCRAP_BOX.get());
                         out.accept(ModItems.WRENCH.get());
+                        CoverItem.examples().forEach(out::accept);
                         out.accept(ModItems.LINE_TESTER.get());
                         out.accept(ModItems.LINKING_TOOL.get());
                         ModItems.NUCLEAR.forEach(out::accept);

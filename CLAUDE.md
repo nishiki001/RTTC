@@ -57,6 +57,7 @@ The mod must be fast, free of bugs and uniform.
 - `compat/<mod>/`: optional mods, only their API at compile time. Nothing outside may refer to it.
 - `content/pipe/`: item and fluid pipes. Things that are ordered have an address: `StationPipeBlockEntity` is a pipe where they begin or end, `PipeNetwork` knows the way, `PipePlan` works out what has to be made.
   Whoever waits for something (`ConsumerPipeBlockEntity`) has it sent until it is there; nobody remembers what is on its way, that is counted in the pipes.
+- `content/cover/`: plates on the sides of whatever extends `PipeShapeBlock`. `PipeCovers` hangs on the chunk; ask `isClosed` before letting anything into a pipe from a side.
 - `content/road/`: what drives. `WheeledVehicle` is how it handles, `RoadCar` adds a diesel engine. One with a hold and a tool that the driver lowers extends `WorkVehicle` (mower).
 - `content/worldgen/`: ruins. `data/RuinProvider` draws them as text.
 - `world/classic/`: the Classic world preset. World-gen JSON is hand-written in `src/main/resources`, not datagen.

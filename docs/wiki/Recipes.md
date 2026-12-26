@@ -468,6 +468,8 @@ You get the bucket back. Stairs and slabs are made like other wooden ones.
 | Tin Ingot | Treated Planks | Tin Ingot |
 | Copper Cable | Redstone Dust | Copper Cable |
 
+**8 [Covers](Pipes.md#covers):** an Iron Plate and any whole block.
+
 **Speed Card**
 
 | | | |

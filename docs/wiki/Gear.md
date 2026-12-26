@@ -50,7 +50,7 @@ Don't want graves on your server? `/gamerule rttcGraves false`. With `keepInvent
 | | Iron Plate | |
 | | Iron Plate | |
 
-**Right-click a machine, shaft or conveyor belt to turn it**; what is inside stays inside. It turns furnaces, dispensers, droppers, observers, repeaters and comparators, too. **Sneak and right-click** to take a machine, pipe, cable or shaft down at once.
+**Right-click a machine, shaft or conveyor belt to turn it**; what is inside stays inside. It turns furnaces, dispensers, droppers, observers, repeaters and comparators, too. **Sneak and right-click** to take a machine, pipe, cable or shaft down at once. A right-click on a [cover](Pipes.md#covers) takes it off.
 
 It doesn't turn the fronts of big machines that are built out of blocks, doors, chests, or what hangs on a wall. Take them down and place them again.
 
