@@ -28,6 +28,7 @@ The mod must be fast, free of bugs and uniform.
 ## Layout (`io.github.nishiki001.rttc`)
 - `RTTC` main class (`MODID`, `LOGGER`, `RTTC.id(path)`).
 - `registry/`: `ModRegistries` holds all DeferredRegisters. Content goes in `ModBlocks`, `ModItems`, etc.
+  A new item also goes into `ModCreativeTabs.everything`; it finds its tab by its kind.
 - `client/`: client-only code (`RTTCClient` is a `dist = CLIENT` @Mod). Common code never imports from here.
 - `data/`: datagen providers. Prefer datagen over hand-written JSON (`./gradlew runData`, output in `src/generated`).
 - `content/<stage>/`: gameplay by stage or topic (`stoneage/`, `kinetic/`, `steam/`, `pipe/`, ...), with its GameTests next to it.

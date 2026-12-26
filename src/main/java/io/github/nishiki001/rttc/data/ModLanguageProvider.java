@@ -23,7 +23,11 @@ public class ModLanguageProvider extends LanguageProvider {
 
     @Override
     protected void addTranslations() {
-        add("itemGroup.rttc", "RTTC");
+        add("itemGroup.rttc.machines", "RTTC: Machines");
+        add("itemGroup.rttc.power", "RTTC: Power and Pipes");
+        add("itemGroup.rttc.trains", "RTTC: Trains and Vehicles");
+        add("itemGroup.rttc.building", "RTTC: Building Blocks");
+        add("itemGroup.rttc.tools", "RTTC: Tools and Items");
         add("generator.rttc.classic", "Classic");
         ModAdvancements.translations(this::add);
         add("item.rttc.flint_pickaxe", "Flint Pickaxe");
