@@ -1,7 +1,5 @@
 package io.github.nishiki001.rttc.content.moon;
 
-import java.util.EnumMap;
-import java.util.Map;
 import io.github.nishiki001.rttc.content.fluid.SavedTank;
 import io.github.nishiki001.rttc.content.gauge.Reading;
 import io.github.nishiki001.rttc.electric.ElectricBlockEntity;
@@ -19,15 +17,15 @@ import io.github.nishiki001.rttc.registry.ModBlocks;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModTriggers;
 import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
 import javax.annotation.Nullable;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.GlobalPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
-import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.network.chat.Component;
@@ -35,21 +33,16 @@ import net.minecraft.network.chat.ComponentUtils;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.Containers;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
@@ -60,27 +53,10 @@ import net.neoforged.neoforge.items.IItemHandler;
  * Builds the rocket, loads it, counts down and waits until it comes home. The flight is only a phase and the time it began: there is no
  * entity that could get lost, and it goes on while nobody is near.
  */
-public class MissionControlBlockEntity extends ElectricBlockEntity implements HatchedMultiblock, Described, Reading.Source {
-    /** In ticks; 0 lasts until something happens, or as long as the {@link Planet} is far. */
-    public enum Phase {
-        ON_THE_PAD(0), COUNTDOWN(200), RISING(200), AWAY(0), LANDING(200);
-
-        final int ticks;
-
-        Phase(int ticks) {
-            this.ticks = ticks;
-        }
-    }
-
+public class MissionControlBlockEntity extends ElectricBlockEntity implements RocketSite, HatchedMultiblock, Described, Reading.Source {
     /** Small rocket defaults, in mB and joules. */
     public static final int FUEL = Rocket.SMALL.fuel, ENERGY = Rocket.SMALL.energy;
     private static final int INTERVAL = 20;
-    /** Blocks a tick, each tick. */
-    private static final double FASTER = 0.012;
-    /** How far away one hears it, sees its smoke and is told about it. */
-    private static final int NEAR = 24, FAR = 256, LOUD = 8;
-    private static final float HOT = 8;
-
     private final MultiblockSizes sizes = new MultiblockSizes(MissionControlBlock.SIZES);
     private Rocket rocket = Rocket.SMALL;
     private boolean looked;
@@ -97,9 +73,11 @@ public class MissionControlBlockEntity extends ElectricBlockEntity implements Ha
     private final NonNullList<ItemStack> cargo = NonNullList.withSize(Rocket.CARGO, ItemStack.EMPTY);
     private Phase phase = Phase.ON_THE_PAD;
     private long since;
+    /** Whether somebody flies along. */
+    private boolean crewed;
     private Planet destination = Planet.MOON;
     /** Where it brings travellers on each planet. */
-    private final Map<Planet, BlockPos> capsules = new EnumMap<>(Planet.class);
+    private final Map<Planet, BlockPos> landings = new EnumMap<>(Planet.class);
 
     /** Fill-only view over the fuel tank, and the oxygen tank when this rocket has one. */
     private final IFluidHandler inlet = new IFluidHandler() {
@@ -212,10 +190,12 @@ public class MissionControlBlockEntity extends ElectricBlockEntity implements Ha
         super(ModBlockEntities.MISSION_CONTROL.get(), pos, state, new EnergyStore(Rocket.SMALL.energy, Rocket.SMALL.watts / 20.0));
     }
 
+    @Override
     public Rocket rocket() {
         return this.rocket;
     }
 
+    @Override
     public Phase phase() {
         return this.phase;
     }
@@ -228,7 +208,7 @@ public class MissionControlBlockEntity extends ElectricBlockEntity implements Ha
         return this.rocket.needs.get(slot).count() - this.delivered[slot];
     }
 
-    /** How much of the rocket stands there, from 0 to 1. */
+    @Override
     public float built() {
         int have = 0, all = 0;
         for (int i = 0; i < this.rocket.parts; i++) {
@@ -238,20 +218,12 @@ public class MissionControlBlockEntity extends ElectricBlockEntity implements Ha
         return have / (float) all;
     }
 
-    /** How high the rocket is, or -1 if it can't be seen. It comes down as it went up. */
-    public double height(float partialTick) {
-        double ticks = this.level.getGameTime() - this.since + partialTick;
-        return switch (this.phase) {
-            case RISING -> FASTER * ticks * ticks / 2;
-            case LANDING -> FASTER * Mth.square(Math.max(0, this.phase.ticks - ticks)) / 2;
-            case AWAY -> -1;
-            default -> 0;
-        };
-    }
-
     @Override
     public void serverTick() {
         ServerLevel level = (ServerLevel) this.level;
+        if (this.phase == Phase.OUT_THERE) {
+            return;
+        }
         if (this.phase == Phase.ON_THE_PAD) {
             if (!this.looked || Math.floorMod(level.getGameTime() + this.worldPosition.hashCode(), INTERVAL) == 0) {
                 look();
@@ -264,10 +236,9 @@ public class MissionControlBlockEntity extends ElectricBlockEntity implements Ha
         long left = this.since + ticks() - level.getGameTime();
         if (left <= 0) {
             next(level);
-        } else if (this.phase == Phase.COUNTDOWN && left % 20 == 0) {
-            tell(level, Component.literal(Long.toString(left / 20)).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
-            sound(level, 0, SoundEvents.NOTE_BLOCK_BIT.value(), 2, left == 20 ? 1.6F : 0.8F);
-        } else if (this.phase != Phase.COUNTDOWN && this.phase != Phase.AWAY) {
+        } else if (this.phase == Phase.COUNTDOWN) {
+            count(level, left);
+        } else if (this.phase != Phase.AWAY) {
             burn(level);
         }
     }
@@ -377,38 +348,63 @@ public class MissionControlBlockEntity extends ElectricBlockEntity implements Ha
         return this.destination;
     }
 
-    /** During the countdown there are seats up to {@link Rocket#seats}. */
-    boolean board(ServerLevel level, Player player) {
-        if (this.phase != Phase.COUNTDOWN || player.isPassenger()) {
+    /** What they have to take along, before it is too late. */
+    @Override
+    public boolean board(ServerLevel level, Player player) {
+        if (!RocketSite.super.board(level, player)) {
             return false;
         }
-        BlockPos pad = pad();
-        List<RocketSeat> seated = level.getEntitiesOfClass(RocketSeat.class, new AABB(pad.above()).inflate(2, 0, 2).expandTowards(0, 8, 0),
-                seat -> seat.belongsTo(this.worldPosition) && seat.isVehicle());
-        if (seated.size() >= this.rocket.seats) {
-            player.displayClientMessage(Component.translatable("message.rttc.moon.full"), false);
+        player.displayClientMessage(Component.translatable("message.rttc.moon.take_along", this.rocket.fuelHome() / FluidType.BUCKET_VOLUME,
+                Mth.square(LandedRocketBlock.width(this.rocket)), ModBlocks.ASPHALT.get().getName()), false);
+        return true;
+    }
+
+    /** The first one makes the rocket land there. It stays until somebody flies back with it. */
+    @Override
+    public boolean arrive(ServerPlayer player) {
+        if (!Moon.land(player, this)) {
             return false;
         }
-        int slot = 0;
-        while (slot < this.rocket.seats) {
-            int candidate = slot;
-            if (seated.stream().noneMatch(seat -> seat.seat() == candidate)) {
-                break;
-            }
-            slot++;
+        if (this.phase == Phase.AWAY) {
+            enter(Phase.OUT_THERE);
         }
-        RocketSeat seat = new RocketSeat(level, this.worldPosition, pad, facing(), this.rocket, slot);
-        level.addFreshEntity(seat);
-        return player.startRiding(seat, true);
+        return true;
+    }
+
+    /** With somebody in it. Does nothing the second time, or if it has long been here. */
+    void comeHome() {
+        if (this.phase == Phase.OUT_THERE) {
+            unloadHere((ServerLevel) this.level);
+        }
+    }
+
+    /** By itself, for somebody who came home without it. Not while there is still a player who may need it. */
+    void callBack(ServerPlayer player) {
+        ServerLevel there = this.phase == Phase.OUT_THERE ? player.server.getLevel(this.destination.level) : null;
+        if (this.phase != Phase.OUT_THERE) {
+            return;
+        }
+        if (there != null && !there.players().isEmpty()) {
+            player.displayClientMessage(Component.translatable("message.rttc.moon.still_there", this.destination.title()), false);
+            return;
+        }
+        if (there != null && landed() != null && there.getBlockEntity(landed()) instanceof LandedRocketBlockEntity rocket && isMine(rocket)) {
+            there.removeBlock(landed(), false);
+        }
+        enter(Phase.LANDING);
+    }
+
+    private boolean isMine(LandedRocketBlockEntity rocket) {
+        return GlobalPos.of(this.level.dimension(), this.worldPosition).equals(rocket.home());
     }
 
     @Nullable
-    BlockPos capsule() {
-        return this.capsules.get(this.destination);
+    BlockPos landed() {
+        return this.landings.get(this.destination);
     }
 
-    void setCapsule(BlockPos capsule) {
-        this.capsules.put(this.destination, capsule);
+    void setLanded(BlockPos pos) {
+        this.landings.put(this.destination, pos);
         setChanged();
     }
 
@@ -432,6 +428,7 @@ public class MissionControlBlockEntity extends ElectricBlockEntity implements Ha
                 this.oxygen.drain(this.rocket.oxygen, IFluidHandler.FluidAction.EXECUTE);
                 this.energy.set(0);
                 sound(level, 0, SoundEvents.GENERIC_EXPLODE.value(), LOUD, 0.5F);
+                this.crewed = hasCrew(level);
                 follow(Phase.RISING);
             }
             case RISING -> follow(Phase.AWAY);
@@ -439,15 +436,18 @@ public class MissionControlBlockEntity extends ElectricBlockEntity implements Ha
                 follow(Phase.LANDING);
                 tell(level, Component.translatable("message.rttc.moon.back"));
             }
-            default -> {
-                this.cargo.clear();
-                List<ItemStack> brought = this.rocket.cargo(this.destination, level.random);
-                for (int i = 0; i < brought.size(); i++) {
-                    this.cargo.set(i, brought.get(i));
-                }
-                enter(Phase.ON_THE_PAD);
-            }
+            default -> unloadHere(level);
         }
+    }
+
+    /** On the pad again, with what it has brought. */
+    private void unloadHere(ServerLevel level) {
+        this.cargo.clear();
+        List<ItemStack> brought = this.rocket.cargo(this.destination, level.random);
+        for (int i = 0; i < brought.size(); i++) {
+            this.cargo.set(i, brought.get(i));
+        }
+        enter(Phase.ON_THE_PAD);
     }
 
     private void enter(Phase next) {
@@ -481,55 +481,34 @@ public class MissionControlBlockEntity extends ElectricBlockEntity implements Ha
         return level.canSeeSky(pad().above(this.rocket.padHeight));
     }
 
-    private Direction facing() {
+    @Override
+    public Direction facing() {
         return getBlockState().getValue(MissionControlBlock.FACING);
     }
 
-    private BlockPos pad() {
+    @Override
+    public BlockPos pad() {
         return MissionControlBlock.pad(this.worldPosition, facing(), this.rocket);
     }
 
-    /** Fire and smoke below the rocket. Nobody should stand on the pad. */
-    private void burn(ServerLevel level) {
-        double height = height(0);
-        Vec3 nozzle = Vec3.atBottomCenterOf(pad().above()).add(0, height, 0);
-        if (level.getGameTime() % 2 == 0) {
-            particles(level, ParticleTypes.FLAME, nozzle, 12, 0.3 * this.rocket.scale);
-            particles(level, ParticleTypes.CAMPFIRE_COSY_SMOKE, nozzle, 4, 0.4 * this.rocket.scale);
-            if (height < this.rocket.padHeight) {
-                particles(level, ParticleTypes.LARGE_SMOKE, Vec3.atBottomCenterOf(pad().above()), 20, 1.8 * this.rocket.scale);
-            }
-        }
-        if (level.getGameTime() % 5 == 0) {
-            sound(level, height, SoundEvents.BLAZE_SHOOT, LOUD, 0.5F);
-        }
-        if (height < this.rocket.padHeight && level.getGameTime() % 10 == 0) {
-            int radius = this.rocket.padBack - 1;
-            for (LivingEntity burnt : level.getEntitiesOfClass(LivingEntity.class, new AABB(pad().above()).inflate(radius, 0, radius).expandTowards(0, 2, 0), near -> !(near.getVehicle() instanceof RocketSeat))) {
-                burnt.igniteForSeconds(4);
-                burnt.hurt(level.damageSources().inFire(), HOT);
-            }
-        }
+    @Override
+    public int fire() {
+        return this.rocket.padBack - 1;
     }
 
-    private static void particles(ServerLevel level, ParticleOptions kind, Vec3 at, int count, double spread) {
-        for (ServerPlayer player : level.players()) {
-            if (player.distanceToSqr(at) < FAR * FAR) {
-                level.sendParticles(player, kind, true, at.x, at.y, at.z, count, spread, 0.1, spread, 0.02);
-            }
-        }
+    @Override
+    public long since() {
+        return this.since;
     }
 
-    private void sound(ServerLevel level, double height, SoundEvent sound, float loud, float pitch) {
-        level.playSound(null, pad().getX() + 0.5, pad().getY() + height, pad().getZ() + 0.5, sound, SoundSource.BLOCKS, loud, pitch);
+    @Override
+    public boolean crewed() {
+        return this.crewed;
     }
 
-    private void tell(ServerLevel level, Component text) {
-        for (ServerPlayer player : level.players()) {
-            if (player.blockPosition().closerThan(this.worldPosition, NEAR)) {
-                player.displayClientMessage(text, true);
-            }
-        }
+    @Override
+    public Planet planet() {
+        return this.destination;
     }
 
     private boolean hasCargo() {
@@ -600,6 +579,7 @@ public class MissionControlBlockEntity extends ElectricBlockEntity implements Ha
             case RISING -> Component.translatable("message.rttc.moon.rising");
             case AWAY -> Component.translatable("message.rttc.moon.away", this.destination.title(), seconds / 60, String.format("%02d", seconds % 60));
             case LANDING -> Component.translatable("message.rttc.moon.back");
+            case OUT_THERE -> Component.translatable("message.rttc.moon.out_there", this.destination.title());
         };
     }
 
@@ -645,7 +625,7 @@ public class MissionControlBlockEntity extends ElectricBlockEntity implements Ha
             tag.put("oxygen", this.oxygen.writeToNBT(registries, new CompoundTag()));
         }
         ContainerHelper.saveAllItems(tag, this.cargo, registries);
-        this.capsules.forEach((planet, pos) -> tag.put("capsule_" + planet.name(), NbtUtils.writeBlockPos(pos)));
+        this.landings.forEach((planet, pos) -> tag.put("landed_" + planet.name(), NbtUtils.writeBlockPos(pos)));
     }
 
     private void saveLook(CompoundTag tag) {
@@ -654,6 +634,7 @@ public class MissionControlBlockEntity extends ElectricBlockEntity implements Ha
         tag.putIntArray("delivered", this.delivered);
         tag.putInt("phase", this.phase.ordinal());
         tag.putLong("since", this.since);
+        tag.putBoolean("crewed", this.crewed);
     }
 
     @Override
@@ -670,13 +651,14 @@ public class MissionControlBlockEntity extends ElectricBlockEntity implements Ha
         }
         this.phase = Phase.values()[Mth.clamp(tag.getInt("phase"), 0, Phase.values().length - 1)];
         this.since = tag.getLong("since");
+        this.crewed = tag.getBoolean("crewed");
         this.tank.readFromNBT(registries, tag.getCompound("fuel"));
         this.oxygen.readFromNBT(registries, tag.getCompound("oxygen"));
         this.cargo.clear();
         ContainerHelper.loadAllItems(tag, this.cargo, registries);
-        this.capsules.clear();
+        this.landings.clear();
         for (Planet planet : Planet.values()) {
-            NbtUtils.readBlockPos(tag, "capsule_" + planet.name()).ifPresent(pos -> this.capsules.put(planet, pos));
+            NbtUtils.readBlockPos(tag, "landed_" + planet.name()).ifPresent(pos -> this.landings.put(planet, pos));
         }
     }
 
@@ -707,6 +689,6 @@ public class MissionControlBlockEntity extends ElectricBlockEntity implements Ha
             if (board(player.serverLevel(), player)) {
                 player.closeContainer();
             }
-        });
+        }).button("gui.rttc.panel.call_back", this::callBack);
     }
 }

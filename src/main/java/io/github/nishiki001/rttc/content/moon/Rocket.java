@@ -1,6 +1,5 @@
 package io.github.nishiki001.rttc.content.moon;
 
-import net.minecraft.world.item.Items;
 import io.github.nishiki001.rttc.registry.ModItems;
 import java.util.ArrayList;
 import java.util.List;
@@ -9,6 +8,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.fluids.FluidType;
 
 /** What differs between the rockets. The order matches {@link MissionControlBlock#SIZES}. */
@@ -80,6 +80,11 @@ public enum Rocket {
             }
         }
         return -1;
+    }
+
+    /** For the way back: half of what it takes to get there. In mB. */
+    int fuelHome() {
+        return this.fuel / 2;
     }
 
     /** Height above the pad floor where the cabin window sits. */

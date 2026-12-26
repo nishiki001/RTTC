@@ -5,10 +5,10 @@ import io.github.nishiki001.rttc.content.dam.WaterRights;
 import io.github.nishiki001.rttc.content.electric.SolarFields;
 import io.github.nishiki001.rttc.content.kinetic.WindRotor;
 import io.github.nishiki001.rttc.content.moon.AirSupplies;
-import io.github.nishiki001.rttc.content.rail.Timetable;
 import io.github.nishiki001.rttc.content.pipe.FluidNetworks;
 import io.github.nishiki001.rttc.content.pipe.PipeNetworks;
 import io.github.nishiki001.rttc.content.rail.Couplings;
+import io.github.nishiki001.rttc.content.rail.Timetable;
 import io.github.nishiki001.rttc.content.rail.Trains;
 import io.github.nishiki001.rttc.content.redstone.SignalNetworks;
 import io.github.nishiki001.rttc.content.storm.LightningTowers;
@@ -116,8 +116,8 @@ public final class ModAttachments {
     /** On players, on the server: the id of what they hold with a tractor beam. */
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<Integer>> IN_BEAM = ModRegistries.ATTACHMENT_TYPES.register("in_beam", () -> AttachmentType.builder(() -> 0).build());
 
-    /** On players: the return capsule with which they came to the asteroid belt. */
-    public static final DeferredHolder<AttachmentType<?>, AttachmentType<BlockPos>> BELT_CAPSULE = ModRegistries.ATTACHMENT_TYPES.register("belt_capsule",
+    /** On players: the rocket with which they came to the asteroid belt. */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<BlockPos>> BELT_ROCKET = ModRegistries.ATTACHMENT_TYPES.register("belt_rocket",
             () -> AttachmentType.builder(() -> BlockPos.ZERO).serialize(BlockPos.CODEC).copyOnDeath().build());
 
     private ModAttachments() {}

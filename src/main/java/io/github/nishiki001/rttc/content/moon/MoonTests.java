@@ -1,58 +1,61 @@
 package io.github.nishiki001.rttc.content.moon;
 
 import com.google.common.collect.Lists;
+import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.coffee.CoffeeMachineBlock;
 import io.github.nishiki001.rttc.content.coffee.CoffeeMachineBlockEntity;
-import io.github.nishiki001.rttc.content.pipe.PipeMaterial;
-import io.github.nishiki001.rttc.machine.PanelMenu;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.material.Fluids;
-import net.neoforged.neoforge.event.entity.living.LivingBreatheEvent;
-import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.level.GameType;
-import net.minecraft.world.entity.player.Player;
-import io.github.nishiki001.rttc.registry.ModEntities;
-import io.github.nishiki001.rttc.registry.ModDataComponents;
+import io.github.nishiki001.rttc.content.electric.ElectricTests;
 import io.github.nishiki001.rttc.content.gear.DivingHelmetItem;
 import io.github.nishiki001.rttc.content.gear.PoweredSuit;
+import io.github.nishiki001.rttc.content.pipe.PipeMaterial;
 import io.github.nishiki001.rttc.electric.EnergyItem;
-import io.github.nishiki001.rttc.RTTC;
-import io.github.nishiki001.rttc.content.electric.ElectricTests;
+import io.github.nishiki001.rttc.machine.PanelMenu;
 import io.github.nishiki001.rttc.registry.ModBlocks;
+import io.github.nishiki001.rttc.registry.ModDataComponents;
+import io.github.nishiki001.rttc.registry.ModEntities;
 import io.github.nishiki001.rttc.registry.ModFluids;
 import io.github.nishiki001.rttc.registry.ModItems;
 import java.io.IOException;
+import java.util.List;
+import java.util.stream.Stream;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.GlobalPos;
+import net.minecraft.core.QuartPos;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.biome.BiomeSource;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+import net.minecraft.world.level.levelgen.DensityFunction;
+import net.minecraft.world.level.levelgen.GenerationStep;
+import net.minecraft.world.level.levelgen.RandomState;
+import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.event.entity.living.LivingBreatheEvent;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
-import java.util.List;
-import java.util.stream.Stream;
-import net.minecraft.core.QuartPos;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.level.biome.BiomeSource;
-import net.minecraft.world.level.levelgen.DensityFunction;
-import net.minecraft.world.level.levelgen.GenerationStep;
-import net.minecraft.world.level.levelgen.RandomState;
 
 @GameTestHolder(RTTC.MODID)
 @PrefixGameTestTemplate(false)
@@ -247,7 +250,7 @@ public final class MoonTests {
         return player;
     }
 
-    /** It goes up with the rocket. There is no moon in the test world, so they are brought back. */
+    /** It goes up with the rocket and through space. There is no moon in the test world, so they are brought back. */
     @GameTest(template = "empty", timeoutTicks = 100)
     public static void travellerRisesWithTheRocket(GameTestHelper h) {
         MissionControlBlockEntity control = pad(h);
@@ -265,6 +268,10 @@ public final class MoonTests {
                     h.assertFalse(player.isOnFire(), "and not burn");
                     control.skip(200);
                     h.runAfterDelay(4, () -> {
+                        h.assertTrue(control.phase() == MissionControlBlockEntity.Phase.AWAY && player.isPassenger(), "it takes a while");
+                        control.skip(Planet.MOON.ride);
+                    });
+                    h.runAfterDelay(8, () -> {
                         h.assertTrue(!player.isPassenger() && player.position().distanceTo(Vec3.atCenterOf(h.absolutePos(AT))) < 5, "should be back, is at " + player.position());
                         h.succeed();
                     });
@@ -273,24 +280,98 @@ public final class MoonTests {
         });
     }
 
-    /** One capsule for each pad, also if Mission Control has forgotten it. */
+    /** At the same place every time, also if Mission Control has forgotten it, or was built anew. */
     @GameTest(template = "empty")
-    public static void capsuleWaits(GameTestHelper h) {
+    public static void rocketLandsWhereItLanded(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
         h.setBlock(AT, ModBlocks.MISSION_CONTROL.get());
         MissionControlBlockEntity control = h.getBlockEntity(AT);
-        BlockPos capsule = Moon.capsule(h.getLevel(), control);
-        h.assertTrue(h.getLevel().getBlockEntity(capsule) instanceof ReturnCapsuleBlockEntity there && there.home().pos().equals(control.getBlockPos()), "should know the way home");
-        h.assertTrue(Moon.capsule(h.getLevel(), control).equals(capsule), "the same one again");
+        BlockPos rocket = Moon.landing(level, control);
+        h.assertTrue(level.getBlockEntity(rocket) instanceof LandedRocketBlockEntity there && there.home().pos().equals(control.getBlockPos()), "should know the way home");
+        h.assertTrue(Moon.landing(level, control).equals(rocket), "the same one again");
         h.setBlock(AT, Blocks.AIR);
         h.setBlock(AT, ModBlocks.MISSION_CONTROL.get());
-        h.assertTrue(Moon.capsule(h.getLevel(), h.getBlockEntity(AT)).equals(capsule), "and for the next Mission Control at this place");
-        h.getLevel().setBlockAndUpdate(capsule.above(3), Blocks.STONE.defaultBlockState());
-        h.<MissionControlBlockEntity>getBlockEntity(AT).setCapsule(BlockPos.ZERO);
-        h.assertTrue(Moon.capsule(h.getLevel(), h.getBlockEntity(AT)).equals(capsule), "also under a roof");
-        h.getLevel().removeBlock(capsule.above(3), false);
-        h.assertTrue(AirSupplies.of(h.getLevel()).reach(Vec3.atCenterOf(capsule), h.getLevel().getGameTime()), "with air around it");
-        h.getLevel().removeBlock(capsule, false);
+        h.assertTrue(Moon.landing(level, h.getBlockEntity(AT)).equals(rocket), "and for the next Mission Control at this place");
+        level.setBlockAndUpdate(rocket.above(3), Blocks.STONE.defaultBlockState());
+        h.<MissionControlBlockEntity>getBlockEntity(AT).setLanded(BlockPos.ZERO);
+        h.assertTrue(Moon.landing(level, h.getBlockEntity(AT)).equals(rocket), "also under a roof");
+        level.removeBlock(rocket.above(3), false);
+        h.assertTrue(AirSupplies.of(level).reach(Vec3.atCenterOf(rocket), level.getGameTime()), "with air around it");
+        level.removeBlock(rocket, false);
+        h.assertTrue(Moon.landing(level, h.getBlockEntity(AT)).equals(rocket), "and on its old pad when it comes again");
+        level.removeBlock(rocket, false);
         h.succeed();
+    }
+
+    /** It needs fuel, a pad and somebody in it. Then it takes them home, and the rocket is at Mission Control again. */
+    @GameTest(template = "empty", batch = "landed_rocket", timeoutTicks = 200)
+    public static void landedRocketFliesHome(GameTestHelper h) {
+        ServerLevel level = h.getLevel();
+        BlockPos far = new BlockPos(3, 2, 6), front = new BlockPos(0, 2, 0);
+        h.setBlock(front.below(), Blocks.STONE);
+        h.setBlock(front, ModBlocks.MISSION_CONTROL.get());
+        MissionControlBlockEntity control = h.getBlockEntity(front);
+        CompoundTag tag = control.saveWithoutMetadata(level.registryAccess());
+        tag.putInt("phase", RocketSite.Phase.OUT_THERE.ordinal());
+        control.loadWithComponents(tag, level.registryAccess());
+        h.setBlock(far, ModBlocks.LANDED_ROCKET.get());
+        LandedRocketBlockEntity rocket = h.getBlockEntity(far);
+        rocket.land(GlobalPos.of(level.dimension(), h.absolutePos(front)), Rocket.SMALL);
+        ServerPlayer player = h.makeMockServerPlayerInLevel();
+        player.setGameMode(GameType.SURVIVAL);
+        player.moveTo(h.absoluteVec(far.east(3).getBottomCenter()));
+        Runnable leave = () -> level.getServer().getPlayerList().remove(player);
+        h.runAfterDelay(20, () -> {
+            rocket.launch(player);
+            h.assertTrue(rocket.phase() == RocketSite.Phase.ON_THE_PAD, "not without a pad");
+            BlockPos.betweenClosed(far.offset(-1, -1, -1), far.offset(1, -1, 1)).forEach(pos -> h.setBlock(pos, ModBlocks.ASPHALT.get()));
+            rocket.launch(player);
+            h.assertTrue(rocket.phase() == RocketSite.Phase.ON_THE_PAD, "nor without fuel");
+            IFluidHandler tank = level.getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(far), null);
+            h.assertTrue(tank.fill(new FluidStack(ModFluids.ROCKET_FUEL.source, 20_000), IFluidHandler.FluidAction.EXECUTE) == Rocket.SMALL.fuel / 2, "half of what it takes to get there");
+            rocket.launch(player);
+            h.assertTrue(rocket.phase() == RocketSite.Phase.COUNTDOWN, "should count, but " + rocket.describe().getString());
+            rocket.skip(200);
+        });
+        h.runAfterDelay(23, () -> {
+            h.assertTrue(rocket.phase() == RocketSite.Phase.ON_THE_PAD && rocket.tank.getSpace() == 0, "never leaves without anybody");
+            rocket.launch(player);
+            h.assertTrue(rocket.board(level, player), "climbs in");
+            rocket.skip(200);
+        });
+        h.runAfterDelay(26, () -> {
+            h.assertTrue(rocket.phase() == RocketSite.Phase.RISING && rocket.tank.isEmpty(), "lift-off");
+            rocket.skip(200);
+        });
+        h.runAfterDelay(29, () -> {
+            h.assertTrue(rocket.phase() == RocketSite.Phase.AWAY && player.getVehicle() instanceof RocketSeat && player.getY() > h.absolutePos(far).getY() + 200, "a long way through space");
+            rocket.skip(Planet.MOON.ride);
+        });
+        h.runAfterDelay(40, () -> {
+            try {
+                h.assertTrue(!player.isPassenger() && player.position().distanceTo(Vec3.atCenterOf(h.absolutePos(front))) < 5, "should be home, is at " + player.position());
+                h.assertTrue(control.phase() == RocketSite.Phase.ON_THE_PAD && !control.items.getStackInSlot(6).isEmpty(), "and the rocket too");
+                h.assertBlockPresent(Blocks.AIR, far);
+                h.succeed();
+            } finally {
+                leave.run();
+            }
+        });
+    }
+
+    /** Without its crew, for example after an accident. Whoever logs out on the way is back beside it, and so is the rocket. */
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void rocketWaitsForItsCrew(GameTestHelper h) {
+        BlockPos far = new BlockPos(3, 2, 4);
+        BlockPos.betweenClosed(far.offset(-1, -1, -1), far.offset(1, -1, 1)).forEach(pos -> h.setBlock(pos, ModBlocks.ASPHALT.get()));
+        h.setBlock(far, ModBlocks.LANDED_ROCKET.get());
+        LandedRocketBlockEntity rocket = h.getBlockEntity(far);
+        rocket.land(GlobalPos.of(h.getLevel().dimension(), h.absolutePos(AT)), Rocket.SMALL);
+        CompoundTag tag = rocket.saveWithoutMetadata(h.getLevel().registryAccess());
+        tag.putInt("phase", RocketSite.Phase.AWAY.ordinal());
+        tag.putLong("since", h.getLevel().getGameTime() - Planet.MOON.ride - 20);
+        rocket.loadWithComponents(tag, h.getLevel().registryAccess());
+        h.succeedWhen(() -> h.assertTrue(rocket.phase() == RocketSite.Phase.ON_THE_PAD && rocket.tank.getSpace() == 0 && h.getBlockState(far).is(ModBlocks.LANDED_ROCKET), "should stand there again, with its fuel"));
     }
 
     @GameTest(template = "empty")
@@ -720,7 +801,8 @@ public final class MoonTests {
             h.assertTrue(second.isPassenger() && second.getVehicle().getY() > padY + 20, "second stays in seat");
             control.skip(200);
         });
-        h.runAfterDelay(32, () -> {
+        h.runAfterDelay(30, () -> control.skip(Planet.MOON.ride));
+        h.runAfterDelay(34, () -> {
             h.assertTrue(!second.isPassenger() && second.position().distanceTo(Vec3.atCenterOf(h.absolutePos(LARGE_AT))) < 5, "second returned safely");
             h.assertEntityNotPresent(ModEntities.ROCKET_SEAT.get());
             clearPad(h);

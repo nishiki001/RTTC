@@ -1,15 +1,8 @@
 package io.github.nishiki001.rttc.content.moon;
 
-import io.github.nishiki001.rttc.registry.ModAttachments;
-import net.minecraft.network.chat.Component;
-import net.minecraft.world.damagesource.DamageTypes;
-import net.minecraft.world.level.LevelAccessor;
-import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
-import net.neoforged.neoforge.event.entity.player.BonemealEvent;
-import net.neoforged.neoforge.event.level.BlockGrowFeatureEvent;
-import net.neoforged.neoforge.event.level.block.CropGrowEvent;
 import io.github.nishiki001.rttc.RTTC;
 import io.github.nishiki001.rttc.content.gear.PoweredSuit;
+import io.github.nishiki001.rttc.registry.ModAttachments;
 import io.github.nishiki001.rttc.registry.ModBlocks;
 import java.util.Comparator;
 import java.util.stream.StreamSupport;
@@ -18,27 +11,34 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.Holder;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.portal.DimensionTransition;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.living.LivingBreatheEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.entity.player.BonemealEvent;
+import net.neoforged.neoforge.event.level.BlockGrowFeatureEvent;
+import net.neoforged.neoforge.event.level.block.CropGrowEvent;
 
 /** What is different on another {@link Planet}: nothing to breathe, and everybody is light. And how one gets there and back. */
 public final class Moon {
     private static final ResourceLocation LIGHT = RTTC.id("moon_gravity");
     /** With one less somebody drowns, and their own game shows the bubbles. */
     private static final int LAST_BREATH = -19;
-    /** How far from the capsule or Mission Control somebody may get out. */
+    /** How far from the rocket or Mission Control somebody may get out. */
     private static final int NEAR = 3;
 
     /** What the line does to them. */
@@ -133,21 +133,21 @@ public final class Moon {
         }
     }
 
-    /** Next to the capsule that belongs to this pad; the first time it lands with them. False if this world has no such planet. */
+    /** Next to the rocket that has brought them; it lands with the first one. False if this world has no such planet. */
     static boolean land(ServerPlayer player, MissionControlBlockEntity control) {
         ServerLevel there = player.server.getLevel(control.destination().level);
         if (there == null) {
             return false;
         }
-        BlockPos capsule = capsule(there, control);
+        BlockPos rocket = landing(there, control);
         if (control.destination() == Planet.BELT) {
-            player.setData(ModAttachments.BELT_CAPSULE, capsule);
+            player.setData(ModAttachments.BELT_ROCKET, rocket);
         }
-        go(player, there, spot(there, capsule));
+        go(player, there, spot(there, rocket));
         return true;
     }
 
-    /** Whoever falls out of the asteroid belt hangs on a line: it pulls them back to the capsule they came with. */
+    /** Whoever falls out of the asteroid belt hangs on a line: it pulls them back to the rocket they came with. */
     public static void onFallOut(LivingIncomingDamageEvent event) {
         if (event.getSource().is(DamageTypes.FELL_OUT_OF_WORLD) && event.getEntity() instanceof ServerPlayer player && Planet.of(player.level()) == Planet.BELT
                 && player.getY() < player.level().getMinBuildHeight()) {
@@ -156,42 +156,52 @@ public final class Moon {
         }
     }
 
-    /** It hurts a little, but never kills. Without the capsule they wake up at home. */
+    /** It hurts a little, but never kills. Without the rocket they wake up at home. */
     static void pullBack(ServerPlayer player) {
         ServerLevel level = player.serverLevel();
-        BlockPos capsule = player.getExistingData(ModAttachments.BELT_CAPSULE).orElse(null);
-        if (capsule == null || !level.getBlockState(capsule).is(ModBlocks.RETURN_CAPSULE)) {
+        BlockPos rocket = player.getExistingData(ModAttachments.BELT_ROCKET).orElse(null);
+        if (rocket == null || !level.getBlockState(rocket).is(ModBlocks.LANDED_ROCKET)) {
             goHome(player, null);
             return;
         }
-        go(player, level, spot(level, capsule));
+        go(player, level, spot(level, rocket));
         player.hurt(level.damageSources().fall(), Math.min(PULL, player.getHealth() - 1));
         player.displayClientMessage(Component.translatable("message.rttc.moon.pulled"), true);
     }
 
-    /** Where it is, or where it has just come down. Loads the place. */
-    static BlockPos capsule(ServerLevel there, MissionControlBlockEntity control) {
+    /** Lands at the place it had before, which may have a pad by now. Whoever flies with others finds it there. Loads the place. */
+    static BlockPos landing(ServerLevel there, MissionControlBlockEntity control) {
         GlobalPos home = GlobalPos.of(control.getLevel().dimension(), control.getBlockPos());
-        BlockPos known = control.capsule();
-        if (known != null && there.getBlockEntity(known) instanceof ReturnCapsuleBlockEntity) {
-            return known;
+        BlockPos pos = control.landed();
+        if (pos == null || !isRocketOf(there, pos, home) && !(there.isEmptyBlock(pos) && !there.isEmptyBlock(pos.below()) && there.canSeeSky(pos))) {
+            pos = newLanding(there, control, home);
         }
+        if (!isRocketOf(there, pos, home)) {
+            there.setBlockAndUpdate(pos, ModBlocks.LANDED_ROCKET.get().defaultBlockState());
+        }
+        if (control.phase() != RocketSite.Phase.OUT_THERE && there.getBlockEntity(pos) instanceof LandedRocketBlockEntity rocket) {
+            rocket.land(home, control.rocket());
+        }
+        control.setLanded(pos);
+        return pos;
+    }
+
+    private static boolean isRocketOf(ServerLevel there, BlockPos pos, GlobalPos home) {
+        return there.getBlockEntity(pos) instanceof LandedRocketBlockEntity rocket && home.equals(rocket.home());
+    }
+
+    /** On the ground at the same coordinates, or where the rocket of an earlier Mission Control still stands, perhaps under a roof by now. */
+    private static BlockPos newLanding(ServerLevel there, MissionControlBlockEntity control, GlobalPos home) {
         there.getChunk(home.pos());
         BlockPos pos = there.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, home.pos());
         if (control.destination() == Planet.BELT && pos.getY() <= there.getMinBuildHeight()) {
-            pos = AsteroidFeature.home(there, home.pos());
+            return AsteroidFeature.home(there, home.pos());
         }
         for (BlockPos below = pos.below(); below.getY() >= there.getMinBuildHeight(); below = below.below()) {
-            if (there.getBlockState(below).is(ModBlocks.RETURN_CAPSULE) && there.getBlockEntity(below) instanceof ReturnCapsuleBlockEntity older && home.equals(older.home())) {
-                control.setCapsule(below); // of the Mission Control before, perhaps under a roof by now
+            if (isRocketOf(there, below, home)) {
                 return below;
             }
         }
-        there.setBlockAndUpdate(pos, ModBlocks.RETURN_CAPSULE.get().defaultBlockState());
-        if (there.getBlockEntity(pos) instanceof ReturnCapsuleBlockEntity capsule) {
-            capsule.setHome(home);
-        }
-        control.setCapsule(pos);
         return pos;
     }
 

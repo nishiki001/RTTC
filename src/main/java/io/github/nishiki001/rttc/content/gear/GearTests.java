@@ -657,7 +657,7 @@ public final class GearTests {
         wrench.onItemUseFirst(new UseOnContext(player, InteractionHand.MAIN_HAND, hit));
         h.assertTrue(h.getBlockState(at).getValue(BlockStateProperties.FACING) != Direction.NORTH, "turns a dispenser");
         h.assertTrue(wrench.isCorrectToolForDrops(ModBlocks.MISSION_CONTROL.get().defaultBlockState()) && !wrench.isCorrectToolForDrops(Blocks.IRON_ORE.defaultBlockState())
-                && !ModBlocks.RETURN_CAPSULE.get().defaultBlockState().is(ModTags.WRENCH_TAKES_DOWN), "takes machines down, no ore and no capsule");
+                && !ModBlocks.LANDED_ROCKET.get().defaultBlockState().is(ModTags.WRENCH_TAKES_DOWN), "takes machines down, no ore and no capsule");
         h.succeed();
     }
 

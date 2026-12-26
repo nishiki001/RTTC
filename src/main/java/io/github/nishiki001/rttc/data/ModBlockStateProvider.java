@@ -389,7 +389,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
             simpleBlock(cell.get(), models().cubeBottomTop(cell.getId().getPath(), side, top, top));
         }
         powerPole();
-        returnCapsule();
+        simpleBlock(ModBlocks.LANDED_ROCKET.get(), models().getBuilder("landed_rocket").texture("particle", modLoc("block/rocket_hull"))); // drawn like the one at home
         showcase();
         aquarium();
         keg();
@@ -2390,23 +2390,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
         ModelFile off = models().cubeBottomTop(name, modLoc("block/" + name), modLoc("block/machine_casing"), modLoc("block/life_support_top"));
         ModelFile on = models().cubeBottomTop(name + "_on", modLoc("block/" + name + "_on"), modLoc("block/machine_casing"), modLoc("block/life_support_top"));
         getVariantBuilder(machine.get()).forAllStates(state -> ConfiguredModel.builder().modelFile(state.getValue(AuraBlock.LIT) ? on : off).build());
-    }
-
-    private void returnCapsule() {
-        BlockModelBuilder capsule = part("return_capsule", "rocket_hull").texture("hull", modLoc("block/rocket_hull")).texture("red", modLoc("block/rocket_red")).texture("dark", modLoc("block/machine_casing")).texture("glass", mcLoc("block/light_blue_concrete"));
-        for (int x = 1; x <= 12; x += 11) {
-            for (int z = 1; z <= 12; z += 11) { // legs
-                largeBox(capsule, "#dark", x, 0, z, x + 3, 3, z + 3);
-            }
-        }
-        largeBox(capsule, "#hull", 1, 2, 1, 15, 9, 15);
-        largeBox(capsule, "#hull", 3, 9, 3, 13, 13, 13);
-        largeBox(capsule, "#red", 5, 13, 5, 11, 16, 11);
-        for (int side = 0; side <= 1; side++) { // windows
-            largeBox(capsule, "#glass", 5, 4, side == 0 ? 0.75F : 15, 11, 8, side == 0 ? 1 : 15.25F);
-            largeBox(capsule, "#glass", side == 0 ? 0.75F : 15, 4, 5, side == 0 ? 1 : 15.25F, 8, 11);
-        }
-        simpleBlock(ModBlocks.RETURN_CAPSULE.get(), capsule);
     }
 
     /** The screens stay upright, wherever its front is. */

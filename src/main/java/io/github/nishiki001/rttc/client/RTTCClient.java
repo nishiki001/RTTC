@@ -131,6 +131,7 @@ public final class RTTCClient {
             e.registerBlockEntityRenderer(ModBlockEntities.NEON_SIGN.get(), NeonSignRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.PARCEL_OFFICE.get(), ParcelOfficeRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.MISSION_CONTROL.get(), MoonRocketRenderer::new);
+            e.registerBlockEntityRenderer(ModBlockEntities.LANDED_ROCKET.get(), MoonRocketRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.LAID_TABLE.get(), LaidTableRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.TOY_TRAIN.get(), ToyTrainRenderer::new);
             e.registerBlockEntityRenderer(ModBlockEntities.DRAUGHTS_TABLE.get(), DraughtsRenderer::new);
@@ -437,6 +438,9 @@ public final class RTTCClient {
         NeoForge.EVENT_BUS.addListener(DustStormView::onTick);
         NeoForge.EVENT_BUS.addListener(DustStormView::onFog);
         NeoForge.EVENT_BUS.addListener(DustStormView::onFogColour);
+        NeoForge.EVENT_BUS.addListener(SpaceFlight::onFog);
+        NeoForge.EVENT_BUS.addListener(SpaceFlight::onFogColour);
+        NeoForge.EVENT_BUS.addListener(SpaceFlight::render);
         NeoForge.EVENT_BUS.addListener(Aurora::render);
         NeoForge.EVENT_BUS.addListener(CarrierSlide::render);
         NeoForge.EVENT_BUS.addListener(CoverRenderer::addToSection);

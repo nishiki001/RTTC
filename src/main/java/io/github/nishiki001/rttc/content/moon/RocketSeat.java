@@ -15,7 +15,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
-/** Takes one player along inside the rocket until it is out of sight, and then to the moon. Each seat is its own entity. */
+/** Takes one player along inside the rocket, up and through space to the other end of its flight. Each seat is its own entity. */
 public class RocketSeat extends Carrier {
     /** Known to the client as well, which works out by itself how high the rocket is. */
     private static final EntityDataAccessor<BlockPos> CONTROL = SynchedEntityData.defineId(RocketSeat.class, EntityDataSerializers.BLOCK_POS);
@@ -42,7 +42,7 @@ public class RocketSeat extends Carrier {
         builder.define(CONTROL, BlockPos.ZERO);
     }
 
-    private BlockPos control() {
+    public BlockPos control() {
         return this.entityData.get(CONTROL);
     }
 
@@ -58,28 +58,28 @@ public class RocketSeat extends Carrier {
     @Override
     public void tick() {
         super.tick();
-        if (level().isClientSide && level().getBlockEntity(control()) instanceof MissionControlBlockEntity mission && mission.phase() == MissionControlBlockEntity.Phase.RISING) {
-            rise(mission, AHEAD);
+        if (level().isClientSide && level().getBlockEntity(control()) instanceof RocketSite site && site.height(AHEAD) > 0) {
+            rise(site, AHEAD);
         }
     }
 
-    private void rise(MissionControlBlockEntity mission, float ahead) {
-        setPos(getX(), control().getY() + 1 + mission.rocket().cabin() + mission.height(ahead), getZ());
+    private void rise(RocketSite site, float ahead) {
+        setPos(getX(), site.pad().getY() + 1 + site.rocket().cabin() + site.height(ahead), getZ());
     }
 
     @Override
     protected void carry(ServerLevel level, LivingEntity rider) {
-        if (rider.isAlive() && level.getBlockEntity(control()) instanceof MissionControlBlockEntity mission) {
-            switch (mission.phase()) {
+        if (rider.isAlive() && level.getBlockEntity(control()) instanceof RocketSite site) {
+            switch (site.phase()) {
                 case COUNTDOWN -> {
                     return;
                 }
-                case RISING -> {
-                    rise(mission, 0);
-                    return;
-                }
-                case AWAY, LANDING -> {
-                    if (rider instanceof ServerPlayer player && Moon.land(player, mission)) {
+                case RISING, AWAY, OUT_THERE -> {
+                    if (site.height(0) >= 0) {
+                        rise(site, 0);
+                        return;
+                    }
+                    if (rider instanceof ServerPlayer player && site.arrive(player)) {
                         discard();
                         return;
                     }

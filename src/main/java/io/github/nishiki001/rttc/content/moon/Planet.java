@@ -1,8 +1,8 @@
 package io.github.nishiki001.rttc.content.moon;
 
 import io.github.nishiki001.rttc.RTTC;
-import javax.annotation.Nullable;
 import java.util.Locale;
+import javax.annotation.Nullable;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
@@ -12,22 +12,23 @@ import net.minecraft.world.level.levelgen.structure.Structure;
 
 /** Where rockets go: no air, no weather apart from the {@link DustStorm}, and everybody is lighter. */
 public enum Planet implements StringRepresentable {
-    MOON(-0.6, 8, 1, 6000), MARS(-0.4, 4, 0.5, 12_000), BELT(-0.9, 40, 0.25, 18_000);
+    MOON(-0.6, 8, 1, 6000, 400), MARS(-0.4, 4, 0.5, 12_000, 1200), BELT(-0.9, 40, 0.25, 18_000, 1500);
 
     public final ResourceKey<Level> level;
     /** Off the weight, and blocks one may fall further. */
     public final double gravity, fall;
     /** What is left of the sun for a solar panel. */
     public final double sun;
-    /** How long a rocket is away, in ticks. */
-    final int flight;
+    /** In ticks: how long a rocket is away without anybody, and how long somebody sits in it one way, after the climb. */
+    final int flight, ride;
 
-    Planet(double gravity, double fall, double sun, int flight) {
+    Planet(double gravity, double fall, double sun, int flight, int ride) {
         this.level = ResourceKey.create(Registries.DIMENSION, RTTC.id(id()));
         this.gravity = gravity;
         this.fall = fall;
         this.sun = sun;
         this.flight = flight;
+        this.ride = ride;
     }
 
     private String id() {

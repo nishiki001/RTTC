@@ -1,19 +1,15 @@
 package io.github.nishiki001.rttc.content.moon;
 
 import io.github.nishiki001.rttc.RTTC;
-import io.github.nishiki001.rttc.electric.EnergyItem;
 import io.github.nishiki001.rttc.content.gear.PoweredSuit;
 import io.github.nishiki001.rttc.content.worldgen.Ruins;
+import io.github.nishiki001.rttc.electric.EnergyItem;
 import io.github.nishiki001.rttc.registry.ModBlocks;
-import io.github.nishiki001.rttc.registry.ModItems;
-import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import io.github.nishiki001.rttc.registry.ModFluids;
+import io.github.nishiki001.rttc.registry.ModItems;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.HashSet;
-import net.minecraft.tags.BlockTags;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -26,6 +22,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -49,7 +46,10 @@ import net.minecraft.world.level.levelgen.WorldGenerationContext;
 import net.minecraft.world.level.levelgen.blending.Blender;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.living.LivingBreatheEvent;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -284,7 +284,7 @@ public final class MarsTests {
         h.succeed();
     }
 
-    /** Only the large rocket reaches Mars. The choice is kept, and each planet has its own capsule. */
+    /** Only the large rocket reaches Mars. The choice is kept, and each planet has its own landing place. */
     @GameTest(template = EMPTY)
     public static void rocketChoosesItsPlanet(GameTestHelper h) {
         BlockPos at = new BlockPos(3, 1, 1);
@@ -293,16 +293,16 @@ public final class MarsTests {
         h.assertTrue(small.destination() == Planet.MOON, "the small one only reaches the moon");
         MoonTests.clearPad(h);
         MissionControlBlockEntity control = MoonTests.buildPad(h, at, Rocket.LARGE);
-        control.setCapsule(new BlockPos(1, 2, 3));
+        control.setLanded(new BlockPos(1, 2, 3));
         control.choose();
-        h.assertTrue(control.destination() == Planet.MARS && control.capsule() == null, "no capsule on Mars yet");
-        control.setCapsule(new BlockPos(4, 5, 6));
+        h.assertTrue(control.destination() == Planet.MARS && control.landed() == null, "never on Mars yet");
+        control.setLanded(new BlockPos(4, 5, 6));
         MissionControlBlockEntity loaded = MoonTests.roundTrip(h, control);
-        h.assertTrue(loaded.destination() == Planet.MARS && new BlockPos(4, 5, 6).equals(loaded.capsule()), "saved");
+        h.assertTrue(loaded.destination() == Planet.MARS && new BlockPos(4, 5, 6).equals(loaded.landed()), "saved");
         loaded.choose();
-        h.assertTrue(loaded.destination() == Planet.BELT && loaded.capsule() == null, "nor in the belt");
+        h.assertTrue(loaded.destination() == Planet.BELT && loaded.landed() == null, "nor in the belt");
         loaded.choose();
-        h.assertTrue(loaded.destination() == Planet.MOON && new BlockPos(1, 2, 3).equals(loaded.capsule()), "and the one on the moon as well");
+        h.assertTrue(loaded.destination() == Planet.MOON && new BlockPos(1, 2, 3).equals(loaded.landed()), "and the one on the moon as well");
         CompoundTag shown = control.getUpdateTag(h.getLevel().registryAccess());
         h.assertTrue(shown.getInt("destination") == Planet.MARS.ordinal(), "the client knows");
         MoonTests.fillRocket(h, control, Rocket.LARGE);

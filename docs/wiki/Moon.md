@@ -87,11 +87,26 @@ A [gauge](Gauge.md) or a [display board](Control-Room.md#display-board) shows ho
 
 ## Fly Along
 
-There is a seat for one. Launch, and then **press Climb in while it counts down**. You need nothing with you, but better take a [diving helmet](Gear.md#diving-helmet) — or an [Eclipse Suit](Gear.md#eclipse-suit) once you have [titanium](Titanium.md) — or a life support, blocks and a pickaxe.
+There is a seat for one. Launch, and then **press Climb in while it counts down**. After the climb the sky goes black, and you see the Earth fall away. It takes **20 seconds to the Moon**, a minute to [Mars](Mars.md) and a little longer to the [Asteroid Belt](Asteroid-Belt.md).
 
-After the climb you stand on the Moon, next to your **Return Capsule**. It stays there for good, and nobody can break it. **Right-click it to go home**, whenever you like; you come out next to Mission Control. The rocket doesn't wait for you: it lands by itself and brings its cargo as always. If you climb out on the way up, or the launch is called off, you are back on the ground.
+**Take along for the way back:**
 
-If Mission Control is gone, the capsule brings you to your bed.
+| | Small rocket | Large rocket |
+|---|---|---|
+| [Rocket fuel](Oil.md#refinery) | 8 buckets | 16 buckets |
+| Asphalt for a pad | 9 blocks (3 x 3) | 25 blocks (5 x 5) |
+
+Better take a [diving helmet](Gear.md#diving-helmet), too — or an [Eclipse Suit](Gear.md#eclipse-suit) once you have [titanium](Titanium.md) — or a life support, blocks and a pickaxe.
+
+**Your rocket lands with you** and waits there. Nobody can break it, and there is air around it. To fly home:
+
+1. Lay the **asphalt flat under it**, one layer, with the rocket on the middle block. Nothing may stand on the pad. **Launch** shows what is missing.
+2. Fill in the **fuel**, by hand or with a pipe.
+3. Press **Launch**, then **Climb in**. It never leaves without anybody.
+
+You come out next to Mission Control, and the rocket is on its pad again with its cargo. The pad out there stays, and next time the rocket lands on it.
+
+If you climb out on the way up, or the launch is called off, you are back on the ground. If you came home another way, for example by dying, press **Call it back** at Mission Control: it comes by itself, but only when no player is left there. If Mission Control is gone, the rocket brings you to your bed.
 
 ## Space Elevator
 
@@ -145,7 +160,7 @@ The **Orbital Dock** stands on the Moon, on Mars or in the asteroid belt. It is 
 
 ![Life support, solar panels, a lander and an outpost](images/moon.png)
 
-- **There is nothing to breathe.** After 15 seconds you begin to lose health. There is air for 8 blocks around the Return Capsule, around a running [life support](#life-support), inside a closed room with an [oxygen vent](#oxygen-vent), in a charged [Eclipse Suit](Gear.md#eclipse-suit) (helmet and chestplate, 33 minutes on one tank of oxygen), and in a diving helmet for as long as it lasts. The helmet fills up again where there is air.
+- **There is nothing to breathe.** After 15 seconds you begin to lose health. There is air for 8 blocks around your rocket, around a running [life support](#life-support), inside a closed room with an [oxygen vent](#oxygen-vent), in a charged [Eclipse Suit](Gear.md#eclipse-suit) (helmet and chestplate, 33 minutes on one tank of oxygen), and in a diving helmet for as long as it lasts. The helmet fills up again where there is air.
 - A potion of Water Breathing or a Turtle Shell doesn't help: there is nothing to breathe in the water, either.
 - **Everything alive is light**: you jump more than twice as high, and may fall 8 blocks further. Moon boots come on top of that.
 - The sun always shines, so a Solar Panel always gives 200 W, a Moon Panel nothing. There is no wind for a windmill, and beds explode.
@@ -280,6 +295,6 @@ Both sizes are shown in JEI. If you rebuild the pad in the other size while the 
 | Seats | 1 | 4 |
 | Cargo | 24–40 Moon Rocks, 4–8 Moon Cheese | 48–80 Moon Rocks, 8–16 Moon Cheese, 2–4 Moon Crystals, 48–64 Moon Dust |
 
-During the countdown, **four players** can press **Climb in**. All of them see the climb and arrive beside the same Return Capsule, and each goes home on their own. One climbing out on the way doesn't throw the others out.
+During the countdown, **four players** can press **Climb in**. All of them see the climb and arrive beside the rocket. For the way home there are four seats again: wait for each other, or somebody has to be fetched. One climbing out on the way doesn't throw the others out.
 
 The large rocket can also fly to **[Mars](Mars.md)** and to the **[Asteroid Belt](Asteroid-Belt.md)**: choose that on Mission Control's screen. If you rebuild the pad in the small size, it goes back to the Moon.

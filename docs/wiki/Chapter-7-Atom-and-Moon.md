@@ -50,7 +50,7 @@ Right-click its front block with a **rotor**: one of bronze makes **96 kW with 1
 
 It takes something from every chapter: steel, circuits, uranium, [rocket fuel](Oil.md#refinery), 1000 V, [canned food](Farming.md#canned-food) and [coffee](Farming.md#coffee). Send the rocket for Moon Rock, or **climb in yourself**.
 
-![A base on the Moon: life support, solar panels and the capsule that brings you home](images/moon.png)
+![A base on the Moon: life support, solar panels and the rocket that brings you home](images/moon.png)
 
 Take a [diving helmet](Gear.md#diving-helmet): there is nothing to breathe. **Dig up as much Moon Dust as you can carry**, a few stacks: it has titanium in it, and the next chapter begins with that. You find cheese there, crystals that make a [device to come home from anywhere](Moon.md#recall-device), and what others have left behind. Everything about it is on [To the Moon](Moon.md).
 

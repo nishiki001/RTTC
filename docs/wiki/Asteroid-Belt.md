@@ -10,7 +10,7 @@
 2. Press the button on Mission Control's screen until it says **To the Asteroid Belt**.
 3. Press **Launch**, and then **Climb in** while it counts down.
 
-You come out next to a **Return Capsule**. If there is no rock at that place, the rocket has brought a flat one along.
+You come out next to your rocket. If there is no rock at that place, it has brought a flat one along. For the way home it needs [fuel and a pad](Moon.md#fly-along): **take 16 buckets of rocket fuel and 25 asphalt along**.
 
 The rocket is back **after about 15 minutes**, with 48 to 80 Asteroid Stone and 8 to 16 Raw Iron, but no star crystals.
 
@@ -19,7 +19,7 @@ The rocket is back **after about 15 minutes**, with 48 to 80 Asteroid Stone and 
 ## Getting Around
 
 - **You weigh a tenth.** A jump goes 7 blocks up, and with a run-up far enough for most gaps. You may fall 40 blocks further than at home.
-- **You can't fall to your death.** If you drop out at the bottom, your line pulls you back to the capsule that you came with. That costs 2 hearts. If the capsule is gone, you wake up at home. Things that you drop are lost, though.
+- **You can't fall to your death.** If you drop out at the bottom, your line pulls you back to the rocket that you came with. That costs 2 hearts. If the rocket is gone, you wake up at home. Things that you drop are lost, though.
 - A [grappling hook](Gear.md#grappling-hook) or a [jetpack](Gear.md#jetpack) makes it easy. Between two rocks where you go often, a [zip line](Zip-Line.md) or a [cable car](Cable-Car.md) is quicker.
 - There is nothing to breathe, no weather and no wind, and there are no monsters. It is always noon, but the sun is far away: a Solar Panel gives **50 W**.
 

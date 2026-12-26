@@ -111,13 +111,13 @@ import io.github.nishiki001.rttc.content.logic.StepControllerBlockEntity;
 import io.github.nishiki001.rttc.content.logic.WatcherBlockEntity;
 import io.github.nishiki001.rttc.content.monster.MonsterMachineBlockEntity;
 import io.github.nishiki001.rttc.content.moon.GreenhouseBlockEntity;
+import io.github.nishiki001.rttc.content.moon.LandedRocketBlockEntity;
 import io.github.nishiki001.rttc.content.moon.LifeSupportBlockEntity;
 import io.github.nishiki001.rttc.content.moon.MissionControlBlockEntity;
 import io.github.nishiki001.rttc.content.moon.MixingTankBlockEntity;
 import io.github.nishiki001.rttc.content.moon.MoonFieldBlockEntity;
 import io.github.nishiki001.rttc.content.moon.OxygenVentBlock;
 import io.github.nishiki001.rttc.content.moon.OxygenVentBlockEntity;
-import io.github.nishiki001.rttc.content.moon.ReturnCapsuleBlockEntity;
 import io.github.nishiki001.rttc.content.music.PhonographBlockEntity;
 import io.github.nishiki001.rttc.content.music.SequencerBlockEntity;
 import io.github.nishiki001.rttc.content.music.SpeakerBlockEntity;
@@ -443,8 +443,8 @@ public final class ModBlockEntities {
             () -> BlockEntityType.Builder.of(OxygenVentBlockEntity::new, ModBlocks.OXYGEN_VENT.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GraveBlockEntity>> GRAVE = ModRegistries.BLOCK_ENTITY_TYPES.register("grave",
             () -> BlockEntityType.Builder.of(GraveBlockEntity::new, ModBlocks.GRAVE.get()).build(null));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ReturnCapsuleBlockEntity>> RETURN_CAPSULE = ModRegistries.BLOCK_ENTITY_TYPES.register("return_capsule",
-            () -> BlockEntityType.Builder.of(ReturnCapsuleBlockEntity::new, ModBlocks.RETURN_CAPSULE.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LandedRocketBlockEntity>> LANDED_ROCKET = ModRegistries.BLOCK_ENTITY_TYPES.register("landed_rocket",
+            () -> BlockEntityType.Builder.of(LandedRocketBlockEntity::new, ModBlocks.LANDED_ROCKET.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MoonFieldBlockEntity>> MOON_FIELD = ModRegistries.BLOCK_ENTITY_TYPES.register("moon_field",
             () -> BlockEntityType.Builder.of(MoonFieldBlockEntity::new, ModBlocks.MOON_FIELD.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LightningTowerBlockEntity>> LIGHTNING_TOWER = ModRegistries.BLOCK_ENTITY_TYPES.register("lightning_tower",
@@ -785,6 +785,7 @@ public final class ModBlockEntities {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, EXPORT_DEPOT.get(), (depot, side) -> depot.goods);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, EXPORT_DEPOT.get(), (depot, side) -> depot.fluids);
         event.registerBlockEntity(ElectricPort.CAPABILITY, MISSION_CONTROL.get(), (control, side) -> control.port);
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, LANDED_ROCKET.get(), (rocket, side) -> rocket.inlet);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, MISSION_CONTROL.get(), (control, side) -> control.items);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, FUEL_PUMP.get(), (pump, side) -> pump.tank);
         event.registerEntity(Capabilities.FluidHandler.ENTITY, ModEntities.ROAD_CAR.get(), (car, side) -> car.diesel);

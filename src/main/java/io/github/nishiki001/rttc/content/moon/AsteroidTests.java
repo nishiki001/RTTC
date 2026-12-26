@@ -16,8 +16,8 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -122,21 +122,21 @@ public final class AsteroidTests {
         h.succeed();
     }
 
-    /** The first landing makes its own ground. Whoever falls out comes back to it, hurt but alive, or goes home when the capsule is gone. */
+    /** The first landing makes its own ground. Whoever falls out comes back to it, hurt but alive, or goes home when the rocket is gone. */
     @GameTest(template = EMPTY, batch = "asteroids")
     public static void theLinePullsBack(GameTestHelper h) {
         ServerLevel level = h.getLevel();
         BlockPos top = AsteroidFeature.home(level, h.absolutePos(new BlockPos(4, 0, 4)));
         h.assertTrue(level.getBlockState(top).isAir() && level.getBlockState(top.below()).is(ModBlocks.ASTEROID_STONE) && level.getBlockState(top.offset(5, -1, 0)).is(ModBlocks.ASTEROID_STONE), "a flat rock");
-        level.setBlockAndUpdate(top, ModBlocks.RETURN_CAPSULE.get().defaultBlockState());
+        level.setBlockAndUpdate(top, ModBlocks.LANDED_ROCKET.get().defaultBlockState());
         ServerPlayer player = h.makeMockServerPlayerInLevel();
         try {
-            player.setData(ModAttachments.BELT_CAPSULE, top);
+            player.setData(ModAttachments.BELT_ROCKET, top);
             player.getAbilities().invulnerable = false;
             player.setHealth(3);
             player.teleportTo(level, top.getX(), 1, top.getZ(), 0, 0);
             Moon.pullBack(player);
-            h.assertTrue(player.blockPosition().closerThan(top, 5) && player.getY() == top.getY(), "should stand next to the capsule, is at " + player.position());
+            h.assertTrue(player.blockPosition().closerThan(top, 5) && player.getY() == top.getY(), "should stand next to the rocket, is at " + player.position());
             h.assertTrue(player.isAlive(), "and live");
             level.removeBlock(top, false);
             Moon.pullBack(player);

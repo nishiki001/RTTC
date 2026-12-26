@@ -322,7 +322,7 @@ The space suit, upgraded from a Volt Suit with [Titanium Plates](Titanium.md) an
 | **Eclipse Suit** | 1600 kJ | 20 armour, 12 toughness, 0.4 knockback resistance (netherite) | 40% | 2000 mB oxygen |
 | **[Nova Suit](#nova-suit)** | 4000 kJ | 20 armour, 16 toughness, 0.8 knockback resistance | 85% | 4000 mB oxygen |
 
-- **Breathing:** the chestplate holds **2000 mB of oxygen**. While you wear both the **Eclipse Helmet and Eclipse Chestplate** and both have charge, you breathe from it [on the Moon](Moon.md) and under water at **1 mB a second** (about **33 minutes** on one tank). Where there is already air — on the surface, by a return capsule, near a life support or inside a sealed room — it uses nothing.
+- **Breathing:** the chestplate holds **2000 mB of oxygen**. While you wear both the **Eclipse Helmet and Eclipse Chestplate** and both have charge, you breathe from it [on the Moon](Moon.md) and under water at **1 mB a second** (about **33 minutes** on one tank). Where there is already air — on the surface, by your rocket, near a life support or inside a sealed room — it uses nothing.
 - **Filling:** right-click any [tank](Tanks.md) or [Electrolyzer](Electricity.md#machines) that holds oxygen with the chestplate in hand. Standing in the air of a running [Oxygen Vent](Moon.md#oxygen-vent) also refills a worn chestplate by itself at **20 mB a second** from the vent's tank.
 
 ## Nova Suit
